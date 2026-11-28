@@ -2,12 +2,13 @@ name: Weekly email
 
 on:
   schedule:
-    - cron: '0 13 * * 1' # Mondays 13:00 UTC (6–7 am Mountain)
+    - cron: '0 13 * * 1' # Mondays 13:00 UTC (6–7 am Mountain), for Tuesday's send
   workflow_dispatch:
 
 permissions:
   contents: read
   actions: read # to download last week's snapshot
+  issues: write # to open the "Newsletter draft" issue
 
 concurrency:
   group: weekly-email
@@ -40,10 +41,10 @@ jobs:
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
         run: node scripts/build.mjs --out _site --snapshot snapshot.json
 
-      - name: Draft (or send) the weekly email
+      - name: Build Tuesday's email
         env:
-          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
-        run: node scripts/weekly-email.mjs --current snapshot.json --previous previous/snapshot.json --out email.html
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/weekly-email.mjs --current snapshot.json --previous previous/snapshot.json --out email.html --issue issue.md --preview-url "$RUN_URL"
 
       - name: Keep this week's snapshot for next week
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -60,3 +61,17 @@ jobs:
           path: email.html
           if-no-files-found: ignore
           retention-days: 35
+
+      # beehiiv's Free plan has no API for creating posts, so the draft arrives as a GitHub issue
+      # (with an email notification) to paste into beehiiv. Last week's draft issue is closed.
+      - name: Open the newsletter draft issue
+        if: hashFiles('issue.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create newsletter-draft --color 1d76db --description "Weekly email draft to paste into beehiiv" 2>/dev/null || true
+          old=$(gh issue list --label newsletter-draft --state open --limit 20 --json number --jq '.[].number')
+          url=$(gh issue create --title "$(head -c 200 issue.md.title)" --label newsletter-draft --body-file issue.md)
+          echo "Opened $url"
+          for n in $old; do gh issue close "$n" --comment "Replaced by $url"; done

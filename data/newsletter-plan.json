@@ -1,0 +1,271 @@
+{
+  "_note": "The Tuesday email plan. The Monday weekly-email workflow finds the issue whose sendDate is the next day, fills in the employer spotlight (employers.json), the tip (below) and the training item (training.json), adds the new jobs and events, and opens a 'Newsletter draft' GitHub issue to paste into beehiiv. Employer spotlights go A–Z. The build checks every id and date. To add weeks, append to 'issues'; to add tips, add to 'tips'.",
+  "tips": {
+    "usajobs-saved-search": {
+      "title": "Let USAJOBS do the searching",
+      "body": "Sign in to USAJOBS, search for jobs at Hill AFB, Utah, and click Save search. You can keep up to 10 saved searches and get new matches by email daily, weekly or monthly. Some federal jobs open and close within days, so daily emails mean you won't miss one. Saved searches expire after a year, so renew yours when USAJOBS reminds you.",
+      "links": [
+        {
+          "label": "More ways to find Hill jobs",
+          "url": "https://workathill.com/#more-ways"
+        },
+        {
+          "label": "USAJOBS: save a job search",
+          "url": "https://help.usajobs.gov/how-to/search/save"
+        }
+      ]
+    },
+    "two-page-resume": {
+      "title": "Federal resumes now max out at two pages",
+      "body": "USAJOBS won't let you upload or build a resume longer than two pages. For each job you list, include the employer, job title, start and end month and year, hours per week, and what you did that matches the posting's qualifications. Add the series and grade for any federal job you've held. Cut older or unrelated work first. List education only if the posting asks for it.",
+      "links": [
+        {
+          "label": "Free resume help near Hill",
+          "url": "https://workathill.com/?tab=resume"
+        },
+        {
+          "label": "USAJOBS: resume page limit",
+          "url": "https://help.usajobs.gov/faq/application/documents/resume/page-limit"
+        }
+      ]
+    },
+    "write-for-the-screener": {
+      "title": "Write for the screener, then for the person",
+      "body": "Most contractor job sites run your resume through software before anyone reads it. Use the posting's own words for skills you really have. If it says \"non-destructive inspection,\" write that, not just \"NDI.\" Use plain section headings (Experience, Education, Certifications) and skip tables, text boxes and graphics. OPM gives federal applicants the same advice: match the language of the job announcement.",
+      "links": [
+        {
+          "label": "Resume resources",
+          "url": "https://workathill.com/?tab=resume"
+        },
+        {
+          "label": "OPM applicant guidance on the two-page resume",
+          "url": "https://www.fs.usda.gov/media/260143"
+        }
+      ]
+    },
+    "clearances": {
+      "title": "You can't apply for a clearance yourself",
+      "body": "An employer asks for a security clearance only for its own employees, and only for jobs that need one. So \"clearance required\" usually means you already need an active clearance. \"Able to obtain\" means they'll start the process after they hire you. Most cleared jobs require U.S. citizenship. If you don't hold a clearance, focus your search on \"able to obtain\" postings.",
+      "links": [
+        {
+          "label": "Security clearances explained",
+          "url": "https://workathill.com/how-hiring-works/#h-clearances"
+        },
+        {
+          "label": "32 CFR 117.10",
+          "url": "https://www.govinfo.gov/app/details/CFR-2025-title32-vol1/CFR-2025-title32-vol1-sec117-10"
+        }
+      ]
+    },
+    "real-id": {
+      "title": "Check your ID before an on-base interview",
+      "body": "A standard driver's license without the REAL ID star won't get you onto a military base. A U.S. passport works instead. If your interview is on Hill, ask the recruiter ahead of time who is arranging your visitor pass and which gate to use, then leave time for the visitor center. Showing up late from the gate line is a bad first impression.",
+      "links": [
+        {
+          "label": "Getting on base for an interview",
+          "url": "https://workathill.com/how-hiring-works/#h-base"
+        },
+        {
+          "label": "TSA REAL ID FAQs",
+          "url": "https://www.tsa.gov/realid/realid-faqs"
+        }
+      ]
+    },
+    "veterans-preference": {
+      "title": "Veterans: claim your preference points",
+      "body": "Veterans' preference adds 5 or 10 points to qualified veterans' scores on most new federal hires. The 10-point level covers a service-connected disability or a Purple Heart. Veterans rated 30% or more disabled can be hired without competing. Upload your proof of service with every application, or the points may not count. One catch: preference doesn't apply to Direct Hire jobs.",
+      "links": [
+        {
+          "label": "Veteran and military spouse preferences",
+          "url": "https://workathill.com/how-hiring-works/#h-preferences"
+        },
+        {
+          "label": "OPM FedsHireVets",
+          "url": "https://www.opm.gov/fedshirevets/veteran-job-seekers/vets/"
+        }
+      ]
+    },
+    "military-spouses": {
+      "title": "Military spouses can skip the line",
+      "body": "Agencies can hire some military spouses without the usual competition. That includes spouses of active-duty members, of members rated 100% disabled from active-duty service, and of members killed on active duty. On USAJOBS, look for postings open to the Military spouses hiring path, and include the documents the posting asks for. The Hill Military & Family Readiness Center helps with spouse job searches for free.",
+      "links": [
+        {
+          "label": "Veteran and military spouse preferences",
+          "url": "https://workathill.com/how-hiring-works/#h-preferences"
+        },
+        {
+          "label": "OPM: military spouses",
+          "url": "https://www.opm.gov/fedshirevets/hiring-officials/strategic-recruitment-and-hiring/military-spouses-family-members/"
+        }
+      ]
+    },
+    "pathways": {
+      "title": "Students and new grads: use Pathways",
+      "body": "Pathways jobs are paid federal internships and trainee jobs for current students and recent graduates. \"Recent\" means you finished a degree or certificate in the last 2 years, or the last 6 if you're a veteran. A tech-college certificate counts. On USAJOBS, filter Hill AFB jobs by the Students or Recent graduates hiring path.",
+      "links": [
+        {
+          "label": "More ways to find Hill jobs",
+          "url": "https://workathill.com/#more-ways"
+        },
+        {
+          "label": "USAJOBS: Pathways jobs at Hill (students)",
+          "url": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&hp=student"
+        }
+      ]
+    },
+    "gs-or-wg": {
+      "title": "GS or WG? Know how the job pays",
+      "body": "GS jobs (office, technical and professional work) have 15 grades with 10 steps each. Hill falls in the \"Rest of U.S.\" locality pay area. WG jobs (trades and crafts) pay by the hour on the Utah wage area schedule. Contractors on service contracts must pay at least the local prevailing wage and benefits. Both federal pay tables change every January, so look up this year's before you compare offers.",
+      "links": [
+        {
+          "label": "How pay works",
+          "url": "https://workathill.com/how-hiring-works/#h-pay"
+        },
+        {
+          "label": "OPM: General Schedule",
+          "url": "https://www.opm.gov/policy-data-oversight/pay-leave/pay-systems/general-schedule/"
+        }
+      ]
+    },
+    "contractor-alerts": {
+      "title": "Set job alerts on contractor sites too",
+      "body": "Contractors don't post on USAJOBS. Each one posts on its own careers site. On each employer's Work At Hill page, click View jobs, search \"Hill AFB\" or a nearby city (Clearfield, Layton, Ogden, Roy), and turn on that site's email alerts. Pick 5 employers whose work matches your skills and set up alerts for all of them in one evening.",
+      "links": [
+        {
+          "label": "All Hill employers",
+          "url": "https://workathill.com/employers/"
+        },
+        {
+          "label": "Example: Dayforce job alerts",
+          "url": "https://help.dayforce.com/r/documents/Employee-Guide/Save-Searches-and-Email-Alerts"
+        }
+      ]
+    },
+    "skillbridge": {
+      "title": "SkillBridge: start before you separate",
+      "body": "DoD SkillBridge lets service members work for a civilian employer during their last 180 days of service. You keep your military pay while you train. Search the SkillBridge locations list for Utah. Hill members attend a SkillBridge briefing at the base education office first, and your command has to approve it, so start early.",
+      "links": [
+        {
+          "label": "More ways to find Hill jobs",
+          "url": "https://workathill.com/#more-ways"
+        },
+        {
+          "label": "DoD SkillBridge",
+          "url": "https://www.skillbridge.mil/"
+        }
+      ]
+    },
+    "free-resume-review": {
+      "title": "Get a free resume review first",
+      "body": "You don't have to pay for resume help. Workforce Services' Clearfield and Ogden employment centers do free resume and interview help, and Clearfield runs a two-page federal resume class. The Hill Military & Family Readiness Center reviews resumes for service members and families. Davis Tech, OTECH and Weber State career services help their students and graduates.",
+      "links": [
+        {
+          "label": "Resume resources near Hill",
+          "url": "https://workathill.com/?tab=resume"
+        },
+        {
+          "label": "Utah Workforce Services",
+          "url": "https://jobs.utah.gov/"
+        }
+      ]
+    }
+  },
+  "issues": [
+    {
+      "sendDate": "2027-01-05",
+      "headline": "Welcome to Work At Hill's Tuesday email",
+      "lead": "Every Tuesday you'll get the new jobs posted around Hill AFB, one employer worth knowing, one get-hired tip and the job fairs coming up. January is a busy hiring month: the Hill AFB civilian hiring event is usually held this month at the Davis Conference Center in Layton, and the Utah Statewide Virtual Job Fair is Thursday, Jan. 14.",
+      "spotlight": "419th-fighter-wing",
+      "tip": "usajobs-saved-search",
+      "training": "davis-composites"
+    },
+    {
+      "sendDate": "2027-01-12",
+      "headline": "The statewide virtual job fair is Thursday",
+      "lead": "The Utah Statewide Virtual Job Fair is this Thursday, Jan. 14, and you can attend from your phone. Sign in through your jobs.utah.gov account, have a resume ready to share, and list the employers you want to talk to first. Workforce Services usually holds a prep workshop the day before.",
+      "spotlight": "75th-force-support-squadron",
+      "tip": "two-page-resume",
+      "training": "otech-ndi"
+    },
+    {
+      "sendDate": "2027-01-19",
+      "headline": "Weber State career fair is Wednesday",
+      "lead": "Weber State's Spring Career & Internship Fair is Wednesday, Jan. 20, from 10 a.m. to 2 p.m. in the Shepherd Union Ballrooms in Ogden. Check Weber State Career Services for who can attend and which employers are coming. Bring a few printed resumes and a one-line answer to \"What kind of work are you looking for?\"",
+      "spotlight": "75th-medical-group",
+      "tip": "write-for-the-screener",
+      "training": "davis-welding"
+    },
+    {
+      "sendDate": "2027-01-26",
+      "headline": "New year, new federal pay tables",
+      "lead": "Federal pay tables change every January, so this is a good week to check what Hill jobs actually pay. Office and technical jobs use the General Schedule (GS), and trades and crafts use the hourly Wage Grade (WG) schedule for the Utah wage area. Our How hiring at Hill works page links to the official tables.",
+      "spotlight": "accenture-federal",
+      "tip": "gs-or-wg",
+      "training": "otech-cnc-operator"
+    },
+    {
+      "sendDate": "2027-02-02",
+      "headline": "Leaving the military? Start now",
+      "lead": "If you're getting out in the next year, start your Hill job search now. Through DoD SkillBridge, service members can intern with a civilian employer before they separate. The Hill Military & Family Readiness Center runs the Transition Assistance Program and free resume reviews. The base's MINO networking event is usually in February, and we'll share the date once it's posted.",
+      "spotlight": "af-civilian-career-training",
+      "tip": "skillbridge",
+      "training": "usu-aviation-maintenance"
+    },
+    {
+      "sendDate": "2027-02-09",
+      "headline": "Your first interview on base",
+      "lead": "Many federal and contractor interviews happen on Hill, and getting through the gate takes some planning. Bring a REAL ID license or a passport, ask the recruiter who is arranging your visitor pass, and leave extra time for the visitor center.",
+      "spotlight": "air-force-civilian-hill",
+      "tip": "real-id",
+      "training": "davis-machining"
+    },
+    {
+      "sendDate": "2027-02-16",
+      "headline": "\"Clearance required\" vs. \"able to obtain\"",
+      "lead": "Those two phrases mean very different things in a job posting. If you don't hold a clearance yet, apply to the \"able to obtain\" jobs: the employer starts the process after it hires you. This week's tip explains why you can't apply for a clearance yourself.",
+      "spotlight": "amentum",
+      "tip": "clearances",
+      "training": "otech-automation"
+    },
+    {
+      "sendDate": "2027-02-23",
+      "headline": "Students and recent grads: federal jobs built for you",
+      "lead": "If you're in school, or you finished a degree or certificate recently, Pathways jobs are paid federal internships and trainee jobs meant for you. They post on USAJOBS like any other federal job, so set up a saved search for them. High school juniors and seniors can also take Davis Tech and OTECH classes tuition-free.",
+      "spotlight": "american-water-hill",
+      "tip": "pathways",
+      "training": "davis-high-school"
+    },
+    {
+      "sendDate": "2027-03-02",
+      "headline": "Get paid while you learn a trade",
+      "lead": "You don't have to finish school before you start working in a trade. Apprentices get paid on the job while they take classes, and Davis Tech and OTECH both teach the classroom part. The Davis Tech Career Fair is next Wednesday, March 10, a good place to ask employers about apprenticeships.",
+      "spotlight": "applied-research-solutions",
+      "tip": "free-resume-review",
+      "training": "ueta-inside-wireman"
+    },
+    {
+      "sendDate": "2027-03-09",
+      "headline": "Davis Tech Career Fair is tomorrow",
+      "lead": "The Davis Tech Career Fair is tomorrow, Wednesday, March 10, from 3:30 to 6:30 p.m. in the Davis Tech Main Building in Kaysville. Before you go, look up the Hill employers you want to meet on Work At Hill so you know what they do. Afterward, set up job alerts on their careers sites (this week's tip).",
+      "spotlight": "aptim",
+      "tip": "contractor-alerts",
+      "training": "davis-hvacr"
+    },
+    {
+      "sendDate": "2027-03-16",
+      "headline": "Veterans' preference: how the points work",
+      "lead": "Veterans' preference can add points to your score on federal applications, but it doesn't apply to every job. This week covers how the points work, the routes that let disabled veterans skip the competition, and the one kind of hiring where preference doesn't count.",
+      "spotlight": "aafes-hill-exchange",
+      "tip": "veterans-preference",
+      "training": "slcc-aviation-maintenance"
+    },
+    {
+      "sendDate": "2027-03-23",
+      "headline": "Military spouses, and a quick question for you",
+      "lead": "Some military spouses can be hired into federal jobs without competing with the general public. This is also our 12th issue, so we'd like to hear from you. Reply with the kind of job you want at Hill and one thing you'd like to see more of.",
+      "spotlight": "asrc-federal-netcentric",
+      "tip": "military-spouses",
+      "training": "dws-training-funds"
+    }
+  ]
+}

@@ -19,7 +19,7 @@ import { fetchUsajobs } from './lib/usajobs.mjs';
 import { fetchCareers } from './lib/careers.mjs';
 import { fetchEvents, upcoming, EVENT_TYPES } from './lib/events.mjs';
 import { mountainDate } from './lib/usajobs.mjs';
-import { newsletterReady, subscribeAction } from './lib/newsletter.mjs';
+import { newsletterReady, subscribeLink, validSubscribeUrl, validatePlan } from './lib/newsletter.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUDGET_BYTES = 100 * 1024;
@@ -589,40 +589,20 @@ ${list.map((t) => `      <li><a href="./${esc(t.id)}/">${esc(t.name)}</a> <span 
   });
 }
 
-// ---------- email signup (Buttondown) ----------
+// ---------- email signup (beehiiv) ----------
 
-const SIGNUP_FINE = (prefix) =>
-  `<p class="signup-fine">At most one email a week. You'll confirm by email first, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>`;
-
-/** "Email me when … jobs show up" form; app.js shows it during a search and fills in the saved-search tag. */
-export function renderAlertBox(site, prefix = './') {
-  if (!newsletterReady(site)) return '';
-  return `<form class="alert-box" id="alert-form" action="${esc(subscribeAction(site.newsletter.buttondownUsername))}" method="post" target="_blank" hidden>
-      <p class="alert-title" id="alert-title">Email me new jobs for this search</p>
-      <div class="signup-row">
-        <label for="alert-email" class="sr-only">Email address</label>
-        <input id="alert-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="alert-title">
-        <button type="submit" class="btn-signup">Email me<span class="sr-only"> (opens in new tab)</span></button>
-      </div>
-      <input type="hidden" name="tag" value="weekly">
-      <input type="hidden" name="tag" id="alert-tag" value="">
-      ${SIGNUP_FINE(prefix)}
-    </form>`;
-}
-
+/**
+ * Footer signup: a button to the beehiiv subscribe page (no third-party script on the site).
+ * Shown once data/site.json newsletter.subscribeUrl is set. data-signup tells GA4 which spot was clicked.
+ */
 export function renderSignupFooter(site, prefix = './') {
   if (!newsletterReady(site)) return '';
-  return `<form class="signup" action="${esc(subscribeAction(site.newsletter.buttondownUsername))}" method="post" target="_blank" aria-labelledby="signup-title">
-      <h2 class="signup-title" id="signup-title">Get weekly updates</h2>
-      <p class="signup-lead">New jobs near Hill and upcoming job fairs and workshops, every Monday.</p>
-      <div class="signup-row">
-        <label for="signup-email" class="sr-only">Email address</label>
-        <input id="signup-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
-        <button type="submit" class="btn-signup">Sign up<span class="sr-only"> (opens in new tab)</span></button>
-      </div>
-      <input type="hidden" name="tag" value="weekly">
-      ${SIGNUP_FINE(prefix)}
-    </form>`;
+  return `<section class="signup" aria-labelledby="signup-title">
+      <h2 class="signup-title" id="signup-title">Get the Tuesday email</h2>
+      <p class="signup-lead">New jobs near Hill, one employer to know, a get-hired tip and upcoming job fairs. Free, once a week.</p>
+      <p class="signup-row"><a class="btn-signup" href="${esc(subscribeLink(site, 'footer'))}" target="_blank" rel="noopener" data-signup="footer">Sign up free<span class="sr-only"> (opens in new tab)</span></a></p>
+      <p class="signup-fine">Signup is on beehiiv, our email service. You'll confirm by email first, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
+    </section>`;
 }
 
 /** Full state names for the label at the top of a base's page ("Hill AFB, Utah"). */
@@ -657,6 +637,8 @@ export function renderAnalytics(site) {
   // "View jobs" clicks: which employer, from which kind of page. Links carry data-employer.
   (function () {
     function send(e) {
+      var s = e.target && e.target.closest ? e.target.closest('a[data-signup]') : null;
+      if (s && !(e.type === 'auxclick' && e.button !== 1)) gtag('event', 'newsletter_signup_click', { placement: s.getAttribute('data-signup'), transport_type: 'beacon' });
       var a = e.target && e.target.closest ? e.target.closest('a[data-employer]') : null;
       if (!a || (e.type === 'auxclick' && e.button !== 1)) return;
       var parts = location.pathname.split('/').filter(Boolean);
@@ -700,7 +682,7 @@ export function cspPolicy(html) {
     "font-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
-    "form-action 'self' https://api.web3forms.com https://buttondown.com",
+    "form-action 'self' https://api.web3forms.com",
     'upgrade-insecure-requests',
   ].join('; ');
 }
@@ -834,7 +816,7 @@ const PRIVACY_CONTACT = `
 `;
 
 // Change this whenever the privacy page's wording changes.
-export const PRIVACY_UPDATED = 'November 25, 2026';
+export const PRIVACY_UPDATED = 'November 28, 2026';
 
 const CONNECT_LINK = `the <a href="../#contact-form">Let's Connect form</a> on the home page`;
 
@@ -844,12 +826,12 @@ function privacyNewsletter(contactOn) {
   return `
   <h2>The weekly email (optional)</h2>
   <ul>
-    <li><strong>What's kept:</strong> your email address, and the search terms you ask to be alerted about (for example "sheet metal"). Nothing else.</li>
-    <li><strong>Who keeps it:</strong> <a href="https://buttondown.com/legal/privacy" rel="noopener">Buttondown</a>, the email service that stores the list and sends the email. Work At Hill never sells, rents or shares your address.</li>
+    <li><strong>What's kept:</strong> your email address. When you sign up from this site, beehiiv also notes which page you came from.</li>
+    <li><strong>Who keeps it:</strong> <a href="https://www.beehiiv.com/privacy" rel="noopener">beehiiv</a>, the email service that runs the signup page, stores the list and sends the email. Work At Hill never sells, rents or shares your address.</li>
     <li><strong>Confirming:</strong> after you sign up, you'll get an email asking you to confirm. Nothing is sent until you do.</li>
-    <li><strong>What you get:</strong> at most one email a week, with new jobs near Hill, upcoming events and new matches for your saved searches.</li>
+    <li><strong>What you get:</strong> one email a week, on Tuesdays, with new jobs near Hill, an employer spotlight, a get-hired tip and upcoming events.</li>
     <li><strong>Stopping:</strong> every email has an unsubscribe link. Unsubscribing stops all emails.</li>
-    <li><strong>Deleting your data:</strong> to have your address and saved searches deleted, ${ask}.</li>
+    <li><strong>Deleting your data:</strong> to have your address deleted, ${ask}.</li>
   </ul>
 `;
 }
@@ -860,11 +842,12 @@ export function renderPrivacy(site, template) {
   const short = renderAnalytics(site)
     ? ['Work At Hill uses Google Analytics, which sets cookies, to count visits and see which employer links get clicked. It never sells personal information.']
     : ['browsing Work At Hill collects nothing about you.'];
-  if (newsOn) short.push('If you sign up for the weekly email, your email address and any saved searches are kept by our email service, Buttondown, and used only to send you that email.');
+  if (newsOn) short.push('If you sign up for the weekly email, your email address is kept by our email service, beehiiv, and used only to send you that email.');
   if (contactOn) short.push("If you send a message through the Let's Connect form, it's used only to reply to you.");
   const contact = [];
   if (contactOn) contact.push(`  <p>Questions, or want something deleted? Use ${CONNECT_LINK}.</p>`);
-  if (newsOn) contact.push(`  <p>${esc(`Work At Hill, ${site.newsletter.postalAddress}`)}</p>`);
+  const address = site.newsletter?.postalAddress;
+  if (typeof address === 'string' && address.trim().length >= 10) contact.push(`  <p>${esc(`Work At Hill, ${address.trim()}`)}</p>`);
   if (!contact.length) contact.push('  <p>A way to contact Work At Hill will be posted here soon.</p>');
   return fill(template, {
     analytics: renderAnalytics(site),
@@ -921,11 +904,15 @@ export function validateNewsletter(site) {
   const n = site?.newsletter;
   if (!n) return [];
   const errors = [];
-  if (n.buttondownUsername != null && !/^[A-Za-z0-9_-]{1,64}$/.test(n.buttondownUsername)) errors.push('buttondownUsername has unexpected characters');
-  if (n.buttondownUsername && !(typeof n.postalAddress === 'string' && n.postalAddress.trim().length >= 10)) {
-    errors.push('set postalAddress too: every email must include a postal address (CAN-SPAM); a PO box is fine');
+  if (n.subscribeUrl != null && !validSubscribeUrl(n.subscribeUrl, site.siteUrl)) {
+    errors.push('subscribeUrl must be your beehiiv subscribe page, e.g. https://workathill.beehiiv.com/subscribe (https, on beehiiv.com or your own domain)');
   }
-  if (!['draft', 'send'].includes(n.sendMode)) errors.push('sendMode must be "draft" or "send"');
+  if (n.postalAddress != null && !(typeof n.postalAddress === 'string' && n.postalAddress.trim().length >= 10)) {
+    errors.push('postalAddress should be a full mailing address (a PO box is fine), or null');
+  }
+  for (const key of ['buttondownUsername', 'sendMode']) {
+    if (key in n) errors.push(`"${key}" is left over from Buttondown; remove it`);
+  }
   return errors;
 }
 
@@ -1359,7 +1346,6 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     count: countText(employers.length),
     total: String(employers.length),
     recruiterLink,
-    alertBox: renderAlertBox(site, prefix),
     signupFooter: renderSignupFooter(site, prefix),
     contactForm: renderContact(site, prefix),
     typeChips,
@@ -1426,6 +1412,7 @@ async function main() {
     readJson('data/site-pages.json'),
   ]);
   const jobTypes = await readJson('data/job-types.json');
+  const newsletterPlan = await readJson('data/newsletter-plan.json');
   const rolesIndex = Search.createIndex(
     data.employers.map((e) => ({ id: e.id, name: e.name, description: e.description, roles: e.roles || [], titles: [] })),
     synonyms,
@@ -1443,6 +1430,7 @@ async function main() {
     ...validateEvents(eventsFile, eventSources).map((e) => `events.json: ${e}`),
     ...validateJobTypes(jobTypes, data.employers).map((e) => `job-types.json: ${e}`),
     ...validateNewsletter(site).map((e) => `site.json newsletter: ${e}`),
+    ...validatePlan(newsletterPlan, data.employers, trainingFile.training).map((e) => `newsletter-plan.json: ${e}`),
     ...validateContact(site).map((e) => `site.json contact: ${e}`),
     ...validateAnalytics(site).map((e) => `site.json: ${e}`),
     ...validateIndexNow(site).map((e) => `site.json: ${e}`),
@@ -1515,7 +1503,7 @@ async function main() {
 
   if (!contactReady(site) && !site.form) console.warn('WARN: no contact.web3formsKey or "form" config in data/site.json; "Suggest a change" and recruiter links are left out.');
   if (!contactReady(site)) console.warn('WARN: data/site.json has no contact.web3formsKey; the Let\'s Connect form is left out.');
-  if (!newsletterReady(site)) console.warn('WARN: data/site.json newsletter settings are not filled in; email signup forms are left out.');
+  if (!newsletterReady(site)) console.warn('WARN: data/site.json newsletter.subscribeUrl is not set; the email signup is left out.');
 
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
