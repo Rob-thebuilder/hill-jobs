@@ -1,14 +1,17 @@
-// Builds the weekly Work At Hill email and creates it in Buttondown.
-// Usage: node scripts/weekly-email.mjs --current snapshot.json [--previous last-week.json] [--out email.html] [--dry-run]
+// Builds the Tuesday Work At Hill email for pasting into beehiiv.
+// Usage: node scripts/weekly-email.mjs --current snapshot.json [--previous last-week.json]
+//          [--out email.html] [--issue issue.md] [--send-date YYYY-MM-DD] [--preview-url URL]
 //   snapshot.json comes from: node scripts/build.mjs --snapshot snapshot.json
-// Env: BUTTONDOWN_API_KEY (from .env locally, an Actions secret in CI). Never printed.
-// Without the key, or with --dry-run, or before data/site.json "newsletter" is filled in,
-// it only writes the email to --out so you can preview it.
+//   --send-date defaults to the next Tuesday (Mountain time); the issue's lead, spotlight,
+//   tip and training item come from data/newsletter-plan.json.
+//   --issue writes the "Newsletter draft" GitHub issue body, but only once data/site.json
+//   "newsletter.subscribeUrl" is set, so nothing is opened before the newsletter exists.
+// No API keys: beehiiv's Free plan has no API for creating posts.
 import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { renderWeeklyEmail, fetchAlertTags, createEmail, newsletterReady } from './lib/newsletter.mjs';
+import { renderWeeklyEmail, renderDraftIssue, newsletterReady, nextTuesday, validatePlan } from './lib/newsletter.mjs';
 import { mountainDate } from './lib/usajobs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,48 +23,53 @@ const readJson = async (p) => JSON.parse(await readFile(p, 'utf8'));
 
 const currentPath = arg('--current');
 if (!currentPath) {
-  console.error('Usage: node scripts/weekly-email.mjs --current snapshot.json [--previous last-week.json] [--out email.html] [--dry-run]');
+  console.error('Usage: node scripts/weekly-email.mjs --current snapshot.json [--previous last-week.json] [--out email.html] [--issue issue.md] [--send-date YYYY-MM-DD]');
   process.exit(2);
 }
-const envFile = path.join(ROOT, '.env');
-if (existsSync(envFile)) process.loadEnvFile(envFile);
 
-const site = await readJson(path.join(ROOT, 'data/site.json'));
-const synonyms = await readJson(path.join(ROOT, 'data/synonyms.json'));
-const current = await readJson(currentPath);
+const [site, plan, employersFile, trainingFile, current] = await Promise.all([
+  readJson(path.join(ROOT, 'data/site.json')),
+  readJson(path.join(ROOT, 'data/newsletter-plan.json')),
+  readJson(path.join(ROOT, 'data/employers.json')),
+  readJson(path.join(ROOT, 'data/training.json')),
+  readJson(currentPath),
+]);
 const previousPath = arg('--previous');
 const previous = previousPath && existsSync(previousPath) ? await readJson(previousPath) : null;
-const key = process.env.BUTTONDOWN_API_KEY;
-const live = !process.argv.includes('--dry-run') && !!key && newsletterReady(site);
 
-let alertTags = [];
-if (live) {
-  try {
-    alertTags = await fetchAlertTags({ key });
-  } catch (err) {
-    console.error(`✗ Could not read subscribers' saved searches (${err.message}).`);
-    process.exit(1);
-  }
+const planErrors = validatePlan(plan, employersFile.employers, trainingFile.training);
+if (planErrors.length) {
+  console.error(`✗ data/newsletter-plan.json has ${planErrors.length} error(s):\n  - ${planErrors.join('\n  - ')}`);
+  process.exit(1);
 }
 
 const today = mountainDate(new Date());
-const email = renderWeeklyEmail({ current, previous, alertTags, synonyms, site, today });
+const sendDate = arg('--send-date') || nextTuesday(today);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(sendDate)) {
+  console.error('✗ --send-date must be YYYY-MM-DD');
+  process.exit(2);
+}
+const issue = plan.issues.find((i) => i.sendDate === sendDate) || null;
+const email = renderWeeklyEmail({
+  current, previous, issue, tips: plan.tips,
+  employers: employersFile.employers, training: trainingFile.training,
+  site, today, sendDate,
+});
+
 const out = arg('--out');
-if (out) await writeFile(out, `<!-- ${email.subject} -->\n${email.body}\n`);
+if (out) await writeFile(out, `<!-- Subject: ${email.subject} -->\n<!-- Preview text: ${email.preview} -->\n${email.body}\n`);
+console.log(`Send date: ${sendDate}${issue ? ` (plan: "${issue.headline}")` : ' (no plan entry)'}`);
 console.log(`Subject: ${email.subject}`);
-console.log(`${previous ? `${email.newCount} new job titles since last week` : 'First run: no previous snapshot, so no "new jobs" list'}; ${email.eventCount} events; ${alertTags.length} saved searches`);
+console.log(`${previous ? `${email.newCount} new job titles since last week` : 'First run: no previous snapshot, so no "new jobs" list'}; ${email.eventCount} events`);
+for (const w of email.warnings) console.warn(`WARN: ${w}`);
 
-if (!live) {
-  const why = !newsletterReady(site) ? 'data/site.json newsletter settings are not filled in' : !key ? 'BUTTONDOWN_API_KEY is not set' : '--dry-run';
-  console.log(`Preview only (${why}).${out ? ` Wrote ${out}.` : ''}`);
-  process.exit(0);
+const issuePath = arg('--issue');
+if (issuePath && newsletterReady(site)) {
+  await writeFile(issuePath, renderDraftIssue({ email, sendDate, previewUrl: arg('--preview-url') }));
+  // The issue title goes in a sibling file so the workflow never builds it from untrusted text.
+  await writeFile(`${issuePath}.title`, `Newsletter draft: ${sendDate}${issue ? ` · ${issue.headline}` : ''}\n`);
+  console.log(`Wrote the draft issue to ${issuePath}.`);
+} else if (issuePath) {
+  console.log('No draft issue: data/site.json newsletter.subscribeUrl is not set yet.');
 }
-
-try {
-  const mode = site.newsletter.sendMode === 'send' ? 'send' : 'draft';
-  const created = await createEmail({ key, subject: email.subject, body: email.body, mode });
-  console.log(`✓ ${mode === 'send' ? 'Sent' : 'Draft created in Buttondown'}${created?.id ? ` (email ${created.id})` : ''}.`);
-} catch (err) {
-  console.error(`✗ Buttondown did not accept the email (${err.message}).`);
-  process.exit(1);
-}
+console.log(out ? `Preview written to ${out}.` : 'Preview only.');

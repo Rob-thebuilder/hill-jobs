@@ -6,10 +6,9 @@
   "indexNowKey": "86315aaabae8c3df67880260b17fc5d4",
   "form": null,
   "newsletter": {
-    "_note": "Fill these in after creating the Buttondown account. Until buttondownUsername and postalAddress are both set, the signup forms stay off the page. postalAddress goes in every email (CAN-SPAM); a PO box is fine. sendMode 'draft' leaves each weekly email in Buttondown for you to review and send; 'send' sends it automatically.",
-    "buttondownUsername": null,
-    "postalAddress": null,
-    "sendMode": "draft"
+    "_note": "The Tuesday email runs on beehiiv. Paste your beehiiv subscribe page URL into subscribeUrl (beehiiv: Settings → Publication, or your publication's /subscribe page), e.g. https://workathill.beehiiv.com/subscribe. Until it's set, the footer signup button stays off the page and no draft issues are opened. Turn on double opt-in in beehiiv and set the publication's mailing address there: beehiiv puts it in every email footer (CAN-SPAM). postalAddress (optional) is also shown on the privacy page.",
+    "subscribeUrl": null,
+    "postalAddress": null
   },
   "contact": {
     "_note": "Let's Connect form in the footer. Create a free Web3Forms access key at https://web3forms.com using rob@workathill.com (messages go to the email the key was made with), then paste it here. The key is meant to be public: it can only send messages to that inbox. Until it's set, the form stays off the page.",

@@ -293,7 +293,7 @@ Everything runs in the browser, with no server.
 │   ├── check-links.mjs     link checker (Node built-ins only)
 │   ├── verify-page.mjs     automated phone checks in headless Chrome
 │   ├── verify-usajobs.mjs  compares API counts with the live USAJOBS site (run by hand)
-│   ├── weekly-email.mjs    builds the weekly email and creates it in Buttondown
+│   ├── weekly-email.mjs    builds the Tuesday email and the beehiiv draft issue
 │   └── lib/                usajobs.mjs (USAJOBS counts/titles), careers.mjs (contractor titles), events.mjs (event calendars), newsletter.mjs (weekly email), chrome.mjs (headless Chrome)
 ├── test/                   node --test unit and build tests
 ├── templates/base.html, employer.html, jobs.html, job-type.html, privacy.html, guide.html, training.html
@@ -320,7 +320,7 @@ Everything runs in the browser, with no server.
   - `--no-counts` skips the fetch.
   - A missing key or a failed API call never fails the build.
 - **Page weight budget:** under 100 KB transferred for the site's own files on the Hill page (HTML, CSS, JS, favicon). Google Analytics' gtag.js (about 184 KB compressed) is not counted, so a real visit transfers about 225 KB. The phone checks block GA so test runs never send fake visits.
-- **Analytics:** Google Analytics 4 via gtag.js, ID in `data/site.json` → `analyticsId` (`null` = no tag). The tag sits immediately after `<head>` on every indexable page (base pages, `/employers/`, `/how-hiring-works/`, `/privacy/`), never on the noindex `/thanks/`. Don't also add the GTM container (it would double-count). The only other third-party request is an email signup form, which posts to Buttondown when someone submits it (§7a).
+- **Analytics:** Google Analytics 4 via gtag.js, ID in `data/site.json` → `analyticsId` (`null` = no tag). The tag sits immediately after `<head>` on every indexable page (base pages, `/employers/`, `/how-hiring-works/`, `/privacy/`), never on the noindex `/thanks/`. Don't also add the GTM container (it would double-count). The email signup is a plain link to the beehiiv subscribe page, so it makes no request until someone clicks it (§7a).
 - **Meta:** `<title>`, meta description, Open Graph/Twitter tags with a static share image (`og.png`, 1200×630), a favicon, and a canonical URL. No `JobPosting` structured data: the site lists employers, not job postings.
 - **Adding a base later:** add an entry to `bases` with a `path` (e.g., `/tinker/`) plus its employers, then run the build. The root stays the Hill page while the site is called Work At Hill.
 
@@ -338,45 +338,35 @@ Everything runs in the browser, with no server.
 - **Fallback:** if `contact.web3formsKey` isn't set, the links use the optional Google Form in `site.json` → `form` (prefill URL, new tab). If neither is set, the links and the form are left out.
 - **Workflow:** a request comes in → you check it → you edit `employers.json` (or ask Claude to) → push → the site redeploys. Nothing updates on the site automatically.
 
-## 7a. Weekly email and saved-search alerts
+## 7a. The Tuesday email (beehiiv)
 
-Job seekers can sign up for one weekly email: new jobs near Hill, upcoming events, and new matches for any searches they saved. The site itself stores no emails.
+Job seekers can sign up for one email a week, sent Tuesdays at 6:00 a.m. Mountain: a short lead story, new jobs near Hill, an employer spotlight, a get-hired tip, a trades & training item and upcoming events. The site itself stores no emails.
 
-- **Email service:** [Buttondown](https://buttondown.com). It stores the list, sends a confirmation email before adding anyone (double opt-in), and adds an unsubscribe link to every email. Free up to 100 subscribers, then paid. Its open/click tracking must be turned **off**: subscribers are never tracked through their email.
+- **Email service:** [beehiiv](https://www.beehiiv.com), Free plan to start. It runs the subscribe page, stores the list and sends the email. In beehiiv settings: double opt-in **on**, the publication's mailing address filled in (beehiiv puts it in every email footer, as CAN-SPAM requires; a PO box is fine), 2FA on the account, and its DNS records added before the first send (the domain's DMARC is `p=quarantine`).
 - **Settings:** `data/site.json` → `newsletter`:
-  - `buttondownUsername`
-  - `postalAddress`: required in every commercial email by CAN-SPAM; a PO box is fine.
-  - `sendMode`: `draft` (default; you review each email in Buttondown and send it) or `send`.
-  - Until both the username and the address are set, the signup forms are left off the page and the build prints a warning.
-- **Signup forms:**
-  - Plain HTML forms post straight to Buttondown's `embed-subscribe` endpoint in a new tab. That's a request only when the person submits.
-  - Every signup gets the tag `weekly`.
-  - **"Get weekly updates"** sits in the footer on every tab.
-  - **"Email me new jobs for this search":** while a search is active, a box above the results offers an alert. With no results it reads "Nothing for “welder” right now. Want an email when a job shows up?"; with results it offers new postings. It adds the tag `search:<term>`, with the term normalized like the search (lowercase, accents and punctuation removed, ≤40 characters).
+  - `subscribeUrl`: the beehiiv subscribe page, e.g. `https://workathill.beehiiv.com/subscribe` (https only, on `beehiiv.com` or the site's own domain). Until it's set, the signup is left off the page, no draft issues are opened, and the build prints a warning.
+  - `postalAddress` (optional): also shown under Contact on the privacy page.
+- **Signup:** **"Get the Tuesday email"** sits in the footer on every tab: a "Sign up free" button that opens the beehiiv subscribe page in a new tab, tagged `utm_source=workathill.com&utm_medium=website&utm_campaign=footer` so beehiiv shows where each signup came from. No beehiiv script or iframe runs on the site, so the Content-Security-Policy is unchanged. GA4 records a `newsletter_signup_click` event (with `placement`) from the button's `data-signup` attribute.
+  - Not offered: per-search email alerts. beehiiv's Free plan can't build per-subscriber sections; revisit on a paid plan.
 - **Privacy page** (`/privacy/`, from `templates/privacy.html`, filled by `renderPrivacy`):
   - A "Last updated" date (`PRIVACY_UPDATED` in `scripts/build.mjs`; change it whenever the wording changes).
   - Google Analytics (cookies) counts visits and employer-link clicks; nothing is sold; link to Google's opt-out add-on. If `analyticsId` is null, the short version says browsing collects nothing, but the template's GA bullets must be edited by hand.
-  - The weekly-email section appears only while signup is live: signups keep only the email address and saved searches, held by Buttondown; how to confirm, unsubscribe and ask for deletion.
+  - The weekly-email section appears only while signup is live: beehiiv keeps the email address (and the page the signup came from); how to confirm, unsubscribe and ask for deletion.
   - The Let's Connect section appears only while the contact form is live (section 7b).
   - Children: meant for adults; nothing knowingly collected from under-13s, and deleted on request.
   - Changes: the page and its date change first; while the weekly email runs, a change that affects subscribers is also mentioned there.
-  - Contact: the Let's Connect form, plus the postal address once the weekly email is live; a placeholder only if neither is set up.
-  - Linked from the footer and every signup form.
-- **The weekly email** (`.github/workflows/weekly-email.yml`, Mondays 13:00 UTC, plus manual runs):
+  - Contact: the Let's Connect form, plus `postalAddress` if set; a placeholder only if neither is set up.
+  - Linked from the footer and the signup.
+- **Content plan:** `data/newsletter-plan.json` holds the `tips` and one entry per issue: `sendDate` (a Tuesday), `headline`, `lead`, `spotlight` (an employer id; spotlights go A–Z), `tip` (a tip id) and `training` (a `training.json` id). The build checks every date and id. Lockheed Martin's spotlight waits for the conflict-of-interest check.
+- **The weekly draft** (`.github/workflows/weekly-email.yml`, Mondays 13:00 UTC, plus manual runs). beehiiv's Free plan has no API for creating posts, so the workflow builds the issue and a person pastes it in:
   1. It builds with `--snapshot`: this week's live job titles (USAJOBS and contractors) and upcoming events.
   2. "New jobs" means titles that weren't in last week's snapshot, which is kept as a workflow artifact for 35 days. The first run has no list.
-  3. `scripts/weekly-email.mjs` reads subscribers' saved-search tags from the Buttondown API.
-  4. It then creates **one** email for everyone:
-     - events in the next month
-     - new jobs by employer (up to 8 titles each, then "…and N more")
-     - a section per saved search, wrapped in `{% if 'search:<term>' in subscriber.tags %}` so each person sees only their own; "No new matches this week" when none
-     - the footer with the disclaimer, privacy link and postal address
-  5. Alerts match new titles with the same search rules as the site (synonyms included).
-  6. Without `BUTTONDOWN_API_KEY` (a repo secret), it only writes a preview, which is also kept as a workflow artifact.
+  3. `scripts/weekly-email.mjs` picks the plan entry for the next Tuesday and builds the email: lead, new jobs by employer (up to 8 titles each, then "…and N more"), the spotlight (from `employers.json`), the tip, the training item (from `training.json`), events in the next month, and a footer with the free-listing policy, the not-affiliated line and the privacy link. A week with no plan entry still gets jobs and events, plus a warning.
+  4. The email is kept as the `email-preview` artifact. Once `subscribeUrl` is set, the workflow also opens a **"Newsletter draft"** GitHub issue (label `newsletter-draft`) with the subject, preview text, a paste-and-send checklist and the email, and closes last week's draft issue.
 - **Safety:**
-  - Saved-search tags come from subscribers, so only tags exactly matching the normalized `search:<words>` form are used (at most 100). Anything else could inject template code into everyone's email.
-  - Job titles and event text are HTML-escaped, and braces are encoded, so nothing from a careers site can act as template code.
-  - The API key is never printed.
+  - Job titles, event text and plan text are HTML-escaped, and braces are encoded, so nothing from a careers site can act as markup or template code.
+  - The issue title is written by the script to a file, never built in the shell from page text.
+  - No API keys are involved.
 
 ## 7b. "Let's Connect" contact form
 
@@ -435,7 +425,7 @@ A short form at the bottom of the home page (name, email, message) for questions
   - open-job counts and titles from the official USAJOBS Search API (§4)
   - contractor job *titles* for search, read politely from public careers pages (§6)
   - job-related events from public event calendars (§4a)
-- User accounts and saved employers (weekly email and saved-search alerts are in scope through Buttondown, §7a)
+- User accounts, saved employers and per-search email alerts (the Tuesday email through beehiiv is in scope, §7a)
 - Recruiter self-service editing, a CMS, or automatic updates from form submissions
 - Featured, paid, or sponsored placement, for employers, resume professionals or events
 - Analytics beyond Google Analytics 4 (§6), and email open/click tracking
@@ -468,11 +458,11 @@ The site isn't done until every check below passes.
 - [ ] The build log shows contractor job titles from every source in `data/job-sources.json`, and building with `--no-careers` (or with a careers site down) still succeeds
 - [ ] Tabs: Employers, Resume help and Events switch, show in the URL, work with Back and arrow keys, all fit at 320 px, and all three sections show without JavaScript
 - [ ] "More ways to find Hill jobs" shows only on the Employers tab, and the empty-state and footer links jump to it
-- [ ] Email signup (checked on a `--site` preview build until Buttondown is set up):
-  - no forms before setup
-  - after setup: the footer form, and the search alert box with the right `search:` tag, in both the no-results and has-results states
+- [ ] Email signup (checked on a `--site` preview build until beehiiv is set up):
+  - no signup before setup
+  - after setup: the footer "Sign up free" button opens the beehiiv subscribe page with the UTM tags
   - contrast and 44 px tap targets pass (`VERIFY_DIST=… node scripts/verify-page.mjs`)
-  - `node scripts/weekly-email.mjs --current … --dry-run` writes a correct preview
+  - `node scripts/weekly-email.mjs --current … --send-date 2027-01-05 --out email.html` writes a correct preview
 - [ ] The build log shows every event calendar read; past events are gone and a repeating series shows once; `--no-events` still shows curated and yearly events
 
 ### On real devices (deployed GitHub Pages URL, not localhost)
@@ -500,12 +490,11 @@ Test on at least **one iPhone (Safari)** and **one Android phone (Chrome)**. If 
 - [ ] You reviewed `data/PROGRAMS-REVIEW.md` and marked each candidate in `data/CANDIDATES.md` add / fix / skip
 - [ ] You read the hiring guide against `data/GUIDE-SOURCES.md`, opened the hill.af.mil visitor link in a browser, and replaced "PENDING" in `data/link-allowlist.json` with your name and the date
 - [ ] `node scripts/check-links.mjs` passes for every outbound link: employers, resume help, programs and events
-- [ ] Buttondown account created:
-  - double opt-in on, open/click tracking off
-  - `newsletter` settings in `data/site.json` filled in
-  - the `BUTTONDOWN_API_KEY` repo secret added
-  - a manual run of the weekly-email workflow left a draft in Buttondown that you reviewed
-  - a test signup from the "no results" box arrived with its `search:` tag
+- [ ] beehiiv publication set up:
+  - double opt-in on, mailing address set, 2FA on, DNS records added
+  - `newsletter.subscribeUrl` in `data/site.json` filled in
+  - a manual run of the weekly-email workflow opened a "Newsletter draft" issue that you reviewed
+  - a test signup from the footer button arrived in beehiiv with `utm_campaign=footer`
 - [ ] All links pass the link checker (or are on the reviewed allowlist)
 - [ ] Footer disclaimer is present
 - [ ] `USAJOBS_API_KEY` and `USAJOBS_EMAIL` repo secrets are set, and a manual deploy run logs `USAJOBS counts: 7/7`

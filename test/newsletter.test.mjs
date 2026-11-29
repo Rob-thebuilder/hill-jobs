@@ -1,60 +1,77 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
-  newsletterReady, subscribeAction, alertTag, safeAlertTags, newTitles, matchAlert, renderWeeklyEmail,
-  fetchAlertTags, createEmail, API,
+  newsletterReady, validSubscribeUrl, subscribeLink, nextTuesday, validatePlan, newTitles,
+  renderWeeklyEmail, renderDraftIssue, ISSUE_BODY_LIMIT,
 } from '../scripts/lib/newsletter.mjs';
-import { renderAlertBox, renderSignupFooter, renderPrivacy, validateNewsletter } from '../scripts/build.mjs';
+import { renderSignupFooter, renderPrivacy, validateNewsletter, cspPolicy } from '../scripts/build.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = async (rel) => JSON.parse(await readFile(path.join(ROOT, rel), 'utf8'));
-const synonyms = await read('data/synonyms.json');
 const baseSite = await read('data/site.json');
-const ready = { ...baseSite, newsletter: { buttondownUsername: 'workathill', postalAddress: 'PO Box 123, Layton, UT 84041', sendMode: 'draft' } };
+const plan = await read('data/newsletter-plan.json');
+const { employers } = await read('data/employers.json');
+const { training } = await read('data/training.json');
+const SUB = 'https://workathill.beehiiv.com/subscribe';
+const ready = { ...baseSite, newsletter: { subscribeUrl: SUB, postalAddress: 'PO Box 123, Layton, UT 84041' } };
 
 // ---------- settings ----------
 
-test('signup stays off until both the Buttondown username and a postal address are set', () => {
+test('signup stays off until a beehiiv subscribe page is set', () => {
   assert.equal(newsletterReady(baseSite), false);
-  assert.equal(newsletterReady({ newsletter: { buttondownUsername: 'workathill', postalAddress: null } }), false);
   assert.equal(newsletterReady(ready), true);
+  assert.equal(newsletterReady({ ...ready, newsletter: { subscribeUrl: SUB, postalAddress: null } }), true, 'beehiiv carries the address');
   assert.deepEqual(validateNewsletter(baseSite), []);
   assert.deepEqual(validateNewsletter(ready), []);
-  assert.match(validateNewsletter({ newsletter: { buttondownUsername: 'workathill', postalAddress: '', sendMode: 'draft' } }).join(), /postal address/);
-  assert.match(validateNewsletter({ newsletter: { buttondownUsername: 'bad name!', postalAddress: 'PO Box 123, Layton UT', sendMode: 'draft' } }).join(), /unexpected characters/);
-  assert.match(validateNewsletter({ newsletter: { buttondownUsername: null, postalAddress: null, sendMode: 'blast' } }).join(), /sendMode/);
 });
 
-test('forms: none before setup; after setup they post to Buttondown with the right tags', () => {
-  assert.equal(renderAlertBox(baseSite), '');
-  assert.equal(renderSignupFooter(baseSite), '');
-  const alert = renderAlertBox(ready);
-  const footer = renderSignupFooter(ready);
-  for (const html of [alert, footer]) {
-    assert.match(html, new RegExp(`action="${subscribeAction('workathill').replace(/[.?]/g, '\\$&')}" method="post" target="_blank"`));
-    assert.match(html, /<input [^>]*type="email" name="email" required/);
-    assert.match(html, /name="tag" value="weekly"/);
-    assert.match(html, /href="\.\/privacy\/">Privacy<\/a>/);
-    assert.match(html, /confirm by email first/);
+test('only an https beehiiv (or own-domain) subscribe page is accepted', () => {
+  const site = 'https://workathill.com';
+  for (const ok of [SUB, 'https://workathill.beehiiv.com/', 'https://newsletter.workathill.com/subscribe', 'https://workathill.com/subscribe']) {
+    assert.equal(validSubscribeUrl(ok, site), true, ok);
   }
-  assert.match(alert, /id="alert-form"[^>]*hidden/);
-  assert.match(alert, /name="tag" id="alert-tag" value=""/);
+  for (const bad of ['http://workathill.beehiiv.com/subscribe', 'https://beehiiv.com.evil.example/subscribe', 'https://evilbeehiiv.com/x',
+    'https://user:pw@workathill.beehiiv.com/', 'javascript:alert(1)', 'https://notworkathill.com/', '', null, 42]) {
+    assert.equal(validSubscribeUrl(bad, site), false, String(bad));
+  }
+  assert.match(validateNewsletter({ siteUrl: site, newsletter: { subscribeUrl: 'https://example.com/form' } }).join(), /beehiiv subscribe page/);
+  assert.match(validateNewsletter({ siteUrl: site, newsletter: { subscribeUrl: null, postalAddress: 'x' } }).join(), /postalAddress/);
+  assert.match(validateNewsletter({ siteUrl: site, newsletter: { buttondownUsername: null, sendMode: 'draft' } }).join(), /left over from Buttondown/);
 });
 
-test('privacy page describes the weekly email only while signup is live', async () => {
+test('footer signup is a button to beehiiv with UTM tags, and no form or third-party script', () => {
+  assert.equal(renderSignupFooter(baseSite), '');
+  const html = renderSignupFooter(ready);
+  assert.match(html, /<a class="btn-signup" href="https:\/\/workathill\.beehiiv\.com\/subscribe\?utm_source=workathill\.com&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener" data-signup="footer">Sign up free/);
+  assert.match(html, /href="\.\/privacy\/">Privacy<\/a>/);
+  assert.match(html, /confirm by email first/);
+  assert.ok(!/<form|<script|<iframe/.test(html));
+  assert.equal(new URL(subscribeLink(ready, 'x"><b')).searchParams.get('utm_campaign'), 'xb');
+});
+
+test('the security policy no longer allows posting forms to an email service', () => {
+  const csp = cspPolicy('<html><head></head></html>');
+  assert.match(csp, /form-action 'self' https:\/\/api\.web3forms\.com;/);
+  assert.ok(!/buttondown|beehiiv/.test(csp));
+});
+
+test('privacy page describes the weekly email (beehiiv) only while signup is live', async () => {
   const template = await readFile(path.join(ROOT, 'templates/privacy.html'), 'utf8');
   const on = renderPrivacy(ready, template);
   assert.match(on, /Work At Hill, PO Box 123, Layton, UT 84041/);
   assert.match(on, /The weekly email \(optional\)/);
-  assert.match(on, /uses Google Analytics, which sets cookies/);
+  assert.match(on, /href="https:\/\/www\.beehiiv\.com\/privacy"/);
+  assert.match(on, /on Tuesdays/);
   assert.match(on, /mentioned in the next weekly email/);
-  const off = renderPrivacy({ ...ready, newsletter: { ...ready.newsletter, buttondownUsername: null } }, template);
-  assert.ok(!/weekly email|Buttondown|PO Box/.test(off), 'no weekly-email wording before signup is live');
+  assert.ok(!/Buttondown|saved search/i.test(on));
+  const off = renderPrivacy({ ...ready, newsletter: { subscribeUrl: null, postalAddress: null } }, template);
+  assert.ok(!/weekly email|beehiiv|PO Box/.test(off), 'no weekly-email wording before signup is live');
   for (const html of [on, off]) assert.ok(!html.includes('{{'), 'no unfilled placeholders');
 });
 
@@ -66,146 +83,167 @@ test('privacy page has a date, children and changes sections, and a working cont
   assert.match(withForm, /<h2>Changes to this page<\/h2>/);
   assert.match(withForm, /<h2>Contact<\/h2>\s*<p>Questions, or want something deleted\? Use the <a href="\.\.\/#contact-form">Let's Connect form<\/a>/);
   assert.ok(!withForm.includes('will be posted here'));
-  const nothing = renderPrivacy({ ...baseSite, contact: { web3formsKey: null }, newsletter: { buttondownUsername: null, postalAddress: null } }, template);
+  const nothing = renderPrivacy({ ...baseSite, contact: { web3formsKey: null }, newsletter: { subscribeUrl: null, postalAddress: null } }, template);
   assert.match(nothing, /A way to contact Work At Hill will be posted here soon/);
   assert.ok(!nothing.includes('{{'));
 });
 
-// ---------- saved-search tags ----------
+// ---------- the plan ----------
 
-test('saved-search tags are normalized like the site search', () => {
-  assert.equal(alertTag('Sheet Metal'), 'search:sheet metal');
-  assert.equal(alertTag('  LO  '), 'search:lo');
-  assert.equal(alertTag('A&P'), 'search:ap');
-  assert.equal(alertTag('F-35 crew'), 'search:f 35 crew');
-  assert.equal(alertTag('   '), null);
-  assert.equal(alertTag('x'.repeat(80)).length, 'search:'.length + 40);
+test('the newsletter plan is valid: Tuesdays, real employers, tips and training items', () => {
+  assert.deepEqual(validatePlan(plan, employers, training), []);
+  assert.ok(plan.issues.length >= 12);
+  const spot = plan.issues.map((i) => employers.find((e) => e.id === i.spotlight).name);
+  assert.deepEqual(spot, [...spot].sort((a, b) => a.localeCompare(b)), 'spotlights go A–Z');
+  assert.ok(!plan.issues.some((i) => i.spotlight === 'lockheed-martin'), 'Lockheed waits for the conflict-of-interest check');
 });
 
-test('only safe tags reach the email template (no injection, no junk, capped)', () => {
-  const evil = "search:x' in subscriber.tags %}{{ subscriber.email }}{% if '";
-  const kept = safeAlertTags([
-    'weekly', 'search:painter', 'search:painter', evil, 'search:Upper', 'search:a  b', 'search:{{x}}',
-    `search:${'a'.repeat(41)}`, 'search:', 42, null,
-  ]);
-  assert.deepEqual(kept, ['search:painter']);
-  const many = Array.from({ length: 150 }, (_, i) => `search:term ${i}`);
-  assert.equal(safeAlertTags(many).length, 100);
+test('plan validation catches bad dates, ids and tips', () => {
+  const bad = {
+    tips: { 'Bad Id': { title: '', body: 'x', links: [{ label: 'a', url: 'http://x' }] } },
+    issues: [
+      { sendDate: '2027-01-06', headline: 'h', lead: 'l', spotlight: 'nope', tip: 'missing', training: 'nada' },
+      { sendDate: '2027-01-06', headline: 'h', lead: 'l', spotlight: 'kihomac', tip: 'Bad Id', training: 'davis-composites' },
+      { sendDate: 'soon' },
+    ],
+  };
+  const errors = validatePlan(bad, employers, training).join('\n');
+  for (const re of [/lowercase words/, /title is missing/, /https URLs/, /not a Tuesday/, /share this sendDate/, /"nope" is not an employer/, /"missing" is not in "tips"/, /"nada" is not a training/, /YYYY-MM-DD/]) {
+    assert.match(errors, re);
+  }
+});
+
+test('next Tuesday: Monday → tomorrow, Tuesday → today, Wednesday → next week', () => {
+  assert.equal(nextTuesday('2027-01-04'), '2027-01-05');
+  assert.equal(nextTuesday('2027-01-05'), '2027-01-05');
+  assert.equal(nextTuesday('2027-01-06'), '2027-01-12');
+  assert.equal(nextTuesday('2026-12-31'), '2027-01-05'); // across the new year
 });
 
 // ---------- weekly content ----------
 
 const snapshot = (titles, events = []) => ({
-  date: '2026-11-09',
+  date: '2027-01-04',
   employers: [
     { id: 'kihomac', name: 'KIHOMAC', jobsUrl: 'https://www.kihomac.com/careers/', titles: titles.kihomac || [] },
     { id: 'air-force-civilian-hill', name: 'Air Force civilian jobs at Hill', jobsUrl: 'https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=AF1M', titles: titles.af || [] },
   ],
   events,
 });
+const issue1 = plan.issues[0];
+const build = (over = {}) => renderWeeklyEmail({
+  current: snapshot({}), previous: snapshot({}), issue: issue1, tips: plan.tips, employers, training,
+  site: ready, today: '2027-01-04', sendDate: '2027-01-05', ...over,
+});
 
 test('new jobs are the titles that were not there last week; the first run has none', () => {
   const prev = snapshot({ kihomac: ['Machinist'], af: ['Aircraft mechanic'] });
   const cur = snapshot({ kihomac: ['Machinist', 'Master Craftsman Sheet Metal Technician'], af: ['Aircraft mechanic', 'Painter'] });
-  const fresh = newTitles(cur, prev);
-  assert.deepEqual(fresh.map((e) => [e.id, e.titles]), [['air-force-civilian-hill', ['Painter']], ['kihomac', ['Master Craftsman Sheet Metal Technician']]]);
+  assert.deepEqual(newTitles(cur, prev).map((e) => [e.id, e.titles]), [['air-force-civilian-hill', ['Painter']], ['kihomac', ['Master Craftsman Sheet Metal Technician']]]);
   assert.equal(newTitles(cur, null), null);
-  assert.deepEqual(matchAlert(fresh, 'sheetmetal', synonyms).map((e) => e.titles), [['Master Craftsman Sheet Metal Technician']]);
-  assert.deepEqual(matchAlert(fresh, 'LO', synonyms).map((e) => e.titles), [['Painter']]); // LO is in the painting group
-  assert.deepEqual(matchAlert(fresh, 'welder', synonyms), []);
 });
 
-test('the weekly email: events in the next month, new jobs, one section per saved search, address in footer', () => {
+test('a planned issue has all six sections in order, filled from the data files', () => {
   const events = [
-    { title: 'Military Networking', start: '2026-11-29T10:00', city: 'Ogden, UT', type: 'meet-greet', url: 'https://cal.example/1' },
-    { title: 'Far Future Fair', start: '2027-03-01T10:00', city: 'Layton, UT', type: 'job-fair', url: 'https://cal.example/2' },
-    { title: 'Last Week', start: '2026-11-01T10:00', city: 'Ogden, UT', type: 'job-fair', url: 'https://cal.example/3' },
+    { title: 'Utah Statewide Virtual Job Fair', start: '2027-01-14', city: 'Online (statewide)', url: 'https://jobs.utah.gov/' },
+    { title: 'Far Future Fair', start: '2027-03-01T10:00', city: 'Layton, UT', url: 'https://cal.example/2' },
+    { title: 'Last Week', start: '2026-12-30T10:00', city: 'Ogden, UT', url: 'https://cal.example/3' },
   ];
-  const prev = snapshot({ kihomac: [] });
-  const cur = snapshot({ kihomac: ['Sheet Metal Technician', 'Aerospace Coater'] }, events);
-  const e = renderWeeklyEmail({ current: cur, previous: prev, alertTags: ['search:painter', 'search:welder'], synonyms, site: ready, today: '2026-11-09' });
-  assert.equal(e.subject, 'Work At Hill weekly (Nov 9): 2 new jobs and 1 event');
-  assert.match(e.body, /Sun, Nov 29<\/strong>: <a href="https:\/\/cal\.example\/1">Military Networking<\/a> · Ogden/);
-  assert.ok(!e.body.includes('Far Future Fair') && !e.body.includes('Last Week'));
+  const e = build({ current: snapshot({ kihomac: ['Sheet Metal Technician', 'Aerospace Coater'] }, events), previous: snapshot({ kihomac: [] }) });
+  const heads = [...e.body.matchAll(/<h2>([^<]*)<\/h2>/g)].map((m) => m[1]);
+  assert.deepEqual(heads, [
+    "Welcome to Work At Hill&#39;s Tuesday email",
+    'New jobs near Hill this week',
+    'Employer spotlight: 419th Fighter Wing (Air Force Reserve technicians)',
+    'Get-hired tip: Let USAJOBS do the searching',
+    'Trades &amp; training: Composites',
+    'Upcoming events',
+  ]);
   assert.match(e.body, /KIHOMAC<\/a> \(2 new\)/);
-  assert.match(e.body, /\{% if 'search:painter' in subscriber\.tags %\}<h2>Your saved search: “painter”<\/h2>\n<h3>.*KIHOMAC.*\(1 new\)<\/h3>\n<ul><li>Aerospace Coater<\/li><\/ul>/);
-  assert.match(e.body, /\{% if 'search:welder' in subscriber\.tags %\}.*No new matches this week/s);
-  assert.equal((e.body.match(/\{% if /g) || []).length, 2);
-  assert.equal((e.body.match(/\{% endif %\}/g) || []).length, 2);
-  assert.match(e.body, /PO Box 123, Layton, UT 84041/);
+  assert.match(e.body, /href="https:\/\/workathill\.com\/employers\/419th-fighter-wing\/">More on Work At Hill/);
+  assert.match(e.body, /Davis Technical College, Kaysville · 25 credits/);
+  assert.match(e.body, /href="https:\/\/help\.usajobs\.gov\/how-to\/search\/save"/);
+  assert.match(e.body, /Thu, Jan 14<\/strong>: <a href="https:\/\/jobs\.utah\.gov\/">Utah Statewide Virtual Job Fair<\/a> · Online \(statewide\)/);
+  assert.ok(!e.body.includes('Far Future Fair') && !e.body.includes('Last Week'));
   assert.match(e.body, /not affiliated with or endorsed by/);
+  assert.equal(e.subject, 'Hill jobs this week (Jan 5): 2 new jobs and 1 event');
+  assert.equal(e.preview, issue1.headline);
+  assert.deepEqual(e.warnings, []);
+});
+
+test('every planned issue renders without warnings or template code', () => {
+  for (const issue of plan.issues) {
+    const e = build({ issue, sendDate: issue.sendDate });
+    assert.deepEqual(e.warnings, [], issue.sendDate);
+    assert.ok(!/\{\{|\{%/.test(e.body), issue.sendDate);
+  }
+});
+
+test('a week with no plan entry still has jobs and events, and warns', () => {
+  const e = build({ issue: null, sendDate: '2027-06-01' });
+  assert.match(e.warnings.join(), /No issue in data\/newsletter-plan\.json for 2027-06-01/);
+  assert.match(e.body, /New jobs near Hill this week/);
+  assert.ok(!/Employer spotlight|Get-hired tip/.test(e.body));
 });
 
 test('job titles from careers sites cannot inject template code or HTML', () => {
-  const cur = snapshot({ kihomac: ['{{ subscriber.email }} Painter', '<script>x</script> {% if 1 %}Coater'] });
-  const e = renderWeeklyEmail({ current: cur, previous: snapshot({}), alertTags: [], synonyms, site: ready, today: '2026-11-09' });
-  assert.ok(!e.body.includes('{{'), 'no "{{" may survive');
-  assert.ok(!/\{%(?! if 'search:| endif)/.test(e.body), 'no stray "{%"');
+  const e = build({ current: snapshot({ kihomac: ['{{ subscriber.email }} Painter', '<script>x</script> {% if 1 %}Coater'] }) });
+  assert.ok(!e.body.includes('{{') && !e.body.includes('{%'));
   assert.ok(!e.body.includes('<script>'));
   assert.match(e.body, /&#123;&#123; subscriber\.email &#125;&#125; Painter/);
 });
 
 test('first run says the new-jobs list starts next week', () => {
-  const e = renderWeeklyEmail({ current: snapshot({ kihomac: ['Machinist'] }), previous: null, alertTags: [], synonyms, site: ready, today: '2026-11-09' });
+  const e = build({ current: snapshot({ kihomac: ['Machinist'] }), previous: null });
   assert.match(e.body, /Starting next week, this section lists the jobs posted since the last email/);
   assert.match(e.subject, /new jobs and 0 events/);
 });
 
-// ---------- Buttondown API (fake) ----------
-
-const KEY = 'FAKE-BUTTONDOWN-KEY-789';
-const jsonRes = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
-
-test('reads saved-search tags across pages, with the token header', async () => {
-  const calls = [];
-  const fetchImpl = async (url, init) => {
-    calls.push({ url: String(url), auth: init.headers.Authorization });
-    if (String(url).includes('page=2')) return jsonRes({ results: [{ tags: ['search:painter', 'weekly'] }], next: null });
-    return jsonRes({ results: [{ tags: ['weekly', 'search:sheet metal'] }, { tags: ["search:x' %}{{evil}}"] }], next: `${API}/subscribers?type=regular&page=2` });
-  };
-  const tags = await fetchAlertTags({ key: KEY, fetchImpl });
-  assert.deepEqual(tags, ['search:painter', 'search:sheet metal']);
-  assert.equal(calls.length, 2);
-  assert.ok(calls.every((c) => c.auth === `Token ${KEY}` && c.url.startsWith(`${API}/subscribers`)));
-});
-
-test('creates a draft by default, sends only when asked, and never puts the key in errors', async () => {
-  const bodies = [];
-  const fetchImpl = async (url, init) => {
-    bodies.push(JSON.parse(init.body));
-    return jsonRes({ id: 'em_1' });
-  };
-  await createEmail({ key: KEY, subject: 's', body: 'b', fetchImpl });
-  await createEmail({ key: KEY, subject: 's', body: 'b', mode: 'send', fetchImpl });
-  assert.deepEqual(bodies.map((b) => b.status), ['draft', 'about_to_send']);
-  await assert.rejects(
-    createEmail({ key: KEY, subject: 's', body: 'b', fetchImpl: async () => new Response('nope', { status: 401 }) }),
-    (err) => /HTTP 401/.test(err.message) && !err.message.includes(KEY),
-  );
+test('the draft issue has the paste checklist, warnings, and stays under GitHub\'s size limit', () => {
+  const md = renderDraftIssue({ email: build(), sendDate: '2027-01-05', previewUrl: 'https://github.com/x/y/actions/runs/1' });
+  assert.match(md, /post title: `Hill jobs this week \(Jan 5\)/);
+  assert.match(md, /schedule it for \*\*Tue, Jan 5, 6:00 a\.m\.\*\* Mountain/);
+  assert.match(md, /\[this run\]\(https:\/\/github\.com\/x\/y\/actions\/runs\/1\)/);
+  assert.match(md, /---\n\n<h2>Welcome/);
+  const warned = renderDraftIssue({ email: build({ issue: null, sendDate: '2027-06-01' }), sendDate: '2027-06-01' });
+  assert.match(warned, /> \[!WARNING\]\n> No issue in data\/newsletter-plan\.json/);
+  const huge = { ...build(), body: '<p>x</p>\n'.repeat(20_000) };
+  const cut = renderDraftIssue({ email: huge, sendDate: '2027-01-05' });
+  assert.ok(cut.length <= ISSUE_BODY_LIMIT);
+  assert.match(cut, /too long for one GitHub issue/);
 });
 
 // ---------- the weekly script, end to end, offline ----------
 
-test('weekly-email.mjs previews without an API key and writes the email file', async () => {
+function runWeekly(args) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, [path.join(ROOT, 'scripts/weekly-email.mjs'), ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let text = '';
+    child.stdout.on('data', (d) => (text += d));
+    child.stderr.on('data', (d) => (text += d));
+    child.on('close', (code) => resolve({ code, text }));
+  });
+}
+
+test('weekly-email.mjs writes the planned preview, and no draft issue before beehiiv is set up', async () => {
   const dir = await mkdtemp(path.join(tmpdir(), 'wah-weekly-'));
   try {
     await writeFile(path.join(dir, 'cur.json'), JSON.stringify(snapshot({ kihomac: ['Machinist', 'Aerospace Coater'] })));
     await writeFile(path.join(dir, 'prev.json'), JSON.stringify(snapshot({ kihomac: ['Machinist'] })));
     const out = path.join(dir, 'email.html');
-    const r = await new Promise((resolve) => {
-      const child = spawn(process.execPath, [path.join(ROOT, 'scripts/weekly-email.mjs'), '--current', path.join(dir, 'cur.json'), '--previous', path.join(dir, 'prev.json'), '--out', out], {
-        env: { ...process.env, BUTTONDOWN_API_KEY: '' },
-        stdio: ['ignore', 'pipe', 'pipe'],
-      });
-      let text = '';
-      child.stdout.on('data', (d) => (text += d));
-      child.stderr.on('data', (d) => (text += d));
-      child.on('close', (code) => resolve({ code, text }));
-    });
+    const issue = path.join(dir, 'issue.md');
+    const r = await runWeekly(['--current', path.join(dir, 'cur.json'), '--previous', path.join(dir, 'prev.json'), '--out', out, '--issue', issue, '--send-date', '2027-01-05']);
     assert.equal(r.code, 0, r.text);
-    assert.match(r.text, /Preview only/);
+    assert.match(r.text, /Send date: 2027-01-05 \(plan: "Welcome/);
     assert.match(r.text, /1 new job titles since last week/);
-    assert.match(await readFile(out, 'utf8'), /Aerospace Coater/);
+    const html = await readFile(out, 'utf8');
+    assert.match(html, /^<!-- Subject: Hill jobs this week \(Jan 5\): 1 new job and 0 events -->/);
+    assert.match(html, /Aerospace Coater/);
+    assert.match(html, /Employer spotlight: 419th Fighter Wing/);
+    if (!newsletterReady(baseSite)) {
+      assert.match(r.text, /No draft issue: data\/site\.json newsletter\.subscribeUrl is not set yet/);
+      assert.equal(existsSync(issue), false);
+    }
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

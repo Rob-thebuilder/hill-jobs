@@ -476,13 +476,6 @@ button { font: inherit; }
 .page-hits-more { margin-top: .3rem; font-size: .85rem; color: var(--muted); }
 
 /* ---------- email signup ---------- */
-.alert-box {
-  margin: 0 0 1rem;
-  padding: .9rem 1rem;
-  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber);
-  border-radius: 12px;
-}
-.alert-title { font-weight: 800; overflow-wrap: anywhere; }
 .signup-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
 .signup-row input {
   flex: 1 1 14rem; min-width: 0; min-height: 48px;
@@ -495,6 +488,8 @@ button { font: inherit; }
   border: 0; border-radius: 10px; cursor: pointer;
   background: var(--amber); color: var(--on-amber); font-weight: 800;
 }
+a.btn-signup, .site-footer a.btn-signup { display: inline-flex; align-items: center; text-decoration: none; color: var(--on-amber); }
+a.btn-signup:hover { filter: brightness(1.05); }
 .signup-fine { margin-top: .5rem; font-size: .8rem; color: var(--muted); }
 /* Small "Privacy" links still get a full 44px tap target. */
 .signup-fine a, .fine a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; vertical-align: middle; }

@@ -1,46 +1,108 @@
-// Weekly email + saved-search alerts, sent through Buttondown. Node built-ins only.
-// The site never stores emails: signup forms post straight to Buttondown, and this module
-// only reads subscribers' saved-search tags and creates the weekly email.
-import { createRequire } from 'node:module';
+// The Tuesday email, sent through beehiiv. Node built-ins only.
+// The site never stores emails: signup buttons open the beehiiv subscribe page, and beehiiv keeps the list.
+// beehiiv's Free plan has no API for creating posts, so this module only builds the issue
+// (from data/newsletter-plan.json plus this week's jobs and events) for a person to paste into beehiiv.
 
-const Search = createRequire(import.meta.url)('../../assets/search.js');
-export const API = 'https://api.buttondown.com/v1';
-const MAX_ALERT_TAGS = 100;
 const MAX_TITLES_PER_EMPLOYER = 8;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const YMD = /^\d{4}-\d{2}-\d{2}$/;
 
-/** True once the site has the settings needed to collect emails lawfully. */
-export function newsletterReady(site) {
-  const n = site?.newsletter;
-  return !!(n && /^[A-Za-z0-9_-]{1,64}$/.test(n.buttondownUsername || '') && typeof n.postalAddress === 'string' && n.postalAddress.trim().length >= 10);
-}
+// ---------- settings ----------
 
-export const subscribeAction = (username) => `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(username)}`;
-
-// ---------- saved-search tags ----------
-
-/** "search:sheet metal" for a query, or null. Only plain lowercase words, so a tag is safe to put in a template. */
-export function alertTag(query) {
-  const term = Search.normalize(query).slice(0, 40).trim();
-  return term ? `search:${term}` : null;
-}
-
-const SAFE_TAG = /^search:[a-z0-9]+( [a-z0-9]+)*$/;
+const hostOf = (url) => {
+  try {
+    return new URL(url).hostname.toLowerCase();
+  } catch {
+    return '';
+  }
+};
 
 /**
- * Tags come from subscribers (anyone can edit a form), so only tags that are exactly what
- * alertTag() would produce are used. Anything else could inject template code into everyone's email.
+ * The beehiiv subscribe page: https, on beehiiv.com or on the site's own domain (a custom
+ * newsletter domain on a paid plan), with no username or password in it.
  */
-export function safeAlertTags(tags) {
-  const out = new Set();
-  for (const t of tags) {
-    if (typeof t !== 'string' || t.length > 47 || !SAFE_TAG.test(t)) continue;
-    if (alertTag(t.slice(7)) !== t) continue;
-    out.add(t);
-    if (out.size >= MAX_ALERT_TAGS) break;
+export function validSubscribeUrl(url, siteUrl) {
+  if (typeof url !== 'string' || url.length > 300) return false;
+  let u;
+  try {
+    u = new URL(url);
+  } catch {
+    return false;
   }
-  return [...out].sort();
+  if (u.protocol !== 'https:' || u.username || u.password) return false;
+  const host = u.hostname.toLowerCase();
+  const siteHost = hostOf(siteUrl).replace(/^www\./, '');
+  return host.endsWith('.beehiiv.com') || (!!siteHost && (host === siteHost || host.endsWith(`.${siteHost}`)));
+}
+
+/** True once the site has a beehiiv subscribe page to send people to. */
+export function newsletterReady(site) {
+  return validSubscribeUrl(site?.newsletter?.subscribeUrl, site?.siteUrl);
+}
+
+/** The subscribe page with UTM tags, so beehiiv shows which spot on the site each signup came from. */
+export function subscribeLink(site, placement) {
+  const u = new URL(site.newsletter.subscribeUrl);
+  u.searchParams.set('utm_source', 'workathill.com');
+  u.searchParams.set('utm_medium', 'website');
+  u.searchParams.set('utm_campaign', String(placement || 'site').replace(/[^a-z0-9-]/gi, '').slice(0, 40) || 'site');
+  return u.toString();
+}
+
+// ---------- dates ----------
+
+const ymdToUtc = (ymd) => Date.parse(`${ymd}T00:00:00Z`);
+const weekday = (ymd) => new Date(ymdToUtc(ymd)).getUTCDay();
+
+/** The next Tuesday on or after `today` (YYYY-MM-DD): the workflow runs Monday for Tuesday's send. */
+export function nextTuesday(today) {
+  const add = (2 - weekday(today) + 7) % 7;
+  return new Date(ymdToUtc(today) + add * 864e5).toISOString().slice(0, 10);
+}
+
+function shortDate(ymd) {
+  const [y, m, d] = ymd.slice(0, 10).split('-').map(Number);
+  return `${WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${MONTHS[m - 1]} ${d}`;
+}
+
+// ---------- the plan (data/newsletter-plan.json) ----------
+
+const TIP_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const isText = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
+const httpsUrl = (s) => typeof s === 'string' && /^https:\/\/[^\s"'<>]+$/.test(s);
+
+/** Checks every issue's date and ids against the employer and training data. Returns error strings. */
+export function validatePlan(plan, employers, training) {
+  const errors = [];
+  if (!plan || typeof plan.tips !== 'object' || !Array.isArray(plan.issues)) return ['needs "tips" (an object) and "issues" (a list)'];
+  for (const [id, t] of Object.entries(plan.tips)) {
+    if (!TIP_ID.test(id)) errors.push(`tip id "${id}" should be lowercase words joined by hyphens`);
+    if (!isText(t?.title, 80)) errors.push(`tip "${id}": title is missing or over 80 characters`);
+    if (!isText(t?.body, 700)) errors.push(`tip "${id}": body is missing or over 700 characters`);
+    if (!Array.isArray(t?.links) || !t.links.length || t.links.some((l) => !isText(l?.label, 80) || !httpsUrl(l?.url))) {
+      errors.push(`tip "${id}": links must be a non-empty list of { label, url } with https URLs`);
+    }
+  }
+  const employerIds = new Set(employers.map((e) => e.id));
+  const trainingIds = new Set(training.map((t) => t.id));
+  const dates = new Set();
+  for (const [i, issue] of plan.issues.entries()) {
+    const at = `issue ${i + 1}${issue?.sendDate ? ` (${issue.sendDate})` : ''}`;
+    if (!YMD.test(issue?.sendDate || '') || Number.isNaN(ymdToUtc(issue.sendDate))) {
+      errors.push(`${at}: sendDate must be YYYY-MM-DD`);
+      continue;
+    }
+    if (weekday(issue.sendDate) !== 2) errors.push(`${at}: sendDate is not a Tuesday`);
+    if (dates.has(issue.sendDate)) errors.push(`${at}: two issues share this sendDate`);
+    dates.add(issue.sendDate);
+    if (!isText(issue.headline, 90)) errors.push(`${at}: headline is missing or over 90 characters`);
+    if (!isText(issue.lead, 700)) errors.push(`${at}: lead is missing or over 700 characters`);
+    if (!employerIds.has(issue.spotlight)) errors.push(`${at}: spotlight "${issue.spotlight}" is not an employer id`);
+    if (!Object.hasOwn(plan.tips, issue.tip || '')) errors.push(`${at}: tip "${issue.tip}" is not in "tips"`);
+    if (!trainingIds.has(issue.training)) errors.push(`${at}: training "${issue.training}" is not a training.json id`);
+  }
+  return errors;
 }
 
 // ---------- what's new ----------
@@ -58,114 +120,124 @@ export function newTitles(current, previous) {
   return out.sort((a, b) => b.titles.length - a.titles.length || a.name.localeCompare(b.name));
 }
 
-/** New titles matching a saved search, grouped by employer (same rules as the site's search). */
-export function matchAlert(fresh, term, synonyms) {
-  const entries = [];
-  for (const e of fresh) e.titles.forEach((t, i) => entries.push({ id: `${e.id}|${i}`, name: '', description: '', roles: [], titles: [t] }));
-  const index = Search.createIndex(entries, synonyms);
-  const hits = Object.keys(Search.search(index, term).results);
-  const byEmployer = new Map();
-  for (const key of hits) {
-    const [id, i] = key.split('|');
-    const e = fresh.find((x) => x.id === id);
-    if (!byEmployer.has(id)) byEmployer.set(id, { ...e, titles: [] });
-    byEmployer.get(id).titles.push(e.titles[Number(i)]);
-  }
-  return [...byEmployer.values()];
-}
-
 // ---------- the email ----------
 
-// HTML-escape, and encode every brace so "{{" / "{%" from job sites can't act as template code.
+// HTML-escape, and encode every brace so "{{" / "{%" from careers sites can't act as template code anywhere.
 export const esc = (s) =>
   String(s ?? '')
     .replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
     .replace(/\{/g, '&#123;')
     .replace(/\}/g, '&#125;');
 
-function shortDate(ymd) {
-  const [y, m, d] = ymd.slice(0, 10).split('-').map(Number);
-  return `${WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${MONTHS[m - 1]} ${d}`;
-}
+// Employer descriptions are written as card blurbs, some without a final period.
+const sentence = (s) => (/[.!?]$/.test(String(s ?? '').trim()) ? String(s).trim() : `${String(s ?? '').trim()}.`);
+const link = (url, text) => `<a href="${esc(url)}">${esc(text)}</a>`;
 
 function employerList(list) {
   return list
     .map((e) => {
       const shown = e.titles.slice(0, MAX_TITLES_PER_EMPLOYER).map((t) => `<li>${esc(t)}</li>`).join('');
       const more = e.titles.length > MAX_TITLES_PER_EMPLOYER ? `<li>…and ${e.titles.length - MAX_TITLES_PER_EMPLOYER} more on their careers site</li>` : '';
-      return `<h3><a href="${esc(e.jobsUrl)}">${esc(e.name)}</a> (${e.titles.length} new)</h3>\n<ul>${shown}${more}</ul>`;
+      return `<h3>${link(e.jobsUrl, e.name)} (${e.titles.length} new)</h3>\n<ul>${shown}${more}</ul>`;
     })
     .join('\n');
 }
 
+function trainingFacts(t) {
+  return [t.provider + (t.city ? `, ${t.city}` : ''), t.length, t.cost, t.credential].filter(Boolean).map(esc).join(' · ');
+}
+
 /**
- * Builds { subject, body } for the weekly email. `alertTags` must already be safe (safeAlertTags).
- * Saved-search sections use Buttondown's `{% if 'tag' in subscriber.tags %}` so each person sees only theirs.
+ * Builds the Tuesday email. `issue` is this week's entry from the plan (or null: then only the
+ * automatic sections are filled). `employers` and `training` are the site's data lists.
+ * Returns { subject, preview, body, newCount, eventCount, warnings }.
  */
-export function renderWeeklyEmail({ current, previous, alertTags = [], synonyms, site, today }) {
+export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, employers = [], training = [], site, today, sendDate }) {
   const fresh = newTitles(current, previous);
-  const horizon = new Date(Date.parse(`${today}T00:00:00Z`) + 31 * 864e5).toISOString().slice(0, 10);
+  const horizon = new Date(ymdToUtc(today) + 31 * 864e5).toISOString().slice(0, 10);
   const events = (current.events || []).filter((e) => e.start.slice(0, 10) >= today && e.start.slice(0, 10) <= horizon);
   const newCount = fresh ? fresh.reduce((n, e) => n + e.titles.length, 0) : 0;
-  const siteUrl = site.siteUrl.replace(/\/$/, '');
-
+  const root = site.siteUrl.replace(/\/$/, '');
+  const warnings = [];
   const parts = [];
-  parts.push(`<p>Here's what's new for job seekers around Hill AFB this week.</p>`);
 
-  parts.push(`<h2>Upcoming events</h2>`);
-  parts.push(events.length
-    ? `<ul>${events.map((e) => `<li><strong>${shortDate(e.start)}</strong>: <a href="${esc(e.url)}">${esc(e.title)}</a>${e.city ? ` · ${esc(e.city.replace(/,\s*(UT|Utah)$/i, ''))}` : ''}</li>`).join('')}</ul>`
-    : `<p>No dated events in the next month. <a href="${siteUrl}/?tab=events">See the yearly job fairs to watch for</a>.</p>`);
+  // 1. Lead story
+  if (issue) {
+    parts.push(`<h2>${esc(issue.headline)}</h2>`);
+    parts.push(`<p>${esc(issue.lead)}</p>`);
+  } else {
+    warnings.push(`No issue in data/newsletter-plan.json for ${sendDate}: write a lead, and pick a spotlight, tip and training item by hand.`);
+    parts.push(`<p>Here's what's new for job seekers around Hill AFB this week.</p>`);
+  }
 
+  // 2. New openings
   parts.push(`<h2>New jobs near Hill this week</h2>`);
-  if (!fresh) parts.push(`<p>Starting next week, this section lists the jobs posted since the last email.</p>`);
-  else if (!fresh.length) parts.push(`<p>No new postings were found this week.</p>`);
+  if (!fresh) parts.push(`<p>Starting next week, this section lists the jobs posted since the last email. Until then, <a href="${root}/">browse every Hill employer</a>.</p>`);
+  else if (!fresh.length) parts.push(`<p>No new postings were found this week. <a href="${root}/">Browse every Hill employer</a>.</p>`);
   else parts.push(employerList(fresh));
 
-  for (const tag of alertTags) {
-    const term = tag.slice(7);
-    const matches = fresh ? matchAlert(fresh, term, synonyms) : [];
-    const body = matches.length ? employerList(matches) : `<p>No new matches this week. We'll keep looking.</p>`;
-    parts.push(`{% if '${tag}' in subscriber.tags %}<h2>Your saved search: “${esc(term)}”</h2>\n${body}\n<p><a href="${siteUrl}/?q=${encodeURIComponent(term)}">See every employer that hires for “${esc(term)}”</a></p>{% endif %}`);
+  // 3. Employer spotlight
+  const employer = issue && employers.find((e) => e.id === issue.spotlight);
+  if (issue && !employer) warnings.push(`Spotlight "${issue.spotlight}" was not found in employers.json.`);
+  if (employer) {
+    parts.push(`<h2>Employer spotlight: ${esc(employer.name)}</h2>`);
+    parts.push(`<p>${esc(sentence(employer.description))}</p>`);
+    parts.push(`<p>${link(employer.jobsUrl, 'View jobs')} · ${link(`${root}/employers/${employer.id}/`, 'More on Work At Hill')}</p>`);
   }
 
-  parts.push(`<hr>\n<p>You're getting this because you signed up at <a href="${siteUrl}/">workathill.com</a>. Use the unsubscribe link at the bottom of this email to stop. <a href="${siteUrl}/privacy/">Privacy</a>.</p>`);
-  parts.push(`<p>Work At Hill is an independent directory and is not affiliated with or endorsed by the U.S. Air Force, the Department of Defense, or any listed employer.<br>${esc(site.newsletter?.postalAddress || '')}</p>`);
-
-  const [, m, d] = today.split('-').map(Number);
-  const subject = `Work At Hill weekly (${MONTHS[m - 1]} ${d}): ${fresh ? `${newCount} new job${newCount === 1 ? '' : 's'}` : 'new jobs'} and ${events.length} event${events.length === 1 ? '' : 's'}`;
-  return { subject, body: parts.join('\n'), newCount, eventCount: events.length };
-}
-
-// ---------- Buttondown API ----------
-
-async function api(path, { key, fetchImpl, method = 'GET', body }) {
-  const res = await fetchImpl(`${API}${path}`, {
-    method,
-    headers: { Authorization: `Token ${key}`, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(20_000),
-  });
-  if (!res.ok) {
-    res.body?.cancel?.();
-    throw Object.assign(new Error(`Buttondown API HTTP ${res.status} on ${method} ${path.split('?')[0]}`), { status: res.status });
+  // 4. Get-hired tip
+  const tip = issue && tips[issue.tip];
+  if (issue && !tip) warnings.push(`Tip "${issue.tip}" was not found in the plan.`);
+  if (tip) {
+    parts.push(`<h2>Get-hired tip: ${esc(tip.title)}</h2>`);
+    parts.push(`<p>${esc(tip.body)}</p>`);
+    parts.push(`<p>${tip.links.map((l) => link(l.url, l.label)).join(' · ')}</p>`);
   }
-  return res.json();
-}
 
-/** Every saved-search tag in use by active subscribers (validated). */
-export async function fetchAlertTags({ key, fetchImpl = globalThis.fetch }) {
-  const tags = new Set();
-  let path = '/subscribers?type=regular';
-  for (let page = 0; path && page < 200; page++) {
-    const data = await api(path, { key, fetchImpl });
-    for (const s of data?.results || []) for (const t of s.tags || []) tags.add(t);
-    path = data?.next ? data.next.replace(API, '') : null;
+  // 5. Trades & training
+  const course = issue && training.find((t) => t.id === issue.training);
+  if (issue && !course) warnings.push(`Training "${issue.training}" was not found in training.json.`);
+  if (course) {
+    parts.push(`<h2>Trades &amp; training: ${esc(course.name)}</h2>`);
+    parts.push(`<p>${trainingFacts(course)}</p>`);
+    if (course.note) parts.push(`<p>${esc(course.note)}</p>`);
+    parts.push(`<p>${link(course.url, 'Program details')} · ${link(`${root}/get-trained/`, 'More training near Hill')}</p>`);
   }
-  return safeAlertTags([...tags]);
+
+  // 6. Upcoming events
+  parts.push(`<h2>Upcoming events</h2>`);
+  parts.push(events.length
+    ? `<ul>${events.map((e) => `<li><strong>${shortDate(e.start)}</strong>: ${link(e.url, e.title)}${e.city ? ` · ${esc(e.city.replace(/,\s*(UT|Utah)$/i, ''))}` : ''}</li>`).join('')}</ul>`
+    : `<p>No dated events in the next month. <a href="${root}/?tab=events">See the yearly job fairs to watch for</a>.</p>`);
+
+  // Footer: beehiiv adds the unsubscribe link and the postal address from its publication settings.
+  parts.push(`<hr>\n<p>Work At Hill is free for job seekers. Every employer is listed free, A–Z, and nobody pays to rank higher. Know someone looking for work at Hill? Forward this email.</p>`);
+  parts.push(`<p>Work At Hill is an independent directory and is not affiliated with or endorsed by the U.S. Air Force, the Department of Defense, or any listed employer. <a href="${root}/privacy/">Privacy</a></p>`);
+
+  const [, m, d] = sendDate.split('-').map(Number);
+  const subject = `Hill jobs this week (${MONTHS[m - 1]} ${d}): ${fresh ? `${newCount} new job${newCount === 1 ? '' : 's'}` : 'new jobs'} and ${events.length} event${events.length === 1 ? '' : 's'}`;
+  const preview = issue ? issue.headline : 'New jobs and job fairs around Hill AFB';
+  return { subject, preview, body: parts.join('\n'), newCount, eventCount: events.length, warnings };
 }
 
-/** Creates the email in Buttondown: a draft by default, or sends it when mode is 'send'. */
-export async function createEmail({ key, subject, body, mode = 'draft', fetchImpl = globalThis.fetch }) {
-  return api('/emails', { key, fetchImpl, method: 'POST', body: { subject, body, status: mode === 'send' ? 'about_to_send' : 'draft' } });
+// ---------- the GitHub issue that carries the draft ----------
+
+export const ISSUE_BODY_LIMIT = 60_000; // GitHub's limit is 65,536 characters
+
+/** Markdown for the "Newsletter draft" issue: a send checklist, then the email (GitHub renders the HTML). */
+export function renderDraftIssue({ email, sendDate, previewUrl }) {
+  const checks = [
+    `- [ ] In beehiiv: **Start writing** → post title: \`${email.subject}\``,
+    `- [ ] Subtitle (preview text): \`${email.preview}\``,
+    '- [ ] Copy everything under the line below and paste it into the post body',
+    '- [ ] Click every job and event link; take out anything closed or past',
+    `- [ ] Send a test to yourself, then schedule it for **${shortDate(sendDate)}, 6:00 a.m.** Mountain`,
+  ];
+  const warn = email.warnings.length ? `\n> [!WARNING]\n${email.warnings.map((w) => `> ${w}`).join('\n')}\n` : '';
+  const head = `**Send date:** ${shortDate(sendDate)} · ${email.newCount} new job titles · ${email.eventCount} events\n${warn}\n${checks.join('\n')}\n${previewUrl ? `\nPlain HTML copy: the **email-preview** artifact on [this run](${previewUrl}).\n` : ''}\n---\n\n`;
+  const room = ISSUE_BODY_LIMIT - head.length;
+  const body = email.body.length > room
+    ? `${email.body.slice(0, email.body.lastIndexOf('\n', room - 200))}\n\n**The draft was too long for one GitHub issue. Use the email-preview artifact for the full text.**`
+    : email.body;
+  return `${head}${body}\n`;
 }
