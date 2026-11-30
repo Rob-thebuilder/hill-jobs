@@ -2,6 +2,29 @@
 
 Researched 2026-11-09 by four research agents plus a careers-link check.
 
+## Round 7 (2026-11-30): earlier maybes rechecked + ClearanceJobs Hill AFB list
+
+Source: every Round 2–6 "maybe" and "needs a fix", plus ClearanceJobs' Hill AFB pages and web searches for Hill postings. **Rule this round:** a company is added only if its *own* careers board shows a Hill AFB or nearby opening today (Nov 30), because many aggregator listings turned out to be stale. Each board was opened in a browser.
+
+### Added (4)
+- **Peraton**: its iCIMS board has a Hill AFB location filter. Today: Associate Systems Engineer at Hill (posted 2026-09-16), two multi-base postings that include Hill (senior network engineer, OpenShift platform engineer) and a Linux system administrator in Clearfield (2026-11-17). Security technician and cyber analyst roles were also posted at Hill in 2026 (ClearanceJobs). Clearfield filter kept as second link.
+- **System High Corporation**: was a Round 3 maybe (no Utah jobs). Its Paycom board now lists an Information Systems Security Manager in Layton, UT 84056 (Hill's ZIP). Program and activity security rep postings at Hill ran Jan–May 2026. Board has no location filter, so the link is the full list.
+- **American Systems**: iCIMS board (search "Hill") shows Operations Research Analyst, Senior at Hill AFB (ICBM, req 2026-5785). Earlier 2026 Hill postings: schedule-risk analyst and senior aerospace engineer.
+- **GMRE (Gauss Management Research & Engineering)**: fixes Round 5's "Paylocity board link wasn't found": gmre-inc.com/careers links to its Paylocity board, which lists an F-16 Systems Engineer (NGB A5 liaison) at Hill AFB (2026-11-06). HQ is in South Ogden; 2026 HQ postings included systems, mechanical and software engineers, work card planner, program security manager and production specialist.
+
+### Checked, not added
+| Employer | Why not yet |
+|---|---|
+| ManTech | Aggregators still show F-16 IAIS PSI jobs at Hill (QA manager, ILS manager, equipment specialist, junior electrical/systems engineer), but careers.mantech.com shows no Hill or Utah jobs today. Recheck. |
+| Tactical Air Support | Hill aircraft mechanic, expediter and maintenance-control postings on ClearanceJobs/JSfirm, but its own board (tacticalairsupport.isolvedhire.com) lists no Hill jobs today. Strong trades fit if it posts again. |
+| Delaware Nation Industries | Hill IT support specialist (Aug 2026) and help desk (Nov 2025) postings, but its Workable board has 51 jobs and none in Utah today. |
+| General Dynamics (GDIT / Mission Systems) | Ogden SAP-security, COMSEC and ISSM postings (GDIT) and Hill ISSO / network engineer (GDMS) in aggregators, but gd.com search shows nothing for Ogden or Hill today. |
+| EMCOR Government Services | DISA data-center HVAC and O&M roles at Hill (2025, contingent on recompete); nothing on its iCIMS board for Hill or Ogden today. |
+| LSI (Logistic Specialties) | DLA IPV bench-stock jobs at Hill (logistics material specialist I–IV, site manager), but no careers page found. ASRC Federal (already listed) is the IPV prime; consider adding these roles to its card. |
+| Mancon; The Logistics Company | Hill warehouse/distribution site-manager postings (2026); Mancon's board shows nothing at Hill today; The Logistics Company's is a "prospect project". |
+| Optimum Governmental Solutions, DecisionPoint, RMantras | One or two current Hill postings each (ICBM systems / re-entry engineer; technical lead and PM; TRIP NOC technician). Too thin for 3 roles. |
+| Insight Global | Six Hill flight-test and systems engineering postings, but it's a staffing agency recruiting for a client (same rule as PALADIN). |
+
 ## Round 6 (2026-11-23): job-site location search + careers-link check
 
 Source: web searches of DirectEmployers (dejobs/usnlx), Indeed, Glassdoor, ZipRecruiter and ClearanceJobs pages for Hill AFB, Clearfield and Layton. SAM.gov interested-vendor lists were also planned, but SAM.gov only shows them in a live browser session, so they weren't read. All 15 finds are logged in the sheet's Employers tab (rows 79–93).
