@@ -301,7 +301,17 @@ export function classifyLeads(leads, { employers, reviewed, aliases = {}, ignore
   return out;
 }
 
-const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+// Contract amounts never go in the public issue (same rule as the repo; see test/no-contract-dollars.test.mjs).
+// USAspending descriptions sometimes quote one ("CONTRACT CEILING OF $16,233,789.65"), possibly cut off mid-number.
+const AMOUNT = [
+  /(?:US)?\$\s?\d[\d,]*(?:\.\d*)?(?:\s?(?:[kmb]|mm|thousand|mil\w*|bil\w*)\b)?/gi, // $16,233,789.65  $1.2M  $40 million
+  /\bUSD\s?\d[\d,]*(?:\.\d*)?(?:\s?(?:[kmb]|mm|thousand|mil\w*|bil\w*)\b)?/gi, // USD 1,000,000
+  /\b\d[\d,]*(?:\.\d+)?\s?(?:thousand|million|billion|mil|bil)\b(?:\s?dollars)?/gi, // 21.6 million
+  /\b\d[\d,]*(?:\.\d+)?\s?dollars\b/gi, // 500,000 dollars
+];
+export const redactAmounts = (s) => AMOUNT.reduce((t, re) => t.replace(re, '[amount removed]'), String(s));
+
+const cell = (s) => redactAmounts(s).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 
 export function renderReport(c, { date, failed = {}, state = {} }) {
   const table = (rows, extra) =>

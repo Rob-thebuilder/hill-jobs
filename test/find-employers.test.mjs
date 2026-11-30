@@ -207,3 +207,32 @@ test('memory: bad or missing state is ignored, and entries older than a year are
   const s = nextState({ old: '2025-01-01', recent: '2026-06-01', junk: 5 }, [{ name: 'Newco Aero LLC' }], '2026-11-30');
   assert.deepEqual(s, { recent: '2026-06-01', 'newco aero': '2026-11-30' });
 });
+
+test('contract dollar amounts never reach the report, even cut off mid-number', async () => {
+  const { redactAmounts } = await import('../scripts/find-employers.mjs');
+  for (const s of [
+    '"CONTRACT CEILING OF $16,233,789.65,LABOR FUNDING',
+    'ceiling of $16,233,7',
+    'award of $1.2M for repair',
+    'up to $40 million',
+    'US$ 250,000 task order',
+    'USD 1,000,000 option',
+    'a 21.6 million award',
+    'value 500,000 dollars',
+    '$3.5 billion IDIQ',
+  ]) {
+    const out = redactAmounts(s);
+    assert.ok(!/\d{2,}|\$\s?\d/.test(out.replace(/\[amount removed\]/g, '')), `${s} -> ${out}`);
+    assert.match(out, /\[amount removed\]/, s);
+  }
+  // Ordinary numbers stay: building numbers, PSC-like codes, dates, fiscal years.
+  assert.equal(redactAmounts('BLDG. 1424 UPS, FY 2026, 309th MXG, 2026-11-18'), 'BLDG. 1424 UPS, FY 2026, 309th MXG, 2026-11-18');
+
+  const c = classifyLeads(
+    [{ name: 'T2 Engineering PC', source: 'USAspending: Hill-area subcontractor', date: '2026-07-16', evidence: 'Sub to BAE: "CONTRACT CEILING OF $16,233,789.65,LABOR FUNDING', url: 'https://www.usaspending.gov/award/X' }],
+    { employers: [], reviewed: [], aliases: {}, ignore: [] },
+  );
+  const md = renderReport(c, { date: '2026-12-07' });
+  assert.ok(!md.includes('$16') && !md.includes('233,789'), md);
+  assert.match(md, /CONTRACT CEILING OF \[amount removed\]/);
+});
