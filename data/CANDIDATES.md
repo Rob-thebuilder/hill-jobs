@@ -388,7 +388,7 @@ Construction (Mortenson, SES, West Coast JV, SABER III holders, NH1 JV, Floor St
 
 **Update, 2026-11-16:** you checked Toyon's careers page in a browser (it lists Clearfield, UT openings), so **Toyon Research was added** (49 employers), described only as its Clearfield office near Hill AFB, since no source ties that office to Hill programs. ManTech: you found no Utah openings today; its working Utah search is https://careers.mantech.com/en_US/careers/SearchJobs/utah?listFilterMode=1&jobRecordsPerPage=6& — check back later.
 
-Source: `new-candidates.json` (separate research, Nov 2026; kept in the repo root, not committed). Each one was searched for a Hill workforce and an official careers link; every link in the snippets below was checked with `scripts/check-links.mjs` on 2026-11-14, and the snippets pass the employers.json schema. **Nothing was added to employers.json.**
+Source: `new-candidates.json` (separate research, Nov 2026; kept outside the repo, never committed). Each one was searched for a Hill workforce and an official careers link; every link in the snippets below was checked with `scripts/check-links.mjs` on 2026-11-14, and the snippets pass the employers.json schema. **Nothing was added to employers.json.**
 
 ### Round 2 summary
 - **Ready to add: 8**: Accenture Federal Services, C3EL, Odyssey Systems Consulting, Credence, Astrion, SierTeK, Bechtel (Sentinel), JT4. All links load.
