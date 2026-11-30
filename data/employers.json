@@ -1587,6 +1587,105 @@
       "secondaryUrl": null,
       "verified": "2026-11",
       "sourceUrl": "https://www.clearancejobs.com/jobs/9090423/data-engineeranalyst"
+    },
+    {
+      "id": "peraton",
+      "base": "hill",
+      "name": "Peraton",
+      "type": "services",
+      "description": "Systems engineers, IT and security staff for ICBM and Air Force programs at Hill AFB and Clearfield",
+      "categories": [
+        "engineering",
+        "software-it",
+        "internships-entry"
+      ],
+      "roles": [
+        "Associate systems engineer",
+        "Systems analyst",
+        "Linux system administrator",
+        "Special security technician",
+        "Cyber analyst",
+        "Network engineer"
+      ],
+      "jobsUrl": "https://careers-peraton.icims.com/jobs/search?ss=1&searchLocation=-12828-Hill+AFB",
+      "secondaryUrl": "https://careers-peraton.icims.com/jobs/search?ss=1&searchLocation=-12828-Clearfield",
+      "verified": "2026-11",
+      "sourceUrl": "https://careers-peraton.icims.com/jobs/170493/associate-systems-engineer/job"
+    },
+    {
+      "id": "system-high",
+      "base": "hill",
+      "name": "System High Corporation",
+      "type": "services",
+      "description": "Security staff for classified Air Force programs at Hill AFB: program and activity security reps, ISSMs",
+      "categories": [
+        "admin-business",
+        "software-it"
+      ],
+      "roles": [
+        "Program security representative",
+        "Activity security representative",
+        "Information systems security manager",
+        "IT assurance specialist",
+        "Security specialist"
+      ],
+      "aliases": [
+        "System High"
+      ],
+      "jobsUrl": "https://www.paycomonline.net/v4/ats/web.php/portal/3BD3385F9D5484A177164F15B87C5086/career-page",
+      "secondaryUrl": null,
+      "verified": "2026-11",
+      "sourceUrl": "https://www.clearancejobs.com/jobs/system-high-corporation/utah"
+    },
+    {
+      "id": "american-systems",
+      "base": "hill",
+      "name": "American Systems",
+      "type": "services",
+      "description": "Operations research, schedule-risk and aerospace engineering support for ICBM programs at Hill AFB",
+      "categories": [
+        "engineering",
+        "admin-business"
+      ],
+      "roles": [
+        "Operations research analyst",
+        "Schedule risk analyst",
+        "Project scheduler",
+        "Aerospace engineer"
+      ],
+      "jobsUrl": "https://careers-americansystems.icims.com/jobs/search?ss=1&searchKeyword=Hill",
+      "secondaryUrl": null,
+      "verified": "2026-11",
+      "sourceUrl": "https://careers-americansystems.icims.com/jobs/5785/operations-research-analyst%2c-senior/job"
+    },
+    {
+      "id": "gmre",
+      "base": "hill",
+      "name": "GMRE (Gauss Management Research & Engineering)",
+      "type": "services",
+      "description": "Veteran-owned engineering firm headquartered in South Ogden; F-16 engineering support at Hill AFB",
+      "categories": [
+        "engineering",
+        "software-it",
+        "admin-business"
+      ],
+      "roles": [
+        "Systems engineer",
+        "Mechanical engineer",
+        "Software engineer",
+        "Work card planner",
+        "Program security manager",
+        "Production and operations specialist",
+        "Program manager"
+      ],
+      "aliases": [
+        "GMRE",
+        "Gauss"
+      ],
+      "jobsUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/3299dce3-0cdc-4039-97b3-5ce421734fe9/Gauss-Management-Research-Engineering",
+      "secondaryUrl": null,
+      "verified": "2026-11",
+      "sourceUrl": "https://gmre-inc.com/careers/"
     }
   ]
 }
