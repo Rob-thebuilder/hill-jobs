@@ -2,6 +2,41 @@
 
 Researched 2026-11-09 by four research agents plus a careers-link check.
 
+## Round 9 (2026-11-30): first weekly employer-leads issue (#26)
+
+Source: the 53 "new this week" companies in issue #26. All came from USAspending (Hiring Our Heroes had no jobs mentioning Hill AFB that day). Same rule as Round 7: a real Hill workforce, the company's own careers board showing a Hill-area opening today, and 3+ kinds of roles. **No one was added this round.** Most were one-off purchases or visits, not jobs at Hill.
+
+### Researched, not added
+| Employer | Why not yet |
+|---|---|
+| Woodbury Technologies | Clearfield IT and cybersecurity firm (100–499 staff per its Monster profile), subcontractor to BAE on the ICBM Integration Support Contract. Its careers page lists no openings and doesn't mention Hill. Strong fit if it posts Hill jobs; recheck. |
+| T2 Engineering | Layton engineering firm (about 7 staff), BAE subcontractor on the ICBM Integration Support Contract; an aggregator showed a reentry-vehicle wave-analysis SME posting. No website or careers board found. |
+| Avalon Business Engineering Services | Clearfield SDVOSB/WOSB engineering-services firm, BAE ICBM subcontractor. No website or careers board found. |
+| ECS Federal | Task order for AIRS MK V maintenance at Hill. Its ADP board (myjobs.adp.com/ecsfederal) loads only in a browser, and no Hill or Utah posting was found anywhere. Recheck in a browser. |
+| HQE Systems | DLA electronic-security maintenance at Hill. Its own board lists 10 jobs today (DLA electronics technicians at Anniston, Columbus, Corpus Christi and Norfolk), none in Utah. Recheck for a DLA Hill technician. |
+| Westest Engineering | Test-equipment engineering firm with a Hill repair and maintenance contract. No careers page found. |
+| Integrits | Not in the issue: found while searching. Maintains the Utah Tactical Data Link System and Air Combat Training System at Hill (Electronic Maintenance Technician II postings on aggregators). Its BrightMove board lists 12 jobs today, none in Utah. Recheck. |
+
+### Skipped: construction, installation and building work
+| Employer | Why |
+|---|---|
+| Staker & Parson Companies, Guardian Construction, Trinity of Utah, Archstone Group, SDS Construction, Fire Protection Service Corp | Construction subcontracts (paving, building, water tanks, concrete, fire alarms). |
+| Sorenson Installations, E-Logic, Shofar Communications, Shine On Group, Steel Concepts, Gov Pinnacle Solutions | Electrical, network-cabling or building installs, a metal building, and construction inspection. |
+
+### Skipped: equipment purchases and one-off visits by outside vendors
+| Employer | Why |
+|---|---|
+| Krueger International, Pergravis, Computer Sites, M. C. Dean, Eaton Corporation, Applied Global Technologies | Furniture install, UPS and audio-visual equipment buys and their maintenance. |
+| Bauer, Agilent Technologies, Engineered Testing Systems, Sytek Automation, North Star HVAC, Circuit Check, Desotec US | Service visits, tests or calibration for equipment they make or sell. |
+| Airboss 360, Vision Quest Solutions, Trip West, FayzAmerica, Federal Contracts, Mammoth Fuels | Air show equipment, event setup, crane and equipment rental, fuel trucks. |
+| 4 Star Technologies, Tribalco, DH Technologies, ATT Mobility, IDSC Holdings, Federal Prison Industries, Elantes | One training course, radio and cloud resale, cell service, tool cribs, phone booths, a holiday video. |
+
+### Skipped: suppliers and manufacturers (subcontracts aren't Hill work)
+| Employer | Why |
+|---|---|
+| CTI Companies, Oshkosh AeroTech, Chromalox, Richard Manufacturing Company, Worldwide Packaging and Crating of Utah, Barnes Group, Blue Sun Products | Hill-area plants making parts, kits or crates for primes elsewhere (Electric Boat, Northrop Grumman, Bell Boeing, KIHOMAC). |
+| Vision Distributors, Clean Harbors Environmental Services | DLA supply order and a hazardous-waste disposal order. |
+
 ## Round 8 (2026-11-30): non-cleared employers (KSL, Utah DWS, JSfirm, on-base service contracts)
 
 Goal: find trades, custodial, warehouse and other non-cleared employers that ClearanceJobs misses. **No one was added this round.**
