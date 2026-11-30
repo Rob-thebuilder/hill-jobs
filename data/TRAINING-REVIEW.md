@@ -53,7 +53,7 @@ Costs and lengths are copied from the official page as published. Tech colleges 
 
 | Listing | URL | Evidence |
 |---|---|---|
-| DWS training funds (WIOA) | https://jobs.utah.gov/customereducation/services/other/training | Training services for eligible adults, dislocated workers and youth 14–24; apply in the Job Search account ("Apply for Training Services") or at a DWS office |
+| DWS training funds (WIOA) | https://jobs.utah.gov/jobseeker/career/index.html | Career and Education Assistance: career counseling and funding for GED, licensing and certification, apprenticeship and college; apply via "How to Apply" or at a DWS office. Moved here 2026-11-30 (old customereducation/services/other/training page now errors) |
 | Davis Tech Pell-eligible programs | https://www.davistech.edu/pell-eligible/ | Automation, Composites, Control Systems and Robotics, Machining, Welding, HVACR listed |
 | Free tuition for high school students | https://www.davistech.edu/high-school/schedules/ | Davis Tech: tuition free for high school students, fees and materials apply (each program page); 16+ and a junior: https://www.davistech.edu/media/0jyh01qe/a-b-day-hs-sheet.pdf . OTECH: "High schoolers attend OTECH tuition free": https://otech.edu/how-it-works |
 

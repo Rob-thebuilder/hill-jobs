@@ -804,6 +804,11 @@ export function renderThanks(site, template) {
   return fill(template, { siteName: esc(site.siteName) });
 }
 
+/** The 404 page: noindex, no analytics, root-absolute links so it works at any URL depth. */
+export function renderNotFound(site, template) {
+  return fill(template, { siteName: esc(site.siteName) });
+}
+
 const PRIVACY_CONTACT = `
   <h2>The contact and listing forms (optional)</h2>
   <ul>
@@ -1574,6 +1579,10 @@ async function main() {
   const thanksTemplate = await readFile(path.join(ROOT, 'templates/thanks.html'), 'utf8');
   await mkdir(path.join(DIST, 'thanks'), { recursive: true });
   await writeFile(path.join(DIST, 'thanks', 'index.html'), withSecurityMeta(renderThanks(site, thanksTemplate)));
+
+  // Custom 404. GitHub Pages serves /404.html for any missing path at any depth, so it uses root-absolute links.
+  const notFoundTemplate = await readFile(path.join(ROOT, 'templates/404.html'), 'utf8');
+  await writeFile(path.join(DIST, '404.html'), withSecurityMeta(renderNotFound(site, notFoundTemplate)));
 
   // "How hiring at Hill works" guide (every fact sourced; see data/GUIDE-SOURCES.md).
   const guideTemplate = await readFile(path.join(ROOT, 'templates/guide.html'), 'utf8');
