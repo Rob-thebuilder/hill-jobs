@@ -287,11 +287,13 @@ Everything runs in the browser, with no server.
 │   ├── programs.json       "More ways to find Hill jobs" (PROGRAMS-REVIEW.md has the evidence)
 │   ├── training.json       Get Trained page (TRAINING-REVIEW.md has the evidence)
 │   ├── CANDIDATES.md       employers found but not yet approved
+│   ├── discovery.json      settings for the weekly employer leads (sources, ZIPs, name aliases)
 │   ├── GUIDE-SOURCES.md    official source and quote for every fact on the hiring guide
 │   └── ROLES-REVIEW.md     evidence for each employer's roles
 ├── scripts/
 │   ├── build.mjs           renders cards into the HTML per base, with USAJOBS counts (Node built-ins only)
 │   ├── check-links.mjs     link checker (Node built-ins only)
+│   ├── find-employers.mjs  weekly employer leads: Hill-area companies not on the site yet
 │   ├── verify-page.mjs     automated phone checks in headless Chrome
 │   ├── verify-usajobs.mjs  compares API counts with the live USAJOBS site (run by hand)
 │   ├── weekly-email.mjs    builds the Tuesday email and the beehiiv draft issue
@@ -406,6 +408,12 @@ A short form at the bottom of the home page (name, email, message) for questions
   - Each link is **OK**, **Moved** (redirect to another domain: flagged for review, not broken), **Blocked** (bot protection: 401/403/429/999, a timeout after retries, a Cloudflare challenge or a Workday maintenance page), **Skipped** (a domain on the skip list that always blocks bots, e.g. careers.rtx.com, jobs.saic.com, hill.af.mil) or **Broken** (404/410, other 4xx/5xx, or a failed connection). Only Broken counts as a failure. The User-Agent stays the honest `WorkAtHill-LinkCheck/1.0`; it never pretends to be a browser.
   - If anything is Broken, the workflow opens or updates **one** GitHub issue titled "Broken links: <date>" that lists each employer, URL and status, without opening duplicates. When a later check finds nothing broken, it closes that issue with a comment. The run itself stays green either way (it only fails if the checker crashes); the report is also shown on the run's summary page.
   - Blocked and skipped links are listed in the report so they can be opened by hand in a browser now and then. Known false positives that were checked by hand can also go on `data/link-allowlist.json`.
+- **Weekly employer leads** (`employer-leads.yml`, Mondays after the link check, plus a manual trigger):
+  - Lists companies with Hill-area activity that aren't on the site yet, for a person to review. It never edits `employers.json`.
+  - Sources, both read with the honest User-Agent `WorkAtHill-EmployerLeads/1.0` after checking robots.txt: the Hiring Our Heroes job board (Hill AFB and nearby-town pages; only jobs that mention Hill AFB, HAFB or OO-ALC) and the USAspending.gov public API (service contracts performed at Hill, ZIP 84056, with architect-engineer and construction PSC groups C, Y and Z skipped, and only contracts that started in the window; and subcontracts won by companies based in Hill-area ZIPs). Settings are in `data/discovery.json`.
+  - Not used: ClearanceJobs (terms unclear), KSL Jobs (bot check), Utah DWS (login required), JSfirm (listings marked "not to be scraped").
+  - Names are matched after dropping punctuation and Inc/LLC-style endings. Each company is **New**, **Reviewed before** (named in `data/CANDIDATES.md` but not on the site), **On the site** or **Ignored** (government offices in `ignore`). `aliases` maps contract-data spellings to an employer already listed.
+  - If there are new or returning companies, the workflow opens or updates **one** issue titled "Employer leads: <date>" (label `employer-leads`); otherwise it closes that issue. Review leads the usual way and log the result as a new round in `CANDIDATES.md`, so they move to "Reviewed before".
 - **Verified dates:** when you confirm a link, update `verified` in the data. The card shows month and year.
 
 ## 9. Accessibility

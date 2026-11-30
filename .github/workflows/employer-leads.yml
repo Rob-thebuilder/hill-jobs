@@ -1,0 +1,59 @@
+name: Weekly employer leads
+
+on:
+  schedule:
+    - cron: '30 14 * * 1' # Mondays 14:30 UTC (8:30 am Mountain), after the link check
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  leads:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      # The last employer-leads issue (open or closed) carries a hidden list of companies already
+      # reported, so each company is "new this week" only once.
+      - name: Get last week's list
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh issue list --label employer-leads --state all --limit 1 --json body --jq '.[0].body // ""' > last-issue.md || true
+      - name: Find employer leads
+        run: node scripts/find-employers.mjs --report leads.md --count counts.txt --prev last-issue.md
+      # One open issue at a time. Updated when there's something new; closed once nothing is left to review.
+      - name: Open or update the employer-leads issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          read -r fresh returning pending < counts.txt
+          title="Employer leads: $(date -u +%F)"
+          num=$(gh issue list --label employer-leads --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ $((fresh + returning)) -gt 0 ]; then
+            gh label create employer-leads --color 0e8a16 --description "Companies to review from the weekly employer check" 2>/dev/null || true
+            if [ -n "$num" ]; then
+              gh issue edit "$num" --title "$title" --body-file leads.md
+              echo "Updated issue #$num"
+            else
+              gh issue create --title "$title" --label employer-leads --body-file leads.md
+            fi
+          elif [ -n "$num" ] && [ "$pending" -eq 0 ]; then
+            gh issue close "$num" --comment "Employer check on $(date -u +%F): nothing new and nothing left to review."
+            echo "Closed issue #$num"
+          elif [ -n "$num" ]; then
+            gh issue edit "$num" --body-file leads.md
+            echo "Refreshed issue #$num (no new companies; $pending still to review)"
+          else
+            echo "Nothing new this week ($pending still to review)"
+          fi
+      - name: Summary
+        if: always()
+        run: test -f leads.md && cat leads.md >> "$GITHUB_STEP_SUMMARY" || true

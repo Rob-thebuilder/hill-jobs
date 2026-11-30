@@ -2,6 +2,23 @@
 
 Researched 2026-11-09 by four research agents plus a careers-link check.
 
+## Round 8 (2026-11-30): non-cleared employers (KSL, Utah DWS, JSfirm, on-base service contracts)
+
+Goal: find trades, custodial, warehouse and other non-cleared employers that ClearanceJobs misses. **No one was added this round.**
+
+**Sources that can't be used:** KSL Jobs shows a "press and hold, you're a human" bot check (not bypassed, and not usable by the weekly check). The Utah DWS job search (jobs.utah.gov) requires a UtahID login. JSfirm hides company names and marks listings "not to be copied, shared, scraped" (leads by hand only). Hiring Our Heroes and USAspending allow automated reading; they feed the new weekly check (`scripts/find-employers.mjs`, issue label `employer-leads`).
+
+### Checked, not added
+| Employer | Why not yet |
+|---|---|
+| CW Resources | AbilityOne nonprofit hiring janitors/custodians for the DISA site at Hill (Clearfield and Hill AFB postings, 2025–2026, clearance-eligible). The three UKG boards linked from cwresources.org list 48 jobs today, all in Connecticut. Find its Utah board or recheck. |
+| Hurricane Consulting (HCI) | SDVOSB with a General Maintenance Worker and a Mobile Equipment Servicer (lube technician) at Hill AFB (May 2026). Its own careers board wasn't found (jobs.crelate.com/portal/hciactive is a different HCI in Maryland). |
+| General Dynamics Information Technology (GDIT) | Hiring Our Heroes shows an F-35 Systems Administrator at Hill (2026-11-01), but gd.com search shows no Hill or Ogden openings. Recheck. |
+| GBS Solutions, Infinite Technologies RCS, Reliant Aero, Blunck Industrial Services, JD Machine | Subcontractors based in Hill-area ZIPs (USAspending subawards, Aug–Nov 2026). Not researched yet; the weekly check will list them. |
+
+### On-base service contracts (who holds them)
+Custodial: PARC Community Partnership Foundation (already listed; FA8201-24-D-0015 through Feb 2031). Paving: Brinkerhoff Excavating (Ogden), DSB Construction, Pure Enviro-Management (construction, skipped). Environmental (BIEST): Jacobs. Grounds maintenance (FA8201-23-R-0009, HUBZone) and snow removal for the 309th: awardee not found.
+
 ## Round 7 (2026-11-30): earlier maybes rechecked + ClearanceJobs Hill AFB list
 
 Source: every Round 2–6 "maybe" and "needs a fix", plus ClearanceJobs' Hill AFB pages and web searches for Hill postings. **Rule this round:** a company is added only if its *own* careers board shows a Hill AFB or nearby opening today (Nov 30), because many aggregator listings turned out to be stale. Each board was opened in a browser.
