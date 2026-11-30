@@ -51,3 +51,35 @@ test('a redirect to a Workday maintenance page counts as blocked, not moved', as
   assert.equal(classify(r, cfg), 'BLOCKED');
   setFetch((...a) => fetch(...a));
 });
+
+test('a site that sets a cookie and redirects to itself (ADP) is followed, not looped', async () => {
+  const url = 'https://recruiting.adp.example/RTI.home?c=1';
+  let hops = 0;
+  setFetch(async (u, opts) => {
+    hops++;
+    if ((opts.headers.cookie || '').includes('session=abc')) return res(200);
+    return res(302, { location: u, 'set-cookie': 'session=abc; Path=/; HttpOnly' });
+  });
+  const r = await checkUrl(url, { retries: 0 });
+  assert.equal(r.status, 200);
+  assert.equal(classify(r, cfg), 'OK');
+  assert.ok(hops <= 3, `took ${hops} requests`);
+  setFetch((...a) => fetch(...a));
+});
+
+test('cookies never go to a different site, and a site cannot set them for one', async () => {
+  const { cookieJar } = await import('../scripts/check-links.mjs');
+  const jar = cookieJar();
+  jar.store(new Response(null, { status: 302, headers: [['set-cookie', 'a=1'], ['set-cookie', 'b=2; Domain=.adp.example'], ['set-cookie', 'evil=3; Domain=other.example']] }), 'https://recruiting.adp.example/x');
+  assert.equal(jar.header('https://recruiting.adp.example/y'), 'a=1; b=2');
+  assert.equal(jar.header('https://myjobs.adp.example/y'), 'b=2');
+  assert.equal(jar.header('https://other.example/'), null);
+});
+
+test('a real endless redirect is still reported as broken', async () => {
+  setFetch(async (u) => res(302, { location: u }));
+  const r = await checkUrl('https://loop.example/', { retries: 0 });
+  assert.match(r.detail, /more than 10 redirects/);
+  assert.equal(classify(r, cfg), 'BROKEN');
+  setFetch((...a) => fetch(...a));
+});

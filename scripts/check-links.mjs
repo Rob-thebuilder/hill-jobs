@@ -75,30 +75,75 @@ function botWall(res, url) {
   return null;
 }
 
-async function request(url, method) {
-  return fetchImpl(url, {
-    method,
-    redirect: 'manual',
-    headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml,*/*;q=0.8' },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
+/**
+ * A tiny per-check cookie jar. Some careers sites (ADP recruiting, for one) set a session cookie and
+ * redirect back to themselves; without sending it back, a bot loops until MAX_HOPS. Cookies are kept
+ * for one link check only and never leave the host (or Domain) that set them.
+ */
+export function cookieJar() {
+  const jar = new Map(); // "domain|name" -> { name, value, domain, hostOnly }
+  return {
+    store(res, url) {
+      const host = new URL(url).hostname;
+      const lines = res.headers?.getSetCookie?.() || [];
+      for (const line of lines) {
+        const [pair, ...attrs] = line.split(';');
+        const eq = pair.indexOf('=');
+        if (eq < 1) continue;
+        const name = pair.slice(0, eq).trim();
+        const value = pair.slice(eq + 1).trim();
+        let domain = host;
+        let hostOnly = true;
+        let expired = false;
+        for (const a of attrs) {
+          const [k, v = ''] = a.split('=').map((x) => x.trim());
+          if (/^domain$/i.test(k) && v) {
+            const d = v.replace(/^\./, '').toLowerCase();
+            if (!onDomain(host, d)) { domain = null; break; } // a site can't set cookies for another domain
+            domain = d;
+            hostOnly = false;
+          }
+          if (/^max-age$/i.test(k) && Number(v) <= 0) expired = true;
+        }
+        if (!domain) continue;
+        const key = `${domain}|${name}`;
+        if (expired) jar.delete(key);
+        else jar.set(key, { name, value, domain, hostOnly });
+      }
+    },
+    header(url) {
+      const host = new URL(url).hostname;
+      const out = [...jar.values()].filter((c) => (c.hostOnly ? host === c.domain : onDomain(host, c.domain)));
+      return out.length ? out.map((c) => `${c.name}=${c.value}`).join('; ') : null;
+    },
+  };
+}
+
+async function request(url, method, jar) {
+  const headers = { 'user-agent': UA, accept: 'text/html,application/xhtml+xml,*/*;q=0.8' };
+  const cookie = jar?.header(url);
+  if (cookie) headers.cookie = cookie;
+  const res = await fetchImpl(url, { method, redirect: 'manual', headers, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  jar?.store(res, url);
+  return res;
 }
 
 /** Follows redirects by hand so cross-domain hops can be reported. */
 async function checkOnce(url) {
   let current = url;
+  const jar = cookieJar();
   for (let hop = 0; hop <= MAX_HOPS; hop++) {
     let res;
     try {
-      res = await request(current, 'HEAD');
+      res = await request(current, 'HEAD', jar);
       // Many careers sites reject HEAD; retry those with GET.
       if ([403, 404, 405, 501].includes(res.status) || res.status >= 500) {
         res.body?.cancel();
-        res = await request(current, 'GET');
+        res = await request(current, 'GET', jar);
       }
     } catch {
       try {
-        res = await request(current, 'GET');
+        res = await request(current, 'GET', jar);
       } catch (err) {
         return { status: 'error', detail: err.name === 'TimeoutError' ? 'timed out after 15 s' : (err.cause?.code || err.message), finalUrl: current };
       }
