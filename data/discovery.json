@@ -1,0 +1,53 @@
+{
+  "_note": "Settings for scripts/find-employers.mjs (the weekly employer-leads check). It lists companies that show Hill-area activity but aren't on the site yet, for a person to review. Nothing is added to employers.json automatically. 'aliases' maps a name as it appears in job boards or contract data to an employer id already on the site; 'ignore' drops names that are never employers to list (government offices, the base itself). Both are matched after lowercasing and dropping punctuation and Inc/LLC/Corp-style endings. USAspending 'days' is long on purpose: Defense contract data is published about 90 days late. Edit freely.",
+  "hiringOurHeroes": {
+    "origin": "https://jobs.hiringourheroes.org",
+    "places": ["hill-afb", "clearfield", "layton", "roy", "ogden", "kaysville", "riverdale", "syracuse", "sunset"],
+    "maxPages": 5,
+    "delayMs": 1000
+  },
+  "hillPattern": "\\bHill (AFB|Air Force Base)\\b|\\bHAFB\\b|\\bOO-ALC\\b|Ogden Air Logistics",
+  "usaspending": {
+    "endpoint": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+    "days": 240,
+    "primeZips": ["84056"],
+    "subRecipientZips": ["84056", "84015", "84016", "84040", "84041", "84067", "84401", "84403", "84404", "84405", "84037", "84075"],
+    "excludePscGroups": ["C", "Y", "Z"],
+    "maxPages": 8
+  },
+  "aliases": {
+    "engineering and software system solutions": "es3",
+    "trinzic": "kbr",
+    "kbr wyle services": "kbr",
+    "servicesource": "parc-hill",
+    "parc community partnership foundation": "parc-hill",
+    "netcentric technologies": "asrc-federal-netcentric",
+    "asrc federal": "asrc-federal-netcentric",
+    "waseyabek development": "fed95",
+    "gauss management research and engineering": "gmre",
+    "aerojet rocketdyne": "l3harris",
+    "pratt and whitney": "rtx-pratt-whitney",
+    "raytheon": "rtx-pratt-whitney",
+    "science applications international": "saic",
+    "booz allen": "booz-allen",
+    "johns hopkins university applied physics laboratory": "jhu-apl",
+    "applied physics laboratory": "jhu-apl",
+    "charles stark draper laboratory": "draper",
+    "systems planning and analysis": "spa",
+    "hydrogeologic": "hgl",
+    "american water operations and maintenance": "american-water-hill",
+    "engineering software system solutions": "es3"
+  },
+  "ignore": [
+    "ogden air logistics center",
+    "ogden air logistics complex",
+    "hill air force base",
+    "hill afb",
+    "united states air force",
+    "us air force",
+    "department of the air force",
+    "department of defense",
+    "air force civilian service",
+    "hiring our heroes"
+  ]
+}

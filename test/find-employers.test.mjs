@@ -1,0 +1,209 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import {
+  normalizeName,
+  makeMatcher,
+  reviewedNames,
+  parseJobsList,
+  fromHiringOurHeroes,
+  usaspendingBodies,
+  fromUsaspending,
+  classifyLeads,
+  renderReport,
+  readState,
+  nextState,
+} from '../scripts/find-employers.mjs';
+
+const read = (p) => readFile(new URL(`../${p}`, import.meta.url), 'utf8');
+const cfg = JSON.parse(await read('data/discovery.json'));
+const { employers } = JSON.parse(await read('data/employers.json'));
+const hill = new RegExp(cfg.hillPattern, 'i');
+
+const page = (jobs) =>
+  `<html><script>
+        window.jobsList = window.jobsList || [];
+        window.jobsList = window.jobsList.concat(${JSON.stringify(jobs)});
+</script></html>`;
+const job = (id, employer, location, title, description = '') => ({ id, title, location, description, posted_at: '2026-11-20T10:00:00.000000Z', employer: { id: 1, name: employer } });
+
+test('discovery settings are valid', () => {
+  assert.ok(cfg.hiringOurHeroes.origin.startsWith('https://'));
+  assert.ok(cfg.hiringOurHeroes.places.includes('hill-afb'));
+  assert.ok(cfg.usaspending.primeZips.includes('84056'));
+  assert.ok(cfg.usaspending.subRecipientZips.every((z) => /^\d{5}$/.test(z)));
+  assert.ok(cfg.usaspending.days > 0 && cfg.usaspending.days <= 365);
+  const ids = new Set(employers.map((e) => e.id));
+  for (const [alias, id] of Object.entries(cfg.aliases)) assert.ok(ids.has(id), `alias "${alias}" points at unknown employer ${id}`);
+  assert.doesNotThrow(() => new RegExp(cfg.hillPattern));
+});
+
+test('names are normalized: case, punctuation, "&" and company-type endings', () => {
+  assert.equal(normalizeName('BOEING COMPANY, THE'), 'boeing');
+  assert.equal(normalizeName('The Boeing Company'), 'boeing');
+  assert.equal(normalizeName('Lockheed Martin Corporation'), 'lockheed martin');
+  assert.equal(normalizeName('City Light & Power, Inc.'), 'city light and power');
+  assert.equal(normalizeName('General Dynamics Information Technology (GDIT)'), 'general dynamics information technology');
+  assert.equal(normalizeName('CACI, INC. - FEDERAL'), 'caci federal');
+  assert.equal(normalizeName('Inc.'), 'inc'); // never empties a name
+});
+
+test('matching: exact names, whole-word prefixes, and no false hits on generic words', () => {
+  const m = makeMatcher([['lockheed martin', 'lm'], ['boeing', 'boeing'], ['leidos', 'leidos'], ['aerospace', 'aero'], ['spa', 'spa']]);
+  assert.equal(m('Lockheed Martin Rotary and Mission Systems'), 'lm');
+  assert.equal(m('BOEING COMPANY, THE'), 'boeing');
+  assert.equal(m('Leidos Innovations Corporation'), 'leidos');
+  assert.equal(m('Aerospace Dynamics International'), null, 'one generic word never matches by prefix');
+  assert.equal(m('Spa Services LLC'), null, 'short keys match exactly only');
+  assert.equal(m('Lockheedmartin Fake'), null);
+});
+
+test('every employer on the site matches its own name, and common contract-data spellings match too', () => {
+  const c = classifyLeads(
+    [
+      ...employers.map((e) => ({ name: e.name, source: 'x', date: '', evidence: '' })),
+      { name: 'ENGINEERING AND SOFTWARE SYSTEM SOLUTIONS, INC.', source: 'x', date: '', evidence: '' },
+      { name: 'GAUSS MANAGEMENT RESEARCH AND ENGINEERING INC', source: 'x', date: '', evidence: '' },
+      { name: 'BAE SYSTEMS TECHNOLOGY SOLUTIONS & SERVICES INC.', source: 'x', date: '', evidence: '' },
+      { name: 'Trinzic', source: 'x', date: '', evidence: '' },
+      { name: 'CACI, INC. - FEDERAL', source: 'x', date: '', evidence: '' },
+    ],
+    { employers, reviewed: [], aliases: cfg.aliases, ignore: cfg.ignore },
+  );
+  assert.deepEqual(c.new.map((r) => r.name), []);
+  assert.deepEqual(c.returning, []);
+});
+
+test('reviewed names come from CANDIDATES.md headings, bold items and first table cells', async () => {
+  const md = [
+    '#### Defense Information Systems Agency (DISA) · federal',
+    '- **Torch Technologies**: fixes Round 1',
+    '| Employer | Why not yet |',
+    '|---|---|',
+    '| ManTech | no Hill jobs |',
+    '| Optimum Governmental Solutions, DecisionPoint, RMantras | thin |',
+    '| General Dynamics (GDIT / Mission Systems) | none today |',
+  ].join('\n');
+  const names = reviewedNames(md);
+  for (const n of ['Defense Information Systems Agency (DISA)', 'Torch Technologies', 'ManTech', 'DecisionPoint', 'RMantras', 'General Dynamics (GDIT / Mission Systems)']) assert.ok(names.includes(n), n);
+  assert.ok(!names.includes('Employer'));
+  // The real sheet parses and includes companies checked in earlier rounds.
+  const real = reviewedNames(await read('data/CANDIDATES.md'));
+  for (const n of ['ManTech', 'Tactical Air Support', 'CW Resources']) assert.ok(real.includes(n), n);
+});
+
+test('Hiring Our Heroes: job lists are parsed from the page, even with brackets inside strings', () => {
+  const jobs = [job(1, 'Acme', 'Hill AFB, UT', 'Mechanic [day shift]', 'Uses "quotes" and } braces'), job(2, 'Beta', 'Layton, UT', 'Clerk')];
+  const html = page(jobs.slice(0, 1)) + page(jobs.slice(1));
+  assert.deepEqual(parseJobsList(html).map((j) => j.id), [1, 2]);
+  assert.deepEqual(parseJobsList('<html>no list</html>'), []);
+});
+
+test('Hiring Our Heroes: keeps only Hill-related jobs, dedupes across towns and stops at an empty page', async () => {
+  const pages = {
+    'in-hill-afb-utah-united-states': [job(1, 'Acme Aero', 'Hill AFB, UT', 'Aircraft Mechanic'), job(2, 'US Bank', 'Bountiful, UT', 'Banker')],
+    'in-layton-utah-united-states': [job(1, 'Acme Aero', 'Hill AFB, UT', 'Aircraft Mechanic'), job(3, 'Beta Corp', 'Layton, UT', 'Analyst', '<p>Supports the OO-ALC at Hill Air Force Base</p>')],
+  };
+  const fetched = [];
+  const get = async (url) => {
+    fetched.push(url);
+    const key = Object.keys(pages).find((k) => url.endsWith(k));
+    return page(key ? pages[key] : []);
+  };
+  const leads = await fromHiringOurHeroes({ ...cfg.hiringOurHeroes, places: ['hill-afb', 'layton'], maxPages: 3 }, hill, get, { delayMs: 0 });
+  assert.deepEqual(leads.map((l) => l.name), ['Acme Aero', 'Beta Corp']);
+  assert.ok(fetched.some((u) => u.endsWith('?page=2')), 'reads past page 1');
+  assert.ok(!fetched.some((u) => u.endsWith('?page=3')) || fetched.length <= 6);
+});
+
+test('USAspending: request bodies ask for Hill service contracts (no construction) and Hill-area subcontractors', () => {
+  const b = usaspendingBodies(cfg.usaspending, new Date('2026-11-30T12:00:00Z'));
+  assert.equal(b.primes.filters.time_period[0].end_date, '2026-11-30');
+  const days = (new Date('2026-11-30') - new Date(b.primes.filters.time_period[0].start_date)) / 86_400_000;
+  assert.equal(days, cfg.usaspending.days);
+  assert.ok(cfg.usaspending.days >= 180, 'long enough to get past the ~90-day publishing delay');
+  assert.deepEqual(b.primes.filters.place_of_performance_locations, [{ country: 'USA', state: 'UT', zip: '84056' }]);
+  assert.deepEqual(b.primes.filters.psc_codes, { require: [['Service']], exclude: [['Service', 'C'], ['Service', 'Y'], ['Service', 'Z']] });
+  assert.equal(b.subs.spending_level, 'subawards');
+  assert.ok(b.subs.filters.recipient_locations.some((l) => l.zip === '84015'));
+  assert.ok(b.subs.fields.includes('Sub-Awardee Name'));
+});
+
+test('USAspending: follows pages until hasNext is false, keeps only newly started contracts, and turns rows into leads', async () => {
+  const calls = [];
+  const post = async (url, body) => {
+    calls.push(body);
+    if (body.spending_level === 'subawards') return { results: [{ 'Sub-Awardee Name': 'Local Sub LLC', 'Sub-Award Date': '2026-10-01', 'Prime Recipient Name': 'BIG PRIME', 'Sub-Award Description': 'Personnel support' }], page_metadata: { hasNext: false } };
+    return body.page === 1
+      ? { results: [{ 'Recipient Name': 'First Co', 'Start Date': '2026-11-01', Description: 'Janitorial' }, { 'Recipient Name': 'Old Mod Co', 'Start Date': '2014-06-12', Description: 'Modified this year, started in 2014' }], page_metadata: { hasNext: true } }
+      : { results: [{ 'Recipient Name': 'Second Co', 'Start Date': '2026-10-01', Description: 'Grounds' }], page_metadata: { hasNext: false } };
+  };
+  const leads = await fromUsaspending(cfg.usaspending, post, new Date('2026-11-30'));
+  assert.deepEqual(leads.map((l) => l.name), ['First Co', 'Second Co', 'Local Sub LLC']);
+  assert.equal(calls.length, 3);
+  assert.match(leads[2].evidence, /Sub to BIG PRIME/);
+});
+
+test('leads are grouped by company and sorted into new, reviewed before, on the site and ignored', () => {
+  const leads = [
+    { name: 'Acme Aero LLC', source: 'Hiring Our Heroes', date: '2026-11-20', evidence: 'Mechanic', url: 'https://x' },
+    { name: 'ACME AERO', source: 'USAspending: contract at Hill', date: '2026-11-25', evidence: 'Repair', url: 'https://y' },
+    { name: 'ManTech International Corporation', source: 'Hiring Our Heroes', date: '2026-11-10', evidence: 'QA' },
+    { name: 'Lockheed Martin Corporation', source: 'Hiring Our Heroes', date: '2026-11-10', evidence: 'Engineer' },
+    { name: 'OGDEN AIR LOGISTICS CENTER', source: 'USAspending: Hill-area subcontractor', date: '2026-11-01', evidence: 'x' },
+    { name: 'Old Contract Co', source: 'USAspending: contract at Hill', date: '2026-09-01', evidence: 'Grounds' },
+  ];
+  const c = classifyLeads(leads, { employers, reviewed: ['ManTech', 'Old Contract Co'], aliases: cfg.aliases, ignore: cfg.ignore });
+  assert.equal(c.new.length, 1);
+  assert.equal(c.new[0].count, 2);
+  assert.equal(c.new[0].latest, '2026-11-25');
+  assert.deepEqual(c.new[0].sources.sort(), ['Hiring Our Heroes', 'USAspending: contract at Hill']);
+  assert.deepEqual(c.returning.map((r) => r.reviewedAs), ['ManTech']);
+  assert.deepEqual(c.reviewedQuiet.map((r) => r.name), ['Old Contract Co'], 'reviewed + contract only is not re-listed');
+  assert.deepEqual(c.onSite.map((r) => r.employerId), ['lockheed-martin']);
+  assert.equal(c.ignored.length, 1);
+
+  const md = renderReport(c, { date: '2026-11-30', failed: { USAspending: 'HTTP 500' } });
+  assert.match(md, /## New this week \(1\)/);
+  assert.match(md, /\| Acme Aero LLC \|/);
+  assert.match(md, /## Reviewed before, hiring again \(1\)/);
+  assert.match(md, /ManTech International Corporation \(as "ManTech"\)/);
+  assert.match(md, /- USAspending: HTTP 500/);
+  assert.ok(!/\| [^|]*\n[^|]/.test(md.split('## Reviewed')[0].split('|---|')[1] || ''), 'table rows stay on one line');
+});
+
+test('pipes and line breaks in evidence cannot break the report table', () => {
+  const c = classifyLeads([{ name: 'Pipe | Co', source: 's', date: '2026-01-01', evidence: 'a | b\nc' }], { employers: [], reviewed: [], aliases: {}, ignore: [] });
+  const md = renderReport(c, { date: '2026-01-01' });
+  const row = md.split('\n').find((l) => l.startsWith('| Pipe'));
+  assert.ok(row.includes('Pipe \\| Co') && row.includes('a \\| b c'));
+});
+
+test('memory: a company is "new this week" once, then "still to review" until it is logged', () => {
+  const lead = (name) => ({ name, source: 'Hiring Our Heroes', date: '2026-11-20', evidence: 'Job' });
+  const week1 = classifyLeads([lead('Acme Aero')], { employers, reviewed: [], state: {} });
+  assert.deepEqual(week1.new.map((r) => r.name), ['Acme Aero']);
+  const state1 = nextState({}, week1.new, '2026-11-30');
+  const body = renderReport(week1, { date: '2026-11-30', state: state1 });
+  assert.deepEqual(readState(body), { 'acme aero': '2026-11-30' });
+
+  const week2 = classifyLeads([lead('ACME AERO LLC'), lead('Beta Corp')], { employers, reviewed: [], state: readState(body) });
+  assert.deepEqual(week2.new.map((r) => r.name), ['Beta Corp']);
+  assert.deepEqual(week2.pending.map((r) => [r.name, r.firstListed]), [['ACME AERO LLC', '2026-11-30']]);
+  const md2 = renderReport(week2, { date: '2026-12-07', state: nextState(readState(body), week2.new, '2026-12-07') });
+  assert.match(md2, /## New this week \(1\)/);
+  assert.match(md2, /Still to review from earlier weeks \(1\)/);
+
+  // Logged in CANDIDATES.md: no longer pending (reviewed, contract-only or job-board activity decides where it goes).
+  const week3 = classifyLeads([lead('Acme Aero')], { employers, reviewed: ['Acme Aero'], state: readState(md2) });
+  assert.equal(week3.pending.length, 0);
+  assert.equal(week3.returning.length, 1);
+});
+
+test('memory: bad or missing state is ignored, and entries older than a year are dropped', () => {
+  assert.deepEqual(readState(''), {});
+  assert.deepEqual(readState('<!-- employer-leads-state {not json} -->'), {});
+  assert.deepEqual(readState('<!-- employer-leads-state ["a"] -->'), {});
+  const s = nextState({ old: '2025-01-01', recent: '2026-06-01', junk: 5 }, [{ name: 'Newco Aero LLC' }], '2026-11-30');
+  assert.deepEqual(s, { recent: '2026-06-01', 'newco aero': '2026-11-30' });
+});
