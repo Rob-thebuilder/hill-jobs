@@ -207,6 +207,15 @@ Every current opening the build can read, on one page, so the site works like a 
 - **Page:** a filter box (every word must start a word in the title or employer), a job-type menu (types with openings, with counts), "New this week", All/Federal/Contractors, and `?employer=<id>` (from employer pages). Filters go in the URL (`?q=&type=&new=1&kind=&employer=`). Without JavaScript every opening shows and the filters are hidden.
 - **Elsewhere:** employer pages and job-type pages link live titles to their postings, with New and pay; job-type pages show the pay posted on matching openings ("Pay posted on 3 of these openings: …") and "See all N →" to `/openings/?type=<id>`; employer pages with more than 20 openings link to `/openings/?employer=<id>`. The home hero has "Latest openings (N)", every footer links Openings, and site search finds it.
 - **Analytics:** title clicks send `view_jobs` with `link_type: posting` (or `jobs` for the board fallback) and `page_type: openings` on this page.
+- **Clearance in title:** a title that says Secret, Top Secret, TS/SCI, SCI, clearance or polygraph (`mentionsClearance()` in `scripts/lib/jobs.mjs`) gets a "Clearance in title" tag and a filter pill (`?clearance=1`). Only the title is checked, and the pages say so: many cleared jobs mention the clearance only inside the posting.
+
+## 4b-6. Have a clearance? (`/cleared/`)
+
+For people who already hold a clearance and want a better job.
+- A count and "See all N" (to `/openings/?clearance=1`), the 10 newest openings whose titles mention a clearance, and employers by how many such openings they have right now (then A–Z), each linking to `/openings/?employer=<id>&clearance=1`.
+- "Before you apply": active vs able to obtain, and that only an employer can request a clearance, linking to the guide's Security clearances section (which links back here).
+- "More places to look": ClearanceJobs for Hill (`data/programs.json` id `clearancejobs-hill`), the IT & cyber and Fire, police & security job types, Openings and the Employer Directory.
+- With no clearance titles in a build, it says so and keeps the other links. In the sitemap and site search; `page_type: cleared` in analytics.
 
 ## 4c. How hiring at Hill works (`/how-hiring-works/`)
 - **What it is:** a short, plain-language page (about 850 words) in five sections:

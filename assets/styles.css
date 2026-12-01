@@ -698,3 +698,12 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .emp-titles .op-new { margin-left: .4rem; font-size: .75rem; }
 .emp-titles .op-pay { margin-left: .4rem; font-size: .9rem; font-weight: 700; color: var(--muted); }
 .jt-pay { margin-top: .4rem; }
+.op-clear { padding: .15rem .55rem; border-radius: 999px; border: 1.5px solid var(--chip-border); font-weight: 800; color: var(--text); }
+/* Have a clearance? (/cleared/) */
+.cleared section { margin-top: 1.75rem; }
+.cl-cta { margin-top: 1rem; }
+.cl-cta .btn-jobs { width: auto; display: inline-flex; padding-inline: 1.25rem; }
+.cl-employers { padding-left: 1.25rem; }
+.cl-employers li { margin: .15rem 0; }
+.cl-employers a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.cl-n { color: var(--muted); font-size: .9rem; }
