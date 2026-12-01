@@ -804,7 +804,7 @@ ${ranked.map(({ e, n: k }) => `      <li><a href="../openings/?employer=${encode
 
 // ---------- Start here (/start/<id>/) ----------
 
-const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'get-trained': ['get-trained/', 'Get Trained: schools and apprenticeships'], employers: ['employers/', 'Employer Directory'], jobs: ['jobs/', 'Jobs by type'] };
+const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained: schools and apprenticeships'], employers: ['employers/', 'Employer Directory'], jobs: ['jobs/', 'Jobs by type'] };
 
 /** Section titles of the hiring guide, from its template: { id: title }. */
 export function guideSections(guideTemplate) {
@@ -1206,6 +1206,17 @@ export function renderPrivacy(site, template) {
   });
 }
 
+/** "Career moves at Hill" (/career-moves/): a static, sourced page like the guide. */
+export function renderCareerMoves(site, template) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  return fill(template, {
+    analytics: renderAnalytics(site),
+    siteName: esc(site.siteName),
+    canonical: esc(`${root}/career-moves/`),
+    ogImage: esc(`${root}/assets/og.png`),
+  });
+}
+
 export function renderGuide(site, template) {
   const root = site.siteUrl.replace(/\/$/, '');
   return fill(template, {
@@ -1219,7 +1230,7 @@ export function renderGuide(site, template) {
 /** Every indexable page the build writes. /thanks/ is left out: it's noindex. */
 export function sitemapPaths(bases, employers = [], jobTypes = null, startIds = []) {
   const jobs = jobTypes?.types?.length ? ['/jobs/', ...jobTypes.types.map(jobTypePath)] : [];
-  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', ...startIds.map((id) => `/start/${id}/`), ...jobs, '/get-trained/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
+  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, '/get-trained/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
 }
 
 /** sitemap.xml for the indexable pages; lastmod is the build date (YYYY-MM-DD). */
@@ -1614,7 +1625,7 @@ export function validateEvents(file, sourcesFile) {
 
 // ---------- site-wide search (pages, training, resources, programs, events) ----------
 
-const PAGE_PATH = /^(?:(?:get-trained|how-hiring-works|about|employers|openings|cleared)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
+const PAGE_PATH = /^(?:(?:get-trained|how-hiring-works|about|employers|openings|cleared|career-moves)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
 const PAGE_KEYS = ['id', 'title', 'kind', 'path', 'keywords'];
 
 /** Checks data/site-pages.json: the hand-listed pages and sections the search box should find. */
@@ -2006,6 +2017,11 @@ async function main() {
   // Custom 404. GitHub Pages serves /404.html for any missing path at any depth, so it uses root-absolute links.
   const notFoundTemplate = await readFile(path.join(ROOT, 'templates/404.html'), 'utf8');
   await writeFile(path.join(DIST, '404.html'), withSecurityMeta(renderNotFound(site, notFoundTemplate)));
+
+  // "Career moves at Hill" (every fact sourced; see data/GUIDE-SOURCES.md, section 6).
+  const movesTemplate = await readFile(path.join(ROOT, 'templates/career-moves.html'), 'utf8');
+  await mkdir(path.join(DIST, 'career-moves'), { recursive: true });
+  await writeFile(path.join(DIST, 'career-moves', 'index.html'), withSecurityMeta(renderCareerMoves(site, movesTemplate)));
 
   // "How hiring at Hill works" guide (every fact sourced; see data/GUIDE-SOURCES.md).
   const guideTemplate = await readFile(path.join(ROOT, 'templates/guide.html'), 'utf8');

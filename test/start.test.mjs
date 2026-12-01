@@ -19,7 +19,7 @@ const base = (await json('data/employers.json')).bases.hill;
 
 test('paths.json is valid: every item points at something already on the site', () => {
   assert.deepEqual(validatePaths(paths, ctx), []);
-  assert.deepEqual(paths.paths.map((p) => p.id), ['veteran', 'trades', 'student', 'cleared', 'spouse']);
+  assert.deepEqual(paths.paths.map((p) => p.id), ['veteran', 'trades', 'student', 'cleared', 'moves', 'spouse']);
 });
 
 test('bad refs, ids and hrefs are caught', () => {

@@ -230,6 +230,15 @@ For people who already hold a clearance and want a better job.
 - **Data:** `data/paths.json`. Each item is a `ref` to something already on the site (`guide:`, `program:`, `resource:`, `training:`, `training-section:`, `jobtype:`, `openings:<type>`, `employer:`, `page:`), with an optional one-line `note`; without one, the item's own description is used. The build fails if a ref doesn't resolve, so pages can't point at removed data.
 - **Each page:** breadcrumbs, the situation's intro, the numbered items (outside links open in a new tab), and links to the other situations and the guide. In the sitemap and site search (kind "Start here").
 
+## 4b-9. Career moves (`/career-moves/`)
+
+For people already working at Hill who want a better job. A static, sourced page like the guide (same rules: official .gov pages, quoted in `data/GUIDE-SOURCES.md` section 6, checked by the weekly link check).
+- **Already a federal employee:** status candidates, reinstatement, limited areas of consideration, GS time in grade (5 CFR 300.604), ratings and awards on the resume, WL/WS (links to the guide's pay section).
+- **Contractor → federal:** "All Sources" means anyone may apply; experience outside the government counts (OPM qualification policies); Direct Hire and the two-page resume (links to the guide).
+- **Federal → contractor:** the post-government law doesn't bar taking a private job but limits some contacts (OGE); ask your agency ethics official; contractors set pay.
+- **When your contract changes hands:** no right of first refusal (DOL rescinded the rule Dec 22, 2025); Service Contract Act wages still apply, including a predecessor's union-contract rates. No dollar figures on the page.
+- Linked from the home "Start here" row ("Already work at Hill"), the guide's tagline, site search, and the sitemap.
+
 ## 4c. How hiring at Hill works (`/how-hiring-works/`)
 - **What it is:** a short, plain-language page (about 850 words) in five sections:
   - federal vs. contractor jobs
