@@ -352,3 +352,28 @@ test('no second pass when the time budget is nearly used up', async () => {
   assert.equal(r.failed.leidos, 'HTTP 429');
   assert.ok(!notes.some((m) => /again in/.test(m)), notes.join(' | '));
 });
+
+test('a source that fails today shows its last good read for up to 3 days, with that date', async () => {
+  const { useLastGood } = await import('../scripts/lib/careers.mjs');
+  const today = '2026-12-02';
+  const careers = { titles: { kihomac: ['Coater'] }, jobs: { kihomac: [{ title: 'Coater', url: 'https://apply.workable.com/j/1' }] }, failed: { leidos: 'HTTP 429', draper: 'HTTP 429', kbr: 'HTTP 429' } };
+  const prev = {
+    leidos: { date: '2026-11-30', titles: ['Network Engineer'], jobs: [{ title: 'Network Engineer', url: 'https://leidos.wd5.myworkdayjobs.com/External/job/x' }] },
+    draper: { date: '2026-11-25', titles: ['Old'], jobs: [{ title: 'Old' }] }, // too old
+    kihomac: { date: '2026-11-30', titles: ['Stale'], jobs: [] }, // replaced by today's read
+  };
+  const r = useLastGood(careers, prev, today);
+  assert.deepEqual(r.reused, ['leidos']);
+  assert.deepEqual(r.careers.titles.leidos, ['Network Engineer']);
+  assert.equal(r.careers.jobs.leidos[0].url, 'https://leidos.wd5.myworkdayjobs.com/External/job/x');
+  assert.deepEqual(r.careers.checked, { kihomac: today, leidos: '2026-11-30' });
+  assert.equal(r.careers.titles.draper, undefined, 'older than 3 days is not shown');
+  assert.equal(r.careers.titles.kbr, undefined, 'nothing saved, nothing shown');
+  // Saved for next time: today's good reads, plus still-usable old ones (keeping their old date).
+  assert.deepEqual(Object.keys(r.lastGood).sort(), ['kihomac', 'leidos']);
+  assert.equal(r.lastGood.kihomac.date, today);
+  assert.equal(r.lastGood.leidos.date, '2026-11-30');
+  // A broken or missing file just means nothing to reuse.
+  assert.deepEqual(useLastGood(careers, 'nope', today).reused, []);
+  assert.deepEqual(useLastGood(careers, null, today).reused, []);
+});

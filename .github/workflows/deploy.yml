@@ -29,15 +29,16 @@ jobs:
         run: node scripts/build.mjs --check
       - name: Tests
         run: node --test
-      # When each opening was first seen, kept between builds for the "New" badge on /openings/.
+      # .cache/ keeps, between builds: when each opening was first seen (the "New" badge on /openings/),
+      # and each careers site's last good read (used for up to 3 days when a site can't be read).
       # Restored on every run; saved only by main-branch runs, so pull requests can't change it.
       # If the cache is ever lost, the next build starts a new history (nothing shows as New that day).
-      - name: Restore title history
+      - name: Restore build cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .cache/title-history.json
-          key: title-history-${{ github.run_id }}
-          restore-keys: title-history-
+          path: .cache
+          key: build-cache-${{ github.run_id }}
+          restore-keys: build-cache-
       - name: Build
         # Secrets go only to trusted runs, never to pull requests. If they're missing or the
         # API fails, the build still succeeds, just without open-job counts.
@@ -45,12 +46,12 @@ jobs:
           USAJOBS_API_KEY: ${{ github.event_name != 'pull_request' && secrets.USAJOBS_API_KEY || '' }}
           USAJOBS_EMAIL: ${{ github.event_name != 'pull_request' && secrets.USAJOBS_EMAIL || '' }}
         run: node scripts/build.mjs --history .cache/title-history.json
-      - name: Save title history
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && hashFiles('.cache/title-history.json') != ''
+      - name: Save build cache
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && hashFiles('.cache/**') != ''
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .cache/title-history.json
-          key: title-history-${{ github.run_id }}
+          path: .cache
+          key: build-cache-${{ github.run_id }}
       - name: Phone checks (headless Chrome)
         env:
           CHROME: /usr/bin/google-chrome
