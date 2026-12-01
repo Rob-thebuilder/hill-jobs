@@ -102,14 +102,15 @@ export function retryAfterMs(value, nowMs) {
 /**
  * A fetch that checks robots.txt first, identifies itself and times out. Shared with events.mjs.
  * Politeness (options):
- *  - minGapMs: least time between two requests to the same host group (Workday hosts are one group).
+ *  - minGapMs: least time between two requests to the same host group (Workday hosts are one group,
+ *    2.5 s apart: Cloudflare in front of Workday answers 429 to faster callers).
  *  - retries: extra tries after a 429 or 503 ("slow down"). The wait is the server's Retry-After
  *    (capped at maxWaitMs), else 2 s, 4 s, 8 s… plus up to 1 s of jitter.
  *  - budgetMs: total time for every request made through this client. Past it, requests fail fast
  *    (and no retry waits past it), so a slow day can't hang the build.
  */
 export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
-  minGapMs = (group) => (group === 'myworkdayjobs.com' ? 1500 : 0),
+  minGapMs = (group) => (group === 'myworkdayjobs.com' ? 2500 : 0),
   retries = 2,
   maxWaitMs = 30_000,
   budgetMs = 6 * 60_000,
@@ -163,7 +164,7 @@ export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
     }
     return robotsCache.get(origin);
   }
-  return async function politeFetch(url, { method = 'GET', body, json = false, headers = {} } = {}) {
+  async function politeFetch(url, { method = 'GET', body, json = false, headers = {} } = {}) {
     const u = new URL(url);
     const robots = await rulesFor(u.origin);
     if (robots.busy) throw Object.assign(new Error('HTTP 429'), { name: 'HttpError' });
@@ -179,7 +180,12 @@ export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
       throw Object.assign(new Error(`HTTP ${res.status}`), { name: 'HttpError' });
     }
     return json ? res.json() : res.text();
-  };
+  }
+  // For a second pass: forget robots.txt answers that were 429, report time left, and wait politely.
+  politeFetch.forgetBusy = () => { for (const [k, v] of robotsCache) v.then((r) => r.busy && robotsCache.delete(k)).catch(() => robotsCache.delete(k)); };
+  politeFetch.timeLeft = () => deadline - now();
+  politeFetch.pause = (ms) => sleep(ms);
+  return politeFetch;
 }
 
 // ---------- adapters: each returns [{ title, locations: [..], url?, posted?, pay? }] ----------
@@ -369,20 +375,21 @@ export function extractJsonAfter(text, marker) {
  * Reads nearby job titles for every configured source.
  * Returns { titles: { id: [title, ...] }, jobs: { id: [job, ...] }, counts: { id: { seen, nearby } }, failed: { id: reason } }.
  */
-export async function fetchCareers(config, places, { fetchImpl = globalThis.fetch, timeoutMs = 15_000, log = console, today = mountainDate(new Date()), polite = {} } = {}) {
+export async function fetchCareers(config, places, { fetchImpl = globalThis.fetch, timeoutMs = 15_000, log = console, today = mountainDate(new Date()), polite = {}, secondPassWaitMs = 20_000 } = {}) {
   const get = makeClient(fetchImpl, timeoutMs, USER_AGENT, { log: (m) => log.warn(`Careers titles: ${m}`), ...polite });
   const titles = {};
   const jobsOut = {};
   const counts = {};
   const failed = {};
-  for (const [id, src] of Object.entries(config?.sources || {})) {
+  const readSource = async (id, src) => {
     const adapter = adapters[src.type];
     if (!adapter) {
       failed[id] = `unknown source type "${src.type}"`;
-      continue;
+      return;
     }
     try {
       const jobs = await adapter(src, get, places, today);
+      delete failed[id];
       const nearby = jobs.filter((j) => j.title && (j.locations || []).some((l) => isNearby(l, places)));
       jobsOut[id] = uniqueByTitle(nearby.map((j) => tidy({ ...j, title: cleanTitle(j.title) })).filter((j) => j.title));
       titles[id] = jobsOut[id].map((j) => j.title);
@@ -391,6 +398,22 @@ export async function fetchCareers(config, places, { fetchImpl = globalThis.fetc
     } catch (err) {
       failed[id] = err?.name === 'TimeoutError' ? 'timed out' : err?.message || err?.name || 'error';
       log.warn(`Careers titles: ${id} skipped (${failed[id]})`);
+    }
+  };
+  const sources = Object.entries(config?.sources || {});
+  for (const [id, src] of sources) await readSource(id, src);
+
+  // Second pass: a site that still said "too many requests" gets one more try after a pause,
+  // once everything else has been read, if the time budget allows.
+  const busy = sources.filter(([id]) => failed[id] === 'HTTP 429');
+  if (busy.length && get.timeLeft() > secondPassWaitMs + 30_000) {
+    log.warn(`Careers titles: trying ${busy.map(([id]) => id).join(', ')} again in ${secondPassWaitMs / 1000} s`);
+    await get.pause(secondPassWaitMs);
+    get.forgetBusy();
+    await new Promise((r) => setTimeout(r, 0)); // let forgetBusy's checks finish
+    for (const [id, src] of busy) {
+      await readSource(id, src);
+      if (!failed[id]) log.warn(`Careers titles: ${id} read on the second try`);
     }
   }
   return { titles, jobs: jobsOut, counts, failed };

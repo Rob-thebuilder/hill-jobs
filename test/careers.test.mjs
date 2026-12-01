@@ -266,12 +266,12 @@ test('a 429 is retried after the Retry-After the site asks for, then succeeds', 
   assert.ok(clock.waits.includes(3000), `waited ${clock.waits}`);
 });
 
-test('without Retry-After it backs off 2 s, 4 s (+ jitter), and gives up after 2 retries', async () => {
+test('without Retry-After it backs off 2 s, 4 s (+ jitter), gives up after 2 retries, then once more on the second pass', async () => {
   const clock = fakeClock();
   let tries = 0;
   const fetchImpl = fakeFetch([[/leidos.*\/jobs$/, () => { tries++; return new Response('', { status: 429 }); }]]);
   const r = await fetchCareers(only('leidos'), places, { fetchImpl, log: quiet, polite: { ...clock, random: () => 0.5 } });
-  assert.equal(tries, 3, 'first try + 2 retries');
+  assert.equal(tries, 6, '(first try + 2 retries) × 2 passes');
   assert.equal(r.failed.leidos, 'HTTP 429');
   assert.ok(clock.waits.includes(2500) && clock.waits.includes(4500), `waited ${clock.waits}`);
   assert.equal(r.titles.leidos, undefined);
@@ -286,7 +286,7 @@ test('a huge Retry-After is capped, and a 503 is retried like a 429', async () =
   assert.ok(clock.waits.includes(30_000) && !clock.waits.some((w) => w > 30_000), `waited ${clock.waits}`);
 });
 
-test('requests to different Workday tenants are spaced out, because Workday limits them together', async () => {
+test('requests to different Workday tenants are spaced 2.5 s apart, because Workday limits them together', async () => {
   const clock = fakeClock();
   const times = [];
   const fetchImpl = fakeFetch([
@@ -294,15 +294,15 @@ test('requests to different Workday tenants are spaced out, because Workday limi
   ]);
   await fetchCareers(only('leidos', 'kbr', 'draper'), places, { fetchImpl, log: quiet, polite: clock });
   assert.equal(times.length, 3);
-  for (let i = 1; i < times.length; i++) assert.ok(times[i] - times[i - 1] >= 1500, `gap ${times[i] - times[i - 1]} ms`);
+  for (let i = 1; i < times.length; i++) assert.ok(times[i] - times[i - 1] >= 2500, `gap ${times[i] - times[i - 1]} ms`);
 });
 
 test('the time budget stops new requests instead of hanging the build', async () => {
   const clock = fakeClock();
   const fetchImpl = fakeFetch([[/leidos.*\/jobs$/, () => new Response('', { status: 429 })], [/kbr|trinzic/, leidosJobs]]);
   const r = await fetchCareers(only('leidos', 'kbr'), places, { fetchImpl, log: quiet, polite: { ...clock, budgetMs: 5_000, random: () => 0 } });
-  assert.equal(r.failed.leidos, 'HTTP 429', 'no retry waits past the budget');
-  assert.ok(clock.t - 1_000_000 <= 5_000 + 1500, `took ${clock.t - 1_000_000} ms of fake time`);
+  assert.ok(['HTTP 429', 'timed out'].includes(r.failed.leidos), `no retry waits past the budget (${r.failed.leidos})`);
+  assert.ok(clock.t - 1_000_000 <= 5_000 + 2500, `took ${clock.t - 1_000_000} ms of fake time`);
   assert.ok(r.failed.kbr || r.titles.kbr, 'the next source either fits in the budget or is skipped cleanly');
 });
 
@@ -314,4 +314,41 @@ test('Retry-After as seconds or a date; Workday hosts share one group', () => {
   assert.equal(hostGroup('leidos.wd5.myworkdayjobs.com'), 'myworkdayjobs.com');
   assert.equal(hostGroup('bah.wd1.myworkdayjobs.com'), 'myworkdayjobs.com');
   assert.equal(hostGroup('jobs.baesystems.com'), 'jobs.baesystems.com');
+});
+
+test('a site still saying 429 gets one more try after the others, and is kept if it answers', async () => {
+  const clock = fakeClock();
+  let leidosTries = 0;
+  const fetchImpl = fakeFetch([
+    [/leidos.*\/jobs$/, () => (++leidosTries <= 3 ? new Response('', { status: 429 }) : leidosJobs())],
+    [/trinzic.*\/jobs$/, leidosJobs],
+  ], {});
+  const notes = [];
+  const r = await fetchCareers(only('leidos', 'kbr'), places, { fetchImpl, log: { warn: (m) => notes.push(m) }, polite: { ...clock, random: () => 0 } });
+  assert.deepEqual(r.titles.leidos, ['Network Engineer']);
+  assert.ok(!r.failed.leidos, 'recovered on the second pass');
+  assert.ok(notes.some((m) => /trying leidos again in 20 s/.test(m)) && notes.some((m) => /leidos read on the second try/.test(m)), notes.join(' | '));
+  assert.ok(clock.waits.includes(20_000));
+});
+
+test('a robots.txt that answered 429 is asked again on the second pass', async () => {
+  const clock = fakeClock();
+  let robots = 0;
+  const fetchImpl = fakeFetch([[/leidos.*\/jobs$/, leidosJobs]], {});
+  const wrapped = async (url, init) => {
+    if (new URL(url).pathname === '/robots.txt' && /leidos/.test(url) && ++robots <= 3) return new Response('', { status: 429 });
+    return fetchImpl(url, init);
+  };
+  const r = await fetchCareers(only('leidos'), places, { fetchImpl: wrapped, log: quiet, polite: { ...clock, random: () => 0 } });
+  assert.deepEqual(r.titles.leidos, ['Network Engineer']);
+  assert.equal(robots, 4);
+});
+
+test('no second pass when the time budget is nearly used up', async () => {
+  const clock = fakeClock();
+  const fetchImpl = fakeFetch([[/leidos.*\/jobs$/, () => new Response('', { status: 429 })]]);
+  const notes = [];
+  const r = await fetchCareers(only('leidos'), places, { fetchImpl, log: { warn: (m) => notes.push(m) }, polite: { ...clock, random: () => 0, budgetMs: 40_000 } });
+  assert.equal(r.failed.leidos, 'HTTP 429');
+  assert.ok(!notes.some((m) => /again in/.test(m)), notes.join(' | '));
 });
