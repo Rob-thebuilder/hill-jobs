@@ -1,11 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { isNearby, parseRobots, robotsAllows, extractJsonAfter, fetchCareers, USER_AGENT } from '../scripts/lib/careers.mjs';
+import { isNearby, parseRobots, robotsAllows, extractJsonAfter, fetchCareers, USER_AGENT, retryAfterMs, hostGroup } from '../scripts/lib/careers.mjs';
 
 const places = JSON.parse(await readFile(new URL('../data/locations.json', import.meta.url), 'utf8'));
 const sources = JSON.parse(await readFile(new URL('../data/job-sources.json', import.meta.url), 'utf8'));
 const quiet = { warn() {}, log() {} };
+// No real waiting in tests: pauses and retries are tested with a fake clock below.
+const fast = { sleep: async () => {} };
 
 // ---------- location filter ----------
 
@@ -87,7 +89,7 @@ test('Eightfold: keeps nearby jobs and stops at the first page with none', async
     [/start=20&/, () => json({ data: { positions: page(2, 'Denver, CO, US') } })],
     [/start=30&/, () => { throw new Error('should have stopped'); }],
   ]);
-  const r = await fetchCareers(only('lockheed-martin'), places, { fetchImpl, log: quiet });
+  const r = await fetchCareers(only('lockheed-martin'), places, { fetchImpl, log: quiet, polite: fast });
   assert.equal(r.titles['lockheed-martin'].length, 15);
   assert.equal(r.titles['lockheed-martin'][0], 'Job 0-0'); // ALL-CAPS titles are tidied
   assert.deepEqual(r.counts['lockheed-martin'], { seen: 30, nearby: 15, partial: false });
@@ -103,7 +105,7 @@ test('Workday: looks up postings that list several locations', async () => {
     ] })],
     [/\/job\/x$/, () => json({ jobPostingInfo: { location: 'Reston, VA', additionalLocations: ['Ogden, UT'] } })],
   ]);
-  const r = await fetchCareers(only('leidos'), places, { fetchImpl, log: quiet });
+  const r = await fetchCareers(only('leidos'), places, { fetchImpl, log: quiet, polite: fast });
   assert.deepEqual(r.titles.leidos, ['Network Engineer', 'SATCOM Specialist']);
   assert.ok(fetchImpl.calls.some((c) => c.method === 'POST'));
 });
@@ -115,7 +117,7 @@ test('Phenom: reads the embedded results and pages by 20', async () => {
     [/from=0$/, () => text(pageHtml(jobs(20, 'Hill AFB, Utah, United States')))],
     [/from=20$/, () => text(pageHtml(jobs(5, 'Austin, Texas, United States')))],
   ]);
-  const r = await fetchCareers(only('bae-systems'), places, { fetchImpl, log: quiet });
+  const r = await fetchCareers(only('bae-systems'), places, { fetchImpl, log: quiet, polite: fast });
   assert.equal(r.titles['bae-systems'].length, 20);
   assert.ok(!fetchImpl.calls.some((c) => /[?&]s=1/.test(c.url)), 'the s=1 parameter makes Phenom ignore keywords');
 });
@@ -128,7 +130,7 @@ test('Workable, ApplicantPro and ES3 lists are filtered to nearby jobs', async (
       <div><div><h3><a href="https://www.es3inc.com/employment-opportunity/1">NDI Technician &amp; Inspector</a></h3></div> <div>Layton, UT</div> <div>Full-Time</div></div>
       <div><div><h3><a href="https://www.es3inc.com/employment-opportunity/2">Chemist</a></h3></div> <div>Oklahoma City, OK</div> <div>Full-Time</div></div></div>`)],
   ]);
-  const r = await fetchCareers(only('kihomac', 'el-blake', 'es3'), places, { fetchImpl, log: quiet });
+  const r = await fetchCareers(only('kihomac', 'el-blake', 'es3'), places, { fetchImpl, log: quiet, polite: fast });
   assert.deepEqual(r.titles.kihomac, ['Aerospace Coater']);
   assert.deepEqual(r.titles['el-blake'], ['Technical Writer']);
   assert.deepEqual(r.titles.es3, ['NDI Technician & Inspector']);
@@ -145,7 +147,7 @@ test('Radancy sitemap: opens only job pages whose city is nearby, and checks the
     [/\/job\/clinton\//, () => text('<h1>Clinton Job</h1><span class="job-location">Clinton, Maryland</span>')],
     [/\/job\/seattle\//, () => { throw new Error('should not open far-away jobs'); }],
   ]);
-  const r = await fetchCareers(only('boeing'), places, { fetchImpl, log: quiet });
+  const r = await fetchCareers(only('boeing'), places, { fetchImpl, log: quiet, polite: fast });
   assert.deepEqual(r.titles.boeing, ['Project Manager (Associate)']);
 });
 
@@ -153,7 +155,7 @@ test('Radancy sitemap: opens only job pages whose city is nearby, and checks the
 
 test('a path disallowed by robots.txt is never requested', async () => {
   const fetchImpl = fakeFetch([[/workable/, () => json({ jobs: [] })]], { 'apply.workable.com': 'User-agent: *\nDisallow: /api/\n' });
-  const r = await fetchCareers(only('kihomac'), places, { fetchImpl, log: quiet });
+  const r = await fetchCareers(only('kihomac'), places, { fetchImpl, log: quiet, polite: fast });
   assert.match(r.failed.kihomac, /robots\.txt disallows/);
   assert.ok(!('kihomac' in r.titles));
   assert.ok(!fetchImpl.calls.some((c) => c.url.includes('/api/')));
@@ -162,11 +164,11 @@ test('a path disallowed by robots.txt is never requested', async () => {
 test('a site that refuses robots.txt (401/403/5xx) is skipped; a missing robots.txt is allowed', async () => {
   for (const status of [401, 403, 503]) {
     const fetchImpl = fakeFetch([[/workable/, () => json({ jobs: [] })]], { 'apply.workable.com': status });
-    const r = await fetchCareers(only('kihomac'), places, { fetchImpl, log: quiet });
+    const r = await fetchCareers(only('kihomac'), places, { fetchImpl, log: quiet, polite: fast });
     assert.match(r.failed.kihomac, /refuses/, String(status));
   }
   const fetchImpl = fakeFetch([[/workable/, () => json({ jobs: [{ title: 'Machinist', city: 'Layton', state: 'UT' }] })]], { 'apply.workable.com': 404 });
-  const r = await fetchCareers(only('kihomac'), places, { fetchImpl, log: quiet });
+  const r = await fetchCareers(only('kihomac'), places, { fetchImpl, log: quiet, polite: fast });
   assert.deepEqual(r.titles.kihomac, ['Machinist']);
 });
 
@@ -213,7 +215,7 @@ test('a slow later page keeps the titles already read; a failed first page drops
   assert.ok(!('northrop-grumman' in r.failed));
   assert.match(lines.join('\n'), /partly read/);
 
-  const first = await fetchCareers(only('northrop-grumman'), places, { fetchImpl: fakeFetch([[/start=0&/, timeout]]), log: quiet });
+  const first = await fetchCareers(only('northrop-grumman'), places, { fetchImpl: fakeFetch([[/start=0&/, timeout]]), log: quiet, polite: fast });
   assert.equal(first.failed['northrop-grumman'], 'timed out');
   assert.ok(!('northrop-grumman' in first.titles));
 });
@@ -232,7 +234,7 @@ test('each careers system keeps the posting link, posted date and pay where the 
     [/baesystems.*search-results/, () => text(`<script>phApp.ddo = {"eagerLoadRefineSearch":${JSON.stringify({ totalHits: 1, data: { jobs: [{ title: 'Cybersecurity Analyst - ISSO', location: 'Hill AFB, Utah, United States', jobId: '126357BR', postedDate: '2026-11-30T20:06:48.735+0000' }] } })}}</script>`)],
     [/leidos.*\/jobs$/, () => json({ total: 1, jobPostings: [{ title: 'Network Engineer', locationsText: 'Sunset, UT', externalPath: '/job/Sunset-UT/Network-Engineer_R-1', postedOn: 'Posted 3 Days Ago' }] })],
   ]);
-  const r = await fetchCareers(only('lockheed-martin', 'kihomac', 'el-blake', 'es3', 'bae-systems', 'leidos'), places, { fetchImpl, log: quiet, today: '2026-11-30' });
+  const r = await fetchCareers(only('lockheed-martin', 'kihomac', 'el-blake', 'es3', 'bae-systems', 'leidos'), places, { fetchImpl, log: quiet, polite: fast, today: '2026-11-30' });
   assert.deepEqual(r.jobs['lockheed-martin'][0], { title: 'Hardware Engineer Sr - E3', url: 'https://lockheedmartin.eightfold.ai/careers/job/996477990886', posted: '2026-11-18' });
   assert.equal(r.jobs['lockheed-martin'][1].url, undefined, 'a link to another site is dropped');
   assert.deepEqual(r.jobs.kihomac[0], { title: 'Aerospace Coater', url: 'https://apply.workable.com/j/637A706B20', posted: '2026-11-25' });
@@ -241,4 +243,75 @@ test('each careers system keeps the posting link, posted date and pay where the 
   assert.deepEqual(r.jobs['bae-systems'][0], { title: 'Cybersecurity Analyst - ISSO', url: 'https://jobs.baesystems.com/global/en/job/126357BR/Cybersecurity-Analyst-ISSO', posted: '2026-11-30' });
   assert.deepEqual(r.jobs.leidos[0], { title: 'Network Engineer', url: 'https://leidos.wd5.myworkdayjobs.com/External/job/Sunset-UT/Network-Engineer_R-1', posted: '2026-11-27' });
   assert.deepEqual(r.titles['el-blake'], ['Technical Publications Specialist'], 'titles still match the jobs');
+});
+
+// ---------- politeness: pacing, retries after 429/503, and a time budget ----------
+
+/** A fake clock: sleep() moves time forward instead of waiting. */
+function fakeClock() {
+  const c = { t: 1_000_000, waits: [] };
+  c.now = () => c.t;
+  c.sleep = async (ms) => { c.waits.push(ms); c.t += ms; };
+  return c;
+}
+const leidosJobs = () => json({ total: 1, jobPostings: [{ title: 'Network Engineer', locationsText: 'Sunset, UT', externalPath: '/job/x_R-1' }] });
+
+test('a 429 is retried after the Retry-After the site asks for, then succeeds', async () => {
+  const clock = fakeClock();
+  let tries = 0;
+  const fetchImpl = fakeFetch([[/leidos.*\/jobs$/, () => (++tries === 1 ? new Response('', { status: 429, headers: { 'Retry-After': '3' } }) : leidosJobs())]]);
+  const r = await fetchCareers(only('leidos'), places, { fetchImpl, log: quiet, polite: { ...clock, random: () => 0 } });
+  assert.deepEqual(r.titles.leidos, ['Network Engineer']);
+  assert.equal(tries, 2);
+  assert.ok(clock.waits.includes(3000), `waited ${clock.waits}`);
+});
+
+test('without Retry-After it backs off 2 s, 4 s (+ jitter), and gives up after 2 retries', async () => {
+  const clock = fakeClock();
+  let tries = 0;
+  const fetchImpl = fakeFetch([[/leidos.*\/jobs$/, () => { tries++; return new Response('', { status: 429 }); }]]);
+  const r = await fetchCareers(only('leidos'), places, { fetchImpl, log: quiet, polite: { ...clock, random: () => 0.5 } });
+  assert.equal(tries, 3, 'first try + 2 retries');
+  assert.equal(r.failed.leidos, 'HTTP 429');
+  assert.ok(clock.waits.includes(2500) && clock.waits.includes(4500), `waited ${clock.waits}`);
+  assert.equal(r.titles.leidos, undefined);
+});
+
+test('a huge Retry-After is capped, and a 503 is retried like a 429', async () => {
+  const clock = fakeClock();
+  let tries = 0;
+  const fetchImpl = fakeFetch([[/leidos.*\/jobs$/, () => (++tries === 1 ? new Response('', { status: 503, headers: { 'Retry-After': '3600' } }) : leidosJobs())]]);
+  const r = await fetchCareers(only('leidos'), places, { fetchImpl, log: quiet, polite: { ...clock, maxWaitMs: 30_000 } });
+  assert.deepEqual(r.titles.leidos, ['Network Engineer']);
+  assert.ok(clock.waits.includes(30_000) && !clock.waits.some((w) => w > 30_000), `waited ${clock.waits}`);
+});
+
+test('requests to different Workday tenants are spaced out, because Workday limits them together', async () => {
+  const clock = fakeClock();
+  const times = [];
+  const fetchImpl = fakeFetch([
+    [/myworkdayjobs\.com\/wday/, () => { times.push(clock.t); return json({ total: 0, jobPostings: [] }); }],
+  ]);
+  await fetchCareers(only('leidos', 'kbr', 'draper'), places, { fetchImpl, log: quiet, polite: clock });
+  assert.equal(times.length, 3);
+  for (let i = 1; i < times.length; i++) assert.ok(times[i] - times[i - 1] >= 1500, `gap ${times[i] - times[i - 1]} ms`);
+});
+
+test('the time budget stops new requests instead of hanging the build', async () => {
+  const clock = fakeClock();
+  const fetchImpl = fakeFetch([[/leidos.*\/jobs$/, () => new Response('', { status: 429 })], [/kbr|trinzic/, leidosJobs]]);
+  const r = await fetchCareers(only('leidos', 'kbr'), places, { fetchImpl, log: quiet, polite: { ...clock, budgetMs: 5_000, random: () => 0 } });
+  assert.equal(r.failed.leidos, 'HTTP 429', 'no retry waits past the budget');
+  assert.ok(clock.t - 1_000_000 <= 5_000 + 1500, `took ${clock.t - 1_000_000} ms of fake time`);
+  assert.ok(r.failed.kbr || r.titles.kbr, 'the next source either fits in the budget or is skipped cleanly');
+});
+
+test('Retry-After as seconds or a date; Workday hosts share one group', () => {
+  assert.equal(retryAfterMs('3', 0), 3000);
+  assert.equal(retryAfterMs('Wed, 21 Oct 2026 07:28:10 GMT', Date.parse('Wed, 21 Oct 2026 07:28:00 GMT')), 10_000);
+  assert.equal(retryAfterMs('soon', 0), null);
+  assert.equal(retryAfterMs(null, 0), null);
+  assert.equal(hostGroup('leidos.wd5.myworkdayjobs.com'), 'myworkdayjobs.com');
+  assert.equal(hostGroup('bah.wd1.myworkdayjobs.com'), 'myworkdayjobs.com');
+  assert.equal(hostGroup('jobs.baesystems.com'), 'jobs.baesystems.com');
 });

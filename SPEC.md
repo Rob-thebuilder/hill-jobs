@@ -346,6 +346,8 @@ Everything runs in the browser, with no server.
   - **Location:** `data/locations.json` defines "Hill AFB and Northern Utah": Hill AFB by name, or a listed Davis/Weber/Box Elder/Cache/Morgan County town together with Utah/UT. Salt Lake County is left out. A job counts if any of its locations qualifies.
   - **Polite reading:**
     - Every request first checks the site's robots.txt, and a disallowed path is never requested. A site that answers robots.txt with 401/403/5xx is skipped.
+    - **Pacing and retries:** requests to the same host are spaced out, and all `*.myworkdayjobs.com` tenants count as one host (Workday throttles callers across tenants): at least 1.5 s apart. A 429 or 503 ("slow down") is retried up to 2 more times, after the server's `Retry-After` (capped at 30 s) or else 2 s, then 4 s, plus up to 1 s of jitter. A robots.txt that still answers 429 after that skips the site for this build. Every retry is logged ("Careers titles: myworkdayjobs.com: HTTP 429, retrying in 2.4 s").
+    - **Time budget:** 6 minutes for all careers-site requests in one build. Past it, no new request or retry wait starts, and the remaining sources are skipped for this build, so a slow day can't hang the daily deploy.
     - Requests identify as `WorkAtHill-JobTitles/1.0 (+https://workathill.com)`, run one at a time, once per build, with a 15 s timeout and a page cap.
     - Only titles and locations are kept, never full postings.
   - **Never breaks the site:** any failure drops that contractor's titles, and the build continues. `--no-careers` skips this step, and the tests use it.

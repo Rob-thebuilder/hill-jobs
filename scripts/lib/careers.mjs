@@ -85,15 +85,76 @@ export function robotsAllows(rules, pathWithQuery) {
 
 // ---------- polite fetch ----------
 
-/** A fetch that checks robots.txt first, identifies itself and times out. Shared with events.mjs. */
-export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT) {
+const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Requests to *.myworkdayjobs.com share one rate limit (Workday throttles by caller across tenants). */
+export const hostGroup = (host) => (/(^|\.)myworkdayjobs\.com$/i.test(host) ? 'myworkdayjobs.com' : host.toLowerCase());
+
+/** Seconds or an HTTP date from a Retry-After header, as milliseconds; null if missing or unreadable. */
+export function retryAfterMs(value, nowMs) {
+  if (value == null || value === '') return null;
+  const s = String(value).trim();
+  if (/^\d+$/.test(s)) return Number(s) * 1000;
+  const t = Date.parse(s);
+  return Number.isNaN(t) ? null : Math.max(0, t - nowMs);
+}
+
+/**
+ * A fetch that checks robots.txt first, identifies itself and times out. Shared with events.mjs.
+ * Politeness (options):
+ *  - minGapMs: least time between two requests to the same host group (Workday hosts are one group).
+ *  - retries: extra tries after a 429 or 503 ("slow down"). The wait is the server's Retry-After
+ *    (capped at maxWaitMs), else 2 s, 4 s, 8 s… plus up to 1 s of jitter.
+ *  - budgetMs: total time for every request made through this client. Past it, requests fail fast
+ *    (and no retry waits past it), so a slow day can't hang the build.
+ */
+export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
+  minGapMs = (group) => (group === 'myworkdayjobs.com' ? 1500 : 0),
+  retries = 2,
+  maxWaitMs = 30_000,
+  budgetMs = 6 * 60_000,
+  sleep = realSleep,
+  now = () => Date.now(),
+  random = Math.random,
+  log = null,
+} = {}) {
+  const started = now();
+  const deadline = started + budgetMs;
+  const lastAt = new Map(); // host group -> time of the last request
+  const gapFor = typeof minGapMs === 'function' ? minGapMs : () => minGapMs;
+  const overBudget = () => Object.assign(new Error('time budget for careers sites used up'), { name: 'TimeoutError' });
+
+  async function paced(url, init) {
+    const group = hostGroup(new URL(url).hostname);
+    for (let attempt = 0; ; attempt++) {
+      const gap = gapFor(group);
+      const wait = lastAt.has(group) ? lastAt.get(group) + gap - now() : 0;
+      if (wait > 0) {
+        if (now() + wait > deadline) throw overBudget();
+        await sleep(wait);
+      }
+      if (now() > deadline) throw overBudget();
+      lastAt.set(group, now());
+      const res = await fetchImpl(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+      if ((res.status !== 429 && res.status !== 503) || attempt >= retries) return res;
+      const asked = retryAfterMs(res.headers?.get?.('retry-after'), now());
+      const backoff = asked != null ? Math.min(asked, maxWaitMs) : Math.min(2000 * 2 ** attempt + Math.floor(random() * 1000), maxWaitMs);
+      res.body?.cancel?.();
+      if (now() + backoff > deadline) return res; // no time left to wait: report the 429 as is
+      log?.(`${group}: HTTP ${res.status}, retrying in ${Math.round(backoff / 100) / 10} s`);
+      await sleep(backoff);
+      lastAt.set(group, now());
+    }
+  }
+
   const robotsCache = new Map();
   async function rulesFor(origin) {
     if (!robotsCache.has(origin)) {
       robotsCache.set(origin, (async () => {
-        const res = await fetchImpl(`${origin}/robots.txt`, { headers: { 'User-Agent': userAgent }, signal: AbortSignal.timeout(timeoutMs) });
+        const res = await paced(`${origin}/robots.txt`, { headers: { 'User-Agent': userAgent } });
         if (res.status === 401 || res.status === 403) return { blocked: true };
         if (res.status >= 500) return { blocked: true }; // RFC 9309: server error means don't crawl
+        if (res.status === 429) return { blocked: true, busy: true }; // still "slow down" after retries: try another day
         if (!res.ok) return { rules: [] }; // no robots.txt: allowed
         return { rules: parseRobots(await res.text()) };
       })());
@@ -103,13 +164,13 @@ export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT) {
   return async function politeFetch(url, { method = 'GET', body, json = false, headers = {} } = {}) {
     const u = new URL(url);
     const robots = await rulesFor(u.origin);
+    if (robots.busy) throw Object.assign(new Error('HTTP 429'), { name: 'HttpError' });
     if (robots.blocked) throw Object.assign(new Error('site refuses automated requests'), { name: 'RobotsBlocked' });
     if (!robotsAllows(robots.rules, u.pathname + u.search)) throw Object.assign(new Error(`robots.txt disallows ${u.pathname}`), { name: 'RobotsDisallowed' });
-    const res = await fetchImpl(url, {
+    const res = await paced(url, {
       method,
       body,
       headers: { 'User-Agent': userAgent, Accept: json ? 'application/json' : 'text/html,application/xml;q=0.9,*/*;q=0.8', ...headers },
-      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) {
       res.body?.cancel?.();
@@ -306,8 +367,8 @@ export function extractJsonAfter(text, marker) {
  * Reads nearby job titles for every configured source.
  * Returns { titles: { id: [title, ...] }, jobs: { id: [job, ...] }, counts: { id: { seen, nearby } }, failed: { id: reason } }.
  */
-export async function fetchCareers(config, places, { fetchImpl = globalThis.fetch, timeoutMs = 15_000, log = console, today = mountainDate(new Date()) } = {}) {
-  const get = makeClient(fetchImpl, timeoutMs);
+export async function fetchCareers(config, places, { fetchImpl = globalThis.fetch, timeoutMs = 15_000, log = console, today = mountainDate(new Date()), polite = {} } = {}) {
+  const get = makeClient(fetchImpl, timeoutMs, USER_AGENT, { log: (m) => log.warn(`Careers titles: ${m}`), ...polite });
   const titles = {};
   const jobsOut = {};
   const counts = {};
