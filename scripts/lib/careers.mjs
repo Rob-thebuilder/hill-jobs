@@ -85,38 +85,107 @@ export function robotsAllows(rules, pathWithQuery) {
 
 // ---------- polite fetch ----------
 
-/** A fetch that checks robots.txt first, identifies itself and times out. Shared with events.mjs. */
-export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT) {
+const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Requests to *.myworkdayjobs.com share one rate limit (Workday throttles by caller across tenants). */
+export const hostGroup = (host) => (/(^|\.)myworkdayjobs\.com$/i.test(host) ? 'myworkdayjobs.com' : host.toLowerCase());
+
+/** Seconds or an HTTP date from a Retry-After header, as milliseconds; null if missing or unreadable. */
+export function retryAfterMs(value, nowMs) {
+  if (value == null || value === '') return null;
+  const s = String(value).trim();
+  if (/^\d+$/.test(s)) return Number(s) * 1000;
+  const t = Date.parse(s);
+  return Number.isNaN(t) ? null : Math.max(0, t - nowMs);
+}
+
+/**
+ * A fetch that checks robots.txt first, identifies itself and times out. Shared with events.mjs.
+ * Politeness (options):
+ *  - minGapMs: least time between two requests to the same host group (Workday hosts are one group,
+ *    2.5 s apart: Cloudflare in front of Workday answers 429 to faster callers).
+ *  - retries: extra tries after a 429 or 503 ("slow down"). The wait is the server's Retry-After
+ *    (capped at maxWaitMs), else 2 s, 4 s, 8 s… plus up to 1 s of jitter.
+ *  - budgetMs: total time (10 min by default) for every request made through this client. Past it, requests fail fast
+ *    (and no retry waits past it), so a slow day can't hang the build.
+ */
+export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
+  minGapMs = (group) => (group === 'myworkdayjobs.com' ? 2500 : 0),
+  retries = 2,
+  maxWaitMs = 30_000,
+  budgetMs = 10 * 60_000,
+  sleep = realSleep,
+  now = () => Date.now(),
+  random = Math.random,
+  log = null,
+} = {}) {
+  const started = now();
+  const deadline = started + budgetMs;
+  const lastAt = new Map(); // host group -> time of the last request
+  const gapFor = typeof minGapMs === 'function' ? minGapMs : () => minGapMs;
+  const overBudget = () => Object.assign(new Error('time budget for careers sites used up'), { name: 'TimeoutError' });
+
+  async function paced(url, init) {
+    const group = hostGroup(new URL(url).hostname);
+    for (let attempt = 0; ; attempt++) {
+      const gap = gapFor(group);
+      const wait = lastAt.has(group) ? lastAt.get(group) + gap - now() : 0;
+      if (wait > 0) {
+        if (now() + wait > deadline) throw overBudget();
+        await sleep(wait);
+      }
+      if (now() > deadline) throw overBudget();
+      lastAt.set(group, now());
+      const res = await fetchImpl(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+      if ((res.status !== 429 && res.status !== 503) || attempt >= retries) return res;
+      const asked = retryAfterMs(res.headers?.get?.('retry-after'), now());
+      const backoff = asked != null ? Math.min(asked, maxWaitMs) : Math.min(2000 * 2 ** attempt + Math.floor(random() * 1000), maxWaitMs);
+      res.body?.cancel?.();
+      if (now() + backoff > deadline) return res; // no time left to wait: report the 429 as is
+      // Which request, and which server or proxy answered, so a block can be told apart from throttling.
+      const via = ['server', 'via', 'x-cdn', 'cf-ray', 'x-akamai-request-id'].map((h) => res.headers?.get?.(h) ? `${h}=${String(res.headers.get(h)).slice(0, 40)}` : '').filter(Boolean).join(' ');
+      log?.(`${group}: HTTP ${res.status} on ${init.method || 'GET'} ${new URL(url).hostname}${new URL(url).pathname.slice(0, 40)}${via ? ` (${via})` : ''}, retrying in ${Math.round(backoff / 100) / 10} s`);
+      await sleep(backoff);
+      lastAt.set(group, now());
+    }
+  }
+
   const robotsCache = new Map();
   async function rulesFor(origin) {
     if (!robotsCache.has(origin)) {
       robotsCache.set(origin, (async () => {
-        const res = await fetchImpl(`${origin}/robots.txt`, { headers: { 'User-Agent': userAgent }, signal: AbortSignal.timeout(timeoutMs) });
+        const res = await paced(`${origin}/robots.txt`, { headers: { 'User-Agent': userAgent } });
         if (res.status === 401 || res.status === 403) return { blocked: true };
         if (res.status >= 500) return { blocked: true }; // RFC 9309: server error means don't crawl
+        if (res.status === 429) return { blocked: true, busy: true }; // still "slow down" after retries: try another day
         if (!res.ok) return { rules: [] }; // no robots.txt: allowed
         return { rules: parseRobots(await res.text()) };
       })());
     }
     return robotsCache.get(origin);
   }
-  return async function politeFetch(url, { method = 'GET', body, json = false, headers = {} } = {}) {
+  async function politeFetch(url, { method = 'GET', body, json = false, headers = {} } = {}) {
     const u = new URL(url);
     const robots = await rulesFor(u.origin);
+    if (robots.busy) throw Object.assign(new Error('HTTP 429'), { name: 'HttpError' });
     if (robots.blocked) throw Object.assign(new Error('site refuses automated requests'), { name: 'RobotsBlocked' });
     if (!robotsAllows(robots.rules, u.pathname + u.search)) throw Object.assign(new Error(`robots.txt disallows ${u.pathname}`), { name: 'RobotsDisallowed' });
-    const res = await fetchImpl(url, {
+    const res = await paced(url, {
       method,
       body,
       headers: { 'User-Agent': userAgent, Accept: json ? 'application/json' : 'text/html,application/xml;q=0.9,*/*;q=0.8', ...headers },
-      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) {
       res.body?.cancel?.();
       throw Object.assign(new Error(`HTTP ${res.status}`), { name: 'HttpError' });
     }
     return json ? res.json() : res.text();
-  };
+  }
+  // For a second pass: forget robots.txt answers that were 429, report time left, and wait politely.
+  politeFetch.forgetBusy = () => { for (const [k, v] of robotsCache) v.then((r) => r.busy && robotsCache.delete(k)).catch(() => robotsCache.delete(k)); };
+  politeFetch.timeLeft = () => deadline - now();
+  politeFetch.pause = (ms) => sleep(ms);
+  return politeFetch;
 }
 
 // ---------- adapters: each returns [{ title, locations: [..], url?, posted?, pay? }] ----------
@@ -306,20 +375,21 @@ export function extractJsonAfter(text, marker) {
  * Reads nearby job titles for every configured source.
  * Returns { titles: { id: [title, ...] }, jobs: { id: [job, ...] }, counts: { id: { seen, nearby } }, failed: { id: reason } }.
  */
-export async function fetchCareers(config, places, { fetchImpl = globalThis.fetch, timeoutMs = 15_000, log = console, today = mountainDate(new Date()) } = {}) {
-  const get = makeClient(fetchImpl, timeoutMs);
+export async function fetchCareers(config, places, { fetchImpl = globalThis.fetch, timeoutMs = 15_000, log = console, today = mountainDate(new Date()), polite = {}, secondPassWaitMs = 20_000 } = {}) {
+  const get = makeClient(fetchImpl, timeoutMs, USER_AGENT, { log: (m) => log.warn(`Careers titles: ${m}`), ...polite });
   const titles = {};
   const jobsOut = {};
   const counts = {};
   const failed = {};
-  for (const [id, src] of Object.entries(config?.sources || {})) {
+  const readSource = async (id, src) => {
     const adapter = adapters[src.type];
     if (!adapter) {
       failed[id] = `unknown source type "${src.type}"`;
-      continue;
+      return;
     }
     try {
       const jobs = await adapter(src, get, places, today);
+      delete failed[id];
       const nearby = jobs.filter((j) => j.title && (j.locations || []).some((l) => isNearby(l, places)));
       jobsOut[id] = uniqueByTitle(nearby.map((j) => tidy({ ...j, title: cleanTitle(j.title) })).filter((j) => j.title));
       titles[id] = jobsOut[id].map((j) => j.title);
@@ -329,6 +399,54 @@ export async function fetchCareers(config, places, { fetchImpl = globalThis.fetc
       failed[id] = err?.name === 'TimeoutError' ? 'timed out' : err?.message || err?.name || 'error';
       log.warn(`Careers titles: ${id} skipped (${failed[id]})`);
     }
+  };
+  const sources = Object.entries(config?.sources || {});
+  for (const [id, src] of sources) await readSource(id, src);
+
+  // Second pass: a site that still said "too many requests" gets one more try after a pause,
+  // once everything else has been read, if the time budget allows.
+  const busy = sources.filter(([id]) => failed[id] === 'HTTP 429');
+  if (busy.length && get.timeLeft() > secondPassWaitMs + 30_000) {
+    log.warn(`Careers titles: trying ${busy.map(([id]) => id).join(', ')} again in ${secondPassWaitMs / 1000} s`);
+    await get.pause(secondPassWaitMs);
+    get.forgetBusy();
+    await new Promise((r) => setTimeout(r, 0)); // let forgetBusy's checks finish
+    for (const [id, src] of busy) {
+      await readSource(id, src);
+      if (!failed[id]) log.warn(`Careers titles: ${id} read on the second try`);
+    }
   }
   return { titles, jobs: jobsOut, counts, failed };
+}
+
+/**
+ * Fills in sources that failed today with their last good read, if it's at most maxAgeDays old,
+ * so a day of "too many requests" doesn't empty an employer's openings.
+ * lastGood: { id: { date: 'YYYY-MM-DD', titles: [...], jobs: [...] } } or null.
+ * Returns { careers (with titles/jobs filled in and checked: { id: date }), lastGood (updated), reused: [id] }.
+ */
+export function useLastGood(careers, lastGood, today, maxAgeDays = 3) {
+  const days = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
+  const prev = lastGood && typeof lastGood === 'object' ? lastGood : {};
+  const next = {};
+  const checked = {};
+  const reused = [];
+  const out = { ...careers, titles: { ...(careers?.titles || {}) }, jobs: { ...(careers?.jobs || {}) } };
+  for (const id of Object.keys(out.titles)) {
+    next[id] = { date: today, titles: out.titles[id], jobs: out.jobs[id] || out.titles[id].map((title) => ({ title })) };
+    checked[id] = today;
+  }
+  for (const id of Object.keys(careers?.failed || {})) {
+    const p = prev[id];
+    if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.date || '') || !Array.isArray(p.titles)) continue;
+    const age = days(p.date, today);
+    if (age < 0 || age > maxAgeDays) continue;
+    out.titles[id] = p.titles;
+    out.jobs[id] = Array.isArray(p.jobs) ? p.jobs : p.titles.map((title) => ({ title }));
+    next[id] = p;
+    checked[id] = p.date;
+    reused.push(id);
+  }
+  out.checked = checked;
+  return { careers: out, lastGood: next, reused };
 }
