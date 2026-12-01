@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -70,9 +71,10 @@ test('the build writes a valid sitemap of indexable https://workathill.com pages
     const urls = locs(xml);
     const expected = [
       ...Object.values(data.bases).map((b) => b.path),
-      '/employers/', '/get-trained/', '/how-hiring-works/', '/about/', '/privacy/',
+      '/employers/', '/openings/', '/cleared/', '/career-moves/', '/get-trained/', '/how-hiring-works/', '/about/', '/privacy/',
       ...data.employers.filter((e) => e.base === 'hill').map((e) => `/employers/${e.id}/`),
       '/jobs/', ...jobTypes.types.map((t) => `/jobs/${t.id}/`),
+      ...JSON.parse(readFileSync(new URL('../data/paths.json', import.meta.url), 'utf8')).paths.filter((p) => !p.href).map((p) => `/start/${p.id}/`),
     ].map((p) => `https://workathill.com${p}`);
     assert.deepEqual([...urls].sort(), [...new Set(expected)].sort());
     for (const u of urls) assert.ok(u.startsWith('https://workathill.com/'), u);

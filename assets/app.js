@@ -24,6 +24,7 @@
   const tabsRow = $('.tabs-row');
   const typeChips = $$('.chip[data-type]');
   const catChips = $$('.chip[data-cat]');
+  const whereChip = $('.chip[data-where="off"]');
   if (!Search || !input || !list) return;
 
   let index;
@@ -39,6 +40,7 @@
     id: el.dataset.id,
     type: el.dataset.type,
     cats: el.dataset.cats.split(' '),
+    off: el.dataset.off === '1',
     why: $('.why', el),
   }));
   const TYPES = new Set(typeChips.map((c) => c.dataset.type).filter(Boolean));
@@ -125,7 +127,7 @@
     const type = p.get('type') || '';
     const cats = p.getAll('cat').flatMap((v) => v.split(',')).filter((c) => CATS.has(c));
     const tab = TABS.has(p.get('tab')) ? p.get('tab') : HASH_TO_TAB[location.hash] || 'employers';
-    return { q: p.get('q') || '', type: TYPES.has(type) ? type : '', cats: new Set(cats), tab };
+    return { q: p.get('q') || '', type: TYPES.has(type) ? type : '', cats: new Set(cats), off: !!whereChip && p.get('where') === 'off', tab };
   };
   const toUrl = (s) => {
     const p = new URLSearchParams();
@@ -134,6 +136,7 @@
     // Keep chip order so the same filters always give the same URL.
     const cats = catChips.map((c) => c.dataset.cat).filter((c) => s.cats.has(c));
     if (cats.length) p.set('cat', cats.join(','));
+    if (s.off) p.set('where', 'off');
     if (s.tab && s.tab !== 'employers') p.set('tab', s.tab);
     const qs = p.toString().replace(/%2C/g, ',');
     return location.pathname + (qs ? `?${qs}` : '');
@@ -143,7 +146,7 @@
   let state = fromUrl();
 
   // ---- render ----
-  const passesChips = (c) => (!state.type || c.type === state.type) && (!state.cats.size || c.cats.some((cat) => state.cats.has(cat)));
+  const passesChips = (c) => (!state.type || c.type === state.type) && (!state.cats.size || c.cats.some((cat) => state.cats.has(cat))) && (!state.off || c.off);
 
   const renderTabs = () => {
     for (const t of tabLinks) {
@@ -186,7 +189,7 @@
       jump.hidden = !q || state.tab !== 'employers';
     }
 
-    const filtersOn = !!(state.type || state.cats.size);
+    const filtersOn = !!(state.type || state.cats.size || state.off);
     emptyEl.hidden = shown !== 0;
     list.hidden = shown === 0;
     if (shown === 0) {
@@ -194,7 +197,7 @@
       // Would the search find anything without the chips?
       const withoutChips = q ? cards.filter((c) => results[c.id]).length : 0;
       emptyFiltered.textContent = withoutChips
-        ? `${withoutChips} employer${withoutChips === 1 ? '' : 's'} match “${q}” if you clear the type and category filters.`
+        ? `${withoutChips} employer${withoutChips === 1 ? '' : 's'} match “${q}” if you clear the filters.`
         : '';
       emptyFiltered.hidden = !(filtersOn && withoutChips);
       emptyUsajobs.hidden = !q;
@@ -209,6 +212,7 @@
     resetBtn.hidden = !(q || filtersOn);
     for (const chip of typeChips) chip.setAttribute('aria-pressed', String(chip.dataset.type === state.type));
     for (const chip of catChips) chip.setAttribute('aria-pressed', String(state.cats.has(chip.dataset.cat)));
+    whereChip?.setAttribute('aria-pressed', String(state.off));
     if (input.value !== state.q && document.activeElement !== input) input.value = state.q;
   };
 
@@ -291,6 +295,13 @@
     });
   }
 
+  whereChip?.addEventListener('click', () => {
+    state.off = !state.off;
+    endBurst();
+    render();
+    commit('push');
+  });
+
   // Suggestion buttons in the empty state run that search (keeping the chips as they are).
   for (const btn of $$('.suggest')) {
     btn.addEventListener('click', () => {
@@ -338,7 +349,7 @@
   }
 
   const clearAll = () => {
-    state = { q: '', type: '', cats: new Set(), tab: 'employers' };
+    state = { q: '', type: '', cats: new Set(), off: false, tab: 'employers' };
     input.value = '';
     endBurst();
     render();

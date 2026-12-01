@@ -1,0 +1,77 @@
+{
+  "_note": "\"Start here\" pages at /start/<id>/, one per situation, linked from buttons under the home search box. Each item is a ref to something already on the site, so the page stays accurate when that data changes: guide:<section id>, program:<id>, resource:<id>, training:<id>, training-section:<certificates|apprenticeships|aviation|funding>, jobtype:<id>, employer:<id>, page:<openings|cleared|get-trained|employers|jobs|career-moves>, openings:<job type id> (Openings filtered to that type). `note` is one short line saying why it's here; leave it out to use the item's own description. A path with `href` (instead of items) sends the button straight to that page. The build checks every ref.",
+  "paths": [
+    {
+      "id": "veteran",
+      "label": "Separating or a veteran",
+      "title": "Leaving the military, or a veteran",
+      "intro": "Where to start if you're getting out of the service or already have, and want a job at or near Hill.",
+      "items": [
+        { "ref": "program:dod-skillbridge", "note": "In your last 180 days of service: an internship with a civilian employer while still on active duty." },
+        { "ref": "guide:preferences", "note": "Veterans' preference, the VRA and 30% disability paths, and when preference doesn't apply." },
+        { "ref": "resource:hill-mfrc" },
+        { "ref": "resource:dws-veterans" },
+        { "ref": "guide:applying", "note": "What a federal announcement asks of you, step by step." },
+        { "ref": "page:cleared", "note": "If you hold a clearance from your service, these openings mention one in the title." },
+        { "ref": "page:openings" }
+      ]
+    },
+    {
+      "id": "trades",
+      "label": "No degree, want a trade",
+      "title": "No degree? Start a trade at Hill",
+      "intro": "Many jobs at Hill are hands-on trades. Here's where to train, how to pay for it, and who hires.",
+      "items": [
+        { "ref": "page:get-trained", "note": "Trade schools and apprenticeships near Hill, with costs and how long they take." },
+        { "ref": "training-section:apprenticeships", "note": "Paid work while you take the required classes, through union and college programs." },
+        { "ref": "training-section:funding", "note": "Help paying for training." },
+        { "ref": "jobtype:aircraft-mechanic" },
+        { "ref": "jobtype:sheet-metal-machinist" },
+        { "ref": "jobtype:painting-coatings" },
+        { "ref": "jobtype:custodial-facilities" },
+        { "ref": "guide:pay", "note": "Federal trades jobs are paid by the hour on the WG scale." },
+        { "ref": "program:otech-job-board" }
+      ]
+    },
+    {
+      "id": "student",
+      "label": "Student or new grad",
+      "title": "Students and new grads",
+      "intro": "Internships, trainee programs and entry-level jobs at Hill, and the campus offices that can help.",
+      "items": [
+        { "ref": "program:pathways-students" },
+        { "ref": "program:pathways-recent-graduates" },
+        { "ref": "employer:af-civilian-career-training", "note": "Paid Air Force intern and trainee programs (PALACE Acquire, Copper Cap, PCIP) with positions at Hill." },
+        { "ref": "openings:internships-entry", "note": "Current openings from employers with internships and entry-level jobs." },
+        { "ref": "program:utah-aerospace-pathway" },
+        { "ref": "resource:weber-career-services" },
+        { "ref": "resource:davis-tech-career" },
+        { "ref": "resource:otech-success-center" }
+      ]
+    },
+    {
+      "id": "cleared",
+      "label": "Have a clearance",
+      "href": "cleared/"
+    },
+    {
+      "id": "moves",
+      "label": "Already work at Hill",
+      "href": "career-moves/"
+    },
+    {
+      "id": "spouse",
+      "label": "Military spouse",
+      "title": "Military spouses",
+      "intro": "Help for spouses looking for work at or near Hill, including a federal hiring path just for military spouses.",
+      "items": [
+        { "ref": "guide:preferences", "note": "Who can be hired through the military spouse path, and how it works with veterans' preference." },
+        { "ref": "resource:hill-mfrc" },
+        { "ref": "resource:dws-veterans" },
+        { "ref": "guide:applying", "note": "What a federal announcement asks of you, step by step." },
+        { "ref": "page:openings" },
+        { "ref": "page:employers", "note": "Every employer near Hill, with a link to each one's own careers site." }
+      ]
+    }
+  ]
+}

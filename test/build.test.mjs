@@ -125,7 +125,8 @@ async function buildCase(env) {
   try {
     const r = await runBuild(env, out);
     const html = r.code === 0 ? await readFile(path.join(out, 'index.html'), 'utf8') : '';
-    return { ...r, html };
+    const openings = r.code === 0 ? await readFile(path.join(out, 'openings', 'index.html'), 'utf8') : '';
+    return { ...r, html, openings };
   } finally {
     await rm(out, { recursive: true, force: true });
   }
@@ -169,7 +170,10 @@ test('build with a working API: counts on the USAJOBS cards, sent with the right
   let apiHost;
   await withFakeApi((req, res) => {
     seen.push({ key: req.headers['authorization-key'], ua: req.headers['user-agent'], host: req.headers.host, q: new URL(req.url, 'http://x').searchParams });
-    res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ SearchResult: { SearchResultCountAll: 6 } }));
+    res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ SearchResult: { SearchResultCountAll: 6, SearchResultItems: [{ MatchedObjectDescriptor: {
+      PositionTitle: 'ELECTRONICS MECHANIC', PositionURI: 'https://www.usajobs.gov:443/job/857441800',
+      PositionRemuneration: [{ MinimumRange: '30.63', MaximumRange: '35.74', RateIntervalCode: 'Per Hour' }], PublicationStartDate: '2026-02-12T00:00:00.0000',
+    } }] } }));
   }, async (apiUrl) => {
     apiHost = new URL(apiUrl).host;
     const r = await buildCase({ USAJOBS_API_KEY: FAKE_KEY, USAJOBS_EMAIL: FAKE_EMAIL, USAJOBS_API_URL: apiUrl });
@@ -177,6 +181,9 @@ test('build with a working API: counts on the USAJOBS cards, sent with the right
     assert.match(r.out, new RegExp(`USAJOBS counts: ${FED_COUNT}/${FED_COUNT}`));
     assert.equal((r.html.match(/class="open-jobs"/g) || []).length, FED_COUNT);
     assert.ok(!r.out.includes(FAKE_KEY) && !r.out.includes(FAKE_EMAIL), 'credentials printed');
+    // Each federal card's opening reaches /openings/ with its announcement link and pay.
+    assert.equal((r.openings.match(/href="https:\/\/www\.usajobs\.gov\/job\/857441800"/g) || []).length, FED_COUNT);
+    assert.match(r.openings, /\$30\.63–\$35\.74 an hour/);
   });
   assert.equal(seen.length, FED_COUNT);
   for (const s of seen) {
@@ -225,4 +232,29 @@ test('the page search data carries each employer\'s categories and the category 
   assert.equal(out.synonyms.categories['internships-entry'].label, 'Internships & Entry-level');
   assert.ok(out.synonyms.categories['internships-entry'].terms.includes('entry level'));
   assert.deepEqual(out.employers[0].categories, data.employers[0].categories);
+});
+
+test('worksite: schema checks the format; cards and pages say where; the off-base pill only counts offices in town', async () => {
+  const { validateData, worksiteText, renderBase } = await import('../scripts/build.mjs');
+  const schema = JSON.parse(await read('data/employers.schema.json'));
+  const bad = structuredClone(data);
+  bad.employers[0].worksite = {};
+  bad.employers[1].worksite = { onBase: false };
+  bad.employers[2].worksite = { offBase: ['Roy', 'Roy'] };
+  bad.employers[3].worksite = { gateFree: true };
+  const errors = validateData(bad, schema).join('\n');
+  for (const id of bad.employers.slice(0, 4).map((e) => e.id)) assert.match(errors, new RegExp(`"${id}"`), id);
+
+  assert.equal(worksiteText({ onBase: true, offBase: ['Roy', 'Clearfield', 'Ogden'] }), 'On base at Hill AFB · Offices in Roy, Clearfield and Ogden');
+  assert.equal(worksiteText({ falconHill: true, offBase: ['Clearfield'] }), 'Falcon Hill research park · Office in Clearfield');
+  assert.equal(worksiteText(undefined), '');
+
+  const site = JSON.parse(await read('data/site.json'));
+  const html = renderBase('hill', data.bases.hill, data.employers, site, await read('templates/base.html'), null, null, null, {});
+  const withOffice = data.employers.filter((e) => e.worksite?.offBase?.length).length;
+  assert.ok(withOffice >= 5);
+  assert.equal((html.match(/data-off="1"/g) || []).length, withOffice);
+  assert.equal((html.match(/<p class="where">/g) || []).length, data.employers.filter((e) => e.worksite).length);
+  assert.match(html, /data-where="off" aria-pressed="false">Has an off-base office</);
+  assert.ok(!/gate access/i.test(html), 'never promises no base visits');
 });

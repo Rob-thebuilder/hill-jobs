@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{analytics}}<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{siteName}}">
+<meta property="og:title" content="{{ogTitle}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{ogImage}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/styles.css">
+<script type="application/ld+json">{{breadcrumbs}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero hero-small">
+  <div class="wrap hero-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">{{siteName}}</a></li><li><span>Start here</span></li><li><span aria-current="page">{{label}}</span></li></ol></nav>
+    <h1>{{heading}}</h1>
+    <p class="tagline">{{intro}}</p>
+  </div>
+</header>
+
+<main id="main" class="wrap prose start">
+  <h2 class="sr-only">Where to start</h2>
+  <ol class="start-list">
+{{items}}
+  </ol>
+  <section aria-labelledby="h-other">
+    <h2 id="h-other">Other starting points</h2>
+    <ul class="start-other">
+{{others}}
+    </ul>
+    <p>New to how Hill hires? <a href="../../how-hiring-works/">How hiring at Hill works</a>.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">Work At Hill is an independent directory and is not affiliated with or endorsed by the U.S. Air Force, the Department of Defense, or any listed employer.</p>
+    <p class="fine">Free for job seekers. Every employer is listed free, and nobody can pay to rank higher. <a href="../../">Home</a> · <a href="../../employers/">Employers</a> · <a href="../../jobs/">Jobs by type</a> · <a href="../../openings/">Openings</a> · <a href="../../how-hiring-works/">How hiring at Hill works</a> · <a href="../../get-trained/">Get Trained</a> · <a href="../../about/">About</a> · <a href="../../privacy/">Privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>

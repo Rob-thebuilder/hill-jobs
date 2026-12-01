@@ -446,7 +446,7 @@ try {
       const vis = `document.querySelector('#more-ways').getClientRects().length > 0`;
       check('"More ways" section shows on the Employers tab', await p.evaluate(vis));
       await p.evaluate(click('.empty-more a'));
-      await sleep(400);
+      await sleep(1000); // smooth scroll; the taller hero (Start here row) makes the trip longer
       const r = await p.evaluate(`(() => { const b = document.querySelector('#more-ways').getBoundingClientRect(); return { top: Math.round(b.top), third: Math.round(innerHeight / 3), focus: document.activeElement.id }; })()`);
       // The section should land near the top of the screen (exact spot varies with smooth scrolling and the sticky tabs).
       check('"More ways ↓" in the empty state jumps to the section', r.top >= 0 && r.top <= r.third && r.focus === 'more-ways', JSON.stringify(r));
@@ -545,7 +545,7 @@ try {
     for (const w of [320, 390, 414]) {
       const p = await openPage(G, { width: w });
       const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelectorAll('h1').length, sections: document.querySelectorAll('main section').length })`);
-      check(`guide page: no sideways scroll at ${w}px, one h1, five sections`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections === 5, JSON.stringify(r));
+      check(`guide page: no sideways scroll at ${w}px, one h1, six sections`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections === 6, JSON.stringify(r));
       await p.close();
     }
     const guideSels = "const sels = ['h1', '.eyebrow a', '.tagline', '.guide h2', '.guide h3', '.guide p', '.guide li', '.guide a', '.guide-note', '.site-footer p', '.site-footer a'];";
@@ -846,8 +846,108 @@ try {
     await w.close();
   }
 
+  // 11i. "Has an off-base office" pill on the home page.
+  {
+    const p = await openPage(H, { width: 390 });
+    const want = hill.filter((e) => e.worksite?.offBase?.length).length;
+    await p.evaluate(click('.chip[data-where="off"]'));
+    const r = await p.evaluate(`({ shown: [...document.querySelectorAll('#list > li')].filter(li => li.getClientRects().length > 0).map(li => li.querySelector('.card').dataset.off === '1'), url: location.search, pressed: document.querySelector('.chip[data-where="off"]').getAttribute('aria-pressed'), where: document.querySelector('#list > li:not([hidden]) .where')?.textContent || '' })`);
+    check('home: "Has an off-base office" shows only employers with an office in town, and goes in the URL', r.shown.length === want && r.shown.every(Boolean) && r.url.includes('where=off') && r.pressed === 'true' && /Office/.test(r.where), JSON.stringify({ n: r.shown.length, want, url: r.url, where: r.where }));
+    await p.close();
+  }
+
+  // 11j. "Start here": the home row, and each situation page fits a small phone with 44 px links.
+  {
+    const startIds = JSON.parse(await readFile(path.join(ROOT, 'data/paths.json'), 'utf8')).paths.filter((p) => !p.href).map((p) => p.id);
+    const home = await openPage(H, { width: 390 });
+    const row = await home.evaluate(`[...document.querySelectorAll('.start-chip')].map(a => { const b = a.getBoundingClientRect(); return { href: a.getAttribute('href'), h: Math.round(b.height) }; })`);
+    check('home: "Start here" row links every situation with 44 px pills', row.length === startIds.length + 2 && row.every((x) => x.h >= 44) && row.some((x) => x.href.endsWith('cleared/')), JSON.stringify(row));
+    await home.close();
+    for (const id of startIds) {
+      const p = await openPage(`${ORIGIN}/start/${id}/`, { width: 320, height: 640 });
+      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, items: document.querySelectorAll('.start-list > li').length, small: [...document.querySelectorAll('.start-list > li > a, .start-other a, .crumbs a, .site-footer a')].map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
+      check(`start/${id}: fits 320 px, one h1, items listed, 44 px links`, r.sw <= 320 && r.h1 === 1 && r.items >= 3 && r.small.length === 0, JSON.stringify(r).slice(0, 300));
+      await p.close();
+    }
+  }
+
+  // 11k. Career moves page: fits a small phone; table of contents and nav links are 44 px.
+  for (const [w, h] of [[320, 640], [390, 844]]) {
+    const p = await openPage(`${ORIGIN}/career-moves/`, { width: w, height: h });
+    const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, sections: document.querySelectorAll('main section').length, small: [...document.querySelectorAll('.toc a, .back-home, .site-footer a')].map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
+    check(`career-moves: fits ${w} px, one h1, four sections, 44 px navigation links`, r.sw <= w && r.h1 === 1 && r.sections === 4 && r.small.length === 0, JSON.stringify(r).slice(0, 300));
+    await p.close();
+  }
+
+  // 11h. Openings page: fits small phones, filters work, and still lists everything without JS.
+  {
+    const O = `${ORIGIN}/openings/`;
+    for (const [w, h] of [[320, 640], [390, 844]]) {
+      const p = await openPage(O, { width: w, height: h });
+      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, small: [...document.querySelectorAll('.op-title, .chip, #otype, .crumbs a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
+      check(`openings: no sideways scroll at ${w} px, and links, pills and menu are 44 px tap targets`, r.sw <= w && r.small.length === 0, JSON.stringify(r).slice(0, 300));
+      await p.close();
+    }
+    const p = await openPage(O, { width: 390 });
+    const info = await p.evaluate(`(() => {
+      const rows = [...document.querySelectorAll('#olist > li')];
+      const word = rows.length ? (rows[0].dataset.text.split(' ').find(x => x.length >= 4) || rows[0].dataset.text.split(' ')[0]) : '';
+      return { total: rows.length, word, expect: rows.filter(r => (' ' + r.dataset.text + ' ').includes(' ' + word)).length,
+        emp: rows[0]?.dataset.employer || '', empN: rows.filter(r => r.dataset.employer === rows[0]?.dataset.employer).length,
+        type: document.querySelector('#otype option[value]:not([value=""])')?.value || '',
+        newN: rows.filter(r => r.dataset.new === '1').length,
+        links: rows.filter(r => /^https:\\/\\//.test(r.querySelector('.op-title')?.href || '')).length };
+    })()`);
+    const count = `document.querySelector('#ocount').textContent`;
+    check('openings: the count matches the list, and every title links to an https posting or job board', (await p.evaluate(count)) === `${info.total} opening${info.total === 1 ? '' : 's'}` && info.links === info.total, JSON.stringify(info));
+    if (info.total) {
+      await p.evaluate(`(() => { const i = document.querySelector('#oq'); i.value = ${JSON.stringify(info.word)}; i.dispatchEvent(new Event('input')); })()`);
+      await sleep(250);
+      const c = await p.evaluate(`({ count: ${count}, shown: [...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).length, url: location.search })`);
+      check('openings: the filter box narrows the list and goes in the URL', c.shown === info.expect && c.count === `${info.expect} opening${info.expect === 1 ? '' : 's'}` && c.url.includes('q='), JSON.stringify({ ...c, ...info }));
+      await p.evaluate(`document.querySelector('#oreset').click()`);
+      if (info.type) {
+        await p.evaluate(`(() => { const s = document.querySelector('#otype'); s.value = ${JSON.stringify(info.type)}; s.dispatchEvent(new Event('change')); })()`);
+        const t = await p.evaluate(`({ shown: [...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).map(li => li.dataset.types.split(' ').includes(${JSON.stringify(info.type)})), url: location.search })`);
+        check('openings: the job-type menu shows only that type', t.shown.length > 0 && t.shown.every(Boolean) && t.url.includes(`type=${info.type}`), JSON.stringify({ n: t.shown.length, url: t.url }));
+        await p.evaluate(`document.querySelector('#oreset').click()`);
+      }
+      await p.evaluate(`document.querySelector('#onew').click()`);
+      const n = await p.evaluate(`[...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).length`);
+      const emptyShown = await p.evaluate(`!document.querySelector('#oempty').hidden`);
+      check('openings: "New this week" shows only new openings (or the empty message)', info.newN ? n === info.newN : n === 0 && emptyShown, `${n} shown, ${info.newN} new`);
+      await p.close();
+      const e = await openPage(`${O}?employer=${encodeURIComponent(info.emp)}`, { width: 390 });
+      const er = await e.evaluate(`({ shown: [...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).length, label: document.querySelector('#oemployer').hidden ? null : document.querySelector('#oemployer-name').textContent })`);
+      check('openings: ?employer= (from an employer page) shows only that employer', er.shown === info.empN && !!er.label, JSON.stringify(er));
+      await e.close();
+    } else {
+      check('openings: with no openings read, the page says so and points to the directory', await p.evaluate(`/couldn’t be read today/.test(document.querySelector('.tagline').textContent)`));
+      await p.close();
+    }
+    const nj = await openPage(O, { width: 390, js: false });
+    const r = await nj.evaluate(`({ rows: [...document.querySelectorAll('#olist > li')].filter(li => li.getClientRects().length).length, filters: document.querySelector('.op-filters').getClientRects().length > 0 })`);
+    check('openings no-JS: every opening shows and the filters are hidden', r.rows === info.total && !r.filters, JSON.stringify(r));
+    await nj.close();
+    // Clearance chip and the /cleared/ page.
+    const cl = await openPage(`${O}?clearance=1`, { width: 390 });
+    const cr = await cl.evaluate(`({ shown: [...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).map(li => li.dataset.clearance === '1'), all: document.querySelectorAll('#olist > li[data-clearance="1"]').length, pressed: document.querySelector('#oclearance')?.getAttribute('aria-pressed') })`);
+    // With no openings in the build there's no list, so the filter script has nothing to do.
+    check('openings: ?clearance=1 shows only titles that mention a clearance', info.total === 0 || (cr.pressed === 'true' && cr.shown.every(Boolean) && cr.shown.length === cr.all), JSON.stringify({ n: cr.shown.length, all: cr.all, total: info.total }));
+    await cl.close();
+    for (const [w, h] of [[320, 640], [390, 844]]) {
+      const c = await openPage(`${ORIGIN}/cleared/`, { width: w, height: h });
+      const r = await c.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelector('h1')?.textContent, small: [...document.querySelectorAll('.op-title, .btn-jobs, .cl-employers a, .crumbs a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
+      check(`cleared page: fits ${w} px, with 44 px links`, r.sw <= w && r.h1 === 'Have a security clearance?' && r.small.length === 0, JSON.stringify(r).slice(0, 300));
+      await c.close();
+    }
+    const home = await openPage(H, { width: 390 });
+    check('home hero links to the Openings page', await home.evaluate(`!!document.querySelector('.hero a.guide-link[href$="openings/"]')`));
+    await home.close();
+  }
+
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
-  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'how-hiring-works/', 'get-trained/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
+  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
     await sleep(300);
     await p.close();
