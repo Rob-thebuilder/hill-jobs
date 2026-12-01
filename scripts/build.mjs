@@ -1759,7 +1759,8 @@ async function main() {
   const openingsTemplate = await readFile(path.join(ROOT, 'templates/openings.html'), 'utf8');
   await mkdir(path.join(DIST, 'openings'), { recursive: true });
   await writeFile(path.join(DIST, 'openings', 'index.html'), withSecurityMeta(renderOpenings(jobsById, data.employers, jobTypes, data.bases.hill, site, openingsTemplate, today, historyStarted)));
-  console.log(`✓ wrote /openings/ (${openingsCount} openings)`);
+  const allJobs = Object.values(jobsById).flat();
+  console.log(`✓ wrote /openings/ (${openingsCount} openings: ${allJobs.filter((j) => j.url).length} link straight to the posting, ${allJobs.filter((j) => j.posted).length} have a posted date, ${allJobs.filter((j) => j.pay).length} show pay)`);
 
   // Thank-you page the contact form returns to when JavaScript is off.
   const thanksTemplate = await readFile(path.join(ROOT, 'templates/thanks.html'), 'utf8');
