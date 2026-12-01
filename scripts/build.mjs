@@ -16,7 +16,7 @@ import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fetchUsajobs } from './lib/usajobs.mjs';
-import { fetchCareers } from './lib/careers.mjs';
+import { fetchCareers, useLastGood } from './lib/careers.mjs';
 import { fetchEvents, upcoming, EVENT_TYPES } from './lib/events.mjs';
 import { jobsByEmployer, applyHistory, isNew, payLabel, payRange, mentionsClearance } from './lib/jobs.mjs';
 import { mountainDate } from './lib/usajobs.mjs';
@@ -335,7 +335,7 @@ export function similarEmployers(e, allEmployers, n = 6) {
 const MAX_PAGE_TITLES = 20;
 
 /** One employer's own page: what they do at Hill, kinds of work, live job titles, similar employers. */
-export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null) {
+export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null, careerChecked = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
   const canonical = `${root}${employerPath(e)}`;
@@ -355,7 +355,8 @@ export function renderEmployerPage(e, base, allEmployers, site, template, jobCou
   // Live titles: USAJOBS for federal employers, careers sites for contractors (both read at build time).
   const usaTitles = jobCounts?.titles?.[e.id];
   const list = (usaTitles?.length ? usaTitles : careerTitles?.[e.id]) || [];
-  const checked = usaTitles?.length ? jobCounts.checkedAt : today;
+  // A careers site that couldn't be read today shows its last good read, dated as such.
+  const checked = usaTitles?.length ? jobCounts.checkedAt : careerChecked || today;
   // With job records (link, date, pay), titles link to the posting; otherwise they're plain text.
   const records = jobs?.[e.id]?.length ? jobs[e.id] : [...new Set(list)].map((title) => ({ title }));
   const shown = records.slice(0, MAX_PAGE_TITLES);
@@ -1758,11 +1759,29 @@ async function main() {
       console.warn(`WARN: event calendars failed (${err?.name || 'error'}), showing curated events only`);
     }
   }
-  // Every opening as a job record (link, posted date, pay), plus when each was first seen.
   // --history FILE keeps first-seen dates between builds (CI restores it from the Actions cache).
+  // Next to it, careers-last-good.json keeps each careers site's last good read: a site that can't be
+  // read today (usually "too many requests") shows its openings from up to 3 days ago, with that date.
+  const historyPath = argv.includes('--history') ? path.resolve(argv[argv.indexOf('--history') + 1]) : null;
+  if (historyPath && careers) {
+    const lastGoodPath = path.join(path.dirname(historyPath), 'careers-last-good.json');
+    let prevGood = null;
+    try {
+      prevGood = JSON.parse(await readFile(lastGoodPath, 'utf8'));
+    } catch {
+      prevGood = null;
+    }
+    const r = useLastGood(careers, prevGood, today);
+    careers = r.careers;
+    careerTitles = careers.titles;
+    for (const id of r.reused) console.warn(`WARN: Careers titles: ${id} couldn't be read today; showing its openings from ${careers.checked[id]}`);
+    await mkdir(path.dirname(lastGoodPath), { recursive: true });
+    await writeFile(lastGoodPath, JSON.stringify(r.lastGood));
+  }
+
+  // Every opening as a job record (link, posted date, pay), plus when each was first seen.
   const jobsById = jobsByEmployer(data.employers, jobCounts, careers);
   let historyStarted = null;
-  const historyPath = argv.includes('--history') ? path.resolve(argv[argv.indexOf('--history') + 1]) : null;
   if (historyPath) {
     let prev = null;
     try {
@@ -1832,7 +1851,7 @@ async function main() {
   for (const e of hillEmployers) {
     const dir = path.join(DIST, 'employers', e.id);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderEmployerPage(e, data.bases.hill, data.employers, site, empTemplate, jobCounts, careerTitles, today, jobTypes, jobsById, historyStarted)));
+    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderEmployerPage(e, data.bases.hill, data.employers, site, empTemplate, jobCounts, careerTitles, today, jobTypes, jobsById, historyStarted, careers?.checked?.[e.id])));
   }
   console.log(`✓ wrote ${hillEmployers.length} employer pages`);
 

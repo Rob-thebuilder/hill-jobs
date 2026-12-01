@@ -106,14 +106,14 @@ export function retryAfterMs(value, nowMs) {
  *    2.5 s apart: Cloudflare in front of Workday answers 429 to faster callers).
  *  - retries: extra tries after a 429 or 503 ("slow down"). The wait is the server's Retry-After
  *    (capped at maxWaitMs), else 2 s, 4 s, 8 s… plus up to 1 s of jitter.
- *  - budgetMs: total time for every request made through this client. Past it, requests fail fast
+ *  - budgetMs: total time (10 min by default) for every request made through this client. Past it, requests fail fast
  *    (and no retry waits past it), so a slow day can't hang the build.
  */
 export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
   minGapMs = (group) => (group === 'myworkdayjobs.com' ? 2500 : 0),
   retries = 2,
   maxWaitMs = 30_000,
-  budgetMs = 6 * 60_000,
+  budgetMs = 10 * 60_000,
   sleep = realSleep,
   now = () => Date.now(),
   random = Math.random,
@@ -417,4 +417,36 @@ export async function fetchCareers(config, places, { fetchImpl = globalThis.fetc
     }
   }
   return { titles, jobs: jobsOut, counts, failed };
+}
+
+/**
+ * Fills in sources that failed today with their last good read, if it's at most maxAgeDays old,
+ * so a day of "too many requests" doesn't empty an employer's openings.
+ * lastGood: { id: { date: 'YYYY-MM-DD', titles: [...], jobs: [...] } } or null.
+ * Returns { careers (with titles/jobs filled in and checked: { id: date }), lastGood (updated), reused: [id] }.
+ */
+export function useLastGood(careers, lastGood, today, maxAgeDays = 3) {
+  const days = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
+  const prev = lastGood && typeof lastGood === 'object' ? lastGood : {};
+  const next = {};
+  const checked = {};
+  const reused = [];
+  const out = { ...careers, titles: { ...(careers?.titles || {}) }, jobs: { ...(careers?.jobs || {}) } };
+  for (const id of Object.keys(out.titles)) {
+    next[id] = { date: today, titles: out.titles[id], jobs: out.jobs[id] || out.titles[id].map((title) => ({ title })) };
+    checked[id] = today;
+  }
+  for (const id of Object.keys(careers?.failed || {})) {
+    const p = prev[id];
+    if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.date || '') || !Array.isArray(p.titles)) continue;
+    const age = days(p.date, today);
+    if (age < 0 || age > maxAgeDays) continue;
+    out.titles[id] = p.titles;
+    out.jobs[id] = Array.isArray(p.jobs) ? p.jobs : p.titles.map((title) => ({ title }));
+    next[id] = p;
+    checked[id] = p.date;
+    reused.push(id);
+  }
+  out.checked = checked;
+  return { careers: out, lastGood: next, reused };
 }
