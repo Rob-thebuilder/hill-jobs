@@ -86,6 +86,13 @@
       "keywords": ["how to apply", "apply on usajobs", "usajobs application", "questionnaire", "application status", "referred", "not referred", "who may apply", "area of consideration", "two page resume", "required documents"]
     },
     {
+      "id": "career-moves",
+      "title": "Career moves at Hill: promotions, switching sides, contract changes",
+      "kind": "Career moves",
+      "path": "career-moves/",
+      "keywords": ["promotion", "career move", "better job", "merit promotion", "status candidate", "time in grade", "reinstatement", "contractor to federal", "federal to contractor", "recompete", "contract change", "right of first refusal", "successor contractor", "post government employment", "ethics"]
+    },
+    {
       "id": "guide-clearances",
       "title": "Security clearances explained",
       "kind": "How hiring works",

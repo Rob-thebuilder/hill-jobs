@@ -861,7 +861,7 @@ try {
     const startIds = JSON.parse(await readFile(path.join(ROOT, 'data/paths.json'), 'utf8')).paths.filter((p) => !p.href).map((p) => p.id);
     const home = await openPage(H, { width: 390 });
     const row = await home.evaluate(`[...document.querySelectorAll('.start-chip')].map(a => { const b = a.getBoundingClientRect(); return { href: a.getAttribute('href'), h: Math.round(b.height) }; })`);
-    check('home: "Start here" row links every situation with 44 px pills', row.length === startIds.length + 1 && row.every((x) => x.h >= 44) && row.some((x) => x.href.endsWith('cleared/')), JSON.stringify(row));
+    check('home: "Start here" row links every situation with 44 px pills', row.length === startIds.length + 2 && row.every((x) => x.h >= 44) && row.some((x) => x.href.endsWith('cleared/')), JSON.stringify(row));
     await home.close();
     for (const id of startIds) {
       const p = await openPage(`${ORIGIN}/start/${id}/`, { width: 320, height: 640 });
@@ -869,6 +869,14 @@ try {
       check(`start/${id}: fits 320 px, one h1, items listed, 44 px links`, r.sw <= 320 && r.h1 === 1 && r.items >= 3 && r.small.length === 0, JSON.stringify(r).slice(0, 300));
       await p.close();
     }
+  }
+
+  // 11k. Career moves page: fits a small phone; table of contents and nav links are 44 px.
+  for (const [w, h] of [[320, 640], [390, 844]]) {
+    const p = await openPage(`${ORIGIN}/career-moves/`, { width: w, height: h });
+    const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, sections: document.querySelectorAll('main section').length, small: [...document.querySelectorAll('.toc a, .back-home, .site-footer a')].map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
+    check(`career-moves: fits ${w} px, one h1, four sections, 44 px navigation links`, r.sw <= w && r.h1 === 1 && r.sections === 4 && r.small.length === 0, JSON.stringify(r).slice(0, 300));
+    await p.close();
   }
 
   // 11h. Openings page: fits small phones, filters work, and still lists everything without JS.
@@ -939,7 +947,7 @@ try {
   }
 
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
-  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'how-hiring-works/', 'get-trained/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
+  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
     await sleep(300);
     await p.close();
