@@ -125,7 +125,8 @@ async function buildCase(env) {
   try {
     const r = await runBuild(env, out);
     const html = r.code === 0 ? await readFile(path.join(out, 'index.html'), 'utf8') : '';
-    return { ...r, html };
+    const openings = r.code === 0 ? await readFile(path.join(out, 'openings', 'index.html'), 'utf8') : '';
+    return { ...r, html, openings };
   } finally {
     await rm(out, { recursive: true, force: true });
   }
@@ -169,7 +170,10 @@ test('build with a working API: counts on the USAJOBS cards, sent with the right
   let apiHost;
   await withFakeApi((req, res) => {
     seen.push({ key: req.headers['authorization-key'], ua: req.headers['user-agent'], host: req.headers.host, q: new URL(req.url, 'http://x').searchParams });
-    res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ SearchResult: { SearchResultCountAll: 6 } }));
+    res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ SearchResult: { SearchResultCountAll: 6, SearchResultItems: [{ MatchedObjectDescriptor: {
+      PositionTitle: 'ELECTRONICS MECHANIC', PositionURI: 'https://www.usajobs.gov:443/job/857441800',
+      PositionRemuneration: [{ MinimumRange: '30.63', MaximumRange: '35.74', RateIntervalCode: 'Per Hour' }], PublicationStartDate: '2026-02-12T00:00:00.0000',
+    } }] } }));
   }, async (apiUrl) => {
     apiHost = new URL(apiUrl).host;
     const r = await buildCase({ USAJOBS_API_KEY: FAKE_KEY, USAJOBS_EMAIL: FAKE_EMAIL, USAJOBS_API_URL: apiUrl });
@@ -177,6 +181,9 @@ test('build with a working API: counts on the USAJOBS cards, sent with the right
     assert.match(r.out, new RegExp(`USAJOBS counts: ${FED_COUNT}/${FED_COUNT}`));
     assert.equal((r.html.match(/class="open-jobs"/g) || []).length, FED_COUNT);
     assert.ok(!r.out.includes(FAKE_KEY) && !r.out.includes(FAKE_EMAIL), 'credentials printed');
+    // Each federal card's opening reaches /openings/ with its announcement link and pay.
+    assert.equal((r.openings.match(/href="https:\/\/www\.usajobs\.gov\/job\/857441800"/g) || []).length, FED_COUNT);
+    assert.match(r.openings, /\$30\.63–\$35\.74 an hour/);
   });
   assert.equal(seen.length, FED_COUNT);
   for (const s of seen) {

@@ -217,3 +217,28 @@ test('a slow later page keeps the titles already read; a failed first page drops
   assert.equal(first.failed['northrop-grumman'], 'timed out');
   assert.ok(!('northrop-grumman' in first.titles));
 });
+
+// ---------- links, posted dates and pay (field names checked in a browser 2026-11-30) ----------
+
+test('each careers system keeps the posting link, posted date and pay where the site gives them', async () => {
+  const fetchImpl = fakeFetch([
+    [/lockheedmartin\.eightfold\.ai\/api\/pcsx/, () => json({ data: { positions: [
+      { name: 'Hardware Engineer Sr - E3', locations: ['Hill AFB, UT, US'], positionUrl: '/careers/job/996477990886', postedTs: 1795027122 },
+      { name: 'Evil', locations: ['Hill AFB, UT, US'], positionUrl: 'https://evil.example/job/1' },
+    ] } })],
+    [/workable\.com\/api/, () => json({ jobs: [{ title: 'Aerospace Coater', city: 'Layton', state: 'Utah', url: 'https://apply.workable.com/j/637A706B20', published_on: '2026-11-25' }] })],
+    [/elblakecorp.*core\/jobs/, () => json({ data: { jobs: [{ title: ' Technical Publications Specialist', city: 'Hill Air Force Base', abbreviation: 'UT', jobUrl: 'https://elblakecorp.applicantpro.com/jobs/4247746', startDateRef: 'Oct 19, 2026', minSalary: '55,000', maxSalary: '75,000', payTypeFrame: 'per year' }] } })],
+    [/es3inc\.com/, () => text(`<div><div><h3><a href="https://www.es3inc.com/employment-opportunity/1">NDI Technician</a></h3></div> <div>Layton, UT</div></div>`)],
+    [/baesystems.*search-results/, () => text(`<script>phApp.ddo = {"eagerLoadRefineSearch":${JSON.stringify({ totalHits: 1, data: { jobs: [{ title: 'Cybersecurity Analyst - ISSO', location: 'Hill AFB, Utah, United States', jobId: '126357BR', postedDate: '2026-11-30T20:06:48.735+0000' }] } })}}</script>`)],
+    [/leidos.*\/jobs$/, () => json({ total: 1, jobPostings: [{ title: 'Network Engineer', locationsText: 'Sunset, UT', externalPath: '/job/Sunset-UT/Network-Engineer_R-1', postedOn: 'Posted 3 Days Ago' }] })],
+  ]);
+  const r = await fetchCareers(only('lockheed-martin', 'kihomac', 'el-blake', 'es3', 'bae-systems', 'leidos'), places, { fetchImpl, log: quiet, today: '2026-11-30' });
+  assert.deepEqual(r.jobs['lockheed-martin'][0], { title: 'Hardware Engineer Sr - E3', url: 'https://lockheedmartin.eightfold.ai/careers/job/996477990886', posted: '2026-11-18' });
+  assert.equal(r.jobs['lockheed-martin'][1].url, undefined, 'a link to another site is dropped');
+  assert.deepEqual(r.jobs.kihomac[0], { title: 'Aerospace Coater', url: 'https://apply.workable.com/j/637A706B20', posted: '2026-11-25' });
+  assert.deepEqual(r.jobs['el-blake'][0], { title: 'Technical Publications Specialist', url: 'https://elblakecorp.applicantpro.com/jobs/4247746', posted: '2026-10-19', pay: { min: 55000, max: 75000, per: 'year' } });
+  assert.equal(r.jobs.es3[0].url, 'https://www.es3inc.com/employment-opportunity/1');
+  assert.deepEqual(r.jobs['bae-systems'][0], { title: 'Cybersecurity Analyst - ISSO', url: 'https://jobs.baesystems.com/global/en/job/126357BR/Cybersecurity-Analyst-ISSO', posted: '2026-11-30' });
+  assert.deepEqual(r.jobs.leidos[0], { title: 'Network Engineer', url: 'https://leidos.wd5.myworkdayjobs.com/External/job/Sunset-UT/Network-Engineer_R-1', posted: '2026-11-27' });
+  assert.deepEqual(r.titles['el-blake'], ['Technical Publications Specialist'], 'titles still match the jobs');
+});

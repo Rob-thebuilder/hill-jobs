@@ -2,6 +2,13 @@
   "_note": "Pages and sections of Work At Hill that the search box should find, besides employers. Every training school, resume resource, program and event is added automatically from its own data file; list here only whole pages and sections. `path` is relative to the site root (\"get-trained/#funding\", \"?tab=resume\", \"#more-ways\"). `keywords` are lowercase words people type; the synonym groups apply to them. The build checks the format.",
   "pages": [
     {
+      "id": "openings",
+      "title": "Latest job openings near Hill, new this week",
+      "kind": "Openings",
+      "path": "openings/",
+      "keywords": ["openings", "job openings", "jobs", "hiring now", "now hiring", "new jobs", "latest jobs", "job listings", "postings", "job postings", "apply"]
+    },
+    {
       "id": "get-trained",
       "title": "Get Trained: schools and apprenticeships for Hill trades",
       "kind": "Training",
