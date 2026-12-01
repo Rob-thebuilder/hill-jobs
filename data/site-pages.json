@@ -79,6 +79,13 @@
       "keywords": ["pay", "salary", "wage", "wages", "how much", "pay scale", "gs", "general schedule", "wg", "wage grade", "wl", "ws", "nh", "acqdemo", "locality", "service contract act", "sca"]
     },
     {
+      "id": "guide-applying",
+      "title": "Applying for a federal job, step by step",
+      "kind": "How hiring works",
+      "path": "how-hiring-works/#h-applying",
+      "keywords": ["how to apply", "apply on usajobs", "usajobs application", "questionnaire", "application status", "referred", "not referred", "who may apply", "area of consideration", "two page resume", "required documents"]
+    },
+    {
       "id": "guide-clearances",
       "title": "Security clearances explained",
       "kind": "How hiring works",

@@ -1,6 +1,6 @@
 # "How hiring at Hill works": sources for every claim
 
-Checked 2026-11-09. Every claim on `/how-hiring-works/` traces to an official .gov or .mil page below, with a short quote from that page. Pages that block automated reading are linked on the guide but **not quoted** there; they're marked ⚑ "check in a browser".
+Checked 2026-11-09 (section 1b: 2026-11-30). Every claim on `/how-hiring-works/` traces to an official .gov or .mil page below, with a short quote from that page. Pages that block automated reading are linked on the guide but **not quoted** there; they're marked ⚑ "check in a browser".
 
 **Re-check each January**, when the GS pay tables and the WG wage schedules change.
 
@@ -8,6 +8,24 @@ Checked 2026-11-09. Every claim on `/how-hiring-works/` traces to an official .g
 | Claim | Source | Quote |
 |---|---|---|
 | Federal jobs are posted on USAJOBS, the government's official job site | https://www.usajobs.gov/ | "The Federal Government's official employment site"; "USAJOBS is a United States Office of Personnel Management website." |
+
+## 1b. Applying for a federal job, step by step (added 2026-11-30)
+Pages read in a browser on 2026-11-30. Hill announcements close and change, so **re-check these two announcement links each quarter** and swap in a current Hill announcement if one has closed.
+
+| Claim | Source | Quote |
+|---|---|---|
+| "This job is open to" / who may apply decides whether you're considered; it can be broad or limited | https://www.opm.gov/frequently-asked-questions/employment-faq/federal-hiring/what-does-area-of-consideration-mean/ | "It may be a broad or a limited group of individuals. The area of consideration may also be referred to as “Who May Apply” within the vacancy announcement. If you are not within the area of consideration and you are not eligible for a non-competitive or special hiring authority, the agency will not consider your application." |
+| Two-page resume, 10-point minimum font, unreadable resumes not considered | https://www.usajobs.gov/job/885616700 (PALACE Acquire, includes Hill AFB; open to Sep 2027) | "Resume: Your resume may NOT exceed two pages, and the font size should not be smaller than 10 pts. You will not be considered for this vacancy if your resume is illegible/unreadable." (Same wording in 892425000.) |
+| Current federal employees: list ratings and awards; hiring managers consider them | https://www.usajobs.gov/job/892425000 (Fuel Distribution System Worker, Hill AFB, WG-8, DHA) | "Hiring Managers use objective methods and consider previous performance appraisals and awards in the selection process. Current Federal Civilian employees should list any relevant performance related rating and/or awards in your resume." |
+| The resume must support the questionnaire answers, or you're rated not qualified | same | "The resume/documents you submit must support your responses to the online questionnaire. If your application contradicts or does not support your questionnaire responses, you will receive a rating of "not qualified" or "insufficient information" and you will not receive further consideration for this job." |
+| Required documents: missing ones eliminate you; more may be needed for claimed eligibilities; transcripts when qualifying on education | same; 885616700 | "Applicants who do not submit required documentation to determine eligibility and qualifications will be eliminated from consideration. Other documents may be required based on the eligibility/eligibilities you are claiming." / "If qualifying on education … you must submit copies of your transcripts" |
+| Most Air Force announcements at Hill use Direct Hire Authority; veterans' preference doesn't apply to them | Site observation, not an official claim: 11 of the first 12 Air Force (AF1M) announcements at Hill AFB on USAJOBS on 2026-11-30 were "Direct Hire Authority" (the 12th: "Alternate Hiring Authority"). 892425000: "Veterans' preference does not apply to DHA recruitment." | — |
+| Four status points; usually 15–30 days after closing; contact the agency if you haven't heard | https://www.opm.gov/frequently-asked-questions/employment-faq/federal-hiring/why-have-i-not-heard-anything-back-after-applying-how-long-does-it-take-to-hear-from-an-agency-after-i-have-applied/ | "Application Received / Application Assessed / Applicant Referred or Not Referred to Selection Official / Applicant Selected or Not Selected"; "generally, you will hear from the hiring agency in about 15-30 days after the job opportunity announcement (JOA) closes." |
+| Status is under My Applications in USAJOBS | https://www.usajobs.gov/job/892425000 | "log into your USAJOBS account, select My Applications, and click on the more information link under the application status for this position." |
+| ✗ Merit Hiring Plan essay questions (GS-05+ competitive service; Wage Grade exempt; Question 3 replaced Sept 19, 2026) | The official notices found are on content.govdelivery.com (OPM's mailing service, not a .gov page), and none of the 12 current Hill Air Force announcements checked has essay questions. | **Left out.** Add it if Hill announcements start including them, citing the announcement. |
+| ✗ Self-assessment questionnaires being phased out | OPM guidance PDFs couldn't be read as text; current Hill announcements still use an online questionnaire. | **Left out**, since it would mislead Hill applicants today. |
+| ✗ Average time to hire (101 days, FY2024) and the 80-day target | Only found in news coverage and PDFs that couldn't be read as text. | **Left out**; the OPM "15–30 days to hear back" FAQ is used instead. |
+| ✗ Firefighter certifications and maximum entry age | No firefighter announcement open at Hill on 2026-11-30 to quote. | **Left out** for now. |
 
 ## 2. How pay works
 | Claim | Source | Quote |
