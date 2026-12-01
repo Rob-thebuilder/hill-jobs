@@ -545,7 +545,7 @@ try {
     for (const w of [320, 390, 414]) {
       const p = await openPage(G, { width: w });
       const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelectorAll('h1').length, sections: document.querySelectorAll('main section').length })`);
-      check(`guide page: no sideways scroll at ${w}px, one h1, five sections`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections === 5, JSON.stringify(r));
+      check(`guide page: no sideways scroll at ${w}px, one h1, six sections`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections === 6, JSON.stringify(r));
       await p.close();
     }
     const guideSels = "const sels = ['h1', '.eyebrow a', '.tagline', '.guide h2', '.guide h3', '.guide p', '.guide li', '.guide a', '.guide-note', '.site-footer p', '.site-footer a'];";
@@ -909,7 +909,8 @@ try {
     // Clearance chip and the /cleared/ page.
     const cl = await openPage(`${O}?clearance=1`, { width: 390 });
     const cr = await cl.evaluate(`({ shown: [...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).map(li => li.dataset.clearance === '1'), all: document.querySelectorAll('#olist > li[data-clearance="1"]').length, pressed: document.querySelector('#oclearance')?.getAttribute('aria-pressed') })`);
-    check('openings: ?clearance=1 shows only titles that mention a clearance', cr.pressed === 'true' && cr.shown.every(Boolean) && cr.shown.length === cr.all, JSON.stringify({ n: cr.shown.length, all: cr.all }));
+    // With no openings in the build there's no list, so the filter script has nothing to do.
+    check('openings: ?clearance=1 shows only titles that mention a clearance', info.total === 0 || (cr.pressed === 'true' && cr.shown.every(Boolean) && cr.shown.length === cr.all), JSON.stringify({ n: cr.shown.length, all: cr.all, total: info.total }));
     await cl.close();
     for (const [w, h] of [[320, 640], [390, 844]]) {
       const c = await openPage(`${ORIGIN}/cleared/`, { width: w, height: h });

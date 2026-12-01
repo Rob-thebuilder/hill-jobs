@@ -709,3 +709,6 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .cl-n { color: var(--muted); font-size: .9rem; }
 /* Where they work (cards and employer pages) */
 .where { margin-top: .35rem; font-size: .9rem; font-weight: 700; color: var(--text); }
+/* Numbered steps in the hiring guide */
+.guide .steps { padding-left: 1.4rem; }
+.guide .steps > li { margin: .6rem 0; }
