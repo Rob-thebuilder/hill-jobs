@@ -224,6 +224,12 @@ For people who already hold a clearance and want a better job.
 - **Shown:** a line on cards ("On base at Hill AFB · Offices in Roy and Clearfield") and on employer pages (under "What they do at Hill").
 - **Home pill "Has an off-base office"** (`?where=off`): employers with an `offBase` city. Deliberately not "no gate access needed": contractors with offices in town may still send people onto the base.
 
+## 4b-8. Start here (`/start/<id>/`)
+
+- **Home row:** "Start here:" pills under the hero links: Separating or a veteran, No degree want a trade, Student or new grad, Have a clearance (straight to `/cleared/`), Military spouse. On phones the row swipes sideways.
+- **Data:** `data/paths.json`. Each item is a `ref` to something already on the site (`guide:`, `program:`, `resource:`, `training:`, `training-section:`, `jobtype:`, `openings:<type>`, `employer:`, `page:`), with an optional one-line `note`; without one, the item's own description is used. The build fails if a ref doesn't resolve, so pages can't point at removed data.
+- **Each page:** breadcrumbs, the situation's intro, the numbered items (outside links open in a new tab), and links to the other situations and the guide. In the sitemap and site search (kind "Start here").
+
 ## 4c. How hiring at Hill works (`/how-hiring-works/`)
 - **What it is:** a short, plain-language page (about 850 words) in five sections:
   - federal vs. contractor jobs
