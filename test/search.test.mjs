@@ -193,6 +193,53 @@ test('new synonym groups find the right roles', () => {
   for (const r of Object.values(cs)) assert.ok(Search.explain(r.reasons), 'every result says why');
 });
 
+test('base fire, police and building-trades searches find Air Force civilian jobs', () => {
+  const af = 'air-force-civilian-hill';
+  for (const q of ['firefighter', 'fire fighter', 'police', 'law enforcement', 'security guard', 'hvac', 'air conditioning', 'welder', 'dispatcher']) {
+    assert.ok(ids(q).includes(af), `"${q}" should find ${af}`);
+  }
+  assert.match(Search.explain(run('security guard')[af].reasons), /Police officer/);
+  // "security guard" means physical security, not information-system security officers (ISSOs).
+  for (const isso of ['accenture-federal', 'command-cyber-solutions', 'fed95']) assert.ok(!ids('security guard').includes(isso), isso);
+  assert.ok(ids('teacher').includes('75th-force-support-squadron'), 'teacher -> child and youth program assistant');
+  assert.ok(ids('hvacr').includes(af), 'hvacr is the same as hvac');
+});
+
+// The page passes each employer's categories and the category words (see build.mjs searchData).
+const catSynonyms = {
+  groups: synonyms.groups,
+  categories: Object.fromEntries(Object.entries(synonyms.categories).map(([c, terms]) => [c, { label: `Label ${c}`, terms }])),
+};
+const catIndex = Search.createIndex(
+  data.employers.map((e) => ({ id: e.id, name: e.name, description: e.description, roles: e.roles, titles: [], categories: e.categories })),
+  catSynonyms,
+);
+const inCategory = (c) => data.employers.filter((e) => e.categories.includes(c)).map((e) => e.id).sort();
+
+test('category words find every employer in that category, and say which category', () => {
+  const entry = inCategory('internships-entry');
+  assert.ok(entry.length >= 5);
+  for (const q of ['entry level', 'entry-level', 'no experience', 'first job', 'recent graduate']) {
+    const found = ids(q, catIndex);
+    for (const id of entry) assert.ok(found.includes(id), `"${q}" should find ${id}`);
+  }
+  const noRole = entry.find((id) => !Search.search(index, 'entry level').results[id]);
+  assert.equal(Search.explain(Search.search(catIndex, 'entry level').results[noRole].reasons), 'Matches: Label internships-entry');
+  assert.deepEqual(ids('skilled trades', catIndex), inCategory('trades-maintenance'));
+});
+
+test('category words rank below real roles in the explanation', () => {
+  // An employer with an intern role explains itself with that role, not the category.
+  const r = Search.search(catIndex, 'intern').results;
+  const withRole = data.employers.find((e) => e.categories.includes('internships-entry') && e.roles.some((x) => /intern/i.test(x)));
+  assert.ok(withRole);
+  assert.notEqual(Search.explain(r[withRole.id].reasons), 'Matches: Label internships-entry');
+});
+
+test('without category data, category words do nothing (the old index still works)', () => {
+  assert.deepEqual(ids('no experience'), ids('no experience', Search.createIndex([], synonyms)));
+});
+
 test('a name split by a space is joined, with a typo fix if needed, and says so', () => {
   for (const [q, fixed, id] of [['lock heed', 'lockheed', 'lockheed-martin'], ['lock head', 'lockheed', 'lockheed-martin'], ['north rop', 'northrop', 'northrop-grumman'], ['boe ing', 'boeing', 'boeing']]) {
     const r = Search.search(index, q);

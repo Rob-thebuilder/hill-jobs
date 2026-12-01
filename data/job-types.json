@@ -33,7 +33,7 @@
       "name": "Avionics & electronics",
       "group": "trades",
       "intro": "Avionics and electronics technicians test, troubleshoot and repair aircraft systems, radar and test equipment. The Air Force lists many of these as electronics mechanic or electronic integrated systems mechanic, and contractors use titles like avionics technician and electronics technician.",
-      "match": ["avionics", "electronic (technician|integrated)", "electronics (mechanic|technician)", "radar tech"],
+      "match": ["avionics", "electronic (technician|integrated)", "electronics (mechanic|technician)", "radar tech", "aircraft electrician"],
       "exclude": [],
       "pay": "wg",
       "trades": true,
@@ -62,12 +62,23 @@
       "related": ["aircraft-mechanic", "sheet-metal-machinist", "engineering"]
     },
     {
+      "id": "fire-police-security",
+      "name": "Fire, police & security",
+      "group": "support",
+      "intro": "Firefighters, emergency dispatchers and civilian police officers on base are Air Force civilian jobs, posted on USAJOBS. Defense contractors hire security specialists and facility security officers to protect classified programs, and many of those jobs need a security clearance.",
+      "match": ["firefight", "fire protection", "dispatcher", "police", "security (guard|specialist|assistant|manager|technician|representative)", "facility security officer", "program security officer"],
+      "exclude": ["cyber", "information", "system"],
+      "pay": "mixed",
+      "trades": false,
+      "related": ["custodial-facilities", "it-cybersecurity"]
+    },
+    {
       "id": "custodial-facilities",
-      "name": "Custodial & facilities",
+      "name": "Custodial, facilities & building trades",
       "group": "trades",
-      "intro": "Custodial and facilities workers keep base buildings and utilities running, through Air Force services, base contractors and the utility companies that operate on base.",
-      "match": ["janitor", "custodi", "general maintenance", "laborer", "maintenance worker", "hvac", "plumb", "lineman", "electrician"],
-      "exclude": [],
+      "intro": "Custodial, facilities and building-trades workers keep base buildings and utilities running: janitors, laborers, HVAC and facilities maintenance mechanics, electricians and linemen. They work for the Air Force, Air Force services, base contractors and the utility companies that operate on base.",
+      "match": ["janitor", "custodi", "general maintenance", "laborer", "maintenance worker", "facilities maintenance", "hvac", "heating", "air conditioning", "refrigeration", "plumb", "lineman", "electrician"],
+      "exclude": ["aircraft"],
       "pay": "wg",
       "trades": true,
       "related": ["retail-food", "environmental"]

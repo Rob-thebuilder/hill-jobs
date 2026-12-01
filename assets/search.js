@@ -12,6 +12,9 @@
  * - A query word or phrase that belongs to a synonym group matches whole words only (a plural "s"
  *   is allowed for terms longer than 2 letters), and also matches the group's other terms, but only in roles and job titles, so
  *   "admin" -> "office" doesn't hit "F-16 program office", and "office" doesn't hit "officer".
+ * - Category words: synonyms.categories maps a category id to { label, terms }. An employer in that
+ *   category also matches those terms, after its roles, titles, description and name ("entry level"
+ *   finds every Internships & Entry-level employer). The card then says "Matches: <label>".
  * - Word endings: a last query word longer than 4 letters also tries its stem, so "mechanics",
  *   "contracts", "internship" and "welding" find "mechanic", "contract", "intern" and "weld".
  * - Typos: if nothing matches, a word of 5+ letters that isn't on the site is swapped for the
@@ -93,11 +96,12 @@
   }
 
   /**
-   * entries: [{ id, name, description, roles: [], titles: [] }]
-   * synonyms: { groups: [[term, ...], ...] }
+   * entries: [{ id, name, description, roles: [], titles: [], categories: [] }]
+   * synonyms: { groups: [[term, ...], ...], categories: { id: { label, terms: [] } } }
    */
   function createIndex(entries, synonyms) {
     var groups = compileSynonyms(synonyms);
+    var catTerms = (synonyms && synonyms.categories) || {};
     var maxPhrase = 1;
     groups.forEach(function (g) {
       g.terms.forEach(function (t) { if (t.length > maxPhrase) maxPhrase = t.length; });
@@ -113,13 +117,19 @@
         description: words(e.description || ''),
         roles: list(e.roles),
         titles: list(e.titles),
+        tags: (e.categories || []).reduce(function (out, c) {
+          var ct = catTerms[c];
+          if (!ct || !Array.isArray(ct.terms)) return out;
+          ct.terms.forEach(function (t) { out.push({ text: ct.label || c, words: words(t) }); });
+          return out;
+        }, []),
       };
     });
     var vocab = {};
     var add = function (ws) { ws.forEach(function (w) { vocab[w] = (vocab[w] || 0) + 1; }); };
     items.forEach(function (it) {
       add(it.name); add(it.description);
-      it.roles.concat(it.titles).forEach(function (r) { add(r.words); });
+      it.roles.concat(it.titles, it.tags).forEach(function (r) { add(r.words); });
     });
     return { items: items, groups: groups, maxPhrase: maxPhrase, vocab: vocab };
   }
@@ -189,7 +199,7 @@
     return null;
   }
 
-  /** Why one clause matches an item, or null. Priority: role, open job title, description, name. */
+  /** Why one clause matches an item, or null. Priority: role, open job title, description, name, category word. */
   function clauseReason(item, clause) {
     var r = firstMatch(item.roles, clause);
     if (r) return { kind: 'role', text: r };
@@ -197,6 +207,8 @@
     if (r) return { kind: 'title', text: r };
     if (clauseIn(item.description, clause)) return { kind: 'description', text: null };
     if (clauseIn(item.name, clause)) return { kind: 'name', text: null };
+    r = firstMatch(item.tags, clause);
+    if (r) return { kind: 'tag', text: r };
     return null;
   }
 
@@ -343,7 +355,7 @@
     var parts = [];
     var seen = {};
     (reasons || []).forEach(function (r) {
-      var s = r.kind === 'role' ? r.text : r.kind === 'title' ? 'open job “' + r.text + '”' : null;
+      var s = r.kind === 'role' || r.kind === 'tag' ? r.text : r.kind === 'title' ? 'open job “' + r.text + '”' : null;
       if (s && !seen[s]) { seen[s] = true; parts.push(s); }
     });
     if (!parts.length && (reasons || []).some(function (r) { return r.kind === 'description'; })) parts.push('description');

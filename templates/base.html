@@ -43,6 +43,7 @@
         <input id="q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Try “painter” or “F-35”" aria-describedby="q-hint">
         <kbd class="slash" aria-hidden="true">/</kbd>
       </div>
+      <a class="jump" id="jump" href="#results" hidden></a>
       <p id="q-hint" class="sr-only">Search by employer or by job, like painter, LO, networking or admin. Training, resume help, events and hiring tips that match show above the employers. Results update as you type.</p>
     </form>
     <a class="guide-link" href="{{prefix}}employers/">Employer Directory <span aria-hidden="true">→</span></a>
@@ -96,6 +97,7 @@
     <div id="empty" class="empty" hidden>
       <p class="empty-title" id="empty-title">No employers match.</p>
       <p class="empty-filtered" id="empty-filtered" hidden></p>
+      <p class="empty-remote" id="empty-remote" hidden>Jobs listed here are at Hill AFB or nearby offices, so remote jobs are rare. On USAJOBS you can filter a search for remote or telework jobs.</p>
       <p class="empty-try">Try a broader search:</p>
       <div class="suggest-row">
         <button type="button" class="suggest" data-q="mechanic">mechanic</button>
