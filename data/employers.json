@@ -34,6 +34,7 @@
         "Aircraft structures mechanic",
         "Engineering intern"
       ],
+      "worksite": { "onBase": true, "offBase": ["Roy", "Clearfield", "Ogden"] },
       "jobsUrl": "https://jobs.northropgrumman.com/careers?location=Roy%2C%20UT",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -61,6 +62,7 @@
         "Logistics analyst",
         "IT systems administrator"
       ],
+      "worksite": { "onBase": true },
       "aliases": ["LM", "LMCO"],
       "jobsUrl": "https://lockheedmartin.eightfold.ai/careers?location=Hill%20AFB%2C%20UT",
       "secondaryUrl": null,
@@ -88,6 +90,7 @@
         "Software engineer",
         "Early career engineer"
       ],
+      "worksite": { "offBase": ["Ogden", "Layton"] },
       "jobsUrl": "https://jobs.boeing.com/search-jobs/Utah",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -114,6 +117,7 @@
         "Engineering technician",
         "Program control analyst"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://jobs.baesystems.com/global/en/search-results?keywords=Hill%20AFB",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -136,6 +140,7 @@
         "Network operations center (NOC) technician",
         "Cybersecurity analyst"
       ],
+      "worksite": { "offBase": ["Sunset"] },
       "jobsUrl": "https://leidos.wd5.myworkdayjobs.com/External?q=Hill%20AFB",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -160,6 +165,7 @@
         "Software systems engineer",
         "Systems engineering manager"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://jobs.saic.com/search/jobs?q=utah",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -180,6 +186,7 @@
         "Field service representative",
         "Engine maintenance technician"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://careers.rtx.com/global/en/search-results?keywords=Hill%20AFB",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -199,6 +206,7 @@
         "Field service engineer",
         "Systems engineer"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://careers.l3harris.com/en/search-jobs/Utah",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -251,6 +259,7 @@
         "Emergency vehicle dispatcher",
         "Police officer (Air Force civilian police)"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=AF1M",
       "secondaryUrl": "https://afciviliancareers.com/find-a-job/",
       "verified": "2026-11",
@@ -283,6 +292,7 @@
         "Cashier",
         "Library technician"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=AF1M&pp=NA&pp=NF&pp=NL&pp=NS",
       "secondaryUrl": "https://hillfss.com/careers/",
       "verified": "2026-11",
@@ -354,6 +364,7 @@
         "Environmental protection specialist",
         "Data scientist"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=DD07",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -383,6 +394,7 @@
         "Secretary",
         "Student trainee"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=DD34",
       "secondaryUrl": "https://corp.commissaries.com/our-agency/careers-with-deca",
       "verified": "2026-11",
@@ -406,6 +418,7 @@
         "Food service worker",
         "Food service foreman"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.applymyexchange.com/hourly/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -437,6 +450,7 @@
         "Training technician",
         "Administrative support assistant"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=AF0M",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -460,6 +474,7 @@
         "Clinical psychologist",
         "Medical support assistant (office automation)"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=DD83",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -487,6 +502,7 @@
         "Logistics specialist",
         "Quality inspector"
       ],
+      "worksite": { "offBase": ["Layton"] },
       "jobsUrl": "https://www.kihomac.com/careers/",
       "secondaryUrl": "https://apply.workable.com/kihomac/",
       "verified": "2026-11",
@@ -510,6 +526,7 @@
         "Aerospace engineer (MRO)",
         "Aircraft technical support manager"
       ],
+      "worksite": { "offBase": ["Clearfield", "Layton"] },
       "jobsUrl": "https://www.es3inc.com/employment/opportunities/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -533,6 +550,7 @@
         "Software developer",
         "Database developer (Oracle)"
       ],
+      "worksite": { "offBase": ["Clearfield"] },
       "jobsUrl": "https://systemsimplementers.isolvedhire.com/jobs/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -577,6 +595,7 @@
         "Material handler",
         "Warehouse team lead"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.amentumcareers.com/jobs/search?location=Utah",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -666,6 +685,7 @@
         "Avionics technician (A-10)",
         "Avionics engineering technologist"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://resapp.swri.org/resapp/Job_Search_Results.aspx?TYPE=HOURLY",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -735,6 +755,7 @@
         "Janitorial supervisor",
         "Van driver (crew transport)"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://servicesourceinc.wd1.myworkdayjobs.com/en-US/ServiceSource_Staff?q=Hill",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -774,6 +795,7 @@
         "Installation manager - electric utility",
         "Project manager - electric utility"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://careers.jobscore.com/careers/clpinc",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -798,6 +820,7 @@
         "Electrical engineer",
         "Air vehicle component execution & induction manager"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://bah.wd1.myworkdayjobs.com/en-US/BAH_Jobs?q=Hill%20AFB",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -819,6 +842,7 @@
         "GIS technician",
         "Administrative assistant"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://jobs.amwater.com/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -843,6 +867,7 @@
         "Security analyst",
         "Senior configuration manager"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://phf.tbe.taleo.net/phf01/ats/careers/v2/jobSearch?act=redirectCwsV2&cws=51&org=PFS",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -889,6 +914,7 @@
         "Senior engineer, solid propulsion",
         "Booster senior aerospace/mechanical engineer"
       ],
+      "worksite": { "falconHill": true },
       "jobsUrl": "https://aero.wd5.myworkdayjobs.com/en-US/External?q=Hill%20AFB",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -913,6 +939,7 @@
         "Lead communications engineer",
         "Systems engineer (cryptography)"
       ],
+      "worksite": { "falconHill": true },
       "jobsUrl": "https://careers.mitre.org/us/en/search-results?keywords=Hill%20AFB",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -936,6 +963,7 @@
         "Principal system quality engineer",
         "Program manager / program director"
       ],
+      "worksite": { "falconHill": true, "offBase": ["Clearfield"] },
       "jobsUrl": "https://draper.wd5.myworkdayjobs.com/en-US/Draper_Careers?q=Clearfield",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -960,6 +988,7 @@
         "Construction cost engineer",
         "Cost estimating analyst"
       ],
+      "worksite": { "falconHill": true },
       "jobsUrl": "https://www.tecolote.com/careers/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1004,6 +1033,7 @@
         "Dental Hygienist",
         "Dental Assistant"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://careerportal.nursesetc.net/jobs/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1026,6 +1056,7 @@
         "Information system security officer (ISSO)",
         "Information system security manager (ISSM)"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://smartafs.my.site.com/careers/s/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1049,6 +1080,7 @@
         "SDA NOC technician",
         "AISR NOC technician"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://job-boards.greenhouse.io/c3el",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1146,6 +1178,7 @@
         "Technical writer and analytical support",
         "Program management analyst"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.paycomonline.net/v4/ats/web.php/jobs?clientkey=4FA5F6A76EB2C22971D8A5EBA944D71F",
       "secondaryUrl": "https://www.siertek.com/careers",
       "verified": "2026-11",
@@ -1169,6 +1202,7 @@
         "Government property administrator",
         "Front desk attendant"
       ],
+      "worksite": { "offBase": ["Ogden"] },
       "jobsUrl": "https://jobs.bechtel.com/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1214,6 +1248,7 @@
         "Systems analyst",
         "Facility security officer"
       ],
+      "worksite": { "offBase": ["Clearfield"] },
       "jobsUrl": "https://www.toyon.com/careers/",
       "secondaryUrl": "https://www.clearancejobs.com/jobs/toyon-research-corporation/utah",
       "verified": "2026-11",
@@ -1234,6 +1269,7 @@
         "IT cybersecurity specialist (customer support)",
         "IT specialist (data center operations)"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=DD04",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1256,6 +1292,7 @@
         "Procurement analyst",
         "IT specialist (network services)"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=ARCE",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1327,6 +1364,7 @@
         "Contract program manager",
         "Senior document management specialist"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://fed95.com/careers/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1347,6 +1385,7 @@
         "Machinist",
         "On-site supervisor"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.bionetics.com/careers/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1420,6 +1459,7 @@
         "Aircraft mechanic III (egress)",
         "Machinist"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://tyonekjobs.applicantpro.com/jobs/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1506,6 +1546,7 @@
         "Penetration tester",
         "Sustainment engineer"
       ],
+      "worksite": { "offBase": ["Clearfield"] },
       "jobsUrl": "https://www.applicantpro.com/openings/viranim",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1590,6 +1631,7 @@
         "Data analyst",
         "ServiceNow technical specialist"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=8121f84b-e5e9-4dd2-8d6b-05ce4c46080b&ccId=9200055961405_2&lang=en_US",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1614,6 +1656,7 @@
         "Cyber analyst",
         "Network engineer"
       ],
+      "worksite": { "offBase": ["Clearfield"] },
       "jobsUrl": "https://careers-peraton.icims.com/jobs/search?ss=1&searchLocation=-12828-Hill+AFB",
       "secondaryUrl": "https://careers-peraton.icims.com/jobs/search?ss=1&searchLocation=-12828-Clearfield",
       "verified": "2026-11",
@@ -1685,6 +1728,7 @@
         "Production and operations specialist",
         "Program manager"
       ],
+      "worksite": { "offBase": ["South Ogden"] },
       "aliases": [
         "GMRE",
         "Gauss"

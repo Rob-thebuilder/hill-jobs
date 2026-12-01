@@ -159,15 +159,27 @@ export function openJobsLine(id, jobCounts) {
   return `<p class="open-jobs">${what} <span class="checked">· checked <time datetime="${esc(jobCounts.checkedAt)}">${dateLabel(jobCounts.checkedAt)}</time></span></p>\n`;
 }
 
+/** "On base at Hill AFB · Offices in Roy and Clearfield", from the employer's worksite, or ''. */
+export function worksiteText(w) {
+  if (!w) return '';
+  const list = (a) => (a.length < 2 ? a[0] : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+  return [
+    w.onBase ? 'On base at Hill AFB' : '',
+    w.falconHill ? 'Falcon Hill research park' : '',
+    w.offBase?.length ? `${w.offBase.length === 1 ? 'Office' : 'Offices'} in ${list(w.offBase)}` : '',
+  ].filter(Boolean).join(' · ');
+}
+
 function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
   const typeLabel = LABELS.types[e.type];
   const catLabels = e.categories.map((c) => LABELS.categories[c]);
   const suggest = listingLink(site, prefix, 'fix', e.name);
-  return `<li><article class="card" data-type="${esc(e.type)}" data-cats="${esc(e.categories.join(' '))}" data-id="${esc(e.id)}" aria-labelledby="e-${esc(e.id)}">
+  const where = worksiteText(e.worksite);
+  return `<li><article class="card" data-type="${esc(e.type)}" data-cats="${esc(e.categories.join(' '))}" data-id="${esc(e.id)}"${e.worksite?.offBase?.length ? ' data-off="1"' : ''} aria-labelledby="e-${esc(e.id)}">
 <div class="card-top"><span class="badge badge-${esc(e.type)}">${esc(typeLabel)}</span></div>
 <${h} id="e-${esc(e.id)}"><a class="card-name" href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a></${h}>
 <p class="desc">${esc(e.description)}</p>
-<ul class="tags" aria-label="Job categories">${catLabels.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
+${where ? `<p class="where"><span class="sr-only">Where they work: </span>${esc(where)}</p>\n` : ''}<ul class="tags" aria-label="Job categories">${catLabels.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
 <p class="why" hidden></p>
 <div class="card-actions">
 ${openJobsLine(e.id, jobCounts)}<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs <span aria-hidden="true">→</span><span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
@@ -186,7 +198,11 @@ function renderChips(employers) {
   const catChips = usedCats
     .map((c) => `<button type="button" class="chip" data-cat="${c}" aria-pressed="false">${esc(LABELS.categories[c])}</button>`)
     .join('');
-  return { typeChips, catChips };
+  // Only employers whose sources name an office in town; it doesn't promise no base visits.
+  const whereChip = employers.some((e) => e.worksite?.offBase?.length)
+    ? '<button type="button" class="chip" data-where="off" aria-pressed="false">Has an off-base office</button>'
+    : '';
+  return { typeChips, catChips, whereChip };
 }
 
 const countText = (n) => `${n} employer${n === 1 ? '' : 's'}`;
@@ -410,6 +426,7 @@ ${sim.map((o) => `      <li><a href="../${esc(o.id)}/">${esc(o.name)}</a> <span 
 
   const about = /[.!?]$/.test(e.description) ? e.description : `${e.description}.`;
   return fill(template, {
+    where: e.worksite ? `    <p class="where-page"><strong>Where they work:</strong> ${esc(worksiteText(e.worksite))}.${e.worksite.falconHill ? ' Falcon Hill has buildings both inside and outside the base fence, so ask whether you’ll need base access.' : ''}</p>\n` : '',
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
     title: esc(`${e.name} jobs at ${base.name}, ${base.state} · ${site.siteName}`),
@@ -1565,7 +1582,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true }));
   const depth = base.path.split('/').filter(Boolean).length;
   const prefix = depth ? '../'.repeat(depth) : './';
-  const { typeChips, catChips } = renderChips(employers);
+  const { typeChips, catChips, whereChip } = renderChips(employers);
   const add = listingLink(site, prefix, 'add');
   const recruiterLink = add
     ? `<a class="recruiter" href="${esc(add.href)}"${add.newTab ? ' target="_blank" rel="noopener"' : ''}>Recruiter? Add or update your company${add.newTab ? NEW_TAB : ''}</a>`
@@ -1590,6 +1607,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     contactForm: renderContact(site, prefix),
     typeChips,
     catChips,
+    whereChip,
     cards: employers.map((e) => renderCard(e, site, jobCounts, 'h2', prefix)).join('\n'),
     searchData: searchData(employers, synonyms, jobCounts, careerTitles, extras.pages, prefix, true),
     resourceCount: String((extras.resources || []).length),

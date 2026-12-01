@@ -217,6 +217,13 @@ For people who already hold a clearance and want a better job.
 - "More places to look": ClearanceJobs for Hill (`data/programs.json` id `clearancejobs-hill`), the IT & cyber and Fire, police & security job types, Openings and the Employer Directory.
 - With no clearance titles in a build, it says so and keeps the other links. In the sitemap and site search; `page_type: cleared` in analytics.
 
+## 4b-7. Where they work (`worksite`)
+
+- **Data:** optional `worksite` on each employer: `onBase: true`, `falconHill: true` and/or `offBase: ["Clearfield", …]`. Recorded only where the employer's researched description (and source) says so; "at Hill AFB" alone isn't enough. Evidence and the open list are in `data/WORKSITE-REVIEW.md`.
+- **Falcon Hill** has buildings inside and outside the base fence, so it's its own value, never counted as off base. Employer pages add "ask whether you'll need base access".
+- **Shown:** a line on cards ("On base at Hill AFB · Offices in Roy and Clearfield") and on employer pages (under "What they do at Hill").
+- **Home pill "Has an off-base office"** (`?where=off`): employers with an `offBase` city. Deliberately not "no gate access needed": contractors with offices in town may still send people onto the base.
+
 ## 4c. How hiring at Hill works (`/how-hiring-works/`)
 - **What it is:** a short, plain-language page (about 850 words) in five sections:
   - federal vs. contractor jobs

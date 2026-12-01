@@ -233,3 +233,28 @@ test('the page search data carries each employer\'s categories and the category 
   assert.ok(out.synonyms.categories['internships-entry'].terms.includes('entry level'));
   assert.deepEqual(out.employers[0].categories, data.employers[0].categories);
 });
+
+test('worksite: schema checks the format; cards and pages say where; the off-base pill only counts offices in town', async () => {
+  const { validateData, worksiteText, renderBase } = await import('../scripts/build.mjs');
+  const schema = JSON.parse(await read('data/employers.schema.json'));
+  const bad = structuredClone(data);
+  bad.employers[0].worksite = {};
+  bad.employers[1].worksite = { onBase: false };
+  bad.employers[2].worksite = { offBase: ['Roy', 'Roy'] };
+  bad.employers[3].worksite = { gateFree: true };
+  const errors = validateData(bad, schema).join('\n');
+  for (const id of bad.employers.slice(0, 4).map((e) => e.id)) assert.match(errors, new RegExp(`"${id}"`), id);
+
+  assert.equal(worksiteText({ onBase: true, offBase: ['Roy', 'Clearfield', 'Ogden'] }), 'On base at Hill AFB · Offices in Roy, Clearfield and Ogden');
+  assert.equal(worksiteText({ falconHill: true, offBase: ['Clearfield'] }), 'Falcon Hill research park · Office in Clearfield');
+  assert.equal(worksiteText(undefined), '');
+
+  const site = JSON.parse(await read('data/site.json'));
+  const html = renderBase('hill', data.bases.hill, data.employers, site, await read('templates/base.html'), null, null, null, {});
+  const withOffice = data.employers.filter((e) => e.worksite?.offBase?.length).length;
+  assert.ok(withOffice >= 5);
+  assert.equal((html.match(/data-off="1"/g) || []).length, withOffice);
+  assert.equal((html.match(/<p class="where">/g) || []).length, data.employers.filter((e) => e.worksite).length);
+  assert.match(html, /data-where="off" aria-pressed="false">Has an off-base office</);
+  assert.ok(!/gate access/i.test(html), 'never promises no base visits');
+});
