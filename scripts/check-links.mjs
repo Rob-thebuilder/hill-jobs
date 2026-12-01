@@ -50,7 +50,8 @@ async function loadSiteLinks(employersPath) {
       programs: await read('data/programs.json', 'programs'),
       events: eventsFile.events || [],
       annual: eventsFile.annual || [],
-      guide: existsSync(path.join(ROOT, 'templates/guide.html')) ? guideSourceLinks(await readFile(path.join(ROOT, 'templates/guide.html'), 'utf8')) : [],
+      // Sources cited on the guide and the career moves page (both use <a class="src">).
+      guide: (await Promise.all(['templates/guide.html', 'templates/career-moves.html'].filter((f) => existsSync(path.join(ROOT, f))).map(async (f) => guideSourceLinks(await readFile(path.join(ROOT, f), 'utf8'))))).flat(),
       training: await read('data/training.json', 'training'),
     }),
   };

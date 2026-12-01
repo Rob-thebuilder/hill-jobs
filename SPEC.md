@@ -194,6 +194,51 @@ One page per kind of work ("Aircraft mechanic jobs at Hill AFB"), so people sear
 - **Linked from:** the home hero ("Browse jobs by type"), the directory tagline, each employer page ("Browse by job type"), and every page's footer. Listed in `sitemap.xml` and sent to IndexNow after a push.
 - **Adding a type:** add an entry to `data/job-types.json` and push. Keep `intro` to facts true for every employer it lists.
 
+## 4b-5. Openings (`/openings/`)
+
+Every current opening the build can read, on one page, so the site works like a job board without taking applications.
+
+- **Source:** the same build-time reads as the live titles: USAJOBS for federal cards, each contractor's careers site for the rest (§6). Each opening is a job record (`scripts/lib/jobs.mjs`): title, plus where the source gives them a **link** to the posting, its **posted date** and its **pay range**.
+  - Links must be https and on the source's own host (USAJOBS links on www.usajobs.gov); anything else is dropped and the row links to the employer's job board instead ("Search their job board").
+  - Pay is shown only as posted (USAJOBS always; ApplicantPro when the employer fills it in), never estimated. Hourly pay must be $5–$300 and yearly $10,000–$500,000, or it's left off.
+  - Field names were checked against each live system in a browser on 2026-11-30 (Eightfold `positionUrl`/`postedTs`, Workday `externalPath`/`postedOn`, Phenom `jobId`/`postedDate`, Workable `url`/`published_on`, ApplicantPro `jobUrl`/`startDateRef`/`minSalary`/`maxSalary`, ES3 and Radancy page links).
+- **"New this week":** posted in the last 7 days, or (with no posted date) first seen by the build in the last 7 days. First-seen dates live in `.cache/title-history.json` (`--history FILE`), which CI restores from the GitHub Actions cache on every run and saves only from main-branch runs. On the history's first day nothing counts as new; titles gone for 45 days are forgotten, so a repost is new again. If the cache is lost, a new history starts the next day.
+- **Order:** newest first (posted date, else first-seen date), undated last, then employer A–Z, then title. Nobody can pay to rank.
+- **Page:** a filter box (every word must start a word in the title or employer), a job-type menu (types with openings, with counts), "New this week", All/Federal/Contractors, and `?employer=<id>` (from employer pages). Filters go in the URL (`?q=&type=&new=1&kind=&employer=`). Without JavaScript every opening shows and the filters are hidden.
+- **Elsewhere:** employer pages and job-type pages link live titles to their postings, with New and pay; job-type pages show the pay posted on matching openings ("Pay posted on 3 of these openings: …") and "See all N →" to `/openings/?type=<id>`; employer pages with more than 20 openings link to `/openings/?employer=<id>`. The home hero has "Latest openings (N)", every footer links Openings, and site search finds it.
+- **Analytics:** title clicks send `view_jobs` with `link_type: posting` (or `jobs` for the board fallback) and `page_type: openings` on this page.
+- **Clearance in title:** a title that says Secret, Top Secret, TS/SCI, SCI, clearance or polygraph (`mentionsClearance()` in `scripts/lib/jobs.mjs`) gets a "Clearance in title" tag and a filter pill (`?clearance=1`). Only the title is checked, and the pages say so: many cleared jobs mention the clearance only inside the posting.
+
+## 4b-6. Have a clearance? (`/cleared/`)
+
+For people who already hold a clearance and want a better job.
+- A count and "See all N" (to `/openings/?clearance=1`), the 10 newest openings whose titles mention a clearance, and employers by how many such openings they have right now (then A–Z), each linking to `/openings/?employer=<id>&clearance=1`.
+- "Before you apply": active vs able to obtain, and that only an employer can request a clearance, linking to the guide's Security clearances section (which links back here).
+- "More places to look": ClearanceJobs for Hill (`data/programs.json` id `clearancejobs-hill`), the IT & cyber and Fire, police & security job types, Openings and the Employer Directory.
+- With no clearance titles in a build, it says so and keeps the other links. In the sitemap and site search; `page_type: cleared` in analytics.
+
+## 4b-7. Where they work (`worksite`)
+
+- **Data:** optional `worksite` on each employer: `onBase: true`, `falconHill: true` and/or `offBase: ["Clearfield", …]`. Recorded only where the employer's researched description (and source) says so; "at Hill AFB" alone isn't enough. Evidence and the open list are in `data/WORKSITE-REVIEW.md`.
+- **Falcon Hill** has buildings inside and outside the base fence, so it's its own value, never counted as off base. Employer pages add "ask whether you'll need base access".
+- **Shown:** a line on cards ("On base at Hill AFB · Offices in Roy and Clearfield") and on employer pages (under "What they do at Hill").
+- **Home pill "Has an off-base office"** (`?where=off`): employers with an `offBase` city. Deliberately not "no gate access needed": contractors with offices in town may still send people onto the base.
+
+## 4b-8. Start here (`/start/<id>/`)
+
+- **Home row:** "Start here:" pills under the hero links: Separating or a veteran, No degree want a trade, Student or new grad, Have a clearance (straight to `/cleared/`), Military spouse. On phones the row swipes sideways.
+- **Data:** `data/paths.json`. Each item is a `ref` to something already on the site (`guide:`, `program:`, `resource:`, `training:`, `training-section:`, `jobtype:`, `openings:<type>`, `employer:`, `page:`), with an optional one-line `note`; without one, the item's own description is used. The build fails if a ref doesn't resolve, so pages can't point at removed data.
+- **Each page:** breadcrumbs, the situation's intro, the numbered items (outside links open in a new tab), and links to the other situations and the guide. In the sitemap and site search (kind "Start here").
+
+## 4b-9. Career moves (`/career-moves/`)
+
+For people already working at Hill who want a better job. A static, sourced page like the guide (same rules: official .gov pages, quoted in `data/GUIDE-SOURCES.md` section 6, checked by the weekly link check).
+- **Already a federal employee:** status candidates, reinstatement, limited areas of consideration, GS time in grade (5 CFR 300.604), ratings and awards on the resume, WL/WS (links to the guide's pay section).
+- **Contractor → federal:** "All Sources" means anyone may apply; experience outside the government counts (OPM qualification policies); Direct Hire and the two-page resume (links to the guide).
+- **Federal → contractor:** the post-government law doesn't bar taking a private job but limits some contacts (OGE); ask your agency ethics official; contractors set pay.
+- **When your contract changes hands:** no right of first refusal (DOL rescinded the rule Dec 22, 2025); Service Contract Act wages still apply, including a predecessor's union-contract rates. No dollar figures on the page.
+- Linked from the home "Start here" row ("Already work at Hill"), the guide's tagline, site search, and the sitemap.
+
 ## 4c. How hiring at Hill works (`/how-hiring-works/`)
 - **What it is:** a short, plain-language page (about 850 words) in five sections:
   - federal vs. contractor jobs
@@ -316,6 +361,10 @@ Everything runs in the browser, with no server.
   - **Location:** `data/locations.json` defines "Hill AFB and Northern Utah": Hill AFB by name, or a listed Davis/Weber/Box Elder/Cache/Morgan County town together with Utah/UT. Salt Lake County is left out. A job counts if any of its locations qualifies.
   - **Polite reading:**
     - Every request first checks the site's robots.txt, and a disallowed path is never requested. A site that answers robots.txt with 401/403/5xx is skipped.
+    - **Pacing and retries:** requests to the same host are spaced out, and all `*.myworkdayjobs.com` tenants count as one host (Cloudflare in front of Workday rate-limits callers across tenants): at least 2.5 s apart. A 429 or 503 ("slow down") is retried up to 2 more times, after the server's `Retry-After` (capped at 30 s) or else 2 s, then 4 s, plus up to 1 s of jitter. A robots.txt that still answers 429 after that skips the site for this build. Every retry is logged with the request and the server that answered ("…HTTP 429 on GET leidos.wd5.myworkdayjobs.com/robots.txt (server=cloudflare …), retrying in 2.4 s").
+    - **Second pass:** sources that still failed with 429 get one more full try after the others, following a 20 s pause, if at least 50 s of the budget is left.
+    - **Last good read:** `.cache/careers-last-good.json` (next to the title history, kept in the same Actions cache) holds each site's last successful read. A site that can't be read today shows those openings for up to 3 days, dated with the day they were read (employer pages say "checked Nov 30"), and the build log says so. Older than 3 days, the site's openings drop off until it can be read again.
+    - **Time budget:** 10 minutes for all careers-site requests in one build. Past it, no new request or retry wait starts, and the remaining sources are skipped for this build, so a slow day can't hang the daily deploy.
     - Requests identify as `WorkAtHill-JobTitles/1.0 (+https://workathill.com)`, run one at a time, once per build, with a 15 s timeout and a page cap.
     - Only titles and locations are kept, never full postings.
   - **Never breaks the site:** any failure drops that contractor's titles, and the build continues. `--no-careers` skips this step, and the tests use it.
@@ -434,9 +483,9 @@ A short form at the bottom of the home page (name, email, message) for questions
 - Other bases' pages, and any base switcher in the UI (the data model is ready for them)
 - Company logos and photos
 - Clearance-required, veteran/SkillBridge, and headcount fields
-- Individual job postings, job feeds, scraping, or third-party job APIs, **except** these, read at build time only:
+- Hosting job postings or taking applications, job feeds, scraping, or third-party job APIs, **except** these, read at build time only:
   - open-job counts and titles from the official USAJOBS Search API (§4)
-  - contractor job *titles* for search, read politely from public careers pages (§6)
+  - contractor job titles, and each posting's link, posted date and posted pay where the site gives them, read politely from public careers pages (§6, §4b-5)
   - job-related events from public event calendars (§4a)
 - User accounts, saved employers and per-search email alerts (the Tuesday email through beehiiv is in scope, §7a)
 - Recruiter self-service editing, a CMS, or automatic updates from form submissions

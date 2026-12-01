@@ -10,9 +10,9 @@ const template = await read('templates/guide.html');
 const html = renderGuide(site, template);
 const sourcesSheet = await read('data/GUIDE-SOURCES.md');
 
-test('the guide has one h1, the five sections, and an "On this page" list that links to them', () => {
+test('the guide has one h1, the six sections, and an "On this page" list that links to them', () => {
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
-  const sections = ['federal-or-contractor', 'pay', 'clearances', 'getting-on-base', 'preferences'];
+  const sections = ['federal-or-contractor', 'applying', 'pay', 'clearances', 'getting-on-base', 'preferences'];
   for (const id of sections) {
     assert.match(html, new RegExp(`<section id="${id}"`), id);
     assert.match(html, new RegExp(`<a href="#${id}">`), `toc link to ${id}`);
@@ -57,4 +57,14 @@ test('the weekly link check includes the guide sources', () => {
   const links = collectLinks({ guide: guideSourceLinks(template) });
   assert.equal(links.length, guideSourceLinks(template).length);
   assert.ok(links.every((l) => l.field === 'guide source'));
+});
+
+test('the step-by-step section quotes Hill announcements and OPM, and leaves out what it could not source', () => {
+  const section = html.slice(html.indexOf('<section id="applying"'), html.indexOf('<section id="pay"'));
+  assert.equal((section.match(/<li><strong>/g) || []).length, 6, 'six steps');
+  for (const url of ['https://www.usajobs.gov/job/885616700', 'https://www.usajobs.gov/job/892425000', 'what-does-area-of-consideration-mean', 'why-have-i-not-heard-anything-back']) assert.ok(section.includes(url), url);
+  assert.match(section, /two pages/);
+  assert.match(section, /15–30 days after the announcement closes/);
+  assert.ok(!/essay|80 days|101 days|self-assessment/i.test(section), 'unsourced items stay out');
+  for (const no of ['essay questions', 'Self-assessment', 'time to hire', 'Firefighter certifications']) assert.match(sourcesSheet, new RegExp(no, 'i'), `${no} is recorded as left out`);
 });

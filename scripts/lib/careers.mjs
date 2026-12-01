@@ -1,7 +1,9 @@
 // Build-time job titles from contractor careers sites, limited to Hill AFB and Northern Utah.
-// Node built-ins only. Every request first checks the site's robots.txt. Only titles are kept,
-// and only for search. Any failure drops that employer's titles; it never throws.
-import { cleanTitle } from './usajobs.mjs';
+// Node built-ins only. Every request first checks the site's robots.txt. Kept per job: the title,
+// and where the site gives them, the posting's link, posted date and pay. Any failure drops that
+// employer's titles; it never throws.
+import { cleanTitle, mountainDate } from './usajobs.mjs';
+import { safeUrl, parseDate, workdayPosted, makePay, tidy, uniqueByTitle } from './jobs.mjs';
 
 export const USER_AGENT = 'WorkAtHill-JobTitles/1.0 (+https://workathill.com)';
 const MAX_PAGES = 60; // safety cap per source (Northrop Grumman alone has 300+ jobs in Clearfield)
@@ -83,41 +85,112 @@ export function robotsAllows(rules, pathWithQuery) {
 
 // ---------- polite fetch ----------
 
-/** A fetch that checks robots.txt first, identifies itself and times out. Shared with events.mjs. */
-export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT) {
+const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Requests to *.myworkdayjobs.com share one rate limit (Workday throttles by caller across tenants). */
+export const hostGroup = (host) => (/(^|\.)myworkdayjobs\.com$/i.test(host) ? 'myworkdayjobs.com' : host.toLowerCase());
+
+/** Seconds or an HTTP date from a Retry-After header, as milliseconds; null if missing or unreadable. */
+export function retryAfterMs(value, nowMs) {
+  if (value == null || value === '') return null;
+  const s = String(value).trim();
+  if (/^\d+$/.test(s)) return Number(s) * 1000;
+  const t = Date.parse(s);
+  return Number.isNaN(t) ? null : Math.max(0, t - nowMs);
+}
+
+/**
+ * A fetch that checks robots.txt first, identifies itself and times out. Shared with events.mjs.
+ * Politeness (options):
+ *  - minGapMs: least time between two requests to the same host group (Workday hosts are one group,
+ *    2.5 s apart: Cloudflare in front of Workday answers 429 to faster callers).
+ *  - retries: extra tries after a 429 or 503 ("slow down"). The wait is the server's Retry-After
+ *    (capped at maxWaitMs), else 2 s, 4 s, 8 s… plus up to 1 s of jitter.
+ *  - budgetMs: total time (10 min by default) for every request made through this client. Past it, requests fail fast
+ *    (and no retry waits past it), so a slow day can't hang the build.
+ */
+export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
+  minGapMs = (group) => (group === 'myworkdayjobs.com' ? 2500 : 0),
+  retries = 2,
+  maxWaitMs = 30_000,
+  budgetMs = 10 * 60_000,
+  sleep = realSleep,
+  now = () => Date.now(),
+  random = Math.random,
+  log = null,
+} = {}) {
+  const started = now();
+  const deadline = started + budgetMs;
+  const lastAt = new Map(); // host group -> time of the last request
+  const gapFor = typeof minGapMs === 'function' ? minGapMs : () => minGapMs;
+  const overBudget = () => Object.assign(new Error('time budget for careers sites used up'), { name: 'TimeoutError' });
+
+  async function paced(url, init) {
+    const group = hostGroup(new URL(url).hostname);
+    for (let attempt = 0; ; attempt++) {
+      const gap = gapFor(group);
+      const wait = lastAt.has(group) ? lastAt.get(group) + gap - now() : 0;
+      if (wait > 0) {
+        if (now() + wait > deadline) throw overBudget();
+        await sleep(wait);
+      }
+      if (now() > deadline) throw overBudget();
+      lastAt.set(group, now());
+      const res = await fetchImpl(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+      if ((res.status !== 429 && res.status !== 503) || attempt >= retries) return res;
+      const asked = retryAfterMs(res.headers?.get?.('retry-after'), now());
+      const backoff = asked != null ? Math.min(asked, maxWaitMs) : Math.min(2000 * 2 ** attempt + Math.floor(random() * 1000), maxWaitMs);
+      res.body?.cancel?.();
+      if (now() + backoff > deadline) return res; // no time left to wait: report the 429 as is
+      // Which request, and which server or proxy answered, so a block can be told apart from throttling.
+      const via = ['server', 'via', 'x-cdn', 'cf-ray', 'x-akamai-request-id'].map((h) => res.headers?.get?.(h) ? `${h}=${String(res.headers.get(h)).slice(0, 40)}` : '').filter(Boolean).join(' ');
+      log?.(`${group}: HTTP ${res.status} on ${init.method || 'GET'} ${new URL(url).hostname}${new URL(url).pathname.slice(0, 40)}${via ? ` (${via})` : ''}, retrying in ${Math.round(backoff / 100) / 10} s`);
+      await sleep(backoff);
+      lastAt.set(group, now());
+    }
+  }
+
   const robotsCache = new Map();
   async function rulesFor(origin) {
     if (!robotsCache.has(origin)) {
       robotsCache.set(origin, (async () => {
-        const res = await fetchImpl(`${origin}/robots.txt`, { headers: { 'User-Agent': userAgent }, signal: AbortSignal.timeout(timeoutMs) });
+        const res = await paced(`${origin}/robots.txt`, { headers: { 'User-Agent': userAgent } });
         if (res.status === 401 || res.status === 403) return { blocked: true };
         if (res.status >= 500) return { blocked: true }; // RFC 9309: server error means don't crawl
+        if (res.status === 429) return { blocked: true, busy: true }; // still "slow down" after retries: try another day
         if (!res.ok) return { rules: [] }; // no robots.txt: allowed
         return { rules: parseRobots(await res.text()) };
       })());
     }
     return robotsCache.get(origin);
   }
-  return async function politeFetch(url, { method = 'GET', body, json = false, headers = {} } = {}) {
+  async function politeFetch(url, { method = 'GET', body, json = false, headers = {} } = {}) {
     const u = new URL(url);
     const robots = await rulesFor(u.origin);
+    if (robots.busy) throw Object.assign(new Error('HTTP 429'), { name: 'HttpError' });
     if (robots.blocked) throw Object.assign(new Error('site refuses automated requests'), { name: 'RobotsBlocked' });
     if (!robotsAllows(robots.rules, u.pathname + u.search)) throw Object.assign(new Error(`robots.txt disallows ${u.pathname}`), { name: 'RobotsDisallowed' });
-    const res = await fetchImpl(url, {
+    const res = await paced(url, {
       method,
       body,
       headers: { 'User-Agent': userAgent, Accept: json ? 'application/json' : 'text/html,application/xml;q=0.9,*/*;q=0.8', ...headers },
-      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) {
       res.body?.cancel?.();
       throw Object.assign(new Error(`HTTP ${res.status}`), { name: 'HttpError' });
     }
     return json ? res.json() : res.text();
-  };
+  }
+  // For a second pass: forget robots.txt answers that were 429, report time left, and wait politely.
+  politeFetch.forgetBusy = () => { for (const [k, v] of robotsCache) v.then((r) => r.busy && robotsCache.delete(k)).catch(() => robotsCache.delete(k)); };
+  politeFetch.timeLeft = () => deadline - now();
+  politeFetch.pause = (ms) => sleep(ms);
+  return politeFetch;
 }
 
-// ---------- adapters: each returns [{ title, locations: [..] }] ----------
+// ---------- adapters: each returns [{ title, locations: [..], url?, posted?, pay? }] ----------
+// url is the posting on the employer's own site (same host as the source, checked by safeUrl);
+// posted and pay are only kept when the site gives them (field names checked in a browser 2026-11-30).
 
 export const decode = (s) =>
   String(s)
@@ -151,7 +224,12 @@ const adapters = {
       const data = await pageOrStop(page, out, () => get(url, { json: true }));
       if (!data) break;
       const positions = data?.data?.positions || [];
-      const jobs = positions.map((p) => ({ title: p.name, locations: [...(p.locations || []), ...(p.standardizedLocations || [])] }));
+      const jobs = positions.map((p) => ({
+        title: p.name,
+        locations: [...(p.locations || []), ...(p.standardizedLocations || [])],
+        url: safeUrl(p.positionUrl, `https://${src.host}/`, `https://${src.host}/`),
+        posted: parseDate(p.postedTs),
+      }));
       out.push(...jobs);
       if (positions.length < 10 || !jobs.some((j) => j.locations.some((l) => isNearby(l, places)))) break;
     }
@@ -159,7 +237,7 @@ const adapters = {
   },
 
   // Workday (Leidos): text search, then look up each posting that lists several locations.
-  async workday(src, get) {
+  async workday(src, get, places, today) {
     const base = `https://${src.host}/wday/cxs/${src.tenant}/${src.site}`;
     const out = [];
     for (let page = 0; page < MAX_PAGES; page++) {
@@ -183,7 +261,12 @@ const adapters = {
             locations = [];
           }
         }
-        out.push({ title: p.title, locations });
+        out.push({
+          title: p.title,
+          locations,
+          url: p.externalPath ? safeUrl(`/${src.site}${p.externalPath}`, `https://${src.host}/`, `https://${src.host}/`) : null,
+          posted: workdayPosted(p.postedOn, today),
+        });
       }
       if (postings.length < 20 || (page + 1) * 20 >= (data?.total ?? 0)) break;
     }
@@ -199,7 +282,13 @@ const adapters = {
       if (html === null) break;
       const block = extractJsonAfter(html, '"eagerLoadRefineSearch":');
       const jobs = block?.data?.jobs || [];
-      out.push(...jobs.map((j) => ({ title: j.title, locations: [j.location, ...(j.multi_location || [])] })));
+      // Job pages live at …/job/<jobId>/<Title-Slug> next to the search page.
+      out.push(...jobs.map((j) => ({
+        title: j.title,
+        locations: [j.location, ...(j.multi_location || [])],
+        url: j.jobId && /^[A-Za-z0-9-]+$/.test(j.jobId) ? safeUrl(`job/${j.jobId}/${String(j.title || '').trim().replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, src.url.replace(/search-results\/?$/, ''), src.url) : null,
+        posted: parseDate(j.postedDate),
+      })));
       if (!jobs.length || (page + 1) * 20 >= (block?.totalHits ?? 0)) break;
     }
     return out;
@@ -208,21 +297,32 @@ const adapters = {
   // Workable (KIHOMAC): one public list of all jobs.
   async workable(src, get) {
     const data = await get(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(src.account)}`, { json: true });
-    return (data?.jobs || []).map((j) => ({ title: j.title, locations: [[j.city, j.state].filter(Boolean).join(', '), ...(j.locations || []).map((l) => [l.city, l.region].filter(Boolean).join(', '))] }));
+    return (data?.jobs || []).map((j) => ({
+      title: j.title,
+      locations: [[j.city, j.state].filter(Boolean).join(', '), ...(j.locations || []).map((l) => [l.city, l.region].filter(Boolean).join(', '))],
+      url: safeUrl(j.url || j.shortlink, 'https://apply.workable.com/', 'https://apply.workable.com/'),
+      posted: parseDate(j.published_on),
+    }));
   },
 
   // ApplicantPro / isolved Hire (E.L. Blake, Systems Implementers): public job list JSON.
   async applicantpro(src, get) {
     const data = await get(`https://${src.host}/core/jobs/${src.domainId}?getParams=${encodeURIComponent(JSON.stringify({ isInternal: 0 }))}`, { json: true });
     const jobs = data?.data?.jobs || [];
-    return jobs.map((j) => ({ title: j.title, locations: [[j.city, j.abbreviation || j.state].filter(Boolean).join(', '), j.jobLocation].filter(Boolean) }));
+    return jobs.map((j) => ({
+      title: j.title,
+      locations: [[j.city, j.abbreviation || j.state].filter(Boolean).join(', '), j.jobLocation].filter(Boolean),
+      url: safeUrl(j.jobUrl, `https://${src.host}/`, `https://${src.host}/`),
+      posted: parseDate(j.startDateRef),
+      pay: makePay(j.minSalary, j.maxSalary, /hour/i.test(j.payTypeFrame || '') ? 'hour' : /year/i.test(j.payTypeFrame || '') ? 'year' : null),
+    }));
   },
 
   // ES3: a plain table of openings with a location column.
   async es3(src, get) {
     const html = await get(src.url);
-    const rows = [...html.matchAll(/<h3>\s*<a[^>]*href="[^"]*employment-opportunity\/\d+[^"]*"[^>]*>([\s\S]*?)<\/a>\s*<\/h3>\s*<\/div>\s*<div>([\s\S]*?)<\/div>/g)];
-    return rows.map((m) => ({ title: decode(m[1]), locations: [decode(m[2])] }));
+    const rows = [...html.matchAll(/<h3>\s*<a[^>]*href="([^"]*employment-opportunity\/\d+[^"]*)"[^>]*>([\s\S]*?)<\/a>\s*<\/h3>\s*<\/div>\s*<div>([\s\S]*?)<\/div>/g)];
+    return rows.map((m) => ({ title: decode(m[2]), locations: [decode(m[3])], url: safeUrl(decode(m[1]), src.url, src.url) }));
   },
 
   // Radancy sitemaps (Boeing, L3Harris): job URLs carry a city slug; open only the nearby ones.
@@ -237,7 +337,7 @@ const adapters = {
         const title = decode((page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
         const loc = decode((page.match(/class="[^"]*job-location[^"]*"[^>]*>([\s\S]*?)<\//) || [])[1] || '');
         const fromLd = [...page.matchAll(/"addressLocality"\s*:\s*"([^"]+)"[\s\S]{0,200}?"addressRegion"\s*:\s*"([^"]+)"/g)].map((m) => `${m[1]}, ${m[2]}`);
-        if (title) out.push({ title, locations: [loc, ...fromLd] });
+        if (title) out.push({ title, locations: [loc, ...fromLd], url: safeUrl(url, src.sitemap, src.sitemap) });
       } catch {
         // skip this one job page
       }
@@ -273,29 +373,80 @@ export function extractJsonAfter(text, marker) {
 
 /**
  * Reads nearby job titles for every configured source.
- * Returns { titles: { id: [title, ...] }, counts: { id: { seen, nearby } }, failed: { id: reason } }.
+ * Returns { titles: { id: [title, ...] }, jobs: { id: [job, ...] }, counts: { id: { seen, nearby } }, failed: { id: reason } }.
  */
-export async function fetchCareers(config, places, { fetchImpl = globalThis.fetch, timeoutMs = 15_000, log = console } = {}) {
-  const get = makeClient(fetchImpl, timeoutMs);
+export async function fetchCareers(config, places, { fetchImpl = globalThis.fetch, timeoutMs = 15_000, log = console, today = mountainDate(new Date()), polite = {}, secondPassWaitMs = 20_000 } = {}) {
+  const get = makeClient(fetchImpl, timeoutMs, USER_AGENT, { log: (m) => log.warn(`Careers titles: ${m}`), ...polite });
   const titles = {};
+  const jobsOut = {};
   const counts = {};
   const failed = {};
-  for (const [id, src] of Object.entries(config?.sources || {})) {
+  const readSource = async (id, src) => {
     const adapter = adapters[src.type];
     if (!adapter) {
       failed[id] = `unknown source type "${src.type}"`;
-      continue;
+      return;
     }
     try {
-      const jobs = await adapter(src, get, places);
+      const jobs = await adapter(src, get, places, today);
+      delete failed[id];
       const nearby = jobs.filter((j) => j.title && (j.locations || []).some((l) => isNearby(l, places)));
-      titles[id] = [...new Set(nearby.map((j) => cleanTitle(j.title)).filter(Boolean))];
+      jobsOut[id] = uniqueByTitle(nearby.map((j) => tidy({ ...j, title: cleanTitle(j.title) })).filter((j) => j.title));
+      titles[id] = jobsOut[id].map((j) => j.title);
       counts[id] = { seen: jobs.length, nearby: nearby.length, partial: !!jobs.partial };
       if (jobs.partial) log.warn(`Careers titles: ${id} partly read (a later page failed; kept ${titles[id].length} titles)`);
     } catch (err) {
       failed[id] = err?.name === 'TimeoutError' ? 'timed out' : err?.message || err?.name || 'error';
       log.warn(`Careers titles: ${id} skipped (${failed[id]})`);
     }
+  };
+  const sources = Object.entries(config?.sources || {});
+  for (const [id, src] of sources) await readSource(id, src);
+
+  // Second pass: a site that still said "too many requests" gets one more try after a pause,
+  // once everything else has been read, if the time budget allows.
+  const busy = sources.filter(([id]) => failed[id] === 'HTTP 429');
+  if (busy.length && get.timeLeft() > secondPassWaitMs + 30_000) {
+    log.warn(`Careers titles: trying ${busy.map(([id]) => id).join(', ')} again in ${secondPassWaitMs / 1000} s`);
+    await get.pause(secondPassWaitMs);
+    get.forgetBusy();
+    await new Promise((r) => setTimeout(r, 0)); // let forgetBusy's checks finish
+    for (const [id, src] of busy) {
+      await readSource(id, src);
+      if (!failed[id]) log.warn(`Careers titles: ${id} read on the second try`);
+    }
   }
-  return { titles, counts, failed };
+  return { titles, jobs: jobsOut, counts, failed };
+}
+
+/**
+ * Fills in sources that failed today with their last good read, if it's at most maxAgeDays old,
+ * so a day of "too many requests" doesn't empty an employer's openings.
+ * lastGood: { id: { date: 'YYYY-MM-DD', titles: [...], jobs: [...] } } or null.
+ * Returns { careers (with titles/jobs filled in and checked: { id: date }), lastGood (updated), reused: [id] }.
+ */
+export function useLastGood(careers, lastGood, today, maxAgeDays = 3) {
+  const days = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
+  const prev = lastGood && typeof lastGood === 'object' ? lastGood : {};
+  const next = {};
+  const checked = {};
+  const reused = [];
+  const out = { ...careers, titles: { ...(careers?.titles || {}) }, jobs: { ...(careers?.jobs || {}) } };
+  for (const id of Object.keys(out.titles)) {
+    next[id] = { date: today, titles: out.titles[id], jobs: out.jobs[id] || out.titles[id].map((title) => ({ title })) };
+    checked[id] = today;
+  }
+  for (const id of Object.keys(careers?.failed || {})) {
+    const p = prev[id];
+    if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.date || '') || !Array.isArray(p.titles)) continue;
+    const age = days(p.date, today);
+    if (age < 0 || age > maxAgeDays) continue;
+    out.titles[id] = p.titles;
+    out.jobs[id] = Array.isArray(p.jobs) ? p.jobs : p.titles.map((title) => ({ title }));
+    next[id] = p;
+    checked[id] = p.date;
+    reused.push(id);
+  }
+  out.checked = checked;
+  return { careers: out, lastGood: next, reused };
 }
