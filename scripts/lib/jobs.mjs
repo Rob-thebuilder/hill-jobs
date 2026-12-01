@@ -1,0 +1,220 @@
+// Job postings shared by the Openings page, employer pages and job-type pages.
+// A job is { title, url?, posted?, pay?, firstSeen? }:
+//   url       https link to the posting on the employer's own site (or USAJOBS), checked here
+//   posted    YYYY-MM-DD the source says it was posted
+//   pay       { min, max, per: 'hour' | 'year' } as posted, never estimated
+//   firstSeen YYYY-MM-DD the build first saw it (from the title history file)
+// Node built-ins only. Nothing here fetches.
+
+/** The https URL, resolved against base, or null. With `sameHostAs`, the host must match that URL's host. */
+export function safeUrl(raw, base, sameHostAs = null) {
+  if (typeof raw !== 'string' || !raw.trim()) return null;
+  let u;
+  try {
+    u = new URL(raw.trim(), base);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== 'https:' || u.username || u.password) return null;
+  if (sameHostAs) {
+    let h;
+    try {
+      h = new URL(sameHostAs).hostname;
+    } catch {
+      return null;
+    }
+    if (u.hostname !== h) return null;
+  }
+  u.port = ''; // USAJOBS gives "https://www.usajobs.gov:443/job/…"
+  return u.toString();
+}
+
+const pad = (n) => String(n).padStart(2, '0');
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+
+const MOUNTAIN = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' });
+
+/** YYYY-MM-DD from the date formats job sites use, or null. Unix seconds/ms become the Mountain Time date. */
+export function parseDate(v) {
+  if (v == null || v === '') return null;
+  if (typeof v === 'number' || /^\d{9,13}$/.test(String(v))) {
+    const n = Number(v);
+    const d = new Date(n < 1e11 ? n * 1000 : n);
+    if (Number.isNaN(d.getTime())) return null;
+    const ymd = MOUNTAIN.format(d);
+    return ymd >= '2000-01-01' && ymd <= '2100-12-31' ? ymd : null;
+  }
+  const s = String(v).trim();
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return valid(+m[1], +m[2], +m[3]);
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/); // 04/29/19 or 04/29/2019
+  if (m) return valid(m[3].length === 2 ? 2000 + +m[3] : +m[3], +m[1], +m[2]);
+  m = s.match(/^([A-Za-z]{3})[a-z]*\.? (\d{1,2}), (\d{4})$/); // Oct 19, 2026
+  if (m && MONTHS[m[1].toLowerCase()]) return valid(+m[3], MONTHS[m[1].toLowerCase()], +m[2]);
+  return null;
+}
+function valid(y, mo, d) {
+  if (y < 2000 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  return dt.getUTCDate() === d ? `${y}-${pad(mo)}-${pad(d)}` : null;
+}
+
+/** Days from date a to date b (YYYY-MM-DD). */
+export function daysBetween(a, b) {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
+}
+
+/** Workday's "Posted Today" / "Posted Yesterday" / "Posted 3 Days Ago" as a date; "30+ Days Ago" gives null. */
+export function workdayPosted(text, today) {
+  const s = String(text || '');
+  let n = null;
+  if (/posted today/i.test(s)) n = 0;
+  else if (/posted yesterday/i.test(s)) n = 1;
+  else {
+    const m = s.match(/posted (\d+) days? ago/i);
+    if (m) n = Number(m[1]);
+  }
+  if (n === null || !today) return null;
+  const d = new Date(`${today}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+
+const money = (v) => {
+  if (typeof v === 'number') return Number.isFinite(v) && v > 0 ? v : null;
+  if (typeof v !== 'string') return null;
+  const n = Number(v.replace(/[$,\s]/g, ''));
+  return Number.isFinite(n) && n > 0 ? n : null;
+};
+
+/**
+ * { min, max, per } from posted numbers, or null. `per` comes from words like "per year", "PA",
+ * "Per Hour", "PH". Hourly pay must be $5–$300 and yearly $10,000–$500,000, so a typo never shows.
+ */
+export function makePay(min, max, interval) {
+  const lo = money(min);
+  const hi = money(max) ?? lo;
+  const i = String(interval || '').toLowerCase().replace(/[^a-z]/g, '');
+  const per = /^(ph|perhour|hour|hourly)$/.test(i) ? 'hour' : /^(pa|peryear|year|yearly|annual|annually|perannum|salary)$/.test(i) ? 'year' : null;
+  if (!lo || !per || hi < lo) return null;
+  const [floor, ceil] = per === 'hour' ? [5, 300] : [10000, 500000];
+  if (lo < floor || hi > ceil) return null;
+  return { min: lo, max: hi, per };
+}
+
+/** "$30.63–$35.74 an hour", "$55,000–$75,000 a year", or "$61,000 a year" when min = max. */
+export function payLabel(pay) {
+  if (!pay) return '';
+  const f = (n) => (pay.per === 'hour' ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString('en-US')}`);
+  const range = pay.min === pay.max ? f(pay.min) : `${f(pay.min)}–${f(pay.max)}`;
+  return `${range} ${pay.per === 'hour' ? 'an hour' : 'a year'}`;
+}
+
+/** Lowest and highest posted pay per unit across jobs: { hour: { min, max, n }, year: {…} }. */
+export function payRange(jobs) {
+  const out = {};
+  for (const j of jobs) {
+    if (!j.pay) continue;
+    const r = (out[j.pay.per] ||= { min: Infinity, max: -Infinity, n: 0 });
+    r.min = Math.min(r.min, j.pay.min);
+    r.max = Math.max(r.max, j.pay.max);
+    r.n++;
+  }
+  return out;
+}
+
+/** One USAJOBS search result item as a job, or null without a usable title. */
+export function usajobsJob(item, cleanTitle) {
+  const d = item?.MatchedObjectDescriptor;
+  const title = cleanTitle(d?.PositionTitle);
+  if (!title) return null;
+  const rem = Array.isArray(d?.PositionRemuneration) ? d.PositionRemuneration[0] : null;
+  const url = safeUrl(d?.PositionURI, undefined, 'https://www.usajobs.gov/');
+  return tidy({
+    title,
+    url,
+    posted: parseDate(d?.PublicationStartDate),
+    pay: rem ? makePay(rem.MinimumRange, rem.MaximumRange, rem.RateIntervalCode) : null,
+  });
+}
+
+/** Drops empty fields so the JSON stays small. */
+export function tidy(job) {
+  const out = { title: job.title };
+  for (const k of ['url', 'posted', 'pay', 'firstSeen']) if (job[k]) out[k] = job[k];
+  return out;
+}
+
+/** One entry per title (the first one seen keeps its link and date). */
+export function uniqueByTitle(jobs) {
+  const seen = new Map();
+  for (const j of jobs) if (j?.title && !seen.has(j.title)) seen.set(j.title, j);
+  return [...seen.values()];
+}
+
+/**
+ * Every employer's current jobs: USAJOBS for federal cards when it has any, else the careers site,
+ * the same rule the pages already use for titles. Returns { id: [job, …] }.
+ */
+export function jobsByEmployer(employers, jobCounts, careers) {
+  const out = {};
+  for (const e of employers) {
+    const usa = jobCounts?.jobs?.[e.id];
+    const list = usa?.length ? usa : careers?.jobs?.[e.id] || [];
+    if (list.length) out[e.id] = uniqueByTitle(list);
+  }
+  return out;
+}
+
+const HISTORY_KEEP_DAYS = 45;
+
+/**
+ * Adds firstSeen to every job from the history file and returns the updated history.
+ * history: { started: 'YYYY-MM-DD', seen: { "<employer id>\t<title>": 'YYYY-MM-DD' } } or null.
+ * Entries not seen for 45 days are dropped, so a reposted job counts as new again.
+ */
+export function applyHistory(byId, history, today) {
+  const prev = history && typeof history === 'object' && history.seen && typeof history.seen === 'object' ? history : null;
+  const started = prev?.started && parseDate(prev.started) ? prev.started : today;
+  const seen = {};
+  const lastSeen = {};
+  for (const [k, v] of Object.entries(prev?.seen || {})) {
+    const first = parseDate(Array.isArray(v) ? v[0] : v);
+    const last = parseDate(Array.isArray(v) ? v[1] : v) || first;
+    if (first && last && daysBetween(last, today) <= HISTORY_KEEP_DAYS) {
+      seen[k] = first;
+      lastSeen[k] = last;
+    }
+  }
+  for (const [id, jobs] of Object.entries(byId)) {
+    for (const j of jobs) {
+      const k = `${id}\t${j.title}`;
+      if (!seen[k]) seen[k] = today;
+      lastSeen[k] = today;
+      j.firstSeen = seen[k];
+    }
+  }
+  const out = { started, seen: {} };
+  for (const k of Object.keys(seen).sort()) out.seen[k] = [seen[k], lastSeen[k]];
+  return out;
+}
+
+export const NEW_DAYS = 7;
+
+/**
+ * True when the job is new this week: posted in the last 7 days, or (with no posted date) first seen
+ * in the last 7 days but after the history began. On the very first run nothing counts as new.
+ */
+export function isNew(job, today, historyStarted = null) {
+  if (job.posted) {
+    const d = daysBetween(job.posted, today);
+    return d >= 0 && d < NEW_DAYS;
+  }
+  if (!job.firstSeen || !historyStarted || job.firstSeen <= historyStarted) return false;
+  const d = daysBetween(job.firstSeen, today);
+  return d >= 0 && d < NEW_DAYS;
+}
+
+/** The date to sort by and show: posted if known, else first seen. */
+export const jobDate = (job) => job.posted || job.firstSeen || null;
+

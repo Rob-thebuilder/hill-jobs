@@ -1,4 +1,6 @@
 // Build-time open-job counts and job titles from the official USAJOBS Search API. Node built-ins only.
+import { usajobsJob, uniqueByTitle } from './jobs.mjs';
+
 // Never log credentials: log lines carry only employer ids, HTTP statuses and error names.
 
 export const API_URL = 'https://data.usajobs.gov/api/search';
@@ -66,7 +68,8 @@ export function mountainDate(date) {
 /**
  * Fetches open-job counts and titles for every employer whose jobsUrl maps to API params.
  * Returns null when there are no credentials, else
- * { checkedAt: 'YYYY-MM-DD', counts: { id: n }, titles: { id: [title, ...] }, eligible: n }.
+ * { checkedAt: 'YYYY-MM-DD', counts: { id: n }, titles: { id: [title, ...] }, jobs: { id: [job, ...] }, eligible: n }
+ * (jobs carry each announcement's USAJOBS link, posted date and pay range; see lib/jobs.mjs).
  * Never throws for network/API problems; failed entries are simply left out.
  */
 export async function fetchUsajobs(employers, { key, email, apiUrl = API_URL, fetchImpl = globalThis.fetch, timeoutMs = 10_000, now = new Date(), log = console } = {}) {
@@ -80,6 +83,7 @@ export async function fetchUsajobs(employers, { key, email, apiUrl = API_URL, fe
 
   const counts = {};
   const titles = {};
+  const jobs = {};
   for (const { id, params } of eligible) {
     const url = new URL(apiUrl);
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
@@ -121,8 +125,9 @@ export async function fetchUsajobs(employers, { key, email, apiUrl = API_URL, fe
       continue;
     }
     counts[id] = n;
-    const list = Array.isArray(items) ? items.map((i) => cleanTitle(i?.MatchedObjectDescriptor?.PositionTitle)).filter(Boolean) : [];
-    titles[id] = [...new Set(list)];
+    const list = Array.isArray(items) ? uniqueByTitle(items.map((i) => usajobsJob(i, cleanTitle)).filter(Boolean)) : [];
+    jobs[id] = list;
+    titles[id] = list.map((j) => j.title);
   }
-  return { checkedAt: mountainDate(now), counts, titles, eligible: eligible.length };
+  return { checkedAt: mountainDate(now), counts, titles, jobs, eligible: eligible.length };
 }

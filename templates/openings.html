@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+{{analytics}}<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{siteName}}">
+<meta property="og:title" content="Job openings near {{baseLabel}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{ogImage}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>document.documentElement.className = 'js';</script>
+<script src="../assets/openings.js" defer></script>
+<script type="application/ld+json">{{breadcrumbs}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero hero-small">
+  <div class="wrap hero-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">{{siteName}}</a></li><li><span aria-current="page">Openings</span></li></ol></nav>
+    <h1>Job openings near Hill AFB</h1>
+    <p class="tagline">{{tagline}}</p>
+    <form class="search op-search" role="search" action="">
+      <label for="oq">Filter openings</label>
+      <div class="search-box">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <input id="oq" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Job title or employer, like “mechanic”">
+      </div>
+    </form>
+  </div>
+</header>
+
+<main id="main" class="openings" tabindex="-1">
+  <nav class="filters wrap op-filters" aria-label="Filter openings">
+    <div class="op-filter-row">
+      <label class="op-select-label" for="otype">Job type</label>
+      <select id="otype" name="type" class="op-select">
+        <option value="">All job types</option>
+{{typeOptions}}
+      </select>
+    </div>
+    <div class="chip-row" role="group" aria-label="Show">
+      <button type="button" class="chip" id="onew" aria-pressed="false">New this week <span class="chip-n">{{newCount}}</span></button>
+      <button type="button" class="chip" data-kind="" aria-pressed="true">All employers</button>
+      <button type="button" class="chip" data-kind="federal" aria-pressed="false">Federal</button>
+      <button type="button" class="chip" data-kind="contractor" aria-pressed="false">Contractors</button>
+    </div>
+    <p class="op-employer" id="oemployer" hidden><span id="oemployer-name"></span> <button type="button" class="reset" id="oemployer-clear">Show all employers</button></p>
+  </nav>
+
+  <div class="wrap results">
+    <div class="results-bar">
+      <p id="ocount" class="count" role="status" aria-live="polite" aria-atomic="true">{{count}}</p>
+      <button type="button" class="reset" id="oreset" hidden>Clear filters</button>
+    </div>
+    <p class="note op-note">{{note}}</p>
+    <div id="oempty" class="empty" hidden>
+      <p class="empty-title">No openings match.</p>
+      <p class="empty-try">Openings change daily. Try fewer words, another job type, or <a href="../employers/">every employer's own careers site</a>.</p>
+      <button type="button" class="btn-clear" id="oclear">Clear search and filters</button>
+    </div>
+{{list}}
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">Work At Hill is an independent directory and is not affiliated with or endorsed by the U.S. Air Force, the Department of Defense, or any listed employer.</p>
+    <p class="fine">Free for job seekers. Every employer is listed free, and nobody can pay to rank higher. Openings are sorted by date, newest first, then employer A–Z. Links go straight to each posting on the employer's own site. <a href="../">Home</a> · <a href="../employers/">Employers</a> · <a href="../jobs/">Jobs by type</a> · <a href="./">Openings</a> · <a href="../how-hiring-works/">How hiring at Hill works</a> · <a href="../get-trained/">Get Trained</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,7 +1,9 @@
 // Build-time job titles from contractor careers sites, limited to Hill AFB and Northern Utah.
-// Node built-ins only. Every request first checks the site's robots.txt. Only titles are kept,
-// and only for search. Any failure drops that employer's titles; it never throws.
-import { cleanTitle } from './usajobs.mjs';
+// Node built-ins only. Every request first checks the site's robots.txt. Kept per job: the title,
+// and where the site gives them, the posting's link, posted date and pay. Any failure drops that
+// employer's titles; it never throws.
+import { cleanTitle, mountainDate } from './usajobs.mjs';
+import { safeUrl, parseDate, workdayPosted, makePay, tidy, uniqueByTitle } from './jobs.mjs';
 
 export const USER_AGENT = 'WorkAtHill-JobTitles/1.0 (+https://workathill.com)';
 const MAX_PAGES = 60; // safety cap per source (Northrop Grumman alone has 300+ jobs in Clearfield)
@@ -117,7 +119,9 @@ export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT) {
   };
 }
 
-// ---------- adapters: each returns [{ title, locations: [..] }] ----------
+// ---------- adapters: each returns [{ title, locations: [..], url?, posted?, pay? }] ----------
+// url is the posting on the employer's own site (same host as the source, checked by safeUrl);
+// posted and pay are only kept when the site gives them (field names checked in a browser 2026-11-30).
 
 export const decode = (s) =>
   String(s)
@@ -151,7 +155,12 @@ const adapters = {
       const data = await pageOrStop(page, out, () => get(url, { json: true }));
       if (!data) break;
       const positions = data?.data?.positions || [];
-      const jobs = positions.map((p) => ({ title: p.name, locations: [...(p.locations || []), ...(p.standardizedLocations || [])] }));
+      const jobs = positions.map((p) => ({
+        title: p.name,
+        locations: [...(p.locations || []), ...(p.standardizedLocations || [])],
+        url: safeUrl(p.positionUrl, `https://${src.host}/`, `https://${src.host}/`),
+        posted: parseDate(p.postedTs),
+      }));
       out.push(...jobs);
       if (positions.length < 10 || !jobs.some((j) => j.locations.some((l) => isNearby(l, places)))) break;
     }
@@ -159,7 +168,7 @@ const adapters = {
   },
 
   // Workday (Leidos): text search, then look up each posting that lists several locations.
-  async workday(src, get) {
+  async workday(src, get, places, today) {
     const base = `https://${src.host}/wday/cxs/${src.tenant}/${src.site}`;
     const out = [];
     for (let page = 0; page < MAX_PAGES; page++) {
@@ -183,7 +192,12 @@ const adapters = {
             locations = [];
           }
         }
-        out.push({ title: p.title, locations });
+        out.push({
+          title: p.title,
+          locations,
+          url: p.externalPath ? safeUrl(`/${src.site}${p.externalPath}`, `https://${src.host}/`, `https://${src.host}/`) : null,
+          posted: workdayPosted(p.postedOn, today),
+        });
       }
       if (postings.length < 20 || (page + 1) * 20 >= (data?.total ?? 0)) break;
     }
@@ -199,7 +213,13 @@ const adapters = {
       if (html === null) break;
       const block = extractJsonAfter(html, '"eagerLoadRefineSearch":');
       const jobs = block?.data?.jobs || [];
-      out.push(...jobs.map((j) => ({ title: j.title, locations: [j.location, ...(j.multi_location || [])] })));
+      // Job pages live at …/job/<jobId>/<Title-Slug> next to the search page.
+      out.push(...jobs.map((j) => ({
+        title: j.title,
+        locations: [j.location, ...(j.multi_location || [])],
+        url: j.jobId && /^[A-Za-z0-9-]+$/.test(j.jobId) ? safeUrl(`job/${j.jobId}/${String(j.title || '').trim().replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, src.url.replace(/search-results\/?$/, ''), src.url) : null,
+        posted: parseDate(j.postedDate),
+      })));
       if (!jobs.length || (page + 1) * 20 >= (block?.totalHits ?? 0)) break;
     }
     return out;
@@ -208,21 +228,32 @@ const adapters = {
   // Workable (KIHOMAC): one public list of all jobs.
   async workable(src, get) {
     const data = await get(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(src.account)}`, { json: true });
-    return (data?.jobs || []).map((j) => ({ title: j.title, locations: [[j.city, j.state].filter(Boolean).join(', '), ...(j.locations || []).map((l) => [l.city, l.region].filter(Boolean).join(', '))] }));
+    return (data?.jobs || []).map((j) => ({
+      title: j.title,
+      locations: [[j.city, j.state].filter(Boolean).join(', '), ...(j.locations || []).map((l) => [l.city, l.region].filter(Boolean).join(', '))],
+      url: safeUrl(j.url || j.shortlink, 'https://apply.workable.com/', 'https://apply.workable.com/'),
+      posted: parseDate(j.published_on),
+    }));
   },
 
   // ApplicantPro / isolved Hire (E.L. Blake, Systems Implementers): public job list JSON.
   async applicantpro(src, get) {
     const data = await get(`https://${src.host}/core/jobs/${src.domainId}?getParams=${encodeURIComponent(JSON.stringify({ isInternal: 0 }))}`, { json: true });
     const jobs = data?.data?.jobs || [];
-    return jobs.map((j) => ({ title: j.title, locations: [[j.city, j.abbreviation || j.state].filter(Boolean).join(', '), j.jobLocation].filter(Boolean) }));
+    return jobs.map((j) => ({
+      title: j.title,
+      locations: [[j.city, j.abbreviation || j.state].filter(Boolean).join(', '), j.jobLocation].filter(Boolean),
+      url: safeUrl(j.jobUrl, `https://${src.host}/`, `https://${src.host}/`),
+      posted: parseDate(j.startDateRef),
+      pay: makePay(j.minSalary, j.maxSalary, /hour/i.test(j.payTypeFrame || '') ? 'hour' : /year/i.test(j.payTypeFrame || '') ? 'year' : null),
+    }));
   },
 
   // ES3: a plain table of openings with a location column.
   async es3(src, get) {
     const html = await get(src.url);
-    const rows = [...html.matchAll(/<h3>\s*<a[^>]*href="[^"]*employment-opportunity\/\d+[^"]*"[^>]*>([\s\S]*?)<\/a>\s*<\/h3>\s*<\/div>\s*<div>([\s\S]*?)<\/div>/g)];
-    return rows.map((m) => ({ title: decode(m[1]), locations: [decode(m[2])] }));
+    const rows = [...html.matchAll(/<h3>\s*<a[^>]*href="([^"]*employment-opportunity\/\d+[^"]*)"[^>]*>([\s\S]*?)<\/a>\s*<\/h3>\s*<\/div>\s*<div>([\s\S]*?)<\/div>/g)];
+    return rows.map((m) => ({ title: decode(m[2]), locations: [decode(m[3])], url: safeUrl(decode(m[1]), src.url, src.url) }));
   },
 
   // Radancy sitemaps (Boeing, L3Harris): job URLs carry a city slug; open only the nearby ones.
@@ -237,7 +268,7 @@ const adapters = {
         const title = decode((page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
         const loc = decode((page.match(/class="[^"]*job-location[^"]*"[^>]*>([\s\S]*?)<\//) || [])[1] || '');
         const fromLd = [...page.matchAll(/"addressLocality"\s*:\s*"([^"]+)"[\s\S]{0,200}?"addressRegion"\s*:\s*"([^"]+)"/g)].map((m) => `${m[1]}, ${m[2]}`);
-        if (title) out.push({ title, locations: [loc, ...fromLd] });
+        if (title) out.push({ title, locations: [loc, ...fromLd], url: safeUrl(url, src.sitemap, src.sitemap) });
       } catch {
         // skip this one job page
       }
@@ -273,11 +304,12 @@ export function extractJsonAfter(text, marker) {
 
 /**
  * Reads nearby job titles for every configured source.
- * Returns { titles: { id: [title, ...] }, counts: { id: { seen, nearby } }, failed: { id: reason } }.
+ * Returns { titles: { id: [title, ...] }, jobs: { id: [job, ...] }, counts: { id: { seen, nearby } }, failed: { id: reason } }.
  */
-export async function fetchCareers(config, places, { fetchImpl = globalThis.fetch, timeoutMs = 15_000, log = console } = {}) {
+export async function fetchCareers(config, places, { fetchImpl = globalThis.fetch, timeoutMs = 15_000, log = console, today = mountainDate(new Date()) } = {}) {
   const get = makeClient(fetchImpl, timeoutMs);
   const titles = {};
+  const jobsOut = {};
   const counts = {};
   const failed = {};
   for (const [id, src] of Object.entries(config?.sources || {})) {
@@ -287,9 +319,10 @@ export async function fetchCareers(config, places, { fetchImpl = globalThis.fetc
       continue;
     }
     try {
-      const jobs = await adapter(src, get, places);
+      const jobs = await adapter(src, get, places, today);
       const nearby = jobs.filter((j) => j.title && (j.locations || []).some((l) => isNearby(l, places)));
-      titles[id] = [...new Set(nearby.map((j) => cleanTitle(j.title)).filter(Boolean))];
+      jobsOut[id] = uniqueByTitle(nearby.map((j) => tidy({ ...j, title: cleanTitle(j.title) })).filter((j) => j.title));
+      titles[id] = jobsOut[id].map((j) => j.title);
       counts[id] = { seen: jobs.length, nearby: nearby.length, partial: !!jobs.partial };
       if (jobs.partial) log.warn(`Careers titles: ${id} partly read (a later page failed; kept ${titles[id].length} titles)`);
     } catch (err) {
@@ -297,5 +330,5 @@ export async function fetchCareers(config, places, { fetchImpl = globalThis.fetc
       log.warn(`Careers titles: ${id} skipped (${failed[id]})`);
     }
   }
-  return { titles, counts, failed };
+  return { titles, jobs: jobsOut, counts, failed };
 }

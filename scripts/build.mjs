@@ -18,6 +18,7 @@ import { createRequire } from 'node:module';
 import { fetchUsajobs } from './lib/usajobs.mjs';
 import { fetchCareers } from './lib/careers.mjs';
 import { fetchEvents, upcoming, EVENT_TYPES } from './lib/events.mjs';
+import { jobsByEmployer, applyHistory, isNew, payLabel, payRange } from './lib/jobs.mjs';
 import { mountainDate } from './lib/usajobs.mjs';
 import { newsletterReady, subscribeLink, validSubscribeUrl, validatePlan } from './lib/newsletter.mjs';
 
@@ -318,7 +319,7 @@ export function similarEmployers(e, allEmployers, n = 6) {
 const MAX_PAGE_TITLES = 20;
 
 /** One employer's own page: what they do at Hill, kinds of work, live job titles, similar employers. */
-export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null) {
+export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
   const canonical = `${root}${employerPath(e)}`;
@@ -339,16 +340,26 @@ export function renderEmployerPage(e, base, allEmployers, site, template, jobCou
   const usaTitles = jobCounts?.titles?.[e.id];
   const list = (usaTitles?.length ? usaTitles : careerTitles?.[e.id]) || [];
   const checked = usaTitles?.length ? jobCounts.checkedAt : today;
-  const unique = [...new Set(list)];
-  const shown = unique.slice(0, MAX_PAGE_TITLES);
+  // With job records (link, date, pay), titles link to the posting; otherwise they're plain text.
+  const records = jobs?.[e.id]?.length ? jobs[e.id] : [...new Set(list)].map((title) => ({ title }));
+  const shown = records.slice(0, MAX_PAGE_TITLES);
+  const titleItem = (j) => {
+    const fresh = today && isNew(j, today, historyStarted) ? ' <span class="op-new">New</span>' : '';
+    const pay = j.pay ? ` <span class="op-pay">${esc(payLabel(j.pay))}</span>` : '';
+    const t = j.url
+      ? `<a href="${esc(j.url)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="posting">${esc(j.title)}${NEW_TAB}</a>`
+      : esc(j.title);
+    return `      <li>${t}${fresh}${pay}</li>`;
+  };
+  const allLink = jobs?.[e.id]?.length ? ` <a href="${prefix}openings/?employer=${encodeURIComponent(e.id)}">See all ${records.length} with filters →</a>` : '';
   const titles = shown.length
     ? `
   <section aria-labelledby="h-titles">
     <h2 id="h-titles">Recent openings near Hill</h2>
     <p class="note">Job titles listed on ${name}'s site${checked ? `, checked <time datetime="${esc(checked)}">${dateLabel(checked)}</time>` : ''}. Openings change daily, so confirm on their site.</p>
     <ul class="emp-titles">
-${shown.map((t) => `      <li>${esc(t)}</li>`).join('\n')}
-    </ul>${unique.length > shown.length ? `\n    <p class="note">Plus ${unique.length - shown.length} more on their site.</p>` : ''}
+${shown.map(titleItem).join('\n')}
+    </ul>${records.length > shown.length ? `\n    <p class="note">Plus ${records.length - shown.length} more${allLink ? `.${allLink}` : ' on their site.'}</p>` : ''}
   </section>
 `
     : '';
@@ -499,7 +510,7 @@ const PAY_TIPS = {
 };
 
 /** One job type's page: who hires for it at Hill, the matching roles, and live matching openings. */
-export function renderJobType(t, jobTypes, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null) {
+export function renderJobType(t, jobTypes, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobs = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
   const prefix = '../../';
@@ -508,16 +519,21 @@ export function renderJobType(t, jobTypes, base, allEmployers, site, template, j
   const lower = t.name.charAt(0).toLowerCase() + t.name.slice(1);
 
   let openTotal = 0;
+  const matched = []; // every matching opening across employers, for the pay line
   const cards = rows.map(({ e, roles }) => {
     const usa = jobCounts?.titles?.[e.id];
-    const live = [...new Set(((usa?.length ? usa : careerTitles?.[e.id]) || []).filter(ok))];
+    const live = jobs?.[e.id]?.length
+      ? jobs[e.id].filter((j) => ok(j.title))
+      : [...new Set(((usa?.length ? usa : careerTitles?.[e.id]) || []).filter(ok))].map((title) => ({ title }));
     openTotal += live.length;
+    matched.push(...live);
     const shownTitles = live.slice(0, MAX_TITLES_PER_ROW);
+    const titleHtml = (j) => (j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="posting">${esc(j.title)}${NEW_TAB}</a>` : esc(j.title));
     const what = roles.length
       ? `<p class="jt-roles"><span class="jt-label">Roles:</span> ${roles.map(esc).join(', ')}</p>`
       : `<p class="desc">${esc(e.description)}</p>`;
     const open = shownTitles.length
-      ? `\n<p class="jt-open"><span class="jt-label">Open now:</span> ${shownTitles.map(esc).join(', ')}${live.length > shownTitles.length ? ` <span class="jt-more">+${live.length - shownTitles.length} more</span>` : ''}</p>`
+      ? `\n<p class="jt-open"><span class="jt-label">Open now:</span> ${shownTitles.map(titleHtml).join(', ')}${live.length > shownTitles.length ? ` <span class="jt-more">+${live.length - shownTitles.length} more</span>` : ''}</p>`
       : '';
     return `<li><article class="card" aria-labelledby="jt-${esc(e.id)}">
 <div class="card-top"><span class="badge badge-${esc(e.type)}">${esc(LABELS.types[e.type])}</span></div>
@@ -529,8 +545,16 @@ ${what}${open}
 </article></li>`;
   });
 
+  // Pay actually posted on these openings (federal postings always carry it; some contractors do).
+  const pr = payRange(matched);
+  const payParts = ['hour', 'year'].filter((u) => pr[u]).map((u) => payLabel({ min: pr[u].min, max: pr[u].max, per: u }));
+  const payN = (pr.hour?.n || 0) + (pr.year?.n || 0);
+  const payLine = payParts.length
+    ? `    <p class="jt-pay">Pay posted on ${payN} of these openings: <strong>${payParts.map(esc).join('</strong> or <strong>')}</strong>. Check each posting for its own range.</p>\n`
+    : '';
+  const seeAll = jobs && openTotal ? ` <a href="../../openings/?type=${encodeURIComponent(t.id)}">See all ${openTotal} →</a>` : '';
   const openLine = openTotal
-    ? `<p class="jt-summary"><strong>${openTotal}</strong> matching opening${openTotal === 1 ? '' : 's'} on these employers' sites${today ? `, checked <time datetime="${esc(today)}">${dateLabel(today)}</time>` : ''}.</p>\n`
+    ? `<p class="jt-summary"><strong>${openTotal}</strong> matching opening${openTotal === 1 ? '' : 's'} on these employers' sites${today ? `, checked <time datetime="${esc(today)}">${dateLabel(today)}</time>` : ''}.${seeAll}</p>\n${payLine}`
     : '';
 
   const tips = [
@@ -587,6 +611,104 @@ ${related.map((r) => `      <li><a href="../${esc(r.id)}/">${esc(r.name)} jobs</
 }
 
 /** The /jobs/ index: every job type, grouped, with how many employers hire for it. */
+// ---------- Openings page (/openings/) ----------
+
+/** Short date for a row: "Nov 28". */
+function shortDate(ymd) {
+  const [, m, d] = ymd.split('-').map(Number);
+  return `${MONTHS[m - 1]} ${d}`;
+}
+
+/**
+ * Every current opening, one row each: { e, job, types, isNew, date }. Sorted by date (newest first,
+ * undated last), then employer A–Z, then title, so nobody can rank by paying.
+ */
+export function openingRows(jobsById, employers, jobTypes, today, historyStarted = null) {
+  const byId = new Map(employers.map((e) => [e.id, e]));
+  const matchers = (jobTypes?.types || []).map((t) => [t.id, jobTypeMatcher(t)]);
+  const rows = [];
+  for (const [id, jobs] of Object.entries(jobsById || {})) {
+    const e = byId.get(id);
+    if (!e || e.base !== 'hill') continue;
+    for (const job of jobs) {
+      // A first-seen date only means something after the history began (on day one, everything is "seen").
+      const seen = job.firstSeen && historyStarted && job.firstSeen > historyStarted ? job.firstSeen : null;
+      rows.push({ e, job, types: matchers.filter(([, ok]) => ok(job.title)).map(([tid]) => tid), isNew: isNew(job, today, historyStarted), date: job.posted || seen });
+    }
+  }
+  return rows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.e.name.localeCompare(b.e.name) || a.job.title.localeCompare(b.job.title));
+}
+
+/** Lowercase words of a row, for the page's filter box. */
+const filterText = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** One opening as a list row: title links to the posting (or the employer's job board). */
+export function renderOpeningRow({ e, job, types, isNew: fresh, date }, prefix = '../') {
+  const href = job.url || e.jobsUrl;
+  const kind = e.type === 'federal' ? 'federal' : 'contractor';
+  const meta = [
+    `<a href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a>`,
+    esc(kind === 'federal' ? 'Federal civilian' : 'Contractor'),
+    job.posted ? `Posted <time datetime="${esc(job.posted)}">${shortDate(job.posted)}</time>` : date ? `First listed <time datetime="${esc(date)}">${shortDate(date)}</time>` : '',
+  ].filter(Boolean).join(' · ');
+  const tags = [
+    fresh ? '<span class="op-new">New</span>' : '',
+    job.pay ? `<span class="op-pay">${esc(payLabel(job.pay))}</span>` : '',
+    job.url ? '' : '<span class="op-board">Search their job board</span>',
+  ].filter(Boolean).join(' ');
+  return `<li class="op" data-types="${esc(types.join(' '))}" data-kind="${kind}" data-employer="${esc(e.id)}"${fresh ? ' data-new="1"' : ''} data-text="${esc(filterText(`${job.title} ${e.name}`))}">
+<a class="op-title" href="${esc(href)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="${job.url ? 'posting' : 'jobs'}">${esc(job.title)}<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+<p class="op-meta">${meta}</p>${tags ? `\n<p class="op-tags">${tags}</p>` : ''}
+</li>`;
+}
+
+export function renderOpenings(jobsById, employers, jobTypes, base, site, template, today, historyStarted = null) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
+  const rows = openingRows(jobsById, employers, jobTypes, today, historyStarted);
+  const employerCount = new Set(rows.map((r) => r.e.id)).size;
+  const newCount = rows.filter((r) => r.isNew).length;
+  const typeCounts = new Map();
+  for (const r of rows) for (const t of r.types) typeCounts.set(t, (typeCounts.get(t) || 0) + 1);
+  const typeOptions = (jobTypes?.types || [])
+    .filter((t) => typeCounts.get(t.id))
+    .map((t) => `        <option value="${esc(t.id)}">${esc(t.name)} (${typeCounts.get(t.id)})</option>`)
+    .join('\n');
+  const n = rows.length;
+  const tagline = n
+    ? `${n} opening${n === 1 ? '' : 's'} from ${countText(employerCount)}, checked <time datetime="${esc(today)}">${dateLabel(today)}</time>.${newCount ? ` ${newCount} new this week.` : ''}`
+    : 'Openings couldn’t be read today. Every employer’s careers site is in the <a class="hero-link" href="../employers/">Employer Directory</a>.';
+  const list = n
+    ? `    <ul class="op-list" id="olist">\n${rows.map((r) => renderOpeningRow(r)).join('\n')}\n    </ul>`
+    : '';
+  const note = 'Titles come from USAJOBS and each employer’s careers site, for employers whose job lists can be read automatically (others are in the <a href="../employers/">Employer Directory</a>). Each link opens the posting on the employer’s own site, where you apply. Openings change daily, so check the details there.';
+  const canonical = `${root}/openings/`;
+  const breadcrumbs = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.siteName, item: `${root}/` },
+      { '@type': 'ListItem', position: 2, name: 'Openings', item: canonical },
+    ],
+  }).replace(/</g, '\\u003c');
+  return fill(template, {
+    analytics: renderAnalytics(site),
+    siteName: esc(site.siteName),
+    title: esc(`Job openings near ${base.name}, ${base.state} · ${site.siteName}`),
+    description: esc(clip(`${n ? `${n} current job openings` : 'Current job openings'} at ${base.name} contractors and federal employers, newest first, with direct links to apply on each employer's site.`, 160)),
+    canonical: esc(canonical),
+    ogImage: esc(`${root}/assets/og.png`),
+    baseLabel: esc(label),
+    breadcrumbs,
+    tagline,
+    typeOptions,
+    newCount: String(newCount),
+    count: `${n} opening${n === 1 ? '' : 's'}`,
+    note,
+    list,
+  });
+}
+
 export function renderJobsIndex(jobTypes, base, allEmployers, site, template) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
@@ -669,7 +791,7 @@ export function renderAnalytics(site) {
       gtag('event', 'view_jobs', {
         employer_id: a.getAttribute('data-employer'),
         link_type: a.getAttribute('data-link') || 'jobs',
-        page_type: !parts.length ? 'home' : parts[0] === 'employers' ? (parts.length === 1 ? 'directory' : 'employer') : jobType ? 'job_type' : 'other',
+        page_type: !parts.length ? 'home' : parts[0] === 'employers' ? (parts.length === 1 ? 'directory' : 'employer') : jobType ? 'job_type' : parts[0] === 'openings' ? 'openings' : 'other',
         job_type: jobType,
         search_term: q ? q.slice(0, 100) : undefined,
         transport_type: 'beacon'
@@ -902,7 +1024,7 @@ export function renderGuide(site, template) {
 /** Every indexable page the build writes. /thanks/ is left out: it's noindex. */
 export function sitemapPaths(bases, employers = [], jobTypes = null) {
   const jobs = jobTypes?.types?.length ? ['/jobs/', ...jobTypes.types.map(jobTypePath)] : [];
-  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', ...jobs, '/get-trained/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
+  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', ...jobs, '/get-trained/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
 }
 
 /** sitemap.xml for the indexable pages; lastmod is the build date (YYYY-MM-DD). */
@@ -1297,7 +1419,7 @@ export function validateEvents(file, sourcesFile) {
 
 // ---------- site-wide search (pages, training, resources, programs, events) ----------
 
-const PAGE_PATH = /^(?:(?:get-trained|how-hiring-works|about|employers)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
+const PAGE_PATH = /^(?:(?:get-trained|how-hiring-works|about|employers|openings)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
 const PAGE_KEYS = ['id', 'title', 'kind', 'path', 'keywords'];
 
 /** Checks data/site-pages.json: the hand-listed pages and sections the search box should find. */
@@ -1398,6 +1520,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     resourceCount: String((extras.resources || []).length),
     eventCount: String((extras.events || []).length),
     nextUp: renderNextUp(extras.events || []),
+    openingsLink: `<a class="guide-link" href="${prefix}openings/">${extras.openingsCount ? `Latest openings (${extras.openingsCount})` : 'Latest openings'} <span aria-hidden="true">→</span></a>`,
     resourcesPanel: renderResourcesPanel(extras.resources || [], prefix),
     moreWays: moreWays.section,
     moreWaysEmptyLink: moreWays.emptyLink,
@@ -1512,9 +1635,11 @@ async function main() {
 
   // Contractor job titles from careers sites (Hill AFB + Northern Utah only). Never stops the build.
   let careerTitles = null;
+  let careers = null;
   if (!argv.includes('--no-careers')) {
     try {
       const r = await fetchCareers(jobSources, places);
+      careers = r;
       careerTitles = r.titles;
       const ok = Object.keys(r.titles).length;
       const total = Object.values(r.titles).reduce((n, t) => n + t.length, 0);
@@ -1540,9 +1665,33 @@ async function main() {
       console.warn(`WARN: event calendars failed (${err?.name || 'error'}), showing curated events only`);
     }
   }
+  // Every opening as a job record (link, posted date, pay), plus when each was first seen.
+  // --history FILE keeps first-seen dates between builds (CI restores it from the Actions cache).
+  const jobsById = jobsByEmployer(data.employers, jobCounts, careers);
+  let historyStarted = null;
+  const historyPath = argv.includes('--history') ? path.resolve(argv[argv.indexOf('--history') + 1]) : null;
+  if (historyPath) {
+    let prev = null;
+    try {
+      prev = JSON.parse(await readFile(historyPath, 'utf8'));
+    } catch {
+      prev = null; // first run, or an unreadable file: start a new history
+    }
+    const hadHistory = !!prev;
+    const next = applyHistory(jobsById, prev, today);
+    historyStarted = next.started;
+    // Only save when this build actually read openings, so a failed fetch doesn't age every entry out.
+    if (Object.keys(jobsById).length) {
+      await mkdir(path.dirname(historyPath), { recursive: true });
+      await writeFile(historyPath, JSON.stringify(next));
+    }
+    console.log(`✓ title history: ${Object.keys(next.seen).length} titles (${hadHistory ? `since ${next.started}` : 'new history started today'})`);
+  }
+  const openingsCount = Object.values(jobsById).reduce((n, j) => n + j.length, 0);
+
   const curated = eventsFile.events.map((e) => ({ ...e, start: e.start, end: e.end || null, allDay: !/T/.test(e.start), venue: e.venue || '' }));
   const eventList = upcoming([...curated, ...pulled], today);
-  const extras = { resources: resourcesFile.resources, events: eventList, annual: eventsFile.annual, eventsChecked, programs: programsFile.programs };
+  const extras = { resources: resourcesFile.resources, events: eventList, annual: eventsFile.annual, eventsChecked, programs: programsFile.programs, openingsCount };
   extras.pages = pageEntries(sitePagesFile.pages, { ...extras, jobTypes, employers: data.employers }, trainingFile.training);
 
   if (!contactReady(site) && !site.form) console.warn('WARN: no contact.web3formsKey or "form" config in data/site.json; "Suggest a change" and recruiter links are left out.');
@@ -1590,7 +1739,7 @@ async function main() {
   for (const e of hillEmployers) {
     const dir = path.join(DIST, 'employers', e.id);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderEmployerPage(e, data.bases.hill, data.employers, site, empTemplate, jobCounts, careerTitles, today, jobTypes)));
+    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderEmployerPage(e, data.bases.hill, data.employers, site, empTemplate, jobCounts, careerTitles, today, jobTypes, jobsById, historyStarted)));
   }
   console.log(`✓ wrote ${hillEmployers.length} employer pages`);
 
@@ -1602,9 +1751,15 @@ async function main() {
   for (const t of jobTypes.types) {
     const dir = path.join(DIST, 'jobs', t.id);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderJobType(t, jobTypes, data.bases.hill, data.employers, site, jobTypeTemplate, jobCounts, careerTitles, today)));
+    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderJobType(t, jobTypes, data.bases.hill, data.employers, site, jobTypeTemplate, jobCounts, careerTitles, today, jobsById)));
   }
   console.log(`✓ wrote ${jobTypes.types.length} job-type pages and /jobs/`);
+
+  // Openings: every current posting, newest first, with links straight to each posting.
+  const openingsTemplate = await readFile(path.join(ROOT, 'templates/openings.html'), 'utf8');
+  await mkdir(path.join(DIST, 'openings'), { recursive: true });
+  await writeFile(path.join(DIST, 'openings', 'index.html'), withSecurityMeta(renderOpenings(jobsById, data.employers, jobTypes, data.bases.hill, site, openingsTemplate, today, historyStarted)));
+  console.log(`✓ wrote /openings/ (${openingsCount} openings)`);
 
   // Thank-you page the contact form returns to when JavaScript is off.
   const thanksTemplate = await readFile(path.join(ROOT, 'templates/thanks.html'), 'utf8');

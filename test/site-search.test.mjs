@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import {
-  renderBase, renderDirectory, renderTraining, renderGuide, renderAbout, renderEventsPanel, renderResourcesPanel,
+  renderBase, renderDirectory, renderOpenings, renderTraining, renderGuide, renderAbout, renderEventsPanel, renderResourcesPanel,
   pageEntries, validateSitePages, renderJobType,
 } from '../scripts/build.mjs';
 
@@ -59,6 +59,7 @@ test('every on-site link points at an anchor that exists on that page', async ()
     'how-hiring-works/': renderGuide(site, await read('templates/guide.html')),
     'about/': renderAbout(site, await read('templates/about.html'), data.employers.length),
     'employers/': renderDirectory('hill', data.bases.hill, data.employers, site, await read('templates/employers.html')),
+    'openings/': renderOpenings({}, data.employers, jobTypes, data.bases.hill, site, await read('templates/openings.html'), '2026-11-30'),
   };
   for (const t of jobTypes.types) html[`jobs/${t.id}/`] = renderJobType(t, jobTypes, data.bases.hill, data.employers, site, await read('templates/job-type.html'));
   for (const p of pages.filter((x) => x.path)) {
