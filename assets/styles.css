@@ -225,6 +225,7 @@ button { font: inherit; }
 .empty p { font-size: 1.2rem; font-weight: 800; }
 .empty-title { overflow-wrap: anywhere; }
 .empty-filtered { margin-top: .5rem; font-size: 1rem !important; font-weight: 600 !important; color: var(--text); }
+.empty-remote { margin-top: .5rem; font-size: 1rem !important; color: var(--text); }
 .empty-try { margin-top: 1rem; font-size: 1rem !important; font-weight: 600 !important; color: var(--muted); }
 .suggest-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .5rem; }
 .suggest {
@@ -378,6 +379,19 @@ button { font: inherit; }
 .nu-title { font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
 .nu-where { font-size: .85rem; color: var(--muted); }
 .next-up-empty { color: var(--muted); font-weight: 600; }
+/* Phones: one line for the next event, so the employer list starts sooner. */
+.nu-compact { margin: 0; }
+.nu-compact a {
+  display: flex; align-items: baseline; gap: .45rem; min-height: 44px; padding: .55rem .8rem;
+  border-radius: 12px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber);
+  color: var(--text); text-decoration: none; position: relative;
+}
+.nu-compact .nu-date { flex: none; }
+.nu-compact .nu-title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 639px) { .next-up-list { display: none; } .next-up { padding-top: .6rem; } }
+@media (min-width: 640px) { .nu-compact { display: none; } }
+/* While a search is active, the strip steps aside so the results sit closer to the search box. */
+.searching .next-up { display: none; }
 
 /* ---------- resume help + events panels ---------- */
 .panel.wrap { padding-top: 1.5rem; padding-bottom: 3rem; }
@@ -444,6 +458,7 @@ button { font: inherit; }
 
 /* ---------- more ways to find Hill jobs ---------- */
 .more-ways { padding-top: 1rem; padding-bottom: 3rem; border-top: 1px solid var(--line); scroll-margin-top: 4.5rem; }
+#results { scroll-margin-top: 4rem; } /* clears the sticky tabs row */
 .group-title[id] { scroll-margin-top: 4.5rem; }
 .more-ways:focus { outline: none; }
 .more-ways h2 { font-size: clamp(1.35rem, 5vw, 1.75rem); font-weight: 900; margin-top: 1.25rem; }
@@ -529,6 +544,12 @@ a.btn-signup:hover { filter: brightness(1.05); }
   text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 4px;
 }
 .guide-link:hover { color: var(--amber); }
+/* "See N employers ↓" under the search box while searching. */
+.jump {
+  display: flex; align-items: center; gap: .3rem; width: fit-content; min-height: 44px; margin-top: .5rem;
+  color: var(--amber); font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
+.jump[hidden] { display: none; }
 
 /* ---------- "How hiring at Hill works" guide ---------- */
 .guide .toc, .training .toc { margin-top: .5rem; padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }

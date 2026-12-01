@@ -190,7 +190,7 @@ test('build with a working API: counts on the USAJOBS cards, sent with the right
 
 // ---------- roles in the schema ----------
 
-test('schema requires 3–25 unique roles per employer', async () => {
+test('schema requires 3–35 unique roles per employer', async () => {
   const { validateData } = await import('../scripts/build.mjs');
   const schema = JSON.parse(await read('data/employers.schema.json'));
   const ok = structuredClone(data);
@@ -200,8 +200,29 @@ test('schema requires 3–25 unique roles per employer', async () => {
   bad.employers[1].roles = [];
   bad.employers[2].roles = ['Painter', 'Painter', 'Machinist'];
   bad.employers[3].roles = ['x', 'Machinist', 'Welder'];
-  bad.employers[4].roles = Array.from({ length: 26 }, (_, i) => `Role ${i}`);
+  bad.employers[4].roles = Array.from({ length: 36 }, (_, i) => `Role ${i}`);
   bad.employers[5].roles = [' Painter', 'Machinist', 'Welder'];
   const errors = validateData(bad, schema).join('\n');
   for (const id of bad.employers.slice(0, 6).map((e) => e.id)) assert.match(errors, new RegExp(`"${id}"`), id);
+});
+
+test('synonyms.json category words: known categories, lowercase text terms', async () => {
+  const { validateCategoryTerms } = await import('../scripts/build.mjs');
+  const synonyms = JSON.parse(await read('data/synonyms.json'));
+  assert.deepEqual(validateCategoryTerms(synonyms), []);
+  assert.deepEqual(validateCategoryTerms({ groups: [] }), []);
+  const errors = validateCategoryTerms({ categories: { nope: ['x'], 'internships-entry': ['Entry Level', ''], engineering: [] } }).join('\n');
+  assert.match(errors, /unknown category "nope"/);
+  assert.match(errors, /"Entry Level" must be lowercase/);
+  assert.match(errors, /empty or non-text term/);
+  assert.match(errors, /categories.engineering must be a non-empty array/);
+});
+
+test('the page search data carries each employer\'s categories and the category words with labels', async () => {
+  const { searchData } = await import('../scripts/build.mjs');
+  const synonyms = JSON.parse(await read('data/synonyms.json'));
+  const out = JSON.parse(searchData(data.employers, synonyms, null));
+  assert.equal(out.synonyms.categories['internships-entry'].label, 'Internships & Entry-level');
+  assert.ok(out.synonyms.categories['internships-entry'].terms.includes('entry level'));
+  assert.deepEqual(out.employers[0].categories, data.employers[0].categories);
 });

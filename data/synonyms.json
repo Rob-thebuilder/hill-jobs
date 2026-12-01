@@ -1,5 +1,10 @@
 {
   "_note": "Each group lists terms that mean the same thing in a search. A query word from a group also matches any other term of that group in an employer's roles and live job titles (not in names or descriptions). Terms of 2 letters or fewer only match whole words. Edit freely; the build checks the format.",
+  "_categoriesNote": "\"categories\": plain words that find every employer in a job category, used after roles, titles, description and name. The card then says \"Matches: <category name>\".",
+  "categories": {
+    "internships-entry": ["entry level", "entry-level", "no experience", "first job", "trainee", "apprentice", "apprenticeship", "intern", "internship", "student", "recent graduate", "new grad", "junior"],
+    "trades-maintenance": ["trades", "skilled trades", "blue collar"]
+  },
   "groups": [
     ["paint", "painter", "painting", "coater", "coating", "coatings", "lo", "low observable", "low observables", "low-observable", "stealth coatings"],
     ["networking", "network", "it", "information technology", "cyber", "cybersecurity"],
@@ -18,6 +23,10 @@
     ["electrician", "electrical worker", "lineman", "lineworker"],
     ["welder", "welding"],
     ["plumber", "plumbing", "pipefitter", "pipefitting"],
-    ["machinist", "machining"]
+    ["machinist", "machining"],
+    ["firefighter", "fire fighter", "firefighting", "fire protection"],
+    ["police", "police officer", "civilian police", "law enforcement", "security guard", "guard", "security police"],
+    ["hvac", "hvacr", "heating", "air conditioning", "refrigeration"],
+    ["teacher", "child care", "childcare", "child and youth", "daycare", "day care", "preschool"]
   ]
 }

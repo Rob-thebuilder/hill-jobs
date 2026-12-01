@@ -61,6 +61,20 @@ Still open:
 | Logistics management specialist | ×19 | high |
 | Administrative support specialist | ×2 (NH-0301); also CLERK ×2, SECRETARY (OA) ×3 | high |
 
+**Added 2026-11-30 (job-seeker review: these searches found nothing). Not yet checked against the historic-postings API.** The card's role limit went from 25 to 35 to fit them.
+
+| Role | Evidence | Confidence |
+|---|---|---|
+| Firefighter | Hill fire recruiting flyer, Sept 2024 (GS-05 to GS-09 firefighter jobs) ([UVU](https://uvu.edu/ufra/docs/job_postings/hill_afb_sept_2024.pdf)); Hill firefighter USAJOBS postings (GS-0081) | high |
+| Emergency vehicle dispatcher | same Hill flyer, Sept 2024 (GS-07) | high |
+| Police officer (Air Force civilian police) | 75th SFS hires civilian police through the Civilian Defender Program ([Hill AFB](https://www.hill.af.mil/News/Article-Display/Article/3243241/hill-afb-looks-to-hire-more-civilian-defenders)); GS-0083 | high |
+| Welder | Hill Direct Hire list, Aug 2017: Welder (WG-3703) ([Hill AFB](https://www.hill.af.mil/News/Article-Display/Article/1275937/hill-afb-to-hire-employees-via-direct-hire-authority/)); 419th Machinist (Welder) ART posting | medium (old source) |
+| Aircraft electrician | same 2017 list: Aircraft Electrician (WG-2892) | medium (old source) |
+| HVAC equipment mechanic | same 2017 list: HVAC equipment mechanic | medium (old source) |
+| Facilities maintenance mechanic | 2017 flyer: "Facilities Maintenance Mechanic (~15 per year)" | medium (old source) |
+
+⚑ To check: run these titles through the historic-postings pull. Drop any with no Hill posting in the last 24 months.
+
 ### 75th Force Support Squadron (AF1M, NAF pay plans NA/NF/CY)
 - **Roles, all high:** child and youth program assistant (×13), recreation assistant (×15), guest services representative (×8), cook (×13), food service worker, custodial worker (×5), laborer (×5), automotive mechanic (×2), mobile equipment servicer (×4), office automation clerk (×4), human resources assistant (×6), accounting technician (×5), cashier, library technician.
 - ⚑ Caveat: these are Air Force NAF postings at Hill, assumed to be the 75th FSS. NAF jobs at Hill are almost always FSS, but the postings don't name the squadron.

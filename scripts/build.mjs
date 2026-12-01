@@ -197,12 +197,34 @@ function fill(template, values) {
   });
 }
 
+/** Checks synonyms.json "categories": known category ids, each with lowercase text terms. */
+export function validateCategoryTerms(synonyms) {
+  const cats = synonyms?.categories;
+  if (cats === undefined) return [];
+  if (!cats || typeof cats !== 'object' || Array.isArray(cats)) return ['"categories" must be an object'];
+  const errors = [];
+  for (const [c, terms] of Object.entries(cats)) {
+    if (!(c in LABELS.categories)) errors.push(`categories: unknown category "${c}"`);
+    if (!Array.isArray(terms) || !terms.length) { errors.push(`categories.${c} must be a non-empty array`); continue; }
+    for (const t of terms) {
+      if (typeof t !== 'string' || !Search.normalize(t)) errors.push(`categories.${c}: empty or non-text term`);
+      else if (t !== t.toLowerCase()) errors.push(`categories.${c}: "${t}" must be lowercase`);
+    }
+  }
+  return errors;
+}
+
 /** JSON for the page's search: synonyms plus each employer's searchable text. Safe inside <script>. */
 export function searchData(employers, synonyms, jobCounts, careerTitles = null, pages = null, prefix = './', home = false) {
   const data = {
-    synonyms: { groups: synonyms?.groups || [] },
+    synonyms: {
+      groups: synonyms?.groups || [],
+      // Plain words for a whole category ("entry level", "no experience"), with the label shown on a match.
+      categories: Object.fromEntries(Object.entries(synonyms?.categories || {}).map(([c, terms]) => [c, { label: LABELS.categories[c], terms }])),
+    },
     employers: employers.map((e) => ({
       id: e.id,
+      categories: e.categories || [],
       // Short names people type ("LM") match like the name, but are never shown.
       name: e.aliases?.length ? `${e.name} ${e.aliases.join(' ')}` : e.name,
       description: e.description,
@@ -1193,8 +1215,16 @@ export function renderNextUp(list) {
     const where = (e.city || '').replace(/,\s*(UT|Utah)$/i, '');
     return `<li><a href="${esc(e.url)}" target="_blank" rel="noopener"><span class="nu-date">${MONTHS[m - 1]} ${d}</span><span class="nu-title">${esc(e.title)}</span><span class="nu-where">${esc([where, EVENT_TYPES[e.type] || 'Event'].filter(Boolean).join(' · '))}</span>${NEW_TAB}</a></li>`;
   });
+  // Phones show only the next event on one line (.nu-compact); wider screens show up to 3 cards.
+  const next = list[0];
+  const compact = next
+    ? (() => {
+      const [, m, d] = next.start.slice(0, 10).split('-').map(Number);
+      return `<p class="nu-compact"><a href="${esc(next.url)}" target="_blank" rel="noopener"><span class="nu-date">Next: ${MONTHS[m - 1]} ${d}</span> <span class="nu-title">${esc(next.title)}</span>${NEW_TAB}</a></p>`;
+    })()
+    : '';
   const body = items.length
-    ? `<ul class="next-up-list">${items.join('')}</ul>`
+    ? `<ul class="next-up-list">${items.join('')}</ul>${compact}`
     : `<p class="next-up-empty">No dated events right now. Yearly job fairs are listed under Events.</p>`;
   return `<aside class="next-up wrap" aria-labelledby="next-up-heading">
 <div class="next-up-head"><h2 id="next-up-heading">Upcoming events</h2><a class="next-up-all" href="#events" data-tab-link="events">All events <span aria-hidden="true">→</span></a></div>
@@ -1434,6 +1464,7 @@ async function main() {
   const errors = [
     ...validateData(data, schema),
     ...Search.validateSynonyms(synonyms).map((e) => `synonyms.json: ${e}`),
+    ...validateCategoryTerms(synonyms).map((e) => `synonyms.json: ${e}`),
     ...validateJobSources(jobSources, data).map((e) => `job-sources.json: ${e}`),
     ...validatePlaces(places).map((e) => `locations.json: ${e}`),
     ...validateResources(resourcesFile).map((e) => `resources.json: ${e}`),

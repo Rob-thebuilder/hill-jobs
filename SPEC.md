@@ -90,7 +90,7 @@ The primary link is a **USAJOBS search pre-filtered to the agency and the Hill A
   ]
 }
 ```
-- `roles` (required, 3–25 unique job titles in sentence case, each 2–60 characters) lists the common jobs and trades the employer hires for **at Hill**, e.g. "Aircraft painter", "IT specialist (network/infosec)". It's used by search and isn't listed on the card.
+- `roles` (required, 3–35 unique job titles in sentence case, each 2–60 characters) lists the common jobs and trades the employer hires for **at Hill**, e.g. "Aircraft painter", "IT specialist (network/infosec)". It's used by search and isn't listed on the card.
 - `aliases` (optional, up to 8 short names people type, e.g. "LM", "LMCO" for Lockheed Martin) match in search like the name, but are never shown.
   - Each role needs evidence: USAJOBS postings at Hill (current or historic) for federal employers, or Hill-area job postings for contractors.
   - `data/ROLES-REVIEW.md` records the source and confidence of each role. Uncertain ones are flagged there for you to verify before launch.
@@ -154,7 +154,8 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
   - links to more event calendars
   - when the calendars were last checked
   - When nothing is dated, it says so plainly rather than showing a blank list.
-- **"Upcoming events" strip:** the Employers tab starts with up to 3 upcoming events and an "All events →" link to the Events tab.
+- **"Upcoming events" strip:** the Employers tab starts with up to 3 upcoming events and an "All events →" link to the Events tab. On phones (under 640 px) it shows only the next event, on one line. While a search is active the strip is hidden, so results sit closer to the search box.
+- **Phone search:** while a search is active, a "See N employers ↓" link appears under the search box. Pressing Search (Enter) closes the keyboard and scrolls the result count into view, below the sticky tabs. A search for "remote" or "telework" that finds nothing says that Hill jobs are rarely remote and points to USAJOBS' remote filter.
 
 ## 4b. More ways to find Hill jobs (`data/programs.json`)
 - **What's listed:** programs and job boards that cover many employers, for example Pathways searches at Hill on USAJOBS, DoD SkillBridge, the Utah Aerospace Pathway, ClearanceJobs' Hill AFB search, and Ogden-Weber Tech's public job board.
@@ -245,7 +246,9 @@ Everything runs in the browser, with no server.
   - **Multi-word searches:** every word must match (AND).
   - **Synonyms** (`data/synonyms.json`, editable):
     - Groups of equivalent terms, e.g. painter/paint/coater/coatings/LO/low observable/stealth coatings (LO is a painting/coating trade, so these are one group), networking/network/IT/cyber, admin/administrative/clerk/office/secretary, plus (Nov 2026 audit) developer/programmer, help desk/IT support, HR/human resources, accounting/finance/budget, contracting/contract specialist/procurement, NDI/NDE/NDT/nondestructive, QA/QC, intern/internship/student trainee, driver/CDL, electrician/electrical worker/lineman.
+    - Added Nov 30, 2026 (job-seeker review): firefighter/fire protection; police/law enforcement/security guard; HVAC/HVACR/heating/air conditioning; teacher/child care/child and youth. "Security guard" deliberately doesn't match "security officer", because most of those roles are information-system security officers (cyber).
     - A search word in a group matches whole words only (with a plural "s" for terms longer than 2 letters). It also matches the group's other terms, but only in roles and job titles, so "admin" doesn't match "F-16 program office".
+  - **Category words** (`categories` in `data/synonyms.json`): plain words that find every employer in a job category, such as "entry level", "no experience" or "first job" for Internships & Entry-level, and "skilled trades" for Trades & Maintenance. They're checked after roles, titles, description and name, and the card says "Matches: Internships & Entry-level".
   - **"Matches:" line:** while a search is active, each card shows why it matched ("Matches: LO technician", "Matches: open job “Aircraft mechanic”", or "Matches: description"). Name matches need no explanation.
   - **Required example searches:** "painter", "coater", "LO", "networking" and "admin" must each find at least one employer, with a "Matches:" line on every result. "painter" and "coater" must find the same employers. `node --test` prints what each one returns.
 - **Filter chips**, shown below the hero in two rows:

@@ -13,9 +13,12 @@
   const emptyTitle = $('#empty-title');
   const emptyFiltered = $('#empty-filtered');
   const emptyUsajobs = $('#empty-usajobs');
+  const emptyRemote = $('#empty-remote');
   const usajobsLink = $('#usajobs-link');
   const usajobsQ = $('#usajobs-q');
   const resetBtn = $('#reset');
+  const resultsEl = $('#results');
+  const jump = $('#jump');
   const tabLinks = $$('.tab[data-tab]');
   const panels = $$('.panel[data-panel]');
   const tabsRow = $('.tabs-row');
@@ -169,6 +172,19 @@
     // A typo fix ("northrup" -> "northrop") says which word it searched instead.
     const text = `${shown} employer${shown === 1 ? '' : 's'}${corrected && shown ? ` · showing results for “${corrected}”` : ''}`;
     if (countEl.textContent !== text) countEl.textContent = text;
+    // While searching, hide the events strip so results sit closer to the search box, and show a
+    // "See N employers ↓" link under the box: on a phone the results start below the fold.
+    document.documentElement.classList.toggle('searching', !!q);
+    if (jump) {
+      const jumpText = shown ? `See ${shown} employer${shown === 1 ? '' : 's'}` : 'No employers match. See other options';
+      if (jump.firstChild?.textContent !== jumpText) {
+        const arrow = document.createElement('span');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '↓';
+        jump.replaceChildren(jumpText, arrow);
+      }
+      jump.hidden = !q || state.tab !== 'employers';
+    }
 
     const filtersOn = !!(state.type || state.cats.size);
     emptyEl.hidden = shown !== 0;
@@ -182,6 +198,7 @@
         : '';
       emptyFiltered.hidden = !(filtersOn && withoutChips);
       emptyUsajobs.hidden = !q;
+      if (emptyRemote) emptyRemote.hidden = !/\b(remote|telework|work from home|wfh)\b/i.test(q);
       if (q) {
         const u = new URL(USAJOBS_BASE);
         u.searchParams.set('k', q);
@@ -226,9 +243,32 @@
       input.dispatchEvent(new Event('input'));
     }
   });
+  // Bring the results into view, unless their top is already in the upper part of the screen.
+  const showResults = ({ force = false } = {}) => {
+    if (!resultsEl) return;
+    const top = resultsEl.getBoundingClientRect().top;
+    if (!force && top >= 0 && top <= innerHeight * 0.6) return;
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    resultsEl.scrollIntoView({ block: 'start', behavior });
+  };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    input.blur(); // closes the phone keyboard so results are visible
+    // Run any pending search now, so Enter right after typing shows the right results.
+    if (input.value !== state.q) {
+      clearTimeout(debounce);
+      state.q = input.value;
+      state.tab = 'employers';
+      render();
+      commit(inBurst ? 'replace' : 'push');
+    }
+    input.blur(); // closes the phone keyboard
+    if (state.q.trim()) requestAnimationFrame(() => showResults());
+  });
+  jump?.addEventListener('click', (e) => {
+    e.preventDefault();
+    input.blur();
+    showResults({ force: true });
+    resultsEl.focus({ preventScroll: true });
   });
 
   // ---- chips ----

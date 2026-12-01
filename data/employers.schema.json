@@ -102,7 +102,7 @@
           "roles": {
             "type": "array",
             "minItems": 3,
-            "maxItems": 25,
+            "maxItems": 35,
             "uniqueItems": true,
             "items": {
               "type": "string",

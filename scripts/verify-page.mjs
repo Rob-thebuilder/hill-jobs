@@ -813,6 +813,39 @@ try {
     await p.close();
   }
 
+  // 11g. Phone search: results are reachable without scrolling blind.
+  {
+    const p = await openPage(H, { width: 390, height: 844 });
+    let r = await p.evaluate(`(() => {
+      const vis = (sel) => { const e = document.querySelector(sel); return !!e && e.getClientRects().length > 0; };
+      return { list: vis('.next-up-list'), compact: vis('.nu-compact') || vis('.next-up-empty'), jump: vis('#jump') };
+    })()`);
+    check('phone: the events strip is one line (the 3 event cards are hidden)', !r.list && r.compact, JSON.stringify(r));
+    check('phone: no "See N employers" link before searching', !r.jump, JSON.stringify(r));
+    await p.type('painter');
+    const want = expected({ q: 'painter' });
+    r = await p.evaluate(`(() => ({
+      jump: document.querySelector('#jump').getClientRects().length > 0 ? document.querySelector('#jump').textContent : null,
+      strip: document.querySelector('.next-up').getClientRects().length > 0,
+    }))()`);
+    check('phone: typing shows "See N employers ↓" under the search box', r.jump === `See ${want} employer${want === 1 ? '' : 's'}↓`, JSON.stringify(r));
+    check('phone: the events strip steps aside while searching', !r.strip, JSON.stringify(r));
+    await p.evaluate(`document.querySelector('.search').requestSubmit()`);
+    await sleep(900); // smooth scroll
+    r = await p.evaluate(`(() => {
+      const top = document.querySelector('#count').getBoundingClientRect().top;
+      const tabs = document.querySelector('.tabs').getBoundingClientRect().bottom;
+      return { top: Math.round(top), tabs: Math.round(tabs), h: innerHeight, focus: document.activeElement.id };
+    })()`);
+    check('phone: pressing Search scrolls the result count into view, below the sticky tabs', r.top >= r.tabs && r.top < r.h / 2 && r.focus !== 'q', JSON.stringify(r));
+    await p.close();
+
+    const w = await openPage(H, { width: 1280, height: 900 });
+    const d = await w.evaluate(`(() => ({ list: document.querySelector('.next-up-list')?.getClientRects().length > 0, compact: document.querySelector('.nu-compact')?.getClientRects().length > 0 }))()`);
+    check('desktop: the events strip shows the event cards, not the one-line version', d.list !== false && !d.compact, JSON.stringify(d));
+    await w.close();
+  }
+
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
   for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'how-hiring-works/', 'get-trained/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
