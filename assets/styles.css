@@ -712,3 +712,23 @@ a.btn-signup:hover { filter: brightness(1.05); }
 /* Numbered steps in the hiring guide */
 .guide .steps { padding-left: 1.4rem; }
 .guide .steps > li { margin: .6rem 0; }
+/* "Start here" row under the home search box, and /start/<id>/ pages */
+.start-row { margin-top: 1rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.start-label { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+.start-row ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .5rem; flex-wrap: wrap; }
+.start-chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .95rem; border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, .55); color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.start-chip:hover { border-color: var(--amber); color: var(--amber); }
+.start-list { padding-left: 1.4rem; }
+.start-list > li { margin: .9rem 0; }
+.start-list > li > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; font-size: 1.05rem; }
+.start-list > li > p { margin: 0; color: var(--muted); }
+.start-other { padding-left: 1.25rem; }
+.start-other a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (max-width: 639px) {
+  .start-row { display: block; }
+  .start-row ul { flex-wrap: nowrap; overflow-x: auto; margin: .4rem -1rem 0; padding: 0 1rem 4px; scroll-snap-type: x proximity; scroll-padding-inline: 1rem; scrollbar-width: none; }
+  .start-row li { flex: none; scroll-snap-align: start; }
+}

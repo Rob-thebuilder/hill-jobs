@@ -446,7 +446,7 @@ try {
       const vis = `document.querySelector('#more-ways').getClientRects().length > 0`;
       check('"More ways" section shows on the Employers tab', await p.evaluate(vis));
       await p.evaluate(click('.empty-more a'));
-      await sleep(400);
+      await sleep(1000); // smooth scroll; the taller hero (Start here row) makes the trip longer
       const r = await p.evaluate(`(() => { const b = document.querySelector('#more-ways').getBoundingClientRect(); return { top: Math.round(b.top), third: Math.round(innerHeight / 3), focus: document.activeElement.id }; })()`);
       // The section should land near the top of the screen (exact spot varies with smooth scrolling and the sticky tabs).
       check('"More ways ↓" in the empty state jumps to the section', r.top >= 0 && r.top <= r.third && r.focus === 'more-ways', JSON.stringify(r));
@@ -856,6 +856,21 @@ try {
     await p.close();
   }
 
+  // 11j. "Start here": the home row, and each situation page fits a small phone with 44 px links.
+  {
+    const startIds = JSON.parse(await readFile(path.join(ROOT, 'data/paths.json'), 'utf8')).paths.filter((p) => !p.href).map((p) => p.id);
+    const home = await openPage(H, { width: 390 });
+    const row = await home.evaluate(`[...document.querySelectorAll('.start-chip')].map(a => { const b = a.getBoundingClientRect(); return { href: a.getAttribute('href'), h: Math.round(b.height) }; })`);
+    check('home: "Start here" row links every situation with 44 px pills', row.length === startIds.length + 1 && row.every((x) => x.h >= 44) && row.some((x) => x.href.endsWith('cleared/')), JSON.stringify(row));
+    await home.close();
+    for (const id of startIds) {
+      const p = await openPage(`${ORIGIN}/start/${id}/`, { width: 320, height: 640 });
+      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, items: document.querySelectorAll('.start-list > li').length, small: [...document.querySelectorAll('.start-list > li > a, .start-other a, .crumbs a, .site-footer a')].map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
+      check(`start/${id}: fits 320 px, one h1, items listed, 44 px links`, r.sw <= 320 && r.h1 === 1 && r.items >= 3 && r.small.length === 0, JSON.stringify(r).slice(0, 300));
+      await p.close();
+    }
+  }
+
   // 11h. Openings page: fits small phones, filters work, and still lists everything without JS.
   {
     const O = `${ORIGIN}/openings/`;
@@ -924,7 +939,7 @@ try {
   }
 
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
-  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'how-hiring-works/', 'get-trained/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
+  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'how-hiring-works/', 'get-trained/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
     await sleep(300);
     await p.close();
