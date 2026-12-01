@@ -141,7 +141,9 @@ export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
       const backoff = asked != null ? Math.min(asked, maxWaitMs) : Math.min(2000 * 2 ** attempt + Math.floor(random() * 1000), maxWaitMs);
       res.body?.cancel?.();
       if (now() + backoff > deadline) return res; // no time left to wait: report the 429 as is
-      log?.(`${group}: HTTP ${res.status}, retrying in ${Math.round(backoff / 100) / 10} s`);
+      // Which request, and which server or proxy answered, so a block can be told apart from throttling.
+      const via = ['server', 'via', 'x-cdn', 'cf-ray', 'x-akamai-request-id'].map((h) => res.headers?.get?.(h) ? `${h}=${String(res.headers.get(h)).slice(0, 40)}` : '').filter(Boolean).join(' ');
+      log?.(`${group}: HTTP ${res.status} on ${init.method || 'GET'} ${new URL(url).hostname}${new URL(url).pathname.slice(0, 40)}${via ? ` (${via})` : ''}, retrying in ${Math.round(backoff / 100) / 10} s`);
       await sleep(backoff);
       lastAt.set(group, now());
     }
