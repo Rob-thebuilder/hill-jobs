@@ -218,3 +218,12 @@ export function isNew(job, today, historyStarted = null) {
 /** The date to sort by and show: posted if known, else first seen. */
 export const jobDate = (job) => job.posted || job.firstSeen || null;
 
+
+/**
+ * True when a title says a clearance is involved: "Secret clearance", "TS/SCI", "Top Secret",
+ * "Clearance Required", "Polygraph". Only the title is checked, so this misses jobs that mention a
+ * clearance only in the posting; the pages say so.
+ */
+export function mentionsClearance(title) {
+  return /\b(secret|ts\s*\/\s*sci|sci|clearance|clearances|polygraph|full[\s-]scope poly|ci poly)\b/i.test(String(title || ''));
+}

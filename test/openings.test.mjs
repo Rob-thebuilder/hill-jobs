@@ -76,3 +76,31 @@ test('job-type pages link matching openings, show the pay posted on them, and li
   assert.match(html, /Pay posted on 1 of these openings: <strong>\$30\.63–\$35\.74 an hour<\/strong>/);
   assert.match(html, /<a href="\.\.\/\.\.\/openings\/\?type=avionics-electronics">See all 1 →<\/a>/);
 });
+
+test('clearance words in a title are spotted; ordinary titles are not', async () => {
+  const { mentionsClearance } = await import('../scripts/lib/jobs.mjs');
+  for (const t of ['Stress Analyst - Clearance Required', 'Systems Engineer III (Senior) - Secret clearance', 'Cyber Analyst TS/SCI', 'Network Engineer - TS / SCI w/ Polygraph', 'Top Secret Software Engineer', 'Analyst (Full-Scope Poly)']) assert.ok(mentionsClearance(t), t);
+  for (const t of ['Electronics mechanic', 'Secretary', 'Customer Experience Associate', 'Science Teacher', 'Scientist']) assert.ok(!mentionsClearance(t), t);
+});
+
+test('the Openings page tags and counts clearance titles, and the clearance page ranks employers by them', async () => {
+  const withClear = { ...jobs, 'bae-systems': [{ title: 'Cybersecurity Analyst - TS/SCI', url: 'https://jobs.baesystems.com/global/en/job/1/x', posted: '2026-11-29' }],
+    'lockheed-martin': [...jobs['lockheed-martin'], { title: 'Stress Analyst - Clearance Required', url: 'https://lockheedmartin.eightfold.ai/careers/job/2' }, { title: 'Systems Engineer III - Secret clearance', url: 'https://lockheedmartin.eightfold.ai/careers/job/3' }] };
+  const o = renderOpenings(withClear, data.employers, jobTypes, hill, site, template, TODAY, '2026-11-01');
+  assert.match(o, /Clearance in title <span class="chip-n">3<\/span>/);
+  assert.equal((o.match(/data-clearance="1"/g) || []).length, 3);
+  assert.equal((o.match(/<span class="op-clear">Clearance in title<\/span>/g) || []).length, 3);
+  const { renderCleared } = await import('../scripts/build.mjs');
+  const programs = JSON.parse(await read('data/programs.json')).programs;
+  const c = renderCleared(withClear, data.employers, jobTypes, hill, site, await read('templates/cleared.html'), TODAY, '2026-11-01', programs);
+  assert.match(c, /3 openings near Hill AFB, Utah mention a clearance in the title, from 2 employers\./);
+  assert.match(c, /href="\.\.\/openings\/\?clearance=1">See all 3/);
+  // Most first (Lockheed 2), then BAE 1.
+  assert.ok(c.indexOf('employer=lockheed-martin&amp;clearance=1') < c.indexOf('employer=bae-systems&amp;clearance=1'));
+  assert.match(c, /href="https:\/\/www\.clearancejobs\.com\/jobs\/hill-afb-ut"/);
+  assert.match(c, /href="\.\.\/how-hiring-works\/#clearances"/);
+  assert.ok(!c.includes('{{'));
+  const none = renderCleared({}, data.employers, jobTypes, hill, site, await read('templates/cleared.html'), TODAY, null, programs);
+  assert.match(none, /No current opening titles mention a clearance today/);
+  assert.ok(!none.includes('op-list'));
+});

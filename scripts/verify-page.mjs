@@ -896,13 +896,24 @@ try {
     const r = await nj.evaluate(`({ rows: [...document.querySelectorAll('#olist > li')].filter(li => li.getClientRects().length).length, filters: document.querySelector('.op-filters').getClientRects().length > 0 })`);
     check('openings no-JS: every opening shows and the filters are hidden', r.rows === info.total && !r.filters, JSON.stringify(r));
     await nj.close();
+    // Clearance chip and the /cleared/ page.
+    const cl = await openPage(`${O}?clearance=1`, { width: 390 });
+    const cr = await cl.evaluate(`({ shown: [...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).map(li => li.dataset.clearance === '1'), all: document.querySelectorAll('#olist > li[data-clearance="1"]').length, pressed: document.querySelector('#oclearance')?.getAttribute('aria-pressed') })`);
+    check('openings: ?clearance=1 shows only titles that mention a clearance', cr.pressed === 'true' && cr.shown.every(Boolean) && cr.shown.length === cr.all, JSON.stringify({ n: cr.shown.length, all: cr.all }));
+    await cl.close();
+    for (const [w, h] of [[320, 640], [390, 844]]) {
+      const c = await openPage(`${ORIGIN}/cleared/`, { width: w, height: h });
+      const r = await c.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelector('h1')?.textContent, small: [...document.querySelectorAll('.op-title, .btn-jobs, .cl-employers a, .crumbs a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
+      check(`cleared page: fits ${w} px, with 44 px links`, r.sw <= w && r.h1 === 'Have a security clearance?' && r.small.length === 0, JSON.stringify(r).slice(0, 300));
+      await c.close();
+    }
     const home = await openPage(H, { width: 390 });
     check('home hero links to the Openings page', await home.evaluate(`!!document.querySelector('.hero a.guide-link[href$="openings/"]')`));
     await home.close();
   }
 
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
-  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'openings/', 'openings/?type=engineering&new=1', 'how-hiring-works/', 'get-trained/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
+  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'how-hiring-works/', 'get-trained/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
     await sleep(300);
     await p.close();

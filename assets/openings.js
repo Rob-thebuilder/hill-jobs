@@ -1,4 +1,4 @@
-// Openings page: filter box, job-type menu, "New this week", Federal/Contractors and ?employer=.
+// Openings page: filter box, job-type menu, "New this week", "Clearance in title", Federal/Contractors and ?employer=.
 // Without this file every opening still shows, newest first.
 (() => {
   const $ = (sel) => document.querySelector(sel);
@@ -6,6 +6,7 @@
   const input = $('#oq');
   const typeSel = $('#otype');
   const newBtn = $('#onew');
+  const clearBtn = $('#oclearance');
   const kindChips = [...document.querySelectorAll('.chip[data-kind]')];
   const countEl = $('#ocount');
   const emptyEl = $('#oempty');
@@ -22,6 +23,7 @@
     kind: li.dataset.kind,
     employer: li.dataset.employer,
     fresh: li.dataset.new === '1',
+    cleared: li.dataset.clearance === '1',
     employerName: li.querySelector('.op-meta a')?.textContent || li.dataset.employer,
   }));
   const TYPES = new Set([...typeSel.options].map((o) => o.value).filter(Boolean));
@@ -34,6 +36,7 @@
       q: p.get('q') || '',
       type: TYPES.has(p.get('type')) ? p.get('type') : '',
       fresh: p.get('new') === '1',
+      cleared: p.get('clearance') === '1',
       kind: kind === 'federal' || kind === 'contractor' ? kind : '',
       employer: EMPLOYERS.has(p.get('employer')) ? p.get('employer') : '',
     };
@@ -45,6 +48,7 @@
     if (state.q.trim()) p.set('q', state.q.trim());
     if (state.type) p.set('type', state.type);
     if (state.fresh) p.set('new', '1');
+    if (state.cleared) p.set('clearance', '1');
     if (state.kind) p.set('kind', state.kind);
     if (state.employer) p.set('employer', state.employer);
     const qs = p.toString();
@@ -61,6 +65,7 @@
       const ok = (!words.length || matchesText(r, words))
         && (!state.type || r.types.includes(state.type))
         && (!state.fresh || r.fresh)
+        && (!state.cleared || r.cleared)
         && (!state.kind || r.kind === state.kind)
         && (!state.employer || r.employer === state.employer);
       r.li.hidden = !ok;
@@ -69,11 +74,12 @@
     countEl.textContent = `${shown} opening${shown === 1 ? '' : 's'}`;
     list.hidden = shown === 0;
     emptyEl.hidden = shown !== 0;
-    const any = !!(state.q.trim() || state.type || state.fresh || state.kind || state.employer);
+    const any = !!(state.q.trim() || state.type || state.fresh || state.cleared || state.kind || state.employer);
     resetBtn.hidden = !any;
     if (typeSel.value !== state.type) typeSel.value = state.type;
     if (input.value !== state.q && document.activeElement !== input) input.value = state.q;
     newBtn?.setAttribute('aria-pressed', String(state.fresh));
+    clearBtn?.setAttribute('aria-pressed', String(state.cleared));
     for (const c of kindChips) c.setAttribute('aria-pressed', String(c.dataset.kind === state.kind));
     if (empBox) {
       empBox.hidden = !state.employer;
@@ -98,10 +104,11 @@
   });
   typeSel.addEventListener('change', () => { state.type = typeSel.value; render(); });
   newBtn?.addEventListener('click', () => { state.fresh = !state.fresh; render(); });
+  clearBtn?.addEventListener('click', () => { state.cleared = !state.cleared; render(); });
   for (const c of kindChips) c.addEventListener('click', () => { state.kind = c.dataset.kind; render(); });
   $('#oemployer-clear')?.addEventListener('click', () => { state.employer = ''; render(); });
   const clearAll = () => {
-    state = { q: '', type: '', fresh: false, kind: '', employer: '' };
+    state = { q: '', type: '', fresh: false, cleared: false, kind: '', employer: '' };
     input.value = '';
     render();
   };

@@ -86,6 +86,13 @@
       "keywords": ["clearance", "security clearance", "secret", "top secret", "ts", "sci", "ts sci", "background check", "background investigation", "able to obtain", "citizenship"]
     },
     {
+      "id": "cleared",
+      "title": "Have a clearance? Cleared jobs near Hill",
+      "kind": "Openings",
+      "path": "cleared/",
+      "keywords": ["cleared jobs", "cleared", "active clearance", "have a clearance", "secret clearance", "ts sci jobs", "polygraph"]
+    },
+    {
       "id": "guide-base",
       "title": "Getting on base for an interview",
       "kind": "How hiring works",

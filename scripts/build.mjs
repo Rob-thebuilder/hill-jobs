@@ -18,7 +18,7 @@ import { createRequire } from 'node:module';
 import { fetchUsajobs } from './lib/usajobs.mjs';
 import { fetchCareers } from './lib/careers.mjs';
 import { fetchEvents, upcoming, EVENT_TYPES } from './lib/events.mjs';
-import { jobsByEmployer, applyHistory, isNew, payLabel, payRange } from './lib/jobs.mjs';
+import { jobsByEmployer, applyHistory, isNew, payLabel, payRange, mentionsClearance } from './lib/jobs.mjs';
 import { mountainDate } from './lib/usajobs.mjs';
 import { newsletterReady, subscribeLink, validSubscribeUrl, validatePlan } from './lib/newsletter.mjs';
 
@@ -633,7 +633,7 @@ export function openingRows(jobsById, employers, jobTypes, today, historyStarted
     for (const job of jobs) {
       // A first-seen date only means something after the history began (on day one, everything is "seen").
       const seen = job.firstSeen && historyStarted && job.firstSeen > historyStarted ? job.firstSeen : null;
-      rows.push({ e, job, types: matchers.filter(([, ok]) => ok(job.title)).map(([tid]) => tid), isNew: isNew(job, today, historyStarted), date: job.posted || seen });
+      rows.push({ e, job, types: matchers.filter(([, ok]) => ok(job.title)).map(([tid]) => tid), isNew: isNew(job, today, historyStarted), date: job.posted || seen, cleared: mentionsClearance(job.title) });
     }
   }
   return rows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.e.name.localeCompare(b.e.name) || a.job.title.localeCompare(b.job.title));
@@ -643,7 +643,7 @@ export function openingRows(jobsById, employers, jobTypes, today, historyStarted
 const filterText = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
 /** One opening as a list row: title links to the posting (or the employer's job board). */
-export function renderOpeningRow({ e, job, types, isNew: fresh, date }, prefix = '../') {
+export function renderOpeningRow({ e, job, types, isNew: fresh, date, cleared }, prefix = '../') {
   const href = job.url || e.jobsUrl;
   const kind = e.type === 'federal' ? 'federal' : 'contractor';
   const meta = [
@@ -653,10 +653,11 @@ export function renderOpeningRow({ e, job, types, isNew: fresh, date }, prefix =
   ].filter(Boolean).join(' · ');
   const tags = [
     fresh ? '<span class="op-new">New</span>' : '',
+    cleared ? '<span class="op-clear">Clearance in title</span>' : '',
     job.pay ? `<span class="op-pay">${esc(payLabel(job.pay))}</span>` : '',
     job.url ? '' : '<span class="op-board">Search their job board</span>',
   ].filter(Boolean).join(' ');
-  return `<li class="op" data-types="${esc(types.join(' '))}" data-kind="${kind}" data-employer="${esc(e.id)}"${fresh ? ' data-new="1"' : ''} data-text="${esc(filterText(`${job.title} ${e.name}`))}">
+  return `<li class="op" data-types="${esc(types.join(' '))}" data-kind="${kind}" data-employer="${esc(e.id)}"${fresh ? ' data-new="1"' : ''}${cleared ? ' data-clearance="1"' : ''} data-text="${esc(filterText(`${job.title} ${e.name}`))}">
 <a class="op-title" href="${esc(href)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="${job.url ? 'posting' : 'jobs'}">${esc(job.title)}<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 <p class="op-meta">${meta}</p>${tags ? `\n<p class="op-tags">${tags}</p>` : ''}
 </li>`;
@@ -668,6 +669,7 @@ export function renderOpenings(jobsById, employers, jobTypes, base, site, templa
   const rows = openingRows(jobsById, employers, jobTypes, today, historyStarted);
   const employerCount = new Set(rows.map((r) => r.e.id)).size;
   const newCount = rows.filter((r) => r.isNew).length;
+  const clearCount = rows.filter((r) => r.cleared).length;
   const typeCounts = new Map();
   for (const r of rows) for (const t of r.types) typeCounts.set(t, (typeCounts.get(t) || 0) + 1);
   const typeOptions = (jobTypes?.types || [])
@@ -703,9 +705,82 @@ export function renderOpenings(jobsById, employers, jobTypes, base, site, templa
     tagline,
     typeOptions,
     newCount: String(newCount),
+    clearCount: String(clearCount),
     count: `${n} opening${n === 1 ? '' : 's'}`,
     note,
     list,
+  });
+}
+
+// ---------- Have a clearance? (/cleared/) ----------
+
+const CLEARED_NEWEST = 10;
+
+/** The clearance page: newest openings whose titles mention a clearance, employers by how many, and where else to look. */
+export function renderCleared(jobsById, employers, jobTypes, base, site, template, today, historyStarted = null, programs = []) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
+  const rows = openingRows(jobsById, employers, jobTypes, today, historyStarted).filter((r) => r.cleared);
+  const n = rows.length;
+  const byEmployer = new Map();
+  for (const r of rows) {
+    const x = byEmployer.get(r.e.id) || { e: r.e, n: 0 };
+    x.n++;
+    byEmployer.set(r.e.id, x);
+  }
+  const ranked = [...byEmployer.values()].sort((a, b) => b.n - a.n || a.e.name.localeCompare(b.e.name));
+  const tagline = n
+    ? `${n} opening${n === 1 ? '' : 's'} near ${esc(label)} mention a clearance in the title, from ${countText(ranked.length)}. Checked <time datetime="${esc(today)}">${dateLabel(today)}</time>.`
+    : `No current opening titles mention a clearance today. Openings change daily; the places below list many more cleared jobs.`;
+  const cta = n
+    ? `    <p class="cl-cta"><a class="btn-jobs" href="../openings/?clearance=1">See all ${n} on the Openings page <span aria-hidden="true">→</span></a></p>\n`
+    : '';
+  const newest = n
+    ? `  <section aria-labelledby="h-newest">
+    <h2 id="h-newest">Newest</h2>
+    <ul class="op-list">
+${rows.slice(0, CLEARED_NEWEST).map((r) => renderOpeningRow(r)).join('\n')}
+    </ul>
+  </section>`
+    : '';
+  const employersHtml = ranked.length
+    ? `  <section aria-labelledby="h-cl-employers">
+    <h2 id="h-cl-employers">Employers with the most right now</h2>
+    <ul class="cl-employers">
+${ranked.map(({ e, n: k }) => `      <li><a href="../openings/?employer=${encodeURIComponent(e.id)}&amp;clearance=1">${esc(e.name)}</a> <span class="cl-n">${k} opening${k === 1 ? '' : 's'}</span></li>`).join('\n')}
+    </ul>
+  </section>`
+    : '';
+  const cj = programs.find((p) => p.id === 'clearancejobs-hill');
+  const moreLinks = [
+    cj ? `      <li><a href="${esc(cj.url)}" target="_blank" rel="noopener">${esc(cj.name)}${NEW_TAB}</a>: a job board for cleared jobs, filtered to Hill.</li>` : '',
+    `      <li><a href="../jobs/it-cybersecurity/">IT, network &amp; cybersecurity jobs</a> and <a href="../jobs/fire-police-security/">fire, police &amp; security jobs</a>: fields where many jobs need a clearance.</li>`,
+    `      <li><a href="../openings/">Every current opening</a>, and <a href="../employers/">every employer's own careers site</a>.</li>`,
+  ].filter(Boolean).join('\n');
+  const canonical = `${root}/cleared/`;
+  const breadcrumbs = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.siteName, item: `${root}/` },
+      { '@type': 'ListItem', position: 2, name: 'Openings', item: `${root}/openings/` },
+      { '@type': 'ListItem', position: 3, name: 'Have a clearance?', item: canonical },
+    ],
+  }).replace(/</g, '\\u003c');
+  return fill(template, {
+    analytics: renderAnalytics(site),
+    siteName: esc(site.siteName),
+    title: esc(`Cleared jobs near ${base.name}, ${base.state}: Secret, TS/SCI · ${site.siteName}`),
+    description: esc(clip(`${n ? `${n} current openings` : 'Openings'} near ${base.name} for people with a security clearance (Secret, Top Secret, TS/SCI), with direct links to apply on each employer's site.`, 160)),
+    canonical: esc(canonical),
+    ogImage: esc(`${root}/assets/og.png`),
+    baseLabel: esc(label),
+    breadcrumbs,
+    tagline,
+    cta,
+    newest,
+    employers: employersHtml,
+    moreLinks,
   });
 }
 
@@ -791,7 +866,7 @@ export function renderAnalytics(site) {
       gtag('event', 'view_jobs', {
         employer_id: a.getAttribute('data-employer'),
         link_type: a.getAttribute('data-link') || 'jobs',
-        page_type: !parts.length ? 'home' : parts[0] === 'employers' ? (parts.length === 1 ? 'directory' : 'employer') : jobType ? 'job_type' : parts[0] === 'openings' ? 'openings' : 'other',
+        page_type: !parts.length ? 'home' : parts[0] === 'employers' ? (parts.length === 1 ? 'directory' : 'employer') : jobType ? 'job_type' : parts[0] === 'openings' || parts[0] === 'cleared' ? parts[0] : 'other',
         job_type: jobType,
         search_term: q ? q.slice(0, 100) : undefined,
         transport_type: 'beacon'
@@ -1024,7 +1099,7 @@ export function renderGuide(site, template) {
 /** Every indexable page the build writes. /thanks/ is left out: it's noindex. */
 export function sitemapPaths(bases, employers = [], jobTypes = null) {
   const jobs = jobTypes?.types?.length ? ['/jobs/', ...jobTypes.types.map(jobTypePath)] : [];
-  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', ...jobs, '/get-trained/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
+  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', ...jobs, '/get-trained/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
 }
 
 /** sitemap.xml for the indexable pages; lastmod is the build date (YYYY-MM-DD). */
@@ -1419,7 +1494,7 @@ export function validateEvents(file, sourcesFile) {
 
 // ---------- site-wide search (pages, training, resources, programs, events) ----------
 
-const PAGE_PATH = /^(?:(?:get-trained|how-hiring-works|about|employers|openings)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
+const PAGE_PATH = /^(?:(?:get-trained|how-hiring-works|about|employers|openings|cleared)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
 const PAGE_KEYS = ['id', 'title', 'kind', 'path', 'keywords'];
 
 /** Checks data/site-pages.json: the hand-listed pages and sections the search box should find. */
@@ -1760,6 +1835,9 @@ async function main() {
   await mkdir(path.join(DIST, 'openings'), { recursive: true });
   await writeFile(path.join(DIST, 'openings', 'index.html'), withSecurityMeta(renderOpenings(jobsById, data.employers, jobTypes, data.bases.hill, site, openingsTemplate, today, historyStarted)));
   const allJobs = Object.values(jobsById).flat();
+  const clearedTemplate = await readFile(path.join(ROOT, 'templates/cleared.html'), 'utf8');
+  await mkdir(path.join(DIST, 'cleared'), { recursive: true });
+  await writeFile(path.join(DIST, 'cleared', 'index.html'), withSecurityMeta(renderCleared(jobsById, data.employers, jobTypes, data.bases.hill, site, clearedTemplate, today, historyStarted, programsFile.programs)));
   console.log(`✓ wrote /openings/ (${openingsCount} openings: ${allJobs.filter((j) => j.url).length} link straight to the posting, ${allJobs.filter((j) => j.posted).length} have a posted date, ${allJobs.filter((j) => j.pay).length} show pay)`);
 
   // Thank-you page the contact form returns to when JavaScript is off.
