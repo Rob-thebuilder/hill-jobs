@@ -707,3 +707,5 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .cl-employers li { margin: .15rem 0; }
 .cl-employers a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .cl-n { color: var(--muted); font-size: .9rem; }
+/* Where they work (cards and employer pages) */
+.where { margin-top: .35rem; font-size: .9rem; font-weight: 700; color: var(--text); }

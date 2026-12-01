@@ -846,6 +846,16 @@ try {
     await w.close();
   }
 
+  // 11i. "Has an off-base office" pill on the home page.
+  {
+    const p = await openPage(H, { width: 390 });
+    const want = hill.filter((e) => e.worksite?.offBase?.length).length;
+    await p.evaluate(click('.chip[data-where="off"]'));
+    const r = await p.evaluate(`({ shown: [...document.querySelectorAll('#list > li')].filter(li => li.getClientRects().length > 0).map(li => li.querySelector('.card').dataset.off === '1'), url: location.search, pressed: document.querySelector('.chip[data-where="off"]').getAttribute('aria-pressed'), where: document.querySelector('#list > li:not([hidden]) .where')?.textContent || '' })`);
+    check('home: "Has an off-base office" shows only employers with an office in town, and goes in the URL', r.shown.length === want && r.shown.every(Boolean) && r.url.includes('where=off') && r.pressed === 'true' && /Office/.test(r.where), JSON.stringify({ n: r.shown.length, want, url: r.url, where: r.where }));
+    await p.close();
+  }
+
   // 11h. Openings page: fits small phones, filters work, and still lists everything without JS.
   {
     const O = `${ORIGIN}/openings/`;
