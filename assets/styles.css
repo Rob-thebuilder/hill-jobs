@@ -732,3 +732,8 @@ a.btn-signup:hover { filter: brightness(1.05); }
   .start-row ul { flex-wrap: nowrap; overflow-x: auto; margin: .4rem -1rem 0; padding: 0 1rem 4px; scroll-snap-type: x proximity; scroll-padding-inline: 1rem; scrollbar-width: none; }
   .start-row li { flex: none; scroll-snap-align: start; }
 }
+
+/* Jobs by program (/programs/<id>/) */
+.program .pg-employers { margin: 1.75rem 0 0; font-size: 1.25rem; }
+.program .op-list { margin-top: .75rem; }
+.emp-clear { margin-top: .5rem; }
