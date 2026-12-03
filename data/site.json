@@ -8,7 +8,7 @@
   "newsletter": {
     "_note": "The Tuesday email runs on beehiiv. Paste your beehiiv subscribe page URL into subscribeUrl (beehiiv: Settings → Publication, or your publication's /subscribe page), e.g. https://workathill.beehiiv.com/subscribe. Until it's set, the footer signup button stays off the page and no draft issues are opened. Turn on double opt-in in beehiiv and set the publication's mailing address there: beehiiv puts it in every email footer (CAN-SPAM). postalAddress (optional) is also shown on the privacy page.",
     "subscribeUrl": null,
-    "postalAddress": null
+    "postalAddress": "PO Box 493, Clearfield, UT 84089"
   },
   "contact": {
     "_note": "Let's Connect form in the footer. Create a free Web3Forms access key at https://web3forms.com using rob@workathill.com (messages go to the email the key was made with), then paste it here. The key is meant to be public: it can only send messages to that inbox. Until it's set, the form stays off the page.",
