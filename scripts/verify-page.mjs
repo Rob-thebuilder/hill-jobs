@@ -796,6 +796,21 @@ try {
     await p.close();
   }
 
+  // 11e-2. Jobs by program: the index and every program page fit a small phone, with 44 px links.
+  {
+    const programIds = JSON.parse(await readFile(path.join(ROOT, 'data/missions.json'), 'utf8')).missions.map((m) => m.id);
+    for (const [rel, w] of [['programs/', 320], ...programIds.map((id) => [`programs/${id}/`, 320])]) {
+      const p = await openPage(`${ORIGIN}/${rel}`, { width: w, height: 640 });
+      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, cards: document.querySelectorAll('.jt-grid .card').length, small: [...document.querySelectorAll('.jt-index a, .jt-related a, .crumbs a, .btn-jobs, .site-footer a')].map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
+      const cardsOk = rel === 'programs/' ? r.cards === 0 : r.cards >= 2;
+      check(`${rel} at ${w}px: no sideways scroll, one h1, ${rel === 'programs/' ? 'program links' : 'employer cards'}, 44 px links`, r.sw <= w && r.h1 === 1 && cardsOk && r.small.length === 0, JSON.stringify(r).slice(0, 300));
+      await p.close();
+    }
+    const home = await openPage(`${ORIGIN}/`, { width: 390 });
+    check('home hero links to Jobs by program', await home.evaluate(`!!document.querySelector('.hero a.guide-link[href$="programs/"]')`));
+    await home.close();
+  }
+
   // 11f. Analytics: a "View jobs" click sends a view_jobs event with the employer and page type.
   for (const [rel, want] of [['', 'home'], ['employers/', 'directory'], [`employers/${hill[0].id}/`, 'employer'], ['jobs/aircraft-mechanic/', 'job_type']]) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
@@ -947,7 +962,7 @@ try {
   }
 
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
-  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
+  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
     await sleep(300);
     await p.close();

@@ -1,0 +1,65 @@
+{
+  "_note": "Jobs by program: one page per aircraft or mission at /programs/<id>/ (named 'missions' in code so it isn't confused with programs.json). An employer is listed when its published description or roles match a 'match' pattern (case-insensitive regular expressions) and no 'exclude' pattern. Those descriptions come from public sources (see ROLES-REVIEW.md), never from contract award data, so a page never names a contract, an awardee list or a dollar figure. 'titles' patterns pick live opening titles that name the program. Keep 'intro' to stable facts about Hill; no numbers that go stale.",
+  "missions": [
+    {
+      "id": "icbm-sentinel",
+      "name": "ICBM: Sentinel & Minuteman III",
+      "short": "Sentinel & Minuteman III",
+      "intro": "Hill AFB is home to the Air Force Nuclear Weapons Center's ICBM Systems Directorate, which sustains the Minuteman III missile fleet and manages its replacement, the LGM-35A Sentinel. Contractors here do systems engineering, test, security, launch-infrastructure and program support work, and the Air Force hires civilians for its program offices.",
+      "match": ["\\bsentinel\\b", "minuteman", "\\bicbm\\b", "nuclear weapons center", "air force nuclear"],
+      "exclude": [],
+      "titles": ["\\bsentinel\\b", "minuteman", "\\bicbm\\b", "\\bgbsd\\b", "lgm-35", "\\bmm ?iii\\b"],
+      "related": ["depot"]
+    },
+    {
+      "id": "f-35",
+      "name": "F-35 Lightning II",
+      "short": "F-35",
+      "intro": "Hill's 388th and 419th Fighter Wings fly the F-35A, and the Ogden Air Logistics Complex does depot maintenance on the jet. Contractors support F-35 sustainment, engines, technical data and facilities, and the Air Force hires civilian and reserve technicians to maintain it.",
+      "match": ["\\bf-35\\b", "\\bf135\\b"],
+      "exclude": [],
+      "titles": ["\\bf-?35\\b", "\\bf135\\b", "lightning ii"],
+      "related": ["f-16", "depot"]
+    },
+    {
+      "id": "f-16",
+      "name": "F-16 Fighting Falcon",
+      "short": "F-16",
+      "intro": "The Air Force's F-16 program office is at Hill, and the Ogden Air Logistics Complex overhauls F-16s for the U.S. and partner nations. Contractors do structural engineering, wing overhauls, technical data and international program support.",
+      "match": ["\\bf-16\\b"],
+      "exclude": [],
+      "titles": ["\\bf-?16\\b"],
+      "related": ["f-35", "a-10"]
+    },
+    {
+      "id": "a-10",
+      "name": "A-10 Thunderbolt II",
+      "short": "A-10",
+      "intro": "Hill manages the A-10 Thunderbolt II: its program office, depot maintenance, and flight software written by the 309th Software Engineering Group. Contractors support structural engineering, aircraft life programs, software and parts distribution.",
+      "match": ["\\ba-10\\b"],
+      "exclude": [],
+      "titles": ["\\ba-10\\b"],
+      "related": ["f-16", "depot"]
+    },
+    {
+      "id": "depot",
+      "name": "Ogden Air Logistics Complex (the depot)",
+      "short": "Ogden ALC depot",
+      "intro": "The Ogden Air Logistics Complex is Hill's depot, where Air Force civilians overhaul aircraft, repair parts and electronics, and write software for weapon systems. Contractors work alongside its maintenance groups and run its parts warehouses, test equipment and maintenance software.",
+      "match": ["ogden air logistics", "ogden alc", "\\bdepot\\b", "309th", "52[36]rd electronics", "electronics maintenance", "dla distribution"],
+      "exclude": [],
+      "titles": ["\\bdepot\\b", "ogden alc", "\\boo-alc\\b", "309th"],
+      "related": ["f-35", "f-16", "a-10"]
+    },
+    {
+      "id": "networks-data-centers",
+      "name": "Networks, data centers & cyber",
+      "short": "Networks & data centers",
+      "intro": "DISA runs its Ogden Data Center on Hill AFB, and the base has its own enterprise data center and network operations. Contractors staff network operations centers, satellite communications, cybersecurity and data-center jobs. Many of these jobs need a security clearance, so check each posting.",
+      "match": ["data center", "network operations", "\\bnoc\\b", "\\bsatcom\\b", "\\bdisa\\b", "cyber operations", "cybersecurity for"],
+      "exclude": [],
+      "titles": ["data cent(er|re)", "network operations", "\\bnoc\\b", "\\bsatcom\\b", "\\bdisa\\b"],
+      "related": []
+    }
+  ]
+}

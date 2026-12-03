@@ -74,6 +74,7 @@ test('the build writes a valid sitemap of indexable https://workathill.com pages
       '/employers/', '/openings/', '/cleared/', '/career-moves/', '/get-trained/', '/how-hiring-works/', '/about/', '/privacy/',
       ...data.employers.filter((e) => e.base === 'hill').map((e) => `/employers/${e.id}/`),
       '/jobs/', ...jobTypes.types.map((t) => `/jobs/${t.id}/`),
+      '/programs/', ...JSON.parse(readFileSync(new URL('../data/missions.json', import.meta.url), 'utf8')).missions.map((x) => `/programs/${x.id}/`),
       ...JSON.parse(readFileSync(new URL('../data/paths.json', import.meta.url), 'utf8')).paths.filter((p) => !p.href).map((p) => `/start/${p.id}/`),
     ].map((p) => `https://workathill.com${p}`);
     assert.deepEqual([...urls].sort(), [...new Set(expected)].sort());

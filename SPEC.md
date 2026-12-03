@@ -184,6 +184,8 @@ One page per Hill employer, so each one can be found in search ("Boeing jobs Hil
 - **Contents:** breadcrumbs (Home › Employers › name, also as `BreadcrumbList` JSON-LD), type badge, the "View open jobs" button (plus the secondary link), what they do at Hill, kinds of work (`roles`) and category pills that open the home page filtered by that category, recent job titles read at build time (USAJOBS for federal cards, careers sites for contractors; up to 20, with the date checked), "Before you apply" tips (hiring guide, resume help, Get Trained for trade employers, events), up to 6 similar employers (share a category; same type breaks ties) and "Suggest a change".
 - **Linked from:** every card's name, on the home page and the directory. Listed in `sitemap.xml` and sent to IndexNow after a push.
 - **Still no `JobPosting` data:** titles are shown as plain text, never as job postings.
+- **Clearance share:** when some current titles mention a clearance (`mentionsClearance()`), the openings section says "N of M current openings mention a security clearance in the title" and links to `/openings/?employer=<id>&clearance=1`. With none, nothing is said: titles alone can't show a job needs no clearance. No hand-entered "typical clearance" labels.
+- **Programs:** "Programs at Hill: F-35 jobs · F-16 jobs" links to the program pages that list the employer (§4b-10).
 
 ## 4b-4. Jobs by type (`/jobs/` and `/jobs/<id>/`)
 
@@ -193,6 +195,7 @@ One page per kind of work ("Aircraft mechanic jobs at Hill AFB"), so people sear
 - **Each page:** breadcrumbs (+ `BreadcrumbList` JSON-LD), the intro, a card per employer, A–Z, with its matching roles (or its description for category types), up to 3 matching live job titles ("Open now", from USAJOBS or careers sites, same patterns) and "View jobs"; a dated total of matching openings; "Good to know" tips (pay, federal vs contractor, Get Trained for trades, resume help and job fairs); related job types.
 - **Linked from:** the home hero ("Browse jobs by type"), the directory tagline, each employer page ("Browse by job type"), and every page's footer. Listed in `sitemap.xml` and sent to IndexNow after a push.
 - **Adding a type:** add an entry to `data/job-types.json` and push. Keep `intro` to facts true for every employer it lists.
+- **Index counts:** `/jobs/` shows each type's employer count plus its live openings ("38 openings, 6 new this week": the same matching titles its page counts), dated, and an "Or browse by program" list (§4b-10).
 
 ## 4b-5. Openings (`/openings/`)
 
@@ -238,6 +241,16 @@ For people already working at Hill who want a better job. A static, sourced page
 - **Federal → contractor:** the post-government law doesn't bar taking a private job but limits some contacts (OGE); ask your agency ethics official; contractors set pay.
 - **When your contract changes hands:** no right of first refusal (DOL rescinded the rule Dec 22, 2025); Service Contract Act wages still apply, including a predecessor's union-contract rates. No dollar figures on the page.
 - Linked from the home "Start here" row ("Already work at Hill"), the guide's tagline, site search, and the sitemap.
+
+## 4b-10. Jobs by program (`/programs/` and `/programs/<id>/`)
+
+One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman III jobs"), for people who search by program rather than by company.
+- **Data:** `data/missions.json` (called "missions" in code so it isn't confused with `programs.json`). Each has `id`, `name`, `short`, `intro`, `match`/`exclude` (regular expressions tested against each employer's published `description` and `roles`), `titles` (patterns for live opening titles that name the program) and `related`. The build checks the fields, the patterns, the related ids, that each program lists at least 2 employers, and that no `intro` has a dollar figure.
+- **Where the tags come from:** only the employer descriptions and roles already on the site, which come from public sources (`ROLES-REVIEW.md`). Never contract award data: no page names a contract, an awardee list or a value.
+- **Each page:** breadcrumbs (+ JSON-LD), the intro, "Openings that name <program>" (titles matching `titles`, from any Hill employer, newest first, up to 25, dated, with New), a note that many program jobs don't name it in the title, a card per employer A–Z showing its description and the roles that name the program, a link to its current openings (all of them, labeled as such) and "View jobs"; tips; related programs.
+- **Programs now:** Sentinel & Minuteman III ICBM, F-35, F-16, A-10, the Ogden ALC depot, and networks/data centers.
+- **Linked from:** the home hero, the Employer Directory tagline, `/jobs/`, each employer page, `/cleared/` (ICBM and networks), site search (kind "Program") and the sitemap; sent to IndexNow. `page_type: program` in analytics.
+- **Later, not yet:** town pages (Clearfield, Layton, Roy, Ogden) wait until every employer's `worksite` is filled in (`WORKSITE-REVIEW.md`), so those pages aren't incomplete.
 
 ## 4c. How hiring at Hill works (`/how-hiring-works/`)
 - **What it is:** a short, plain-language page (about 850 words) in five sections:

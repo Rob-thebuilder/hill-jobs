@@ -335,7 +335,7 @@ export function similarEmployers(e, allEmployers, n = 6) {
 const MAX_PAGE_TITLES = 20;
 
 /** One employer's own page: what they do at Hill, kinds of work, live job titles, similar employers. */
-export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null, careerChecked = null) {
+export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null, careerChecked = null, missions = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
   const canonical = `${root}${employerPath(e)}`;
@@ -369,6 +369,11 @@ export function renderEmployerPage(e, base, allEmployers, site, template, jobCou
     return `      <li>${t}${fresh}${pay}</li>`;
   };
   const allLink = jobs?.[e.id]?.length ? ` <a href="${prefix}openings/?employer=${encodeURIComponent(e.id)}">See all ${records.length} with filters →</a>` : '';
+  // How many current titles say a clearance is needed. Only titles are checked, so 0 is never shown as "none needed".
+  const clearedN = jobs?.[e.id]?.length ? records.filter((j) => mentionsClearance(j.title)).length : 0;
+  const clearLine = clearedN
+    ? `\n    <p class="note emp-clear">${clearedN} of ${records.length} current opening${records.length === 1 ? '' : 's'} mention${clearedN === 1 ? 's' : ''} a security clearance in the title. Many cleared jobs only say so inside the posting. <a href="${prefix}openings/?employer=${encodeURIComponent(e.id)}&amp;clearance=1">See ${clearedN === 1 ? 'it' : 'them'} →</a></p>`
+    : '';
   const titles = shown.length
     ? `
   <section aria-labelledby="h-titles">
@@ -376,7 +381,7 @@ export function renderEmployerPage(e, base, allEmployers, site, template, jobCou
     <p class="note">Job titles listed on ${name}'s site${checked ? `, checked <time datetime="${esc(checked)}">${dateLabel(checked)}</time>` : ''}. Openings change daily, so confirm on their site.</p>
     <ul class="emp-titles">
 ${shown.map(titleItem).join('\n')}
-    </ul>${records.length > shown.length ? `\n    <p class="note">Plus ${records.length - shown.length} more${allLink ? `.${allLink}` : ' on their site.'}</p>` : ''}
+    </ul>${records.length > shown.length ? `\n    <p class="note">Plus ${records.length - shown.length} more${allLink ? `.${allLink}` : ' on their site.'}</p>` : ''}${clearLine}
   </section>
 `
     : '';
@@ -393,9 +398,12 @@ ${shown.map(titleItem).join('\n')}
   ].filter(Boolean).join('\n') + '\n';
 
   const types = jobTypesFor(e, jobTypes);
-  const jobTypeLinks = types.length
+  const progs = missionsFor(e, missions);
+  const jobTypeLinks = (types.length
     ? `    <p class="emp-jobtypes">Browse by job type: ${types.map((t) => `<a href="${prefix}jobs/${esc(t.id)}/">${esc(t.name)} jobs</a>`).join(' · ')}</p>\n`
-    : '';
+    : '') + (progs.length
+    ? `    <p class="emp-jobtypes emp-programs">Programs at Hill: ${progs.map((m) => `<a href="${prefix}programs/${esc(m.id)}/">${esc(m.short)} jobs</a>`).join(' · ')}</p>\n`
+    : '');
 
   const sim = similarEmployers(e, allEmployers);
   const similar = sim.length
@@ -628,7 +636,6 @@ ${related.map((r) => `      <li><a href="../${esc(r.id)}/">${esc(r.name)} jobs</
   });
 }
 
-/** The /jobs/ index: every job type, grouped, with how many employers hire for it. */
 // ---------- Openings page (/openings/) ----------
 
 /** Short date for a row: "Nov 28". */
@@ -773,6 +780,7 @@ ${ranked.map(({ e, n: k }) => `      <li><a href="../openings/?employer=${encode
   const moreLinks = [
     cj ? `      <li><a href="${esc(cj.url)}" target="_blank" rel="noopener">${esc(cj.name)}${NEW_TAB}</a>: a job board for cleared jobs, filtered to Hill.</li>` : '',
     `      <li><a href="../jobs/it-cybersecurity/">IT, network &amp; cybersecurity jobs</a> and <a href="../jobs/fire-police-security/">fire, police &amp; security jobs</a>: fields where many jobs need a clearance.</li>`,
+    `      <li><a href="../programs/icbm-sentinel/">Sentinel &amp; Minuteman III jobs</a> and <a href="../programs/networks-data-centers/">network and data-center jobs</a>: programs at Hill where many jobs need a clearance.</li>`,
     `      <li><a href="../openings/">Every current opening</a>, and <a href="../employers/">every employer's own careers site</a>.</li>`,
   ].filter(Boolean).join('\n');
   const canonical = `${root}/cleared/`;
@@ -904,19 +912,50 @@ export function renderStart(p, paths, ctx, base, site, template) {
   });
 }
 
-export function renderJobsIndex(jobTypes, base, allEmployers, site, template) {
+/** Current openings on a job type's page: matching titles from the employers it lists (job records only). */
+export function jobTypeOpenings(t, allEmployers, jobs) {
+  if (!jobs) return [];
+  const ok = jobTypeMatcher(t);
+  return jobTypeEmployers(t, allEmployers).flatMap(({ e }) => (jobs[e.id] || []).filter((j) => ok(j.title)));
+}
+
+/** "38 openings, 6 new this week" (or '' with none). */
+function openingsText(list, today, historyStarted) {
+  if (!list.length) return '';
+  const fresh = today ? list.filter((j) => isNew(j, today, historyStarted)).length : 0;
+  return `${list.length} opening${list.length === 1 ? '' : 's'}${fresh ? `, ${fresh} new this week` : ''}`;
+}
+
+/** The /jobs/ index: every job type, grouped, with how many employers hire for it and how many openings are live. */
+export function renderJobsIndex(jobTypes, base, allEmployers, site, template, jobs = null, today = null, historyStarted = null, missions = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
+  const item = (t) => {
+    const open = openingsText(jobTypeOpenings(t, allEmployers, jobs), today, historyStarted);
+    return `      <li><a href="./${esc(t.id)}/">${esc(t.name)}</a> <span class="jt-n">${countText(jobTypeEmployers(t, allEmployers).length)}${open ? ` · ${open}` : ''}</span></li>`;
+  };
   const groups = Object.entries(jobTypes.groups)
     .map(([g, title]) => [g, title, jobTypes.types.filter((t) => t.group === g)])
     .filter(([, , list]) => list.length)
     .map(([g, title, list]) => `  <section aria-labelledby="jg-${esc(g)}">
     <h2 id="jg-${esc(g)}">${esc(title)}</h2>
     <ul class="jt-index">
-${list.map((t) => `      <li><a href="./${esc(t.id)}/">${esc(t.name)}</a> <span class="jt-n">${countText(jobTypeEmployers(t, allEmployers).length)}</span></li>`).join('\n')}
+${list.map(item).join('\n')}
     </ul>
   </section>`)
     .join('\n');
+  const programs = missions?.missions?.length
+    ? `\n  <section aria-labelledby="jg-programs">
+    <h2 id="jg-programs">Or browse by program</h2>
+    <p>Looking for work on a certain aircraft or mission?</p>
+    <ul class="jt-index">
+${missions.missions.map((m) => `      <li><a href="../programs/${esc(m.id)}/">${esc(m.name)}</a> <span class="jt-n">${countText(missionEmployers(m, allEmployers).length)}</span></li>`).join('\n')}
+    </ul>
+  </section>`
+    : '';
+  const checked = jobs && today
+    ? `  <p class="note">Opening counts come from each employer's careers site and USAJOBS, checked <time datetime="${esc(today)}">${dateLabel(today)}</time>. Some employers' sites can't be read automatically, so check the employer pages too.</p>\n`
+    : '';
   return fill(template, {
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
@@ -924,7 +963,180 @@ ${list.map((t) => `      <li><a href="./${esc(t.id)}/">${esc(t.name)}</a> <span 
     canonical: esc(`${root}/jobs/`),
     ogImage: esc(`${root}/assets/og.png`),
     description: esc(`Jobs at ${label} by type: aircraft mechanic, painting and LO coatings, engineering, IT and cyber, logistics and more, with every employer that hires for each.`),
-    groups,
+    groups: checked + groups + programs,
+  });
+}
+
+// ---------- Jobs by program (/programs/ and /programs/<id>/, data/missions.json) ----------
+// "Missions" in code so they aren't confused with data/programs.json ("More ways to find Hill jobs").
+
+export const missionPath = (m) => `/programs/${m.id}/`;
+const MISSION_KEYS = ['id', 'name', 'short', 'intro', 'match', 'exclude', 'titles', 'related'];
+const MAX_MISSION_OPENINGS = 25;
+
+const anyOf = (patterns) => {
+  const rs = (patterns || []).map((p) => new RegExp(p, 'i'));
+  return (text) => rs.some((r) => r.test(text));
+};
+
+/** Hill employers on a program's page, A–Z, each with its roles that name the program. */
+export function missionEmployers(m, employers) {
+  const yes = anyOf(m.match);
+  const no = anyOf(m.exclude);
+  const ok = (s) => yes(s) && !no(s);
+  return employers
+    .filter((e) => e.base === 'hill')
+    .filter((e) => ok(e.description) || e.roles.some(ok))
+    .map((e) => ({ e, roles: e.roles.filter(ok) }))
+    .sort((a, b) => a.e.name.localeCompare(b.e.name, 'en', { sensitivity: 'base', numeric: true }));
+}
+
+/** Programs that list this employer (for links on its page). */
+export function missionsFor(e, missions) {
+  return (missions?.missions || []).filter((m) => missionEmployers(m, [e]).length > 0);
+}
+
+/** Current openings whose titles name the program, newest first (any Hill employer). */
+export function missionOpenings(m, jobsById, employers, jobTypes, today, historyStarted = null) {
+  const ok = anyOf(m.titles);
+  return openingRows(jobsById, employers, jobTypes, today, historyStarted).filter((r) => ok(r.job.title));
+}
+
+/** Problems with data/missions.json. */
+export function validateMissions(file, employers = []) {
+  const errors = [];
+  const list = Array.isArray(file?.missions) ? file.missions : [];
+  if (!list.length) return ['missions must be a non-empty array'];
+  const ids = new Set();
+  for (const [i, m] of list.entries()) {
+    const at = `missions[${i}]${m?.id ? ` (${m.id})` : ''}`;
+    for (const k of Object.keys(m || {})) if (!MISSION_KEYS.includes(k)) errors.push(`${at}: unknown field "${k}"`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(m?.id || '')) errors.push(`${at}: id must be lowercase-with-dashes`);
+    else if (ids.has(m.id)) errors.push(`${at}: duplicate id`);
+    ids.add(m?.id);
+    if (!isText(m?.name, 60)) errors.push(`${at}: name is required (60 characters max)`);
+    if (!isText(m?.short, 30)) errors.push(`${at}: short is required (30 characters max)`);
+    if (!isText(m?.intro, 600)) errors.push(`${at}: intro is required (600 characters max)`);
+    // No dollar figures or contract values on program pages (same rule as the rest of the site).
+    if (/\$\s?\d|\bbillion\b|\bmillion\b/i.test(m?.intro || '')) errors.push(`${at}: intro must not contain dollar figures`);
+    for (const key of ['match', 'exclude', 'titles']) {
+      if (!Array.isArray(m?.[key])) { errors.push(`${at}: ${key} must be an array`); continue; }
+      for (const p of m[key]) {
+        try { new RegExp(p, 'i'); } catch { errors.push(`${at}: ${key} pattern "${p}" is not a valid regular expression`); }
+      }
+    }
+    if (!m?.match?.length) errors.push(`${at}: needs at least one match pattern`);
+    if (!m?.titles?.length) errors.push(`${at}: needs at least one titles pattern`);
+    if (!Array.isArray(m?.related)) errors.push(`${at}: related must be an array`);
+  }
+  for (const m of list) for (const r of m.related || []) if (!ids.has(r)) errors.push(`${m.id}: related "${r}" is not a program`);
+  if (!errors.length) for (const m of list) if (missionEmployers(m, employers).length < 2) errors.push(`${m.id}: lists fewer than 2 employers`);
+  return errors;
+}
+
+/** One program's page: who works on it at Hill (and why they're listed), plus live openings that name it. */
+export function renderMission(m, file, base, allEmployers, site, template, jobsById = null, jobTypes = null, today = null, historyStarted = null) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
+  const prefix = '../../';
+  const rows = missionEmployers(m, allEmployers);
+  const openings = jobsById ? missionOpenings(m, jobsById, allEmployers, jobTypes, today, historyStarted) : [];
+  const n = openings.length;
+  const fresh = openings.filter((r) => r.isNew).length;
+  const shortName = esc(m.short);
+
+  const openSection = n
+    ? `  <section aria-labelledby="h-open">
+    <h2 id="h-open">Openings that name ${shortName}</h2>
+    <p class="jt-summary"><strong>${n}</strong> current opening${n === 1 ? '' : 's'} near Hill name${n === 1 ? 's' : ''} ${shortName} in the title${today ? `, checked <time datetime="${esc(today)}">${dateLabel(today)}</time>` : ''}.${fresh ? ` ${fresh} new this week.` : ''}</p>
+    <ul class="op-list">
+${openings.slice(0, MAX_MISSION_OPENINGS).map((r) => renderOpeningRow(r, prefix)).join('\n')}
+    </ul>${n > MAX_MISSION_OPENINGS ? `\n    <p class="note">Plus ${n - MAX_MISSION_OPENINGS} more. <a href="${prefix}openings/">See every opening →</a></p>` : ''}
+    <p class="note">Many jobs on this program don't name it in the title, so check each employer below too.</p>
+  </section>
+`
+    : `  <p class="note">No current opening titles name ${shortName}${today ? ` (checked ${dateLabel(today)})` : ''}. Many jobs on this program don't say so in the title, so check each employer below.</p>
+`;
+
+  const cards = rows.map(({ e, roles }) => {
+    const live = jobsById?.[e.id]?.length || 0;
+    const what = `<p class="desc">${esc(e.description)}</p>${roles.length ? `\n<p class="jt-roles"><span class="jt-label">Roles:</span> ${roles.map(esc).join(', ')}</p>` : ''}`;
+    const open = live
+      ? `\n<p class="jt-open"><a href="${prefix}openings/?employer=${encodeURIComponent(e.id)}">${live} opening${live === 1 ? '' : 's'} near Hill now</a> (all their jobs, not only this program)</p>`
+      : '';
+    return `<li><article class="card" aria-labelledby="pg-${esc(e.id)}">
+<div class="card-top"><span class="badge badge-${esc(e.type)}">${esc(LABELS.types[e.type])}</span></div>
+<h2 id="pg-${esc(e.id)}"><a class="card-name" href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a></h2>
+${what}${open}
+<div class="card-actions">
+<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs <span aria-hidden="true">→</span><span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+</div>
+</article></li>`;
+  });
+
+  const byId = new Map(file.missions.map((x) => [x.id, x]));
+  const related = (m.related || []).map((id) => byId.get(id)).filter(Boolean);
+  const relatedHtml = related.length
+    ? `
+  <section aria-labelledby="h-related">
+    <h2 id="h-related">Related programs</h2>
+    <ul class="jt-related">
+${related.map((r) => `      <li><a href="../${esc(r.id)}/">${esc(r.short)} jobs</a></li>`).join('\n')}
+    </ul>
+    <p><a href="../">All programs →</a></p>
+  </section>
+`
+    : `\n  <p><a href="../">All programs →</a></p>\n`;
+
+  const canonical = `${root}${missionPath(m)}`;
+  const breadcrumbs = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.siteName, item: `${root}/` },
+      { '@type': 'ListItem', position: 2, name: 'Jobs by program', item: `${root}/programs/` },
+      { '@type': 'ListItem', position: 3, name: `${m.short} jobs`, item: canonical },
+    ],
+  }).replace(/</g, '\\u003c');
+
+  return fill(template, {
+    analytics: renderAnalytics(site),
+    siteName: esc(site.siteName),
+    title: esc(`${m.short} jobs at ${base.name}, ${base.state} · ${site.siteName}`),
+    ogTitle: esc(`${m.short} jobs at ${label}`),
+    description: esc(clip(`${m.short} jobs at ${base.name}: ${countText(rows.length)} that work on ${m.short} at Hill, current openings and direct links to apply.`, 160)),
+    canonical: esc(canonical),
+    ogImage: esc(`${root}/assets/og.png`),
+    breadcrumbs,
+    name: esc(m.name),
+    short: shortName,
+    baseLabel: esc(label),
+    count: countText(rows.length),
+    intro: esc(m.intro),
+    openings: openSection,
+    cards: cards.join('\n'),
+    related: relatedHtml,
+  });
+}
+
+/** The /programs/ index: every program with its employer count and openings that name it. */
+export function renderMissionsIndex(file, base, allEmployers, site, template, jobsById = null, jobTypes = null, today = null, historyStarted = null) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
+  const items = file.missions.map((m) => {
+    const open = jobsById ? missionOpenings(m, jobsById, allEmployers, jobTypes, today, historyStarted) : [];
+    const fresh = open.filter((r) => r.isNew).length;
+    const extra = open.length ? ` · ${open.length} opening${open.length === 1 ? '' : 's'} name it${fresh ? `, ${fresh} new this week` : ''}` : '';
+    return `      <li><a href="./${esc(m.id)}/">${esc(m.name)}</a> <span class="jt-n">${countText(missionEmployers(m, allEmployers).length)}${extra}</span></li>`;
+  }).join('\n');
+  return fill(template, {
+    analytics: renderAnalytics(site),
+    siteName: esc(site.siteName),
+    baseLabel: esc(label),
+    canonical: esc(`${root}/programs/`),
+    ogImage: esc(`${root}/assets/og.png`),
+    description: esc(clip(`Jobs at ${label} by program: Sentinel and Minuteman III ICBM, F-35, F-16, A-10, the Ogden ALC depot and base networks, with every employer that works on each.`, 160)),
+    items,
   });
 }
 
@@ -986,7 +1198,7 @@ export function renderAnalytics(site) {
       gtag('event', 'view_jobs', {
         employer_id: a.getAttribute('data-employer'),
         link_type: a.getAttribute('data-link') || 'jobs',
-        page_type: !parts.length ? 'home' : parts[0] === 'employers' ? (parts.length === 1 ? 'directory' : 'employer') : jobType ? 'job_type' : parts[0] === 'openings' || parts[0] === 'cleared' ? parts[0] : 'other',
+        page_type: !parts.length ? 'home' : parts[0] === 'employers' ? (parts.length === 1 ? 'directory' : 'employer') : jobType ? 'job_type' : parts[0] === 'programs' ? 'program' : parts[0] === 'openings' || parts[0] === 'cleared' ? parts[0] : 'other',
         job_type: jobType,
         search_term: q ? q.slice(0, 100) : undefined,
         transport_type: 'beacon'
@@ -1228,15 +1440,16 @@ export function renderGuide(site, template) {
 }
 
 /** Every indexable page the build writes. /thanks/ is left out: it's noindex. */
-export function sitemapPaths(bases, employers = [], jobTypes = null, startIds = []) {
+export function sitemapPaths(bases, employers = [], jobTypes = null, startIds = [], missions = null) {
   const jobs = jobTypes?.types?.length ? ['/jobs/', ...jobTypes.types.map(jobTypePath)] : [];
-  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, '/get-trained/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
+  const progs = missions?.missions?.length ? ['/programs/', ...missions.missions.map(missionPath)] : [];
+  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
 }
 
 /** sitemap.xml for the indexable pages; lastmod is the build date (YYYY-MM-DD). */
-export function renderSitemap(site, bases, date, employers = [], jobTypes = null, startIds = []) {
+export function renderSitemap(site, bases, date, employers = [], jobTypes = null, startIds = [], missions = null) {
   const root = site.siteUrl.replace(/\/$/, '');
-  const urls = sitemapPaths(bases, employers, jobTypes, startIds)
+  const urls = sitemapPaths(bases, employers, jobTypes, startIds, missions)
     .map((p) => `  <url>\n    <loc>${esc(root + p)}</loc>\n    <lastmod>${esc(date)}</lastmod>\n  </url>`)
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
@@ -1660,6 +1873,11 @@ export function pageEntries(sitePages, extras = {}, training = []) {
     const roles = [...new Set(jobTypeEmployers(t, extras.employers || []).flatMap((r) => r.roles))];
     out.push({ id: `j-${t.id}`, kind: 'Job type', title: `${t.name} jobs at Hill`, path: `jobs/${t.id}/`, keywords: [t.name, ...roles] });
   }
+  // Program pages: found by their names and by every employer role that names the program ("f135").
+  for (const m of extras.missions?.missions || []) {
+    const roles = [...new Set(missionEmployers(m, extras.employers || []).flatMap((r) => r.roles))];
+    out.push({ id: `m-${m.id}`, kind: 'Program', title: `${m.short} jobs at Hill`, path: `programs/${m.id}/`, keywords: [m.name, m.short, ...roles].slice(0, 30), text: m.intro });
+  }
   for (const p of extras.paths || []) {
     if (!p.href) out.push({ id: `st-${p.id}`, kind: 'Start here', title: p.title, path: `start/${p.id}/`, keywords: [p.label, p.title], text: p.intro });
   }
@@ -1791,6 +2009,7 @@ async function main() {
   const jobTypes = await readJson('data/job-types.json');
   const newsletterPlan = await readJson('data/newsletter-plan.json');
   const pathsFile = await readJson('data/paths.json');
+  const missions = await readJson('data/missions.json');
   const startCtx = {
     programs: programsFile.programs, resources: resourcesFile.resources, training: trainingFile.training, jobTypes, employers: data.employers,
     guide: guideSections(await readFile(path.join(ROOT, 'templates/guide.html'), 'utf8')),
@@ -1818,6 +2037,7 @@ async function main() {
     ...validateAnalytics(site).map((e) => `site.json: ${e}`),
     ...validateIndexNow(site).map((e) => `site.json: ${e}`),
     ...validatePaths(pathsFile, startCtx).map((e) => `paths.json: ${e}`),
+    ...validateMissions(missions, data.employers).map((e) => `missions.json: ${e}`),
   ];
   if (errors.length) {
     console.error(`✗ ${errors.length} data error(s):\n  - ${errors.join('\n  - ')}`);
@@ -1927,7 +2147,7 @@ async function main() {
   const curated = eventsFile.events.map((e) => ({ ...e, start: e.start, end: e.end || null, allDay: !/T/.test(e.start), venue: e.venue || '' }));
   const eventList = upcoming([...curated, ...pulled], today);
   const extras = { resources: resourcesFile.resources, events: eventList, annual: eventsFile.annual, eventsChecked, programs: programsFile.programs, openingsCount, paths: pathsFile.paths };
-  extras.pages = pageEntries(sitePagesFile.pages, { ...extras, jobTypes, employers: data.employers }, trainingFile.training);
+  extras.pages = pageEntries(sitePagesFile.pages, { ...extras, jobTypes, missions, employers: data.employers }, trainingFile.training);
 
   if (!contactReady(site) && !site.form) console.warn('WARN: no contact.web3formsKey or "form" config in data/site.json; "Suggest a change" and recruiter links are left out.');
   if (!contactReady(site)) console.warn('WARN: data/site.json has no contact.web3formsKey; the Let\'s Connect form is left out.');
@@ -1974,7 +2194,7 @@ async function main() {
   for (const e of hillEmployers) {
     const dir = path.join(DIST, 'employers', e.id);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderEmployerPage(e, data.bases.hill, data.employers, site, empTemplate, jobCounts, careerTitles, today, jobTypes, jobsById, historyStarted, careers?.checked?.[e.id])));
+    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderEmployerPage(e, data.bases.hill, data.employers, site, empTemplate, jobCounts, careerTitles, today, jobTypes, jobsById, historyStarted, careers?.checked?.[e.id], missions)));
   }
   console.log(`✓ wrote ${hillEmployers.length} employer pages`);
 
@@ -1982,13 +2202,24 @@ async function main() {
   const jobsTemplate = await readFile(path.join(ROOT, 'templates/jobs.html'), 'utf8');
   const jobTypeTemplate = await readFile(path.join(ROOT, 'templates/job-type.html'), 'utf8');
   await mkdir(path.join(DIST, 'jobs'), { recursive: true });
-  await writeFile(path.join(DIST, 'jobs', 'index.html'), withSecurityMeta(renderJobsIndex(jobTypes, data.bases.hill, data.employers, site, jobsTemplate)));
+  await writeFile(path.join(DIST, 'jobs', 'index.html'), withSecurityMeta(renderJobsIndex(jobTypes, data.bases.hill, data.employers, site, jobsTemplate, jobsById, today, historyStarted, missions)));
   for (const t of jobTypes.types) {
     const dir = path.join(DIST, 'jobs', t.id);
     await mkdir(dir, { recursive: true });
     await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderJobType(t, jobTypes, data.bases.hill, data.employers, site, jobTypeTemplate, jobCounts, careerTitles, today, jobsById)));
   }
   console.log(`✓ wrote ${jobTypes.types.length} job-type pages and /jobs/`);
+
+  // Jobs by program: an index at /programs/ and one page per aircraft or mission (data/missions.json).
+  const programsIndexTemplate = await readFile(path.join(ROOT, 'templates/programs.html'), 'utf8');
+  const programTemplate = await readFile(path.join(ROOT, 'templates/program.html'), 'utf8');
+  await mkdir(path.join(DIST, 'programs'), { recursive: true });
+  await writeFile(path.join(DIST, 'programs', 'index.html'), withSecurityMeta(renderMissionsIndex(missions, data.bases.hill, data.employers, site, programsIndexTemplate, jobsById, jobTypes, today, historyStarted)));
+  for (const m of missions.missions) {
+    await mkdir(path.join(DIST, 'programs', m.id), { recursive: true });
+    await writeFile(path.join(DIST, 'programs', m.id, 'index.html'), withSecurityMeta(renderMission(m, missions, data.bases.hill, data.employers, site, programTemplate, jobsById, jobTypes, today, historyStarted)));
+  }
+  console.log(`✓ wrote ${missions.missions.length} program pages and /programs/`);
 
   // Openings: every current posting, newest first, with links straight to each posting.
   const openingsTemplate = await readFile(path.join(ROOT, 'templates/openings.html'), 'utf8');
@@ -2041,9 +2272,9 @@ async function main() {
 
   // Sitemap and robots.txt for search engines (indexable pages only; /thanks/ is noindex).
   const startIds = pathsFile.paths.filter((p) => !p.href).map((p) => p.id);
-  await writeFile(path.join(DIST, 'sitemap.xml'), renderSitemap(site, data.bases, today, data.employers, jobTypes, startIds));
+  await writeFile(path.join(DIST, 'sitemap.xml'), renderSitemap(site, data.bases, today, data.employers, jobTypes, startIds, missions));
   await writeFile(path.join(DIST, 'robots.txt'), renderRobots(site));
-  console.log(`✓ wrote sitemap.xml (${sitemapPaths(data.bases, data.employers, jobTypes, startIds).length} pages) and robots.txt`);
+  console.log(`✓ wrote sitemap.xml (${sitemapPaths(data.bases, data.employers, jobTypes, startIds, missions).length} pages) and robots.txt`);
   const keyFile = indexNowKeyFile(site);
   if (keyFile) {
     await writeFile(path.join(DIST, keyFile.name), keyFile.body);
