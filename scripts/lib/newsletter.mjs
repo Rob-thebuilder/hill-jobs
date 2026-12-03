@@ -24,6 +24,8 @@ const hostOf = (url) => {
  */
 export function validSubscribeUrl(url, siteUrl) {
   if (typeof url !== 'string' || url.length > 300) return false;
+  // Merge tags like {{email}} only work inside emails, never on a web page.
+  if (/[{}]|%7b|%7d/i.test(url)) return false;
   let u;
   try {
     u = new URL(url);
@@ -32,6 +34,8 @@ export function validSubscribeUrl(url, siteUrl) {
   }
   if (u.protocol !== 'https:' || u.username || u.password) return false;
   const host = u.hostname.toLowerCase();
+  // Magic links (magic.beehiiv.com) subscribe whoever an email platform fills in; app.beehiiv.com is the dashboard.
+  if (host === 'magic.beehiiv.com' || host === 'app.beehiiv.com') return false;
   const siteHost = hostOf(siteUrl).replace(/^www\./, '');
   return host.endsWith('.beehiiv.com') || (!!siteHost && (host === siteHost || host.endsWith(`.${siteHost}`)));
 }

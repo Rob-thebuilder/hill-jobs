@@ -37,7 +37,10 @@ test('only an https beehiiv (or own-domain) subscribe page is accepted', () => {
     assert.equal(validSubscribeUrl(ok, site), true, ok);
   }
   for (const bad of ['http://workathill.beehiiv.com/subscribe', 'https://beehiiv.com.evil.example/subscribe', 'https://evilbeehiiv.com/x',
-    'https://user:pw@workathill.beehiiv.com/', 'javascript:alert(1)', 'https://notworkathill.com/', '', null, 42]) {
+    'https://user:pw@workathill.beehiiv.com/', 'javascript:alert(1)', 'https://notworkathill.com/', '', null, 42,
+    'https://magic.beehiiv.com/v1/c0284f9b-ab13-40b8-8e96-320fcffca6b8?email={{email}}',
+    'https://magic.beehiiv.com/v1/c0284f9b-ab13-40b8-8e96-320fcffca6b8',
+    'https://workathill.beehiiv.com/subscribe?email=%7B%7Bemail%7D%7D', 'https://app.beehiiv.com/magic_links']) {
     assert.equal(validSubscribeUrl(bad, site), false, String(bad));
   }
   assert.match(validateNewsletter({ siteUrl: site, newsletter: { subscribeUrl: 'https://example.com/form' } }).join(), /beehiiv subscribe page/);

@@ -1473,7 +1473,7 @@ export function validateNewsletter(site) {
   if (!n) return [];
   const errors = [];
   if (n.subscribeUrl != null && !validSubscribeUrl(n.subscribeUrl, site.siteUrl)) {
-    errors.push('subscribeUrl must be your beehiiv subscribe page, e.g. https://workathill.beehiiv.com/subscribe (https, on beehiiv.com or your own domain)');
+    errors.push('subscribeUrl must be your beehiiv subscribe page, e.g. https://workathill.beehiiv.com/subscribe (https, on beehiiv.com or your own domain). Not a magic link (magic.beehiiv.com) or a link with {{email}} in it.');
   }
   if (n.postalAddress != null && !(typeof n.postalAddress === 'string' && n.postalAddress.trim().length >= 10)) {
     errors.push('postalAddress should be a full mailing address (a PO box is fine), or null');
