@@ -7,7 +7,7 @@
   "form": null,
   "newsletter": {
     "_note": "The Tuesday email runs on beehiiv. Paste your beehiiv subscribe page URL into subscribeUrl (beehiiv: Settings → Publication, or your publication's /subscribe page), e.g. https://workathill.beehiiv.com/subscribe. Until it's set, the footer signup button stays off the page and no draft issues are opened. Turn on double opt-in in beehiiv and set the publication's mailing address there: beehiiv puts it in every email footer (CAN-SPAM). postalAddress (optional) is also shown on the privacy page.",
-    "subscribeUrl": null,
+    "subscribeUrl": "https://workathill.beehiiv.com/subscribe",
     "postalAddress": "PO Box 493, Clearfield, UT 84089"
   },
   "contact": {

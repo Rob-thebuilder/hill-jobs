@@ -20,14 +20,16 @@ const { employers } = await read('data/employers.json');
 const { training } = await read('data/training.json');
 const SUB = 'https://workathill.beehiiv.com/subscribe';
 const ready = { ...baseSite, newsletter: { subscribeUrl: SUB, postalAddress: 'PO Box 123, Layton, UT 84041' } };
+const off = { ...baseSite, newsletter: { subscribeUrl: null, postalAddress: null } };
 
 // ---------- settings ----------
 
 test('signup stays off until a beehiiv subscribe page is set', () => {
-  assert.equal(newsletterReady(baseSite), false);
+  assert.equal(newsletterReady(off), false);
   assert.equal(newsletterReady(ready), true);
   assert.equal(newsletterReady({ ...ready, newsletter: { subscribeUrl: SUB, postalAddress: null } }), true, 'beehiiv carries the address');
-  assert.deepEqual(validateNewsletter(baseSite), []);
+  assert.deepEqual(validateNewsletter(baseSite), [], 'the live settings are valid');
+  assert.deepEqual(validateNewsletter(off), []);
   assert.deepEqual(validateNewsletter(ready), []);
 });
 
@@ -37,7 +39,10 @@ test('only an https beehiiv (or own-domain) subscribe page is accepted', () => {
     assert.equal(validSubscribeUrl(ok, site), true, ok);
   }
   for (const bad of ['http://workathill.beehiiv.com/subscribe', 'https://beehiiv.com.evil.example/subscribe', 'https://evilbeehiiv.com/x',
-    'https://user:pw@workathill.beehiiv.com/', 'javascript:alert(1)', 'https://notworkathill.com/', '', null, 42]) {
+    'https://user:pw@workathill.beehiiv.com/', 'javascript:alert(1)', 'https://notworkathill.com/', '', null, 42,
+    'https://magic.beehiiv.com/v1/c0284f9b-ab13-40b8-8e96-320fcffca6b8?email={{email}}',
+    'https://magic.beehiiv.com/v1/c0284f9b-ab13-40b8-8e96-320fcffca6b8',
+    'https://workathill.beehiiv.com/subscribe?email=%7B%7Bemail%7D%7D', 'https://app.beehiiv.com/magic_links']) {
     assert.equal(validSubscribeUrl(bad, site), false, String(bad));
   }
   assert.match(validateNewsletter({ siteUrl: site, newsletter: { subscribeUrl: 'https://example.com/form' } }).join(), /beehiiv subscribe page/);
@@ -46,7 +51,7 @@ test('only an https beehiiv (or own-domain) subscribe page is accepted', () => {
 });
 
 test('footer signup is a button to beehiiv with UTM tags, and no form or third-party script', () => {
-  assert.equal(renderSignupFooter(baseSite), '');
+  assert.equal(renderSignupFooter(off), '');
   const html = renderSignupFooter(ready);
   assert.match(html, /<a class="btn-signup" href="https:\/\/workathill\.beehiiv\.com\/subscribe\?utm_source=workathill\.com&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener" data-signup="footer">Sign up free/);
   assert.match(html, /href="\.\/privacy\/">Privacy<\/a>/);
@@ -243,6 +248,10 @@ test('weekly-email.mjs writes the planned preview, and no draft issue before bee
     if (!newsletterReady(baseSite)) {
       assert.match(r.text, /No draft issue: data\/site\.json newsletter\.subscribeUrl is not set yet/);
       assert.equal(existsSync(issue), false);
+    } else {
+      assert.match(r.text, /Wrote the draft issue/);
+      assert.match(await readFile(issue, 'utf8'), /schedule it for \*\*Tue, Jan 5, 6:00 a\.m\.\*\* Mountain/);
+      assert.match(await readFile(`${issue}.title`, 'utf8'), /^Newsletter draft: 2027-01-05 · Welcome/);
     }
   } finally {
     await rm(dir, { recursive: true, force: true });
