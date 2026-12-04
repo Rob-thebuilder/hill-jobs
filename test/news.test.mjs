@@ -104,3 +104,18 @@ test('linked from every footer, Start here and the site search; sources are in t
   const links = collectLinks({ news: file.items });
   assert.deepEqual(links.map((l) => l.url), file.items.filter((n) => n.url).map((n) => n.url));
 });
+
+test('signup card: what the email has, one big button tagged for the page, and nothing before the newsletter is set up', async () => {
+  const ready = { ...site, newsletter: { subscribeUrl: 'https://workathill.beehiiv.com/subscribe' } };
+  const page = renderNewsPage(ready, await readText('templates/news.html'), file, 70);
+  const card = page.slice(page.indexOf('<section class="signup-card"'), page.indexOf('</section>', page.indexOf('signup-card')));
+  assert.match(card, /<h2 id="signup-card-title">Get Hill jobs and news every Tuesday<\/h2>/);
+  assert.match(card, /New job openings from 70 employers near Hill/);
+  assert.match(card, /What's being built at Hill, and the jobs it brings/);
+  assert.match(card, /class="btn-signup" href="https:\/\/workathill\.beehiiv\.com\/subscribe\?utm_source=workathill\.com&amp;utm_medium=website&amp;utm_campaign=news" target="_blank" rel="noopener" data-signup="news">Sign up free/);
+  assert.match(card, /One email a week\. Free, and every email has an unsubscribe link\. <a href="\.\.\/privacy\/">Privacy<\/a>/);
+  assert.ok(page.indexOf('signup-card') < page.indexOf('id="stories"'), 'the card comes before the stories');
+  const off = renderNewsPage({ ...site, newsletter: { subscribeUrl: null } }, await readText('templates/news.html'), file, 70);
+  assert.ok(!off.includes('signup-card'));
+  assert.ok(!/\{\{\w+\}\}/.test(off));
+});
