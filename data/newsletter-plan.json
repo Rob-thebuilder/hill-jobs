@@ -1,5 +1,5 @@
 {
-  "_note": "The Tuesday email plan. The Monday weekly-email workflow finds the issue whose sendDate is the next day, fills in the employer spotlight (employers.json), the tip (below) and the training item (training.json), adds the new jobs and events, and opens a 'Newsletter draft' GitHub issue to paste into beehiiv. Employer spotlights go A–Z. The build checks every id and date. To add weeks, append to 'issues'; to add tips, add to 'tips'.",
+  "_note": "The Tuesday email plan. The Monday weekly-email workflow finds the issue whose sendDate is the next day, fills in the employer spotlight (employers.json), the tip (below) and the training item (training.json), adds the new jobs and events, and opens a 'Newsletter draft' GitHub issue to paste into beehiiv. Employer spotlights go A–Z. The build checks every id and date. To add weeks, append to 'issues'; to add tips, add to 'tips'. Optional per issue: \"building\": [1 or 2 construction.json ids] to feature on Building at Hill; left out, the email features one project in turn.",
   "tips": {
     "usajobs-saved-search": {
       "title": "Let USAJOBS do the searching",

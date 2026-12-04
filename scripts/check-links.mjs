@@ -20,7 +20,7 @@ const MAX_HOPS = 10;
 const CONCURRENCY = 5;
 
 /** Every outbound link shown on the site, as [{ id, name, field, url }]. Missing files are skipped. */
-export function collectLinks({ employers = [], resources = [], programs = [], events = [], annual = [], guide = [], training = [] }) {
+export function collectLinks({ employers = [], resources = [], programs = [], events = [], annual = [], guide = [], training = [], construction = [] }) {
   return [
     ...employers.flatMap((e) => [
       { id: e.id, name: e.name, field: 'jobsUrl', url: e.jobsUrl },
@@ -32,6 +32,7 @@ export function collectLinks({ employers = [], resources = [], programs = [], ev
     ...annual.map((a) => ({ id: a.id, name: a.title, field: 'yearly event', url: a.url })),
     ...guide.map((g, i) => ({ id: `guide-${i}`, name: g.label, field: 'guide source', url: g.url })),
     ...training.map((t) => ({ id: t.id, name: `${t.name} (${t.provider})`, field: 'training', url: t.url })),
+    ...construction.map((p) => ({ id: p.id, name: p.name, field: 'building source', url: p.url })),
   ].filter((l) => typeof l.url === 'string' && l.url);
 }
 
@@ -53,6 +54,7 @@ async function loadSiteLinks(employersPath) {
       // Sources cited on the guide and the career moves page (both use <a class="src">).
       guide: (await Promise.all(['templates/guide.html', 'templates/career-moves.html'].filter((f) => existsSync(path.join(ROOT, f))).map(async (f) => guideSourceLinks(await readFile(path.join(ROOT, f), 'utf8'))))).flat(),
       training: await read('data/training.json', 'training'),
+      construction: await read('data/construction.json', 'projects'),
     }),
   };
 }

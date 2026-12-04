@@ -1,0 +1,28 @@
+# Building at Hill (`/building/`): review sheet
+
+Checked 2026-12-04 from public news and Air Force, Army and company announcements. **On the page now (7):** see `data/construction.json`.
+
+House rules for this page (same as the rest of the site):
+
+- No dollar figures anywhere in this repo, and no contract numbers or contract winners on the page. The build rejects `$`, "million" and "billion" in `construction.json`, and `test/no-contract-dollars.test.mjs` rejects source links whose address states an amount. Builders and contract values can go in the newsletter, typed into beehiiv by hand.
+- A company building **its own** office (Northrop Grumman, Draper) is an employer, so it's named.
+- Each card says which jobs the project means, in plain words, and links to employers already on the site.
+
+**Not yet run:** the link checker. hill.af.mil is on the skip list (it refuses automated requests), so open those links by hand.
+
+| Project | Facts on the card | Evidence (as published) |
+|---|---|---|
+| East Campus | Groundbreaking May 18, 2026; utilities, roads, airfield paving; about 1 million sq ft; F-35 and T-7A depot; finished by 2032; grows the Ogden ALC workforce | Hill AFB groundbreaking article (May 18, 2026): five facilities by 2032, utilities for incoming MILCON projects, workforce will increase (no number). Davis Journal (May 19, 2026): 1 million sq ft, 10-year project. USACE Sacramento District statement (Nov 10, 2026, summarized by defconlevel.com): fire suppression, sewer and comms substantially complete; paving, lighting, water, electrical and roads in one package |
+| T-7A depot maintenance hangar | Two stories, about 300,000 sq ft, 16 docks, engine/fuel/paint/blast shops; crew of about 250; due August 2029; in design | DoD contract announcement for Sept 29, 2026 (mirrored at globalsecurity.org): design-build hangar maintenance facility at Hill, estimated completion Aug. 11, 2029. HigherGov news summary of the USACE solicitation (Sept 30, 2026; address left out because it states the award amount): about 301,798 sq ft, 16 docks, 250-person crew, engine, fuel dock, paint and blast. USACE Nov 10, 2026: design under way |
+| T-7A egress shop | On the East Campus; awarded June 2026; in design | SAM.gov notice W9123825RA009, "T-7A Egress, F-35 East Campus Hill AFB, UT", award notice June 15, 2026 (via govcontractfinder.com). USACE Nov 10, 2026: Egress Facility awarded in 2026, design under way. Egress = ejection seat and canopy systems |
+| F-35 maintenance hangar and composite repair shop | Next East Campus buildings; builder to be chosen in fiscal 2027 | USACE Nov 10, 2026: F-35 composite repair and training facility plus F-35 maintenance hangar, combined, progressive design-build, proposals and award planned in FY2027 (Oct 2026–Sep 2027). KSL (May 2026): campus includes maintenance hangar, composite repair, egress and canopy repair for F-35s |
+| Northrop Grumman Legacy Building | 200,000 sq ft; 6th major building at the Roy Innovation Center; Sentinel; campus capacity about 5,000; move-in early 2028 | Utah Business press release (July 15, 2026); Davis Journal (July 21, 2026): construction from Aug 2026, initial occupancy early 2028, about 5,000 employees, 1.1M+ sq ft campus; Deseret News and Standard-Examiner (July 14, 2026) |
+| Draper building at Falcon Hill | 30,000+ sq ft; Wardleigh Road; Sentinel and AFNWC; 100+ employees; scheduled to finish fall 2026 | Draper news release (Apr 22, 2025): 30,000+ sq ft, future workforce of 100+, completion fall 2026, Falcon Hill Business Park. FFKR Architects project page. **To check:** whether it has opened (no ribbon cutting found Dec 4, 2026). When it opens, set `status` to `open` and `opens` to the month |
+| Joint Task Force Castle | USACE + Air Force; run from Hill; Sentinel construction (launch facilities, launch control, utility corridors); activated July 2026 | Army.mil (Aug 26, 2026) and AFMC news "Joint Task Force Castle activated at Hill AFB": activated July 16, 2026 at the Hill Aerospace Museum; Brig. Gen. William C. Hannan Jr. commanding |
+
+## Watching for
+
+- F-35 hangar and composite shop: the builder pick (FY2027). Move the card to `design` when awarded.
+- Draper: opening date.
+- More Falcon Hill buildings (Woodbury Corporation), and any FY2027 Hill military construction in the defense bill.
+- The weekly **Construction watch** issue lists new construction contracts at Hill and news to review.

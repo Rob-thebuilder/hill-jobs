@@ -1,0 +1,49 @@
+name: Weekly construction watch
+
+on:
+  schedule:
+    - cron: '45 14 * * 1' # Mondays 14:45 UTC (7:45–8:45 am Mountain), after the employer-leads check
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      # The last construction-watch issue (open or closed) carries a hidden list of items already
+      # reported, so each item is "new" only once.
+      - name: Get last week's list
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh issue list --label construction-watch --state all --limit 1 --json body --jq '.[0].body // ""' > last-issue.md || true
+      - name: Find new construction
+        env:
+          # Optional: a free SAM.gov API key turns on upcoming construction notices. Never printed.
+          SAM_API_KEY: ${{ secrets.SAM_API_KEY }}
+        run: node scripts/find-construction.mjs --report watch.md --count count.txt --prev last-issue.md
+      # A new issue only when something is new; earlier issues stay open until you close them.
+      - name: Open the construction-watch issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          read -r total < count.txt
+          if [ "$total" -gt 0 ]; then
+            gh label create construction-watch --color 5319e7 --description "New construction at Hill to review for /building/ and the email" 2>/dev/null || true
+            gh issue create --title "Construction watch: $(date -u +%F)" --label construction-watch --body-file watch.md
+          else
+            echo "Nothing new this week"
+          fi
+      - name: Summary
+        if: always()
+        run: test -f watch.md && cat watch.md >> "$GITHUB_STEP_SUMMARY" || true

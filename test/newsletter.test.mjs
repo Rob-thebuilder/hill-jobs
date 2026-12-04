@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   newsletterReady, validSubscribeUrl, subscribeLink, nextTuesday, validatePlan, newTitles,
-  renderWeeklyEmail, renderDraftIssue, ISSUE_BODY_LIMIT,
+  renderWeeklyEmail, renderDraftIssue, ISSUE_BODY_LIMIT, pickProjects,
 } from '../scripts/lib/newsletter.mjs';
 import { renderSignupFooter, renderPrivacy, validateNewsletter, cspPolicy } from '../scripts/build.mjs';
 
@@ -256,4 +256,44 @@ test('weekly-email.mjs writes the planned preview, and no draft issue before bee
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+// ---------- Building at Hill ----------
+
+const { projects } = await read('data/construction.json');
+
+test('Building at Hill: one project in turn by default, placed before events, with no dollar figures', () => {
+  const e = build({ projects });
+  const heads = [...e.body.matchAll(/<h2>([^<]*)<\/h2>/g)].map((m) => m[1]);
+  const at = heads.findIndex((h) => h.startsWith('Building at Hill: '));
+  assert.ok(at > -1 && heads[at + 1] === 'Upcoming events', heads.join(' | '));
+  assert.match(e.body, /Jobs it means:<\/strong>/);
+  assert.match(e.body, /href="https:\/\/workathill\.com\/building\/#b-[a-z0-9-]+">Every new project near Hill/);
+  const section = e.body.slice(e.body.indexOf('<h2>Building at Hill'), e.body.indexOf('<h2>Upcoming events'));
+  assert.ok(!/\$|\bbillion\b|\bmillion\b(?!\s+square)/i.test(section), section);
+  // Different weeks feature different projects, and every project comes up within one cycle.
+  const picks = new Set();
+  for (let w = 0; w < projects.length; w++) {
+    const d = new Date(Date.UTC(2027, 0, 5 + 7 * w)).toISOString().slice(0, 10);
+    picks.add(pickProjects(projects, null, d)[0].id);
+  }
+  assert.equal(picks.size, projects.length);
+});
+
+test('Building at Hill: the plan can feature one or two projects by id; bad ids are caught', () => {
+  const two = projects.slice(0, 2).map((p) => p.id);
+  const e = build({ projects, issue: { ...issue1, building: two } });
+  assert.match(e.body, /<h2>Building at Hill<\/h2>/);
+  for (const p of projects.slice(0, 2)) assert.ok(e.body.includes(`<h3>${p.name.replace(/&/g, '&amp;')}</h3>`), p.id);
+  const bad = { ...plan, issues: [{ ...issue1, building: ['no-such-project'] }, { ...plan.issues[1], building: [] }] };
+  const errors = validatePlan(bad, employers, training, projects).join('\n');
+  assert.match(errors, /building "no-such-project" is not a construction\.json id/);
+  assert.match(errors, /building must be a list of 1 or 2/);
+  assert.deepEqual(validatePlan(plan, employers, training, projects), []);
+  assert.equal(build({ projects: [] }).body.includes('Building at Hill'), false);
+});
+
+test('the draft checklist reminds you that builders and dollar figures go in beehiiv only', () => {
+  const md = renderDraftIssue({ email: build({ projects }), sendDate: '2027-01-05' });
+  assert.match(md, /Building at Hill: add the builder or dollar figure in beehiiv if you want them \(they never go in GitHub\)/);
 });

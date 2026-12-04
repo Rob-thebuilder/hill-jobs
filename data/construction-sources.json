@@ -1,0 +1,34 @@
+{
+  "_note": "Settings for scripts/find-construction.mjs (the weekly Construction watch issue). It lists new construction contracts at Hill (USAspending), upcoming construction notices (SAM.gov, only when the SAM_API_KEY Actions secret is set) and news stories, for a person to review. Nothing on the site changes automatically: add or update cards in data/construction.json by hand. Every request checks robots.txt first and uses an honest User-Agent. Dollar amounts are removed from everything before the issue is written. 'feeds' are RSS or Atom feeds; a feed that fails is listed in the issue so it can be fixed or removed ('checked' says when each was last seen working). 'watch' maps a construction.json id to words that mean a story is about that card. Edit freely.",
+  "hillPattern": "\\bHill (AFB|Air Force Base)\\b|\\bHAFB\\b|\\bFalcon Hill\\b|\\bRoy Innovation Center\\b|\\bOgden Air Logistics\\b|\\bOO-ALC\\b",
+  "buildPattern": "\\bconstruct\\w*|\\bground ?break\\w*|\\bbreaks? ground\\b|\\bribbon[- ]cutting\\b|\\bhangars?\\b|\\bnew (building|facility|campus|office|headquarters)\\b|\\bexpan\\w+|\\bmilitary construction\\b|\\bMILCON\\b|\\brenovat\\w+|\\bfacilit(y|ies)\\b",
+  "newsDays": 45,
+  "usaspending": {
+    "endpoint": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+    "days": 240,
+    "zips": ["84056"],
+    "pscGroups": ["Y", "Z"],
+    "maxPages": 4
+  },
+  "sam": {
+    "endpoint": "https://api.sam.gov/opportunities/v2/search",
+    "days": 14,
+    "zip": "84056",
+    "noticeTypes": ["p", "r", "o", "k", "s"],
+    "naicsPrefixes": ["236", "237", "238", "5413"]
+  },
+  "feeds": [
+    { "name": "Deseret News", "url": "https://www.deseret.com/arc/outboundfeeds/rss/?outputType=xml", "checked": "2026-12" },
+    { "name": "Standard-Examiner", "url": "https://www.standard.net/feed/", "checked": null },
+    { "name": "Utah Business", "url": "https://www.utahbusiness.com/feed/", "checked": null }
+  ],
+  "watch": {
+    "east-campus": ["east campus", "f-35 and t-7a", "t-7a and f-35"],
+    "t7a-depot-hangar": ["t-7a hangar", "t-7a depot", "t-7a maintenance"],
+    "t7a-egress-shop": ["egress"],
+    "f35-hangar-composite": ["composite repair", "f-35 maintenance hangar", "f-35 hangar"],
+    "northrop-legacy-building": ["legacy building", "roy innovation center"],
+    "draper-falcon-hill": ["draper"],
+    "jtf-castle": ["task force castle", "jtf castle"]
+  }
+}

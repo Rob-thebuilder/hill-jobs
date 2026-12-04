@@ -737,3 +737,17 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .program .pg-employers { margin: 1.75rem 0 0; font-size: 1.25rem; }
 .program .op-list { margin-top: .75rem; }
 .emp-clear { margin-top: .5rem; }
+
+/* ---------- Building at Hill page ---------- */
+/* Status badges reuse the employer-type color pairs, which already pass WCAG AA in both themes. */
+.badge-st-planned { background: var(--b-services-bg); color: var(--b-services); }
+.badge-st-design { background: var(--b-prime-bg); color: var(--b-prime); }
+.badge-st-construction { background: var(--b-subcontractor-bg); color: var(--b-subcontractor); }
+.badge-st-open { background: var(--b-federal-bg); color: var(--b-federal); }
+.build-card { scroll-margin-top: 1rem; }
+.build-card .res-facts div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .4rem; }
+.build-card .desc { font-size: .95rem; }
+.build-jobs { margin-top: .6rem; font-size: .95rem; padding: .45rem .65rem; border-left: 3px solid var(--amber); background: var(--tag-bg); border-radius: 0 6px 6px 0; }
+.build-card .card-actions { padding-top: .5rem; gap: 0; }
+.build-signup { margin-top: .75rem; max-width: 70ch; }
+.build-signup a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }

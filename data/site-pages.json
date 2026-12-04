@@ -37,6 +37,13 @@
       "keywords": ["financial aid", "grant", "pell", "pell grant", "scholarship", "free tuition", "pay for school", "gi bill", "high school"]
     },
     {
+      "id": "building",
+      "title": "Building at Hill: new construction and future jobs",
+      "kind": "Construction",
+      "path": "building/",
+      "keywords": ["construction", "new construction", "new building", "groundbreaking", "hangar", "east campus", "expansion", "future jobs", "t-7a", "military construction", "milcon"]
+    },
+    {
       "id": "resume-help",
       "title": "Resume Resources Near Hill",
       "kind": "Resume help",
