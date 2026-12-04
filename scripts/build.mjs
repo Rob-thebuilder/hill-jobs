@@ -813,7 +813,7 @@ ${ranked.map(({ e, n: k }) => `      <li><a href="../openings/?employer=${encode
 
 // ---------- Start here (/start/<id>/) ----------
 
-const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained: schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], employers: ['employers/', 'Employer Directory'], jobs: ['jobs/', 'Jobs by type'] };
+const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained: schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], news: ['news/', 'News: hiring and growth at Hill'], employers: ['employers/', 'Employer Directory'], jobs: ['jobs/', 'Jobs by type'] };
 
 /** Section titles of the hiring guide, from its template: { id: title }. */
 export function guideSections(guideTemplate) {
@@ -1444,7 +1444,7 @@ export function renderGuide(site, template) {
 export function sitemapPaths(bases, employers = [], jobTypes = null, startIds = [], missions = null) {
   const jobs = jobTypes?.types?.length ? ['/jobs/', ...jobTypes.types.map(jobTypePath)] : [];
   const progs = missions?.missions?.length ? ['/programs/', ...missions.missions.map(missionPath)] : [];
-  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
+  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/news/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
 }
 
 /** sitemap.xml for the indexable pages; lastmod is the build date (YYYY-MM-DD). */
@@ -1722,6 +1722,147 @@ export function renderBuilding(site, template, file, employers = [], missions = 
   });
 }
 
+// ---------- News (/news/, the home page preview and /news/feed.xml) ----------
+
+export const NEWS_CATEGORIES = { construction: 'Construction', base: 'Base news', hiring: 'Hiring', site: 'Site news' };
+const NEWS_KEYS = ['id', 'date', 'category', 'headline', 'summary', 'jobs', 'related', 'url', 'sourceLabel', 'sourceUrl'];
+const NEWS_PAGES = new Set(['building/', 'get-trained/', 'openings/', 'cleared/', 'how-hiring-works/', 'career-moves/', 'employers/', 'programs/', 'jobs/']);
+
+/** A megaphone: the News button and the preview heading. Decorative (the text says "News"). */
+export const MEGAPHONE = '<svg class="megaphone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 10v4a1 1 0 0 0 1 1h2l1.2 4.2a1 1 0 0 0 1 .8h1.3a1 1 0 0 0 1-1.2L10.6 15H11l7.4 3.7A1 1 0 0 0 20 17.8V6.2a1 1 0 0 0-1.6-.9L11 9H4a1 1 0 0 0-1 1Zm19 2a3 3 0 0 0-1-2.2v4.4A3 3 0 0 0 22 12Z"/></svg>';
+
+/** Checks data/news.json. `ctx` ({ projects, employers, missions, jobTypes }) resolves the "related" links. */
+export function validateNews(file, ctx = {}) {
+  const errors = [];
+  if (!Array.isArray(file?.items) || !file.items.length) return ['"items" must be a non-empty list'];
+  const seen = new Set();
+  const has = (list, id) => (list || []).some((x) => x.id === id);
+  for (const n of file.items) {
+    const at = `news "${n?.id}"`;
+    for (const k of NEWS_KEYS) if (!(k in (n || {}))) errors.push(`${at}: missing "${k}"`);
+    for (const k of Object.keys(n || {})) if (!NEWS_KEYS.includes(k)) errors.push(`${at}: unknown field "${k}"`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n?.id || '') || seen.has(n?.id)) errors.push(`${at}: missing, bad or duplicate id`);
+    seen.add(n?.id);
+    if (!isYmd(n?.date)) errors.push(`${at}: date must be YYYY-MM-DD`);
+    if (!(n?.category in NEWS_CATEGORIES)) errors.push(`${at}: unknown category "${n?.category}"`);
+    for (const [k, max, optional] of [['headline', 100], ['summary', 400], ['jobs', 200, true]]) {
+      if (optional && n?.[k] === null) continue;
+      if (!isText(n?.[k], max)) errors.push(`${at}: "${k}" is required (${max} characters max)`);
+      else if (MONEY.test(n[k])) errors.push(`${at}: "${k}" has a dollar figure; contract values never go on the site`);
+    }
+    const r = n?.related;
+    if (r !== null) {
+      const m = /^(building|employers|programs|jobs)\/(?:([a-z0-9-]+)\/|#b-([a-z0-9-]+))$/.exec(r || '');
+      const ok = NEWS_PAGES.has(r)
+        || (m?.[1] === 'building' && m[3] && has(ctx.projects, m[3]))
+        || (m?.[1] === 'employers' && m[2] && has(ctx.employers, m[2]))
+        || (m?.[1] === 'programs' && m[2] && has(ctx.missions?.missions, m[2]))
+        || (m?.[1] === 'jobs' && m[2] && has(ctx.jobTypes?.types, m[2]));
+      if (!ok) errors.push(`${at}: related "${r}" is not a page on this site (or null)`);
+    }
+    if (n?.url === null || n?.sourceLabel === null) {
+      if (n?.category !== 'site' || n?.url !== null || n?.sourceLabel !== null) errors.push(`${at}: url and sourceLabel may be null only together, and only for site news`);
+    } else {
+      if (!isHttps(n?.url)) errors.push(`${at}: url must be https`);
+      if (!isText(n?.sourceLabel, 40)) errors.push(`${at}: sourceLabel is required (40 characters max)`);
+    }
+    if (!isHttps(n?.sourceUrl)) errors.push(`${at}: sourceUrl must be https`);
+  }
+  return errors;
+}
+
+/** Newest first (same day: site news last, then A–Z by headline). */
+export const newsOrder = (items) => [...items].sort((a, b) => b.date.localeCompare(a.date) || (a.category === 'site') - (b.category === 'site') || a.headline.localeCompare(b.headline));
+
+const NEWS_RELATED = (r) => (r.startsWith('building/') ? 'Read more on Building at Hill' : 'Read more on Work At Hill');
+
+function renderNewsItem(n, prefix) {
+  const id = `n-${n.id}`;
+  const links = [
+    n.related ? `<a class="train-jobs" href="${prefix}${esc(n.related)}">${NEWS_RELATED(n.related)} <span aria-hidden="true">→</span></a>` : '',
+  ].filter(Boolean);
+  return `<li><article class="news-item" id="${esc(id)}" aria-labelledby="h-${esc(id)}">
+<div class="card-top"><span class="badge badge-news-${esc(n.category)}">${esc(NEWS_CATEGORIES[n.category])}</span><time class="news-date" datetime="${esc(n.date)}">${dateLabel(n.date)}</time></div>
+<h3 id="h-${esc(id)}">${esc(n.headline)}</h3>
+<p class="news-summary">${esc(n.summary)}</p>
+${n.jobs ? `<p class="build-jobs"><strong>What it means for jobs:</strong> ${esc(n.jobs)}</p>\n` : ''}${links.length ? `<div class="news-links">${links.join('')}</div>\n` : ''}${n.url ? `<p class="meta"><span>Source</span><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.sourceLabel)}<span class="sr-only"> for ${esc(n.headline)}</span>${NEW_TAB}</a></p>\n` : ''}</article></li>`;
+}
+
+/** The News page: every item, newest first, with a feed link and (when set up) the email signup. */
+export function renderNewsPage(site, template, file) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const items = newsOrder(file.items);
+  const canonical = `${root}/news/`;
+  const signup = newsletterReady(site)
+    ? `  <p class="build-signup">Get the news with new jobs every Tuesday. <a href="${esc(subscribeLink(site, 'news'))}" target="_blank" rel="noopener" data-signup="news">Get the Tuesday email${NEW_TAB}</a></p>\n`
+    : '';
+  const breadcrumbs = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.siteName, item: `${root}/` },
+      { '@type': 'ListItem', position: 2, name: 'News', item: canonical },
+    ],
+  }).replace(/</g, '\\u003c');
+  return fill(template, {
+    analytics: renderAnalytics(site),
+    siteName: esc(site.siteName),
+    canonical: esc(canonical),
+    feedUrl: esc(`${root}/news/feed.xml`),
+    ogImage: esc(`${root}/assets/og.png`),
+    breadcrumbs,
+    megaphone: MEGAPHONE,
+    count: String(items.length),
+    signup,
+    items: items.map((n) => renderNewsItem(n, '../')).join('\n'),
+  });
+}
+
+/** The home page's "Latest news" strip: 3 cards on wider screens, the newest one on one line on phones. */
+export function renderNewsPreview(items, prefix = './') {
+  if (!items?.length) return '';
+  const list = newsOrder(items).slice(0, 3);
+  const card = (n) => {
+    const [, m, d] = n.date.split('-').map(Number);
+    return `<li><a href="${prefix}news/#n-${esc(n.id)}"><span class="nu-date">${MONTHS[m - 1]} ${d} · ${esc(NEWS_CATEGORIES[n.category])}</span><span class="nu-title">${esc(n.headline)}</span></a></li>`;
+  };
+  const first = list[0];
+  return `<aside class="next-up news-up wrap" aria-labelledby="news-up-heading">
+<div class="next-up-head"><h2 id="news-up-heading">${MEGAPHONE}Latest news</h2><a class="next-up-all" href="${prefix}news/">All news <span aria-hidden="true">→</span></a></div>
+<ul class="next-up-list">${list.map(card).join('')}</ul><p class="nu-compact"><a href="${prefix}news/#n-${esc(first.id)}"><span class="nu-date">News</span> <span class="nu-title">${esc(first.headline)}</span></a></p>
+</aside>`;
+}
+
+const rfc822 = (ymd) => new Date(`${ymd}T12:00:00Z`).toUTCString().replace('GMT', '+0000');
+const xmlEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
+
+/** RSS 2.0 feed of the news, newest first, each item linking to its spot on /news/. */
+export function renderNewsFeed(site, file) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const items = newsOrder(file.items);
+  const entries = items.map((n) => `  <item>
+    <title>${xmlEsc(n.headline)}</title>
+    <link>${xmlEsc(`${root}/news/#n-${n.id}`)}</link>
+    <guid isPermaLink="false">${xmlEsc(`workathill-news-${n.id}`)}</guid>
+    <pubDate>${rfc822(n.date)}</pubDate>
+    <category>${xmlEsc(NEWS_CATEGORIES[n.category])}</category>
+    <description>${xmlEsc(n.jobs ? `${n.summary} What it means for jobs: ${n.jobs}` : n.summary)}</description>
+  </item>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>${xmlEsc(`${site.siteName} news`)}</title>
+  <link>${xmlEsc(`${root}/news/`)}</link>
+  <atom:link href="${xmlEsc(`${root}/news/feed.xml`)}" rel="self" type="application/rss+xml"/>
+  <description>Hiring and growth news at and around Hill AFB, Utah.</description>
+  <language>en-us</language>
+  <lastBuildDate>${rfc822(items[0].date)}</lastBuildDate>
+${entries}
+</channel>
+</rss>
+`;
+}
+
 // ---------- resume help + events ----------
 
 export const RESOURCE_KINDS = {
@@ -1935,7 +2076,7 @@ export function validateEvents(file, sourcesFile) {
 
 // ---------- site-wide search (pages, training, resources, programs, events) ----------
 
-const PAGE_PATH = /^(?:(?:get-trained|building|how-hiring-works|about|employers|openings|cleared|career-moves)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
+const PAGE_PATH = /^(?:(?:get-trained|building|news|how-hiring-works|about|employers|openings|cleared|career-moves)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
 const PAGE_KEYS = ['id', 'title', 'kind', 'path', 'keywords'];
 
 /** Checks data/site-pages.json: the hand-listed pages and sections the search box should find. */
@@ -2046,6 +2187,8 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     eventCount: String((extras.events || []).length),
     nextUp: renderNextUp(extras.events || []),
     startRow: renderStartRow(extras.paths || [], prefix),
+    newsLink: `<a class="news-btn" href="${prefix}news/">${MEGAPHONE}News</a>`,
+    newsPreview: renderNewsPreview(extras.news || [], prefix),
     openingsLink: `<a class="guide-link" href="${prefix}openings/">${extras.openingsCount ? `Latest openings (${extras.openingsCount})` : 'Latest openings'} <span aria-hidden="true">→</span></a>`,
     resourcesPanel: renderResourcesPanel(extras.resources || [], prefix),
     moreWays: moreWays.section,
@@ -2108,6 +2251,7 @@ async function main() {
   const pathsFile = await readJson('data/paths.json');
   const missions = await readJson('data/missions.json');
   const constructionFile = await readJson('data/construction.json');
+  const newsFile = await readJson('data/news.json');
   const startCtx = {
     programs: programsFile.programs, resources: resourcesFile.resources, training: trainingFile.training, jobTypes, employers: data.employers,
     guide: guideSections(await readFile(path.join(ROOT, 'templates/guide.html'), 'utf8')),
@@ -2137,6 +2281,7 @@ async function main() {
     ...validatePaths(pathsFile, startCtx).map((e) => `paths.json: ${e}`),
     ...validateMissions(missions, data.employers).map((e) => `missions.json: ${e}`),
     ...validateConstruction(constructionFile, data.employers, missions).map((e) => `construction.json: ${e}`),
+    ...validateNews(newsFile, { projects: constructionFile.projects, employers: data.employers, missions, jobTypes }).map((e) => `news.json: ${e}`),
   ];
   if (errors.length) {
     console.error(`✗ ${errors.length} data error(s):\n  - ${errors.join('\n  - ')}`);
@@ -2270,7 +2415,7 @@ async function main() {
 
   const curated = eventsFile.events.map((e) => ({ ...e, start: e.start, end: e.end || null, allDay: !/T/.test(e.start), venue: e.venue || '' }));
   const eventList = upcoming([...curated, ...pulled], today);
-  const extras = { resources: resourcesFile.resources, events: eventList, annual: eventsFile.annual, eventsChecked, programs: programsFile.programs, openingsCount, paths: pathsFile.paths };
+  const extras = { news: newsFile.items, resources: resourcesFile.resources, events: eventList, annual: eventsFile.annual, eventsChecked, programs: programsFile.programs, openingsCount, paths: pathsFile.paths };
   extras.pages = pageEntries(sitePagesFile.pages, { ...extras, jobTypes, missions, employers: data.employers }, trainingFile.training);
 
   if (!contactReady(site) && !site.form) console.warn('WARN: no contact.web3formsKey or "form" config in data/site.json; "Suggest a change" and recruiter links are left out.');
@@ -2392,6 +2537,12 @@ async function main() {
   const buildingTemplate = await readFile(path.join(ROOT, 'templates/building.html'), 'utf8');
   await mkdir(path.join(DIST, 'building'), { recursive: true });
   await writeFile(path.join(DIST, 'building', 'index.html'), withSecurityMeta(renderBuilding(site, buildingTemplate, constructionFile, data.employers, missions)));
+
+  // News: short items about hiring and growth at Hill, plus an RSS feed (data/news.json).
+  const newsTemplate = await readFile(path.join(ROOT, 'templates/news.html'), 'utf8');
+  await mkdir(path.join(DIST, 'news'), { recursive: true });
+  await writeFile(path.join(DIST, 'news', 'index.html'), withSecurityMeta(renderNewsPage(site, newsTemplate, newsFile)));
+  await writeFile(path.join(DIST, 'news', 'feed.xml'), renderNewsFeed(site, newsFile));
 
   // About / For recruiters: who runs the site, how listings work, and the listing request form.
   const aboutTemplate = await readFile(path.join(ROOT, 'templates/about.html'), 'utf8');

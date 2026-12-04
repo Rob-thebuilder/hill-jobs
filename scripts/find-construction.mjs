@@ -162,7 +162,7 @@ export function renderReport({ contracts = [], notices = [], news = [], samOn = 
   return [
     `Construction watch for ${date}: new construction at and near Hill since the last check, for the [Building at Hill](https://workathill.com/building/) page and the Tuesday email.`,
     '',
-    'Nothing here is added automatically. To add or update a card, edit `data/construction.json` (no dollar figures or contract winners) and note the evidence in `data/CONSTRUCTION-REVIEW.md`. To feature a project in an email, add its id to that week\'s `"building"` list in `data/newsletter-plan.json`.',
+    'Nothing here is added automatically. To add or update a card, edit `data/construction.json` (no dollar figures or contract winners) and note the evidence in `data/CONSTRUCTION-REVIEW.md`. To post a story on the [News](https://workathill.com/news/) page and the home page preview, add it to `data/news.json` in your own words. To feature a project in an email, add its id to that week\'s `"building"` list in `data/newsletter-plan.json`.',
     '',
     `## News (${news.length})`,
     table(news, '| Date | Source | Headline | About card | Link |\n|---|---|---|---|---|', (i) => `| ${i.date || '?'} | ${cell(i.who)} | ${cell(i.text)} | ${cards(i)} | ${linkCell(i.url)} |`),
