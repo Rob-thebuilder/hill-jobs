@@ -1,0 +1,89 @@
+{
+  "_note": "News page (/news/), the 'Latest news' preview on the home page and the RSS feed (/news/feed.xml). Short news items about hiring and growth at and around Hill AFB, written in our own words (never copied from the source). Newest first by 'date'. 'category' is construction, base, hiring or site. 'jobs' (optional) says what the news means for job seekers. 'related' (optional) is a page on this site: building/#b-<construction id>, employers/<id>/, programs/<id>/, jobs/<id>/ or a main page like get-trained/. 'url' and 'sourceLabel' are the public source shown; both may be null only for 'site' news. 'sourceUrl' is internal evidence. Same rule as the rest of the site: no dollar figures, contract numbers or contract winners (the build rejects $, million and billion). Candidate stories come in the weekly Construction watch issue.",
+  "items": [
+    {
+      "id": "building-at-hill-launch",
+      "date": "2026-12-04",
+      "category": "site",
+      "headline": "New on Work At Hill: Building at Hill",
+      "summary": "A new page tracks the buildings going up at and around Hill AFB, from the F-35 and T-7A East Campus to Sentinel offices in Roy and Falcon Hill. Each project says when it opens and which jobs it means.",
+      "jobs": null,
+      "related": "building/",
+      "url": null,
+      "sourceLabel": null,
+      "sourceUrl": "https://workathill.com/building/"
+    },
+    {
+      "id": "tuesday-email-jan-5",
+      "date": "2026-12-04",
+      "category": "site",
+      "headline": "The Tuesday email starts January 5",
+      "summary": "Once a week: new jobs near Hill, one employer to know, a get-hired tip, a training pick, a Building at Hill project and upcoming job fairs. Free, and every email has an unsubscribe link.",
+      "jobs": null,
+      "related": null,
+      "url": null,
+      "sourceLabel": null,
+      "sourceUrl": "https://workathill.com/privacy/"
+    },
+    {
+      "id": "east-campus-progress-nov-2026",
+      "date": "2026-11-10",
+      "category": "construction",
+      "headline": "East Campus work moves ahead; next F-35 buildings go out for bid",
+      "summary": "The Army Corps of Engineers says fire suppression, sewer and communications lines for the new F-35 and T-7A depot campus are mostly done. Design has started on the T-7A hangar and egress shop, and the Corps plans to pick a builder for an F-35 maintenance hangar and composite repair facility by September 2027.",
+      "jobs": "Construction trades now. Later: depot aircraft mechanics, composite and coatings repair, and inspection jobs.",
+      "related": "building/#b-east-campus",
+      "url": "https://www.defconlevel.com/alert/2026-11-10-u-s-army-corps-of-engineers-sacramento-district-usace-sacramento-district-advances-new-aircraft-maintenance-campus-at-hill-air-force-base",
+      "sourceLabel": "Army Corps of Engineers statement",
+      "sourceUrl": "https://www.defconlevel.com/alert/2026-11-10-u-s-army-corps-of-engineers-sacramento-district-usace-sacramento-district-advances-new-aircraft-maintenance-campus-at-hill-air-force-base"
+    },
+    {
+      "id": "jtf-castle-activated",
+      "date": "2026-07-16",
+      "category": "base",
+      "headline": "New Sentinel construction task force set up at Hill",
+      "summary": "The Army Corps of Engineers and the Air Force activated Joint Task Force Castle at the Hill Aerospace Museum. Run from Hill, it manages the construction of launch facilities, launch control centers and utility corridors for the Sentinel missile program.",
+      "jobs": "Federal engineering, project management, contracting and real estate jobs based at Hill.",
+      "related": "building/#b-jtf-castle",
+      "url": "https://www.army.mil/article/294877/army_general_leads_new_joint_task_force_in_support_of_next_gen_icbm_program",
+      "sourceLabel": "U.S. Army news",
+      "sourceUrl": "https://www.edwards.af.mil/News/AFMC-News/Article/4584594/joint-task-force-castle-activated-at-hill-afb/"
+    },
+    {
+      "id": "northrop-legacy-groundbreaking",
+      "date": "2026-07-14",
+      "category": "construction",
+      "headline": "Northrop Grumman starts a new Sentinel building in Roy",
+      "summary": "Northrop Grumman broke ground on its 200,000-square-foot Legacy Building, the sixth major building at its Roy Innovation Center next to Hill. Move-in is planned for early 2028, and the campus will have room for about 5,000 workers.",
+      "jobs": "Engineering, software, test, security and facilities jobs on the Sentinel program.",
+      "related": "building/#b-northrop-legacy-building",
+      "url": "https://www.utahbusiness.com/press-releases/2026/07/15/northrop-grumman-breaks-ground-new-facility-aerospace-missions-utah/",
+      "sourceLabel": "Northrop Grumman announcement",
+      "sourceUrl": "https://www.davisjournal.com/2026/07/21/578037/northrop-grumman-campus-expanding"
+    },
+    {
+      "id": "east-campus-groundbreaking",
+      "date": "2026-05-18",
+      "category": "construction",
+      "headline": "Ground broken on Hill's F-35 and T-7A East Campus",
+      "summary": "Hill AFB and the Army Corps of Engineers broke ground on utilities for a new depot campus on the east side of the base. By 2032 it is planned to hold a T-7A depot complex, an F-35 maintenance hangar and F-35 shops for composites, egress and canopies.",
+      "jobs": "The Air Force says the new F-35 and T-7A work will grow the Ogden Air Logistics Complex workforce.",
+      "related": "building/#b-east-campus",
+      "url": "https://www.hill.af.mil/News/Article-Display/Article/4494968/hill-afb-groundbreaking-building-the-foundation-for-the-t-7a-and-f-35-east-camp/",
+      "sourceLabel": "Hill AFB news",
+      "sourceUrl": "https://www.davisjournal.com/2026/05/19/572014/massive-expansion-at-hill-afb-launches-mission-critical-modernization"
+    },
+    {
+      "id": "draper-groundbreaking",
+      "date": "2025-04-22",
+      "category": "construction",
+      "headline": "Draper breaks ground at Falcon Hill",
+      "summary": "Draper started a 30,000-square-foot engineering building in the Falcon Hill business park on base, to support the Sentinel program and the Air Force Nuclear Weapons Center. It was scheduled to finish in fall 2026.",
+      "jobs": "Room for more than 100 engineers and technical staff.",
+      "related": "building/#b-draper-falcon-hill",
+      "url": "https://www.draper.com/media-center/news-releases/detail/27315/draper-breaks-ground-on-new-building-at-hill-air-force-base",
+      "sourceLabel": "Draper announcement",
+      "sourceUrl": "https://www.ffkr.com/?p=19677"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{analytics}}<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hill AFB Hiring and Growth News · {{siteName}}</title>
+<meta name="description" content="News for job seekers at Hill AFB, Utah: new buildings and construction, base programs and hiring, with what each story means for jobs.">
+<link rel="canonical" href="{{canonical}}">
+<link rel="alternate" type="application/rss+xml" title="{{siteName}} news" href="{{feedUrl}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{siteName}}">
+<meta property="og:title" content="News for Hill AFB job seekers">
+<meta property="og:description" content="New buildings, base programs and hiring at Hill AFB, and what each story means for jobs.">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{ogImage}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">{{breadcrumbs}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero hero-small">
+  <div class="wrap hero-inner">
+    <p class="eyebrow"><a class="back-home" href="../">← {{siteName}}</a></p>
+    <h1 class="news-h1">{{megaphone}}News</h1>
+    <p class="tagline">What's changing at Hill AFB, and what it means for jobs.</p>
+  </div>
+</header>
+
+<main id="main" class="wrap training news">
+  <p class="train-checked">{{count}} stories, newest first. Each is a short summary in our own words with a link to the original announcement. For every building going up, see <a href="../building/">Building at Hill</a>.</p>
+{{signup}}
+  <section id="stories" aria-labelledby="h-stories">
+    <h2 id="h-stories" class="group-title">Latest <span class="group-n">{{count}}</span></h2>
+    <ol class="news-list">
+{{items}}
+    </ol>
+  </section>
+  <p class="news-feed"><a href="feed.xml">Follow in a news reader (RSS)</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">Work At Hill is an independent directory and is not affiliated with or endorsed by the U.S. Air Force, the Department of Defense, or any listed employer. News items are summaries of public announcements; follow the source for the full story.</p>
+    <p class="fine"><a href="../">Home</a> · <a href="../employers/">Employers</a> · <a href="../jobs/">Jobs by type</a> · <a href="../openings/">Openings</a> · <a href="../how-hiring-works/">How hiring at Hill works</a> · <a href="../get-trained/">Get Trained</a> · <a href="../building/">Building at Hill</a> · <a href="./">News</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>

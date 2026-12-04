@@ -44,6 +44,13 @@
       "keywords": ["construction", "new construction", "new building", "groundbreaking", "hangar", "east campus", "expansion", "future jobs", "t-7a", "military construction", "milcon"]
     },
     {
+      "id": "news",
+      "title": "News: hiring and growth at Hill",
+      "kind": "News",
+      "path": "news/",
+      "keywords": ["news", "latest news", "announcements", "updates", "whats new", "what's new", "base news", "headlines"]
+    },
+    {
       "id": "resume-help",
       "title": "Resume Resources Near Hill",
       "kind": "Resume help",

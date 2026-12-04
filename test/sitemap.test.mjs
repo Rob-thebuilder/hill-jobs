@@ -71,7 +71,7 @@ test('the build writes a valid sitemap of indexable https://workathill.com pages
     const urls = locs(xml);
     const expected = [
       ...Object.values(data.bases).map((b) => b.path),
-      '/employers/', '/openings/', '/cleared/', '/career-moves/', '/get-trained/', '/building/', '/how-hiring-works/', '/about/', '/privacy/',
+      '/employers/', '/openings/', '/cleared/', '/career-moves/', '/get-trained/', '/building/', '/news/', '/how-hiring-works/', '/about/', '/privacy/',
       ...data.employers.filter((e) => e.base === 'hill').map((e) => `/employers/${e.id}/`),
       '/jobs/', ...jobTypes.types.map((t) => `/jobs/${t.id}/`),
       '/programs/', ...JSON.parse(readFileSync(new URL('../data/missions.json', import.meta.url), 'utf8')).missions.map((x) => `/programs/${x.id}/`),

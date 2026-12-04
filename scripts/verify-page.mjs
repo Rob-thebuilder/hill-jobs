@@ -655,6 +655,55 @@ try {
     }
   }
 
+  // 11b-4. News: the page, the hero button and the home page preview.
+  {
+    const N = `${ORIGIN}/news/`;
+    for (const w of [320, 390, 768]) {
+      const p = await openPage(N, { width: w });
+      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelectorAll('h1').length, items: document.querySelectorAll('.news-item').length, badges: document.querySelectorAll('.news-item .badge').length })`);
+      check(`news page: no sideways scroll at ${w}px, one h1, a category on every story`, r.sw <= w && r.iw === w && r.h1 === 1 && r.items >= 3 && r.badges === r.items, JSON.stringify(r));
+      await p.close();
+    }
+    const newsSels = "const sels = ['h1', '.eyebrow a', '.tagline', '.news h2', '.news h3', '.news p', '.news a', '.news strong', '.news time', '.badge', '.site-footer p', '.site-footer a'];";
+    const NEWS_CONTRAST = CONTRAST.replace(/const sels = \[[^\]]*\];/, newsSels);
+    for (const scheme of ['light', 'dark']) {
+      const p = await openPage(N, { width: 390, scheme });
+      const res = await p.evaluate(NEWS_CONTRAST);
+      const bad = res.filter((x) => !x.ok);
+      check(`news page contrast WCAG AA, ${scheme} theme`, bad.length === 0 && res.length > 40, bad.length ? [...new Map(bad.map((b) => [b.sel, b])).values()].map((b) => `${b.sel} ${b.ratio}:1`).join('; ') : `${res.length} elements`);
+      await p.close();
+    }
+    {
+      const p = await openPage(N, { width: 390 });
+      const small = await p.evaluate(`[...document.querySelectorAll('.back-home, .news-item .train-jobs, .news-item .meta a, .build-signup a, .news-feed a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44)`);
+      check('news page: links are at least 44px tap targets', small.length === 0, small.map((x) => `${x.t} ${x.w}×${x.h}`).join('; '));
+      await p.close();
+    }
+    for (const w of [390, 1024]) {
+      const p = await openPage(H, { width: w });
+      const r = await p.evaluate(`(() => { const b = document.querySelector('.hero .news-btn'); const bb = b && b.getBoundingClientRect(); const cards = [...document.querySelectorAll('.news-up .next-up-list a')].filter(a => a.getClientRects().length).length; const line = document.querySelector('.news-up .nu-compact a'); return { btn: !!b && !!b.querySelector('svg.megaphone') && b.textContent.trim() === 'News', h: bb ? Math.round(bb.height) : 0, cards, compact: !!(line && line.getClientRects().length), sw: document.documentElement.scrollWidth }; })()`);
+      const want = w < 640 ? r.cards === 0 && r.compact : r.cards >= 1 && !r.compact;
+      check(`home at ${w}px: News button with megaphone (44px), and the news preview (${w < 640 ? 'one line' : 'cards'})`, r.btn && r.h >= 44 && want && r.sw <= w, JSON.stringify(r));
+      await p.close();
+    }
+    {
+      const p = await openPage(H, { width: 390 });
+      const loaded = p.nextLoad();
+      await p.evaluate(click('.hero .news-btn'));
+      await loaded;
+      const path = await p.evaluate('location.pathname');
+      check('the News button opens the News page', path === '/news/', path);
+      await p.close();
+    }
+    {
+      const p = await openPage(H, { width: 390, scheme: 'dark' });
+      const res = await p.evaluate(CONTRAST.replace(/const sels = \[[^\]]*\];/, "const sels = ['.news-btn', '.news-up h2', '.news-up a', '.news-up span'];"));
+      const bad = res.filter((x) => !x.ok);
+      check('home News button and preview contrast WCAG AA (dark)', bad.length === 0 && res.length > 3, bad.map((b) => `${b.sel} ${b.ratio}:1`).join('; ') || `${res.length} elements`);
+      await p.close();
+    }
+  }
+
   // 11c. The Employer Directory page.
   {
     const D = `${ORIGIN}/employers/`;
@@ -997,7 +1046,7 @@ try {
   }
 
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
-  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
+  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'news/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
     await sleep(300);
     await p.close();

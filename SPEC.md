@@ -284,6 +284,18 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 - **No contract values:** the build rejects `$`, "USD", "million" and "billion" in any project text ("million square feet" is allowed), and the page never names a contract number or the company that won a construction contract. A company building its own office (Northrop Grumman, Draper) is an employer, so it's named. Builders and dollar figures may go in the newsletter, typed into beehiiv by hand.
 - **Kept current:** the weekly Construction watch issue (section 8) lists news and new construction contracts to review; cards are edited by hand. The weekly link check covers every source link.
 
+## 4d-3. News (`/news/`)
+- **What it is:** short news items about hiring and growth at and around Hill (construction, base programs, hiring, site news), newest first, each saying what it means for jobs. Written in our own words, with a link to the original announcement.
+- **Where:** its own page (`templates/news.html`, `data/news.json`, no JavaScript), plus:
+  - a **News button** with a megaphone icon in the home page hero (an amber-outlined pill, first in the row of links);
+  - a **"Latest news" preview** on the home page under Upcoming events: the 3 newest as cards on wider screens, the newest on one line on phones, and "All news →". It hides while a search is active, like the events strip;
+  - an **RSS feed** at `/news/feed.xml` (linked from the page head and the page);
+  - every page's footer, Start here (`page:news`) and the site search.
+- **Each story:** a category badge, the date, the headline, a 1–3 sentence summary, an optional "What it means for jobs", an optional "Read more" link to a page on this site (`related`: a Building at Hill card, an employer, program or job-type page, or a main page; the build checks it exists) and the source (new tab).
+- **Fields:** `id`, `date` (YYYY-MM-DD), `category` (construction, base, hiring, site), `headline` (≤100), `summary` (≤400), `jobs` (≤200 or null), `related` (or null), `url` and `sourceLabel` (null only together, and only for site news), `sourceUrl` (internal).
+- **Same money rule as Building at Hill:** the build rejects dollar figures; no contract numbers or contract winners.
+- **Where stories come from:** the weekly Construction watch issue lists candidates; a person writes each one into `news.json`.
+
 ## 4e. About / For recruiters (`/about/`)
 - **What it is:** a short page, written in a casual first-person voice, with four sections:
   - **Who's behind this:** Rob Smith, 10+ years in the aviation maintenance world, who built the site to put the Hill job search and its resources in one place. No current employer is named.
