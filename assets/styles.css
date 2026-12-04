@@ -801,3 +801,6 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .signup-card-row { margin-top: .9rem; }
 .signup-card .btn-signup { min-height: 50px; padding: 0 1.5rem; font-size: 1.05rem; gap: .4rem; }
 @media (max-width: 479px) { .signup-card .btn-signup { width: 100%; justify-content: center; } }
+.signup-card-head { display: flex; align-items: center; gap: .85rem; }
+.signup-card-logo { flex: none; width: 52px; height: 52px; border-radius: 12px; }
+@media (prefers-color-scheme: dark) { .signup-card-logo { box-shadow: 0 0 0 1px var(--line); } }

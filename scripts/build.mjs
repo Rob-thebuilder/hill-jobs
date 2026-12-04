@@ -1165,7 +1165,7 @@ export function renderSignupCard(site, placement, prefix = '../', employerCount 
   if (!newsletterReady(site)) return '';
   const openings = employerCount ? `New job openings from ${employerCount} employers near Hill` : 'New job openings near Hill';
   return `  <section class="signup-card" aria-labelledby="signup-card-title">
-    <h2 id="signup-card-title">Get Hill jobs and news every Tuesday</h2>
+    <div class="signup-card-head"><img class="signup-card-logo" src="${prefix}assets/favicon.svg" alt="" width="52" height="52"><h2 id="signup-card-title">Get Hill jobs and news every Tuesday</h2></div>
     <ul class="signup-card-list">
       <li>${esc(openings)}</li>
       <li>What's being built at Hill, and the jobs it brings</li>

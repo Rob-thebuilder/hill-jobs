@@ -109,7 +109,7 @@ test('signup card: what the email has, one big button tagged for the page, and n
   const ready = { ...site, newsletter: { subscribeUrl: 'https://workathill.beehiiv.com/subscribe' } };
   const page = renderNewsPage(ready, await readText('templates/news.html'), file, 70);
   const card = page.slice(page.indexOf('<section class="signup-card"'), page.indexOf('</section>', page.indexOf('signup-card')));
-  assert.match(card, /<h2 id="signup-card-title">Get Hill jobs and news every Tuesday<\/h2>/);
+  assert.match(card, /<div class="signup-card-head"><img class="signup-card-logo" src="\.\.\/assets\/favicon\.svg" alt="" width="52" height="52"><h2 id="signup-card-title">Get Hill jobs and news every Tuesday<\/h2><\/div>/);
   assert.match(card, /New job openings from 70 employers near Hill/);
   assert.match(card, /What's being built at Hill, and the jobs it brings/);
   assert.match(card, /class="btn-signup" href="https:\/\/workathill\.beehiiv\.com\/subscribe\?utm_source=workathill\.com&amp;utm_medium=website&amp;utm_campaign=news" target="_blank" rel="noopener" data-signup="news">Sign up free/);
