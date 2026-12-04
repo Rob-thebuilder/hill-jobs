@@ -4,7 +4,7 @@ date,kind,id,openings,new
 2026-12-04,job-type,avionics-electronics,2,1
 2026-12-04,job-type,business-finance,11,5
 2026-12-04,job-type,custodial-facilities,2,1
-2026-12-04,job-type,engineering,380,71
+2026-12-04,job-type,engineering,375,69
 2026-12-04,job-type,healthcare,1,0
 2026-12-04,job-type,internships-entry,7,1
 2026-12-04,job-type,it-cybersecurity,23,14
@@ -15,6 +15,6 @@ date,kind,id,openings,new
 2026-12-04,job-type,software,26,6
 2026-12-04,program,depot,1,0
 2026-12-04,program,f-16,2,1
-2026-12-04,program,f-35,2,1
-2026-12-04,program,icbm-sentinel,256,38
+2026-12-04,program,f-35,1,1
+2026-12-04,program,icbm-sentinel,255,37
 2026-12-04,program,networks-data-centers,5,4
