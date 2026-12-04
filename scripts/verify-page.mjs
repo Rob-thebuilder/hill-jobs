@@ -620,6 +620,41 @@ try {
     }
   }
 
+  // 11b-3. The Building at Hill page.
+  {
+    const B = `${ORIGIN}/building/`;
+    for (const w of [320, 390, 414, 768]) {
+      const p = await openPage(B, { width: w });
+      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelectorAll('h1').length, cards: document.querySelectorAll('.build-card').length, badges: document.querySelectorAll('.build-card .badge').length })`);
+      check(`building page: no sideways scroll at ${w}px, one h1, a status on every card`, r.sw <= w && r.iw === w && r.h1 === 1 && r.cards >= 3 && r.badges === r.cards, JSON.stringify(r));
+      await p.close();
+    }
+    const buildSels = "const sels = ['h1', '.eyebrow a', '.tagline', '.building h2', '.building h3', '.building p', '.building li', '.building a', '.building dt', '.building dd', '.building strong', '.kind', '.badge', '.site-footer p', '.site-footer a'];";
+    const BUILD_CONTRAST = CONTRAST.replace(/const sels = \[[^\]]*\];/, buildSels);
+    for (const scheme of ['light', 'dark']) {
+      const p = await openPage(B, { width: 390, scheme });
+      const res = await p.evaluate(BUILD_CONTRAST);
+      const bad = res.filter((x) => !x.ok);
+      check(`building page contrast WCAG AA, ${scheme} theme`, bad.length === 0 && res.length > 50, bad.length ? [...new Map(bad.map((b) => [b.sel, b])).values()].map((b) => `${b.sel} ${b.ratio}:1`).join('; ') : `${res.length} elements`);
+      await p.close();
+    }
+    {
+      const p = await openPage(B, { width: 390 });
+      const small = await p.evaluate(`[...document.querySelectorAll('.back-home, .train-jobs, .build-card .meta a, .build-signup a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44)`);
+      check('building page: links are at least 44px tap targets', small.length === 0, small.map((x) => `${x.t} ${x.w}×${x.h}`).join('; '));
+      await p.close();
+    }
+    {
+      const p = await openPage(H, { width: 390 });
+      const loaded = p.nextLoad();
+      await p.evaluate(click('.guide-link[href$="building/"]'));
+      await loaded;
+      const path = await p.evaluate('location.pathname');
+      check('the hero "New construction" link opens the Building at Hill page', path === '/building/', path);
+      await p.close();
+    }
+  }
+
   // 11c. The Employer Directory page.
   {
     const D = `${ORIGIN}/employers/`;
@@ -962,7 +997,7 @@ try {
   }
 
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
-  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
+  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
     await sleep(300);
     await p.close();

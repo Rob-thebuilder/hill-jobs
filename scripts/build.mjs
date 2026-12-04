@@ -813,7 +813,7 @@ ${ranked.map(({ e, n: k }) => `      <li><a href="../openings/?employer=${encode
 
 // ---------- Start here (/start/<id>/) ----------
 
-const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained: schools and apprenticeships'], employers: ['employers/', 'Employer Directory'], jobs: ['jobs/', 'Jobs by type'] };
+const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained: schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], employers: ['employers/', 'Employer Directory'], jobs: ['jobs/', 'Jobs by type'] };
 
 /** Section titles of the hiring guide, from its template: { id: title }. */
 export function guideSections(guideTemplate) {
@@ -1444,7 +1444,7 @@ export function renderGuide(site, template) {
 export function sitemapPaths(bases, employers = [], jobTypes = null, startIds = [], missions = null) {
   const jobs = jobTypes?.types?.length ? ['/jobs/', ...jobTypes.types.map(jobTypePath)] : [];
   const progs = missions?.missions?.length ? ['/programs/', ...missions.missions.map(missionPath)] : [];
-  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
+  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
 }
 
 /** sitemap.xml for the indexable pages; lastmod is the build date (YYYY-MM-DD). */
@@ -1623,6 +1623,102 @@ ${list.map((t) => renderTrainingCard(t, prefix)).join('\n')}
     checked: verifiedLabel(file.checked),
     toc,
     sections,
+  });
+}
+
+// ---------- Building at Hill (/building/) ----------
+
+/** Project status, in the order a project moves through: { slug: label }. */
+export const CONSTRUCTION_STATUS = { planned: 'Planned', design: 'In design', construction: 'Under construction', open: 'Up and running' };
+export const CONSTRUCTION_WHERE = { 'on-base': 'On base', 'falcon-hill': 'Falcon Hill, on base', nearby: 'Next to the base' };
+const CONSTRUCTION_KEYS = ['id', 'name', 'where', 'city', 'status', 'what', 'jobs', 'opens', 'employers', 'program', 'url', 'sourceLabel', 'updated', 'verified', 'sourceUrl'];
+// The site never shows contract values (SPEC 4b-10, 4d-2): no dollar figures in any project text.
+const MONEY = /\$|\bUSD\b|\b(?:million|billion)s?\b(?!\s+(?:square|sq\b))/i; // "1 million square feet" is fine
+const isYmd = (s) => /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s || '');
+
+/** Checks data/construction.json; `employers` and `missions` resolve the employer and program links. */
+export function validateConstruction(file, employers = [], missions = null) {
+  const errors = [];
+  if (!Array.isArray(file?.projects) || !file.projects.length) return ['"projects" must be a non-empty list'];
+  if (!isYearMonth(file.checked)) errors.push('"checked" must be YYYY-MM');
+  const employerIds = new Set(employers.map((e) => e.id));
+  const missionIds = new Set((missions?.missions || []).map((m) => m.id));
+  const seen = new Set();
+  for (const p of file.projects) {
+    const at = `project "${p?.id}"`;
+    for (const k of CONSTRUCTION_KEYS) if (!(k in (p || {}))) errors.push(`${at}: missing "${k}"`);
+    for (const k of Object.keys(p || {})) if (!CONSTRUCTION_KEYS.includes(k)) errors.push(`${at}: unknown field "${k}"`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p?.id || '') || seen.has(p?.id)) errors.push(`${at}: missing, bad or duplicate id`);
+    seen.add(p?.id);
+    if (!(p?.where in CONSTRUCTION_WHERE)) errors.push(`${at}: unknown where "${p?.where}"`);
+    if (!(p?.status in CONSTRUCTION_STATUS)) errors.push(`${at}: unknown status "${p?.status}"`);
+    for (const [k, max] of [['name', 80], ['city', 60], ['what', 300], ['jobs', 240], ['opens', 60], ['sourceLabel', 40]]) {
+      if (!isText(p?.[k], max)) errors.push(`${at}: "${k}" is required (${max} characters max)`);
+      else if (MONEY.test(p[k])) errors.push(`${at}: "${k}" has a dollar figure; contract values never go on the site`);
+    }
+    if (!Array.isArray(p?.employers) || p.employers.length > 4) errors.push(`${at}: "employers" must be a list of up to 4 employer ids`);
+    else for (const id of p.employers) if (!employerIds.has(id)) errors.push(`${at}: employer "${id}" is not in employers.json`);
+    if (p?.program !== null && !missionIds.has(p?.program)) errors.push(`${at}: program "${p?.program}" is not a missions.json id (or null)`);
+    if (!isHttps(p?.url) || !isHttps(p?.sourceUrl)) errors.push(`${at}: url and sourceUrl must be https`);
+    if (!isYmd(p?.updated)) errors.push(`${at}: updated must be YYYY-MM-DD`);
+    if (!isYearMonth(p?.verified)) errors.push(`${at}: verified must be YYYY-MM`);
+  }
+  return errors;
+}
+
+/** Projects newest news first (ties A–Z), as the page and the weekly email show them. */
+export const constructionOrder = (projects) => [...projects].sort((a, b) => b.updated.localeCompare(a.updated) || a.name.localeCompare(b.name));
+
+function renderProjectCard(p, employers, missions, prefix) {
+  const id = `b-${p.id}`;
+  const links = [
+    ...p.employers.map((eid) => employers.find((e) => e.id === eid)).filter(Boolean)
+      .map((e) => `<a class="train-jobs" href="${prefix}employers/${esc(e.id)}/">Jobs: ${esc(e.name)} <span aria-hidden="true">→</span></a>`),
+    ...[missions?.missions?.find((m) => m.id === p.program)].filter(Boolean)
+      .map((m) => `<a class="train-jobs" href="${prefix}programs/${esc(m.id)}/">${esc(m.name)} jobs at Hill <span aria-hidden="true">→</span></a>`),
+  ];
+  return `<li><article class="res-card build-card" id="${esc(id)}" aria-labelledby="h-${esc(id)}">
+<div class="card-top"><span class="badge badge-st-${esc(p.status)}">${esc(CONSTRUCTION_STATUS[p.status])}</span><span class="kind">${esc(CONSTRUCTION_WHERE[p.where])}</span></div>
+<h3 id="h-${esc(id)}">${esc(p.name)}</h3>
+<dl class="res-facts"><div><dt>Where</dt><dd>${esc(p.city)}</dd></div><div><dt>When</dt><dd>${esc(p.opens)}</dd></div></dl>
+<p class="desc">${esc(p.what)}</p>
+<p class="build-jobs"><strong>Jobs it means:</strong> ${esc(p.jobs)}</p>
+<div class="card-actions">${links.join('\n')}</div>
+<p class="meta"><span>Latest news <time datetime="${esc(p.updated)}">${dateLabel(p.updated)}</time></span><a href="${esc(p.url)}" target="_blank" rel="noopener">Source: ${esc(p.sourceLabel)}<span class="sr-only"> for ${esc(p.name)}</span>${NEW_TAB}</a></p>
+</article></li>`;
+}
+
+/** The Building at Hill page: every project, newest news first, plus a status legend. */
+export function renderBuilding(site, template, file, employers = [], missions = null) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const projects = constructionOrder(file.projects);
+  const counts = Object.keys(CONSTRUCTION_STATUS)
+    .map((s) => [s, projects.filter((p) => p.status === s).length])
+    .filter(([, n]) => n);
+  const summary = counts.map(([s, n]) => `${n} ${CONSTRUCTION_STATUS[s].toLowerCase()}`).join(', ');
+  const signup = newsletterReady(site)
+    ? `  <p class="build-signup">One or two of these are featured in the Tuesday email, with more detail. <a href="${esc(subscribeLink(site, 'building'))}" target="_blank" rel="noopener" data-signup="building">Get the Tuesday email${NEW_TAB}</a></p>\n`
+    : '';
+  const canonical = `${root}/building/`;
+  const breadcrumbs = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.siteName, item: `${root}/` },
+      { '@type': 'ListItem', position: 2, name: 'Building at Hill', item: canonical },
+    ],
+  }).replace(/</g, '\\u003c');
+  return fill(template, {
+    analytics: renderAnalytics(site),
+    siteName: esc(site.siteName),
+    canonical: esc(canonical),
+    ogImage: esc(`${root}/assets/og.png`),
+    breadcrumbs,
+    count: String(projects.length),
+    summary: esc(summary),
+    checked: verifiedLabel(file.checked),
+    signup,
+    cards: projects.map((p) => renderProjectCard(p, employers, missions, '../')).join('\n'),
   });
 }
 
@@ -1839,7 +1935,7 @@ export function validateEvents(file, sourcesFile) {
 
 // ---------- site-wide search (pages, training, resources, programs, events) ----------
 
-const PAGE_PATH = /^(?:(?:get-trained|how-hiring-works|about|employers|openings|cleared|career-moves)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
+const PAGE_PATH = /^(?:(?:get-trained|building|how-hiring-works|about|employers|openings|cleared|career-moves)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
 const PAGE_KEYS = ['id', 'title', 'kind', 'path', 'keywords'];
 
 /** Checks data/site-pages.json: the hand-listed pages and sections the search box should find. */
@@ -2011,6 +2107,7 @@ async function main() {
   const newsletterPlan = await readJson('data/newsletter-plan.json');
   const pathsFile = await readJson('data/paths.json');
   const missions = await readJson('data/missions.json');
+  const constructionFile = await readJson('data/construction.json');
   const startCtx = {
     programs: programsFile.programs, resources: resourcesFile.resources, training: trainingFile.training, jobTypes, employers: data.employers,
     guide: guideSections(await readFile(path.join(ROOT, 'templates/guide.html'), 'utf8')),
@@ -2033,12 +2130,13 @@ async function main() {
     ...validateEvents(eventsFile, eventSources).map((e) => `events.json: ${e}`),
     ...validateJobTypes(jobTypes, data.employers).map((e) => `job-types.json: ${e}`),
     ...validateNewsletter(site).map((e) => `site.json newsletter: ${e}`),
-    ...validatePlan(newsletterPlan, data.employers, trainingFile.training).map((e) => `newsletter-plan.json: ${e}`),
+    ...validatePlan(newsletterPlan, data.employers, trainingFile.training, constructionFile.projects).map((e) => `newsletter-plan.json: ${e}`),
     ...validateContact(site).map((e) => `site.json contact: ${e}`),
     ...validateAnalytics(site).map((e) => `site.json: ${e}`),
     ...validateIndexNow(site).map((e) => `site.json: ${e}`),
     ...validatePaths(pathsFile, startCtx).map((e) => `paths.json: ${e}`),
     ...validateMissions(missions, data.employers).map((e) => `missions.json: ${e}`),
+    ...validateConstruction(constructionFile, data.employers, missions).map((e) => `construction.json: ${e}`),
   ];
   if (errors.length) {
     console.error(`✗ ${errors.length} data error(s):\n  - ${errors.join('\n  - ')}`);
@@ -2289,6 +2387,11 @@ async function main() {
   const trainingTemplate = await readFile(path.join(ROOT, 'templates/training.html'), 'utf8');
   await mkdir(path.join(DIST, 'get-trained'), { recursive: true });
   await writeFile(path.join(DIST, 'get-trained', 'index.html'), withSecurityMeta(renderTraining(site, trainingTemplate, trainingFile)));
+
+  // Building at Hill: new buildings and construction that point to future jobs (evidence in data/CONSTRUCTION-REVIEW.md).
+  const buildingTemplate = await readFile(path.join(ROOT, 'templates/building.html'), 'utf8');
+  await mkdir(path.join(DIST, 'building'), { recursive: true });
+  await writeFile(path.join(DIST, 'building', 'index.html'), withSecurityMeta(renderBuilding(site, buildingTemplate, constructionFile, data.employers, missions)));
 
   // About / For recruiters: who runs the site, how listings work, and the listing request form.
   const aboutTemplate = await readFile(path.join(ROOT, 'templates/about.html'), 'utf8');

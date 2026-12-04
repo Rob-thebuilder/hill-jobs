@@ -77,7 +77,8 @@ const isText = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.len
 const httpsUrl = (s) => typeof s === 'string' && /^https:\/\/[^\s"'<>]+$/.test(s);
 
 /** Checks every issue's date and ids against the employer and training data. Returns error strings. */
-export function validatePlan(plan, employers, training) {
+/** Checks the plan. `projects` (construction.json) is optional; when given, each issue's `building` ids must exist. */
+export function validatePlan(plan, employers, training, projects = null) {
   const errors = [];
   if (!plan || typeof plan.tips !== 'object' || !Array.isArray(plan.issues)) return ['needs "tips" (an object) and "issues" (a list)'];
   for (const [id, t] of Object.entries(plan.tips)) {
@@ -105,6 +106,11 @@ export function validatePlan(plan, employers, training) {
     if (!employerIds.has(issue.spotlight)) errors.push(`${at}: spotlight "${issue.spotlight}" is not an employer id`);
     if (!Object.hasOwn(plan.tips, issue.tip || '')) errors.push(`${at}: tip "${issue.tip}" is not in "tips"`);
     if (!trainingIds.has(issue.training)) errors.push(`${at}: training "${issue.training}" is not a training.json id`);
+    // Optional: the 1–2 Building at Hill projects to feature. Left out, the email picks one in turn.
+    if (issue.building !== undefined) {
+      if (!Array.isArray(issue.building) || issue.building.length < 1 || issue.building.length > 2) errors.push(`${at}: building must be a list of 1 or 2 construction.json ids`);
+      else if (projects) for (const id of issue.building) if (!projects.some((p) => p.id === id)) errors.push(`${at}: building "${id}" is not a construction.json id`);
+    }
   }
   return errors;
 }
@@ -147,6 +153,18 @@ function employerList(list) {
     .join('\n');
 }
 
+/**
+ * The Building at Hill projects for an issue: the plan's `building` ids when set, otherwise one
+ * project in turn (by week number, so each week features a different one).
+ */
+export function pickProjects(projects, issue, sendDate) {
+  if (!projects?.length) return [];
+  if (Array.isArray(issue?.building)) return issue.building.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
+  const list = [...projects].sort((a, b) => a.id.localeCompare(b.id));
+  const week = Math.floor(ymdToUtc(sendDate) / (7 * 864e5));
+  return [list[week % list.length]];
+}
+
 function trainingFacts(t) {
   return [t.provider + (t.city ? `, ${t.city}` : ''), t.length, t.cost, t.credential].filter(Boolean).map(esc).join(' · ');
 }
@@ -156,7 +174,7 @@ function trainingFacts(t) {
  * automatic sections are filled). `employers` and `training` are the site's data lists.
  * Returns { subject, preview, body, newCount, eventCount, warnings }.
  */
-export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, employers = [], training = [], site, today, sendDate }) {
+export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, employers = [], training = [], projects = [], site, today, sendDate }) {
   const fresh = newTitles(current, previous);
   const horizon = new Date(ymdToUtc(today) + 31 * 864e5).toISOString().slice(0, 10);
   const events = (current.events || []).filter((e) => e.start.slice(0, 10) >= today && e.start.slice(0, 10) <= horizon);
@@ -208,7 +226,20 @@ export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, 
     parts.push(`<p>${link(course.url, 'Program details')} · ${link(`${root}/get-trained/`, 'More training near Hill')}</p>`);
   }
 
-  // 6. Upcoming events
+  // 6. Building at Hill: new construction that points to future jobs (no dollar figures: the issue is public).
+  const featured = pickProjects(projects, issue, sendDate);
+  if (issue?.building && featured.length !== issue.building.length) warnings.push(`A building id in the plan was not found in construction.json.`);
+  if (featured.length) {
+    parts.push(`<h2>Building at Hill${featured.length === 1 ? `: ${esc(featured[0].name)}` : ''}</h2>`);
+    for (const p of featured) {
+      if (featured.length > 1) parts.push(`<h3>${esc(p.name)}</h3>`);
+      parts.push(`<p>${esc(p.what)}</p>`);
+      parts.push(`<p><strong>Jobs it means:</strong> ${esc(p.jobs)} <strong>When:</strong> ${esc(p.opens)}.</p>`);
+      parts.push(`<p>${link(p.url, `Source: ${p.sourceLabel}`)} · ${link(`${root}/building/#b-${p.id}`, 'Every new project near Hill')}</p>`);
+    }
+  }
+
+  // 7. Upcoming events
   parts.push(`<h2>Upcoming events</h2>`);
   parts.push(events.length
     ? `<ul>${events.map((e) => `<li><strong>${shortDate(e.start)}</strong>: ${link(e.url, e.title)}${e.city ? ` · ${esc(e.city.replace(/,\s*(UT|Utah)$/i, ''))}` : ''}</li>`).join('')}</ul>`
@@ -235,6 +266,7 @@ export function renderDraftIssue({ email, sendDate, previewUrl }) {
     `- [ ] Subtitle (preview text): \`${email.preview}\``,
     '- [ ] Copy everything under the line below and paste it into the post body',
     '- [ ] Click every job and event link; take out anything closed or past',
+    '- [ ] Building at Hill: add the builder or dollar figure in beehiiv if you want them (they never go in GitHub)',
     `- [ ] Send a test to yourself, then schedule it for **${shortDate(sendDate)}, 6:00 a.m.** Mountain`,
   ];
   const warn = email.warnings.length ? `\n> [!WARNING]\n${email.warnings.map((w) => `> ${w}`).join('\n')}\n` : '';

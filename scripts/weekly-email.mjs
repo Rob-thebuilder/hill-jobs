@@ -3,7 +3,8 @@
 //          [--out email.html] [--issue issue.md] [--send-date YYYY-MM-DD] [--preview-url URL]
 //   snapshot.json comes from: node scripts/build.mjs --snapshot snapshot.json
 //   --send-date defaults to the next Tuesday (Mountain time); the issue's lead, spotlight,
-//   tip and training item come from data/newsletter-plan.json.
+//   tip and training item come from data/newsletter-plan.json; the Building at Hill project from data/construction.json
+//   (the plan's optional "building" ids, or one project in turn).
 //   --issue writes the "Newsletter draft" GitHub issue body, but only once data/site.json
 //   "newsletter.subscribeUrl" is set, so nothing is opened before the newsletter exists.
 // No API keys: beehiiv's Free plan has no API for creating posts.
@@ -27,17 +28,18 @@ if (!currentPath) {
   process.exit(2);
 }
 
-const [site, plan, employersFile, trainingFile, current] = await Promise.all([
+const [site, plan, employersFile, trainingFile, constructionFile, current] = await Promise.all([
   readJson(path.join(ROOT, 'data/site.json')),
   readJson(path.join(ROOT, 'data/newsletter-plan.json')),
   readJson(path.join(ROOT, 'data/employers.json')),
   readJson(path.join(ROOT, 'data/training.json')),
+  readJson(path.join(ROOT, 'data/construction.json')),
   readJson(currentPath),
 ]);
 const previousPath = arg('--previous');
 const previous = previousPath && existsSync(previousPath) ? await readJson(previousPath) : null;
 
-const planErrors = validatePlan(plan, employersFile.employers, trainingFile.training);
+const planErrors = validatePlan(plan, employersFile.employers, trainingFile.training, constructionFile.projects);
 if (planErrors.length) {
   console.error(`✗ data/newsletter-plan.json has ${planErrors.length} error(s):\n  - ${planErrors.join('\n  - ')}`);
   process.exit(1);
@@ -52,7 +54,7 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(sendDate)) {
 const issue = plan.issues.find((i) => i.sendDate === sendDate) || null;
 const email = renderWeeklyEmail({
   current, previous, issue, tips: plan.tips,
-  employers: employersFile.employers, training: trainingFile.training,
+  employers: employersFile.employers, training: trainingFile.training, projects: constructionFile.projects,
   site, today, sendDate,
 });
 
