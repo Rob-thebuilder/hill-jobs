@@ -6,13 +6,16 @@
 //   tip and training item come from data/newsletter-plan.json.
 //   --issue writes the "Newsletter draft" GitHub issue body, but only once data/site.json
 //   "newsletter.subscribeUrl" is set, so nothing is opened before the newsletter exists.
-// No API keys: beehiiv's Free plan has no API for creating posts.
+//   --beehiiv also creates the email as a DRAFT post in beehiiv, but only when the BEEHIIV_API_KEY and
+//   BEEHIIV_PUBLICATION_ID environment variables are set (beehiiv Pro or Enterprise). It never schedules
+//   or sends; if anything fails, the issue falls back to the copy-and-paste steps.
 import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { renderWeeklyEmail, renderDraftIssue, newsletterReady, nextTuesday, validatePlan } from './lib/newsletter.mjs';
 import { mountainDate } from './lib/usajobs.mjs';
+import { beehiivConfigured, createDraftPost } from './lib/beehiiv.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name) => {
@@ -64,10 +67,20 @@ console.log(`${previous ? `${email.newCount} new job titles since last week` : '
 for (const w of email.warnings) console.warn(`WARN: ${w}`);
 
 const issuePath = arg('--issue');
+let beehiiv = null;
+if (process.argv.includes('--beehiiv') && newsletterReady(site)) {
+  if (beehiivConfigured()) {
+    beehiiv = await createDraftPost({ title: email.subject, subtitle: email.preview, subject: email.subject, previewText: email.preview, html: email.body });
+    console.log(beehiiv.ok ? `Created the beehiiv draft: ${beehiiv.editUrl}` : `WARN: ${beehiiv.error}`);
+  } else {
+    console.log('beehiiv drafts are off (no BEEHIIV_API_KEY / BEEHIIV_PUBLICATION_ID secrets); the issue has the copy-and-paste steps.');
+  }
+}
 if (issuePath && newsletterReady(site)) {
-  await writeFile(issuePath, renderDraftIssue({ email, sendDate, previewUrl: arg('--preview-url') }));
+  await writeFile(issuePath, renderDraftIssue({ email, sendDate, previewUrl: arg('--preview-url'), beehiiv }));
   // The issue title goes in a sibling file so the workflow never builds it from untrusted text.
-  await writeFile(`${issuePath}.title`, `Newsletter draft: ${sendDate}${issue ? ` · ${issue.headline}` : ''}\n`);
+  const label = beehiiv?.ok ? 'Approve newsletter' : 'Newsletter draft';
+  await writeFile(`${issuePath}.title`, `${label}: ${sendDate}${issue ? ` · ${issue.headline}` : ''}\n`);
   console.log(`Wrote the draft issue to ${issuePath}.`);
 } else if (issuePath) {
   console.log('No draft issue: data/site.json newsletter.subscribeUrl is not set yet.');

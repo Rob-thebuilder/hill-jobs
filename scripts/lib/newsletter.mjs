@@ -228,20 +228,38 @@ export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, 
 
 export const ISSUE_BODY_LIMIT = 60_000; // GitHub's limit is 65,536 characters
 
-/** Markdown for the "Newsletter draft" issue: a send checklist, then the email (GitHub renders the HTML). */
-export function renderDraftIssue({ email, sendDate, previewUrl }) {
-  const checks = [
-    `- [ ] In beehiiv: **Start writing** → post title: \`${email.subject}\``,
-    `- [ ] Subtitle (preview text): \`${email.preview}\``,
-    '- [ ] Copy everything under the line below and paste it into the post body',
-    '- [ ] Click every job and event link; take out anything closed or past',
-    `- [ ] Send a test to yourself, then schedule it for **${shortDate(sendDate)}, 6:00 a.m.** Mountain`,
-  ];
-  const warn = email.warnings.length ? `\n> [!WARNING]\n${email.warnings.map((w) => `> ${w}`).join('\n')}\n` : '';
-  const head = `**Send date:** ${shortDate(sendDate)} · ${email.newCount} new job titles · ${email.eventCount} events\n${warn}\n${checks.join('\n')}\n${previewUrl ? `\nPlain HTML copy: the **email-preview** artifact on [this run](${previewUrl}).\n` : ''}\n---\n\n`;
-  const room = ISSUE_BODY_LIMIT - head.length;
+/**
+ * Markdown for the "Newsletter draft" issue: a checklist, then the email (GitHub renders the HTML).
+ * With `beehiiv` = { ok: true, editUrl, previewUrl } the draft is already in beehiiv, so the checklist is
+ * an approval list and the email text is folded away. With { ok: false, error } or no beehiiv at all,
+ * it is the copy-and-paste version (and the error is shown).
+ */
+export function renderDraftIssue({ email, sendDate, previewUrl, beehiiv = null }) {
+  const when = `**${shortDate(sendDate)}, 6:00 a.m.** Mountain`;
+  const inBeehiiv = beehiiv?.ok === true;
+  const checks = inBeehiiv
+    ? [
+        `- [ ] Open the draft in beehiiv: [${beehiiv.editUrl}](${beehiiv.editUrl})${beehiiv.previewUrl ? ` · [preview](${beehiiv.previewUrl})` : ''}`,
+        '- [ ] Click every job and event link; take out anything closed or past',
+        '- [ ] Send a test to yourself and read it on your phone',
+        `- [ ] Approve: schedule it for ${when}`,
+      ]
+    : [
+        `- [ ] In beehiiv: **Start writing** → post title: \`${email.subject}\``,
+        `- [ ] Subtitle (preview text): \`${email.preview}\``,
+        '- [ ] Copy everything under the line below and paste it into the post body',
+        '- [ ] Click every job and event link; take out anything closed or past',
+        `- [ ] Send a test to yourself, then schedule it for ${when}`,
+      ];
+  const warnings = [...email.warnings];
+  if (beehiiv && !beehiiv.ok) warnings.push(`The beehiiv draft was not created: ${beehiiv.error} Use the copy-and-paste steps below.`);
+  const warn = warnings.length ? `\n> [!WARNING]\n${warnings.map((w) => `> ${w}`).join('\n')}\n` : '';
+  const status = inBeehiiv ? '\n**The draft is already in beehiiv.** Nothing is sent until you schedule it.\n' : '';
+  const head = `**Send date:** ${shortDate(sendDate)} · ${email.newCount} new job titles · ${email.eventCount} events\n${status}${warn}\n${checks.join('\n')}\n${previewUrl ? `\nPlain HTML copy: the **email-preview** artifact on [this run](${previewUrl}).\n` : ''}\n---\n\n`;
+  const [open, close] = inBeehiiv ? ['<details><summary>Email content (same as the beehiiv draft)</summary>\n\n', '\n\n</details>'] : ['', ''];
+  const room = ISSUE_BODY_LIMIT - head.length - open.length - close.length;
   const body = email.body.length > room
     ? `${email.body.slice(0, email.body.lastIndexOf('\n', room - 200))}\n\n**The draft was too long for one GitHub issue. Use the email-preview artifact for the full text.**`
     : email.body;
-  return `${head}${body}\n`;
+  return `${head}${open}${body}${close}\n`;
 }

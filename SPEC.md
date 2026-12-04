@@ -431,10 +431,14 @@ Job seekers can sign up for one email a week, sent Tuesdays at 6:00 a.m. Mountai
   2. "New jobs" means titles that weren't in last week's snapshot, which is kept as a workflow artifact for 35 days. The first run has no list.
   3. `scripts/weekly-email.mjs` picks the plan entry for the next Tuesday and builds the email: lead, new jobs by employer (up to 8 titles each, then "…and N more"), the spotlight (from `employers.json`), the tip, the training item (from `training.json`), events in the next month, and a footer with the free-listing policy, the not-affiliated line and the privacy link. A week with no plan entry still gets jobs and events, plus a warning.
   4. The email is kept as the `email-preview` artifact. Once `subscribeUrl` is set, the workflow also opens a **"Newsletter draft"** GitHub issue (label `newsletter-draft`) with the subject, preview text, a paste-and-send checklist and the email, and closes last week's draft issue.
+- **beehiiv drafts (built, off until beehiiv Pro):** with the `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID` repo secrets set, the Monday run also creates the email as a **draft** post in beehiiv (`scripts/lib/beehiiv.mjs`, Create post API, Pro and Enterprise plans only). The issue is then titled "Approve newsletter", links to the draft, and folds the email text away; you check it, send a test and schedule it in beehiiv. The robot never schedules or sends (`status: draft`, no `scheduled_at`). Any failure (wrong plan, bad key, beehiiv down) leaves a warning and falls back to the copy-and-paste issue. To turn it on:
+  1. beehiiv: upgrade to Pro, then Settings → API → create a key; copy the publication id (`pub_…`) from the same page.
+  2. GitHub: Settings → Secrets and variables → Actions → add `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID`.
+  3. Actions → Weekly email → Run workflow. An "Approve newsletter" issue with a working draft link means it's on.
 - **Safety:**
   - Job titles, event text and plan text are HTML-escaped, and braces are encoded, so nothing from a careers site can act as markup or template code.
   - The issue title is written by the script to a file, never built in the shell from page text.
-  - No API keys are involved.
+  - The beehiiv key lives only in GitHub secrets and the request header; it is never logged or written to the issue.
 
 ## 7b. "Let's Connect" contact form
 
