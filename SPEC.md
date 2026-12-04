@@ -392,6 +392,21 @@ Everything runs in the browser, with no server.
 - **Meta:** `<title>`, meta description, Open Graph/Twitter tags with a static share image (`og.png`, 1200×630), a favicon, and a canonical URL. No `JobPosting` structured data: the site lists employers, not job postings.
 - **Adding a base later:** add an entry to `bases` with a `path` (e.g., `/tinker/`) plus its employers, then run the build. The root stays the Hill page while the site is called Work At Hill.
 
+## 6b. Daily hiring record (`hiring-history` branch)
+
+A permanent day-by-day record of every opening the build reads, for trends ("aircraft mechanic openings up since November"), newsletter numbers, and as an asset in its own right. The title history in the Actions cache can't do this: GitHub can drop the cache, and it forgets titles after 45 days.
+- **Where:** the public `hiring-history` branch of this repo, which never merges into main. Rob chose public storage (Dec 4, 2026): anyone can download the history, and each day's openings are already public on the site anyway.
+- **How:** `build.mjs --hiring-record FILE` writes today's snapshot (`scripts/lib/snapshot.mjs`). Not `--snapshot`, which is the newsletter's. On main-branch runs (pushes and the daily 6–7 am rebuild), the build job uploads it as an artifact before the phone checks, so a flaky Chrome run doesn't lose the day. Then the `record` job runs `scripts/record-history.mjs` on a checkout of the branch and pushes one commit. `record` is the only job with `contents: write`, it never runs for pull requests, and it only writes that branch.
+- **Files on the branch:**
+  - `days/YYYY/YYYY-MM-DD.json`: the day's snapshot, one opening per line (employer, title, posted, firstSeen, pay, url, new).
+  - `daily.csv`, `employers.csv`, `groups.csv` (job types and programs), rebuilt from all the day files on every run.
+  - `README.md`.
+- **Read status:** every employer with a source is marked `read`, `reused` (the careers site refused, so its last good read from up to 3 days earlier was used, with `read_on`), `failed`, or `not-read` (e.g. no USAJOBS key that run). Trends must compare only employers marked `read` on both days. Otherwise a refusing site looks like a hiring freeze.
+- **Same day twice:** a later build replaces the day's file only if it read at least as many employers. A build that read nothing is not recorded, so the day is left as a gap rather than a row of zeros.
+- **Counting:** job types count matching titles from the employers each type lists, the same as `/jobs/<id>/`. Programs count titles that name the program, the same as `/programs/<id>/`. "New" is the site's "New this week".
+- **Never recorded:** contract awards or values. Pay is only what a posting lists.
+- **Later:** a public trends page and newsletter numbers built from the CSVs, once there are a few weeks of data.
+
 ## 7. Recruiter feedback
 
 - **The form:** "Add or fix a listing" on the About page (§4e), sent through the same Web3Forms inbox as Let's Connect (§7b), so requests arrive at rob@workathill.com. No Google account or second service is needed. Fields:

@@ -96,7 +96,7 @@ test('every card has an empty, hidden "Matches" line and no old data-text', () =
 // --no-careers keeps these offline; careers sites are tested with fakes in careers.test.mjs.
 function runBuild(env, outDir) {
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, [path.join(ROOT, 'scripts/build.mjs'), '--no-careers', '--no-events', '--out', outDir], {
+    const child = spawn(process.execPath, [path.join(ROOT, 'scripts/build.mjs'), '--no-careers', '--no-events', '--out', outDir, '--hiring-record', `${outDir}-record.json`], {
       env: { ...process.env, ...env },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
@@ -126,9 +126,11 @@ async function buildCase(env) {
     const r = await runBuild(env, out);
     const html = r.code === 0 ? await readFile(path.join(out, 'index.html'), 'utf8') : '';
     const openings = r.code === 0 ? await readFile(path.join(out, 'openings', 'index.html'), 'utf8') : '';
-    return { ...r, html, openings };
+    const record = r.code === 0 ? JSON.parse(await readFile(`${out}-record.json`, 'utf8')) : null;
+    return { ...r, html, openings, record };
   } finally {
     await rm(out, { recursive: true, force: true });
+    await rm(`${out}-record.json`, { force: true });
   }
 }
 
@@ -141,6 +143,9 @@ test('build with an empty key: succeeds, full page, no counts', async () => {
   assert.equal(articleCount(r.html), data.employers.length);
   assert.ok(!r.html.includes('open-jobs'));
   assert.match(r.out, /skipped/);
+  // No key: the record says the federal sources weren't read (not that they failed).
+  assert.ok(r.record.reads.notRead >= FED_COUNT);
+  assert.equal(r.record.reads.read, 0);
 });
 
 test('build with a rejected key: succeeds, no counts, key never printed', async () => {
@@ -184,6 +189,12 @@ test('build with a working API: counts on the USAJOBS cards, sent with the right
     // Each federal card's opening reaches /openings/ with its announcement link and pay.
     assert.equal((r.openings.match(/href="https:\/\/www\.usajobs\.gov\/job\/857441800"/g) || []).length, FED_COUNT);
     assert.match(r.openings, /\$30\.63–\$35\.74 an hour/);
+    // The hiring record: every federal source read, one opening each, counted by job type the same way as the pages.
+    assert.equal(r.record.reads.read, FED_COUNT);
+    assert.equal(r.record.totals.openings, FED_COUNT);
+    assert.equal(r.record.totals.withPay, FED_COUNT);
+    assert.ok(r.record.openings.every((o) => /electronics mechanic/i.test(o.title) && o.url === 'https://www.usajobs.gov/job/857441800'));
+    assert.ok(r.record.jobTypes['avionics-electronics']?.openings >= 1, JSON.stringify(r.record.jobTypes));
   });
   assert.equal(seen.length, FED_COUNT);
   for (const s of seen) {
