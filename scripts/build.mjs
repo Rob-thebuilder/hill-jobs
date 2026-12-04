@@ -1157,6 +1157,26 @@ export function renderSignupFooter(site, prefix = './') {
     </section>`;
 }
 
+/**
+ * The signup card at the top of the News and Building at Hill pages: what's in the email, then one
+ * big button. '' until the newsletter is set up. `employerCount` makes the first line concrete.
+ */
+export function renderSignupCard(site, placement, prefix = '../', employerCount = 0) {
+  if (!newsletterReady(site)) return '';
+  const openings = employerCount ? `New job openings from ${employerCount} employers near Hill` : 'New job openings near Hill';
+  return `  <section class="signup-card" aria-labelledby="signup-card-title">
+    <div class="signup-card-head"><img class="signup-card-logo" src="${prefix}assets/favicon.svg" alt="" width="52" height="52"><h2 id="signup-card-title">Get Hill jobs and news every Tuesday</h2></div>
+    <ul class="signup-card-list">
+      <li>${esc(openings)}</li>
+      <li>What's being built at Hill, and the jobs it brings</li>
+      <li>Job fairs and hiring events coming up</li>
+    </ul>
+    <p class="signup-card-row"><a class="btn-signup" href="${esc(subscribeLink(site, placement))}" target="_blank" rel="noopener" data-signup="${esc(placement)}">Sign up free <span aria-hidden="true">→</span><span class="sr-only"> (opens in new tab)</span></a></p>
+    <p class="signup-fine">One email a week. Free, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
+  </section>
+`;
+}
+
 /** Full state names for the label at the top of a base's page ("Hill AFB, Utah"). */
 const STATE_NAMES = { UT: 'Utah' };
 
@@ -1696,9 +1716,7 @@ export function renderBuilding(site, template, file, employers = [], missions = 
     .map((s) => [s, projects.filter((p) => p.status === s).length])
     .filter(([, n]) => n);
   const summary = counts.map(([s, n]) => `${n} ${CONSTRUCTION_STATUS[s].toLowerCase()}`).join(', ');
-  const signup = newsletterReady(site)
-    ? `  <p class="build-signup">One or two of these are featured in the Tuesday email, with more detail. <a href="${esc(subscribeLink(site, 'building'))}" target="_blank" rel="noopener" data-signup="building">Get the Tuesday email${NEW_TAB}</a></p>\n`
-    : '';
+  const signup = renderSignupCard(site, 'building', '../', employers.filter((e) => e.base === 'hill').length);
   const canonical = `${root}/building/`;
   const breadcrumbs = JSON.stringify({
     '@context': 'https://schema.org',
@@ -1789,13 +1807,11 @@ ${n.jobs ? `<p class="build-jobs"><strong>What it means for jobs:</strong> ${esc
 }
 
 /** The News page: every item, newest first, with a feed link and (when set up) the email signup. */
-export function renderNewsPage(site, template, file) {
+export function renderNewsPage(site, template, file, employerCount = 0) {
   const root = site.siteUrl.replace(/\/$/, '');
   const items = newsOrder(file.items);
   const canonical = `${root}/news/`;
-  const signup = newsletterReady(site)
-    ? `  <p class="build-signup">Get the news with new jobs every Tuesday. <a href="${esc(subscribeLink(site, 'news'))}" target="_blank" rel="noopener" data-signup="news">Get the Tuesday email${NEW_TAB}</a></p>\n`
-    : '';
+  const signup = renderSignupCard(site, 'news', '../', employerCount);
   const breadcrumbs = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -2541,7 +2557,7 @@ async function main() {
   // News: short items about hiring and growth at Hill, plus an RSS feed (data/news.json).
   const newsTemplate = await readFile(path.join(ROOT, 'templates/news.html'), 'utf8');
   await mkdir(path.join(DIST, 'news'), { recursive: true });
-  await writeFile(path.join(DIST, 'news', 'index.html'), withSecurityMeta(renderNewsPage(site, newsTemplate, newsFile)));
+  await writeFile(path.join(DIST, 'news', 'index.html'), withSecurityMeta(renderNewsPage(site, newsTemplate, newsFile, data.employers.filter((e) => e.base === 'hill').length)));
   await writeFile(path.join(DIST, 'news', 'feed.xml'), renderNewsFeed(site, newsFile));
 
   // About / For recruiters: who runs the site, how listings work, and the listing request form.

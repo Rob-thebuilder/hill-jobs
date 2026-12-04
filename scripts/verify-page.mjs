@@ -640,7 +640,7 @@ try {
     }
     {
       const p = await openPage(B, { width: 390 });
-      const small = await p.evaluate(`[...document.querySelectorAll('.back-home, .train-jobs, .build-card .meta a, .build-signup a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44)`);
+      const small = await p.evaluate(`[...document.querySelectorAll('.back-home, .train-jobs, .build-card .meta a, .signup-card a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44)`);
       check('building page: links are at least 44px tap targets', small.length === 0, small.map((x) => `${x.t} ${x.w}×${x.h}`).join('; '));
       await p.close();
     }
@@ -675,7 +675,7 @@ try {
     }
     {
       const p = await openPage(N, { width: 390 });
-      const small = await p.evaluate(`[...document.querySelectorAll('.back-home, .news-item .train-jobs, .news-item .meta a, .build-signup a, .news-feed a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44)`);
+      const small = await p.evaluate(`[...document.querySelectorAll('.back-home, .news-item .train-jobs, .news-item .meta a, .signup-card a, .news-feed a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44)`);
       check('news page: links are at least 44px tap targets', small.length === 0, small.map((x) => `${x.t} ${x.w}×${x.h}`).join('; '));
       await p.close();
     }

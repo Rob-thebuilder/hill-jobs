@@ -784,3 +784,23 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .badge-news-base { background: var(--b-prime-bg); color: var(--b-prime); }
 .badge-news-hiring { background: var(--b-federal-bg); color: var(--b-federal); }
 .badge-news-site { background: var(--b-services-bg); color: var(--b-services); }
+
+/* ---------- signup card (News and Building at Hill pages) ---------- */
+.signup-card {
+  margin-top: 1.25rem; max-width: 760px; padding: 1.1rem 1.25rem 1rem;
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--amber);
+  border-radius: 14px; box-shadow: var(--shadow);
+}
+.signup-card h2 { font-size: 1.3rem; line-height: 1.2; font-weight: 900; }
+.signup-card-list { margin: .6rem 0 0; padding: 0; list-style: none; display: grid; gap: .3rem; }
+.signup-card-list li { position: relative; padding-left: 1.6rem; }
+.signup-card-list li::before {
+  content: "✓" / ""; position: absolute; left: 0; top: 0;
+  font-weight: 900; color: var(--b-federal);
+}
+.signup-card-row { margin-top: .9rem; }
+.signup-card .btn-signup { min-height: 50px; padding: 0 1.5rem; font-size: 1.05rem; gap: .4rem; }
+@media (max-width: 479px) { .signup-card .btn-signup { width: 100%; justify-content: center; } }
+.signup-card-head { display: flex; align-items: center; gap: .85rem; }
+.signup-card-logo { flex: none; width: 52px; height: 52px; border-radius: 12px; }
+@media (prefers-color-scheme: dark) { .signup-card-logo { box-shadow: 0 0 0 1px var(--line); } }
