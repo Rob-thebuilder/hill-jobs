@@ -19,7 +19,8 @@ import { fetchUsajobs } from './lib/usajobs.mjs';
 import { fetchCareers, useLastGood } from './lib/careers.mjs';
 import { fetchEvents, upcoming, EVENT_TYPES } from './lib/events.mjs';
 import { jobsByEmployer, applyHistory, isNew, payLabel, payRange, mentionsClearance } from './lib/jobs.mjs';
-import { mountainDate } from './lib/usajobs.mjs';
+import { mountainDate, apiParamsFromJobsUrl } from './lib/usajobs.mjs';
+import { makeSnapshot } from './lib/snapshot.mjs';
 import { newsletterReady, subscribeLink, validSubscribeUrl, validatePlan } from './lib/newsletter.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -2143,6 +2144,31 @@ async function main() {
     console.log(`✓ title history: ${Object.keys(next.seen).length} titles (${hadHistory ? `since ${next.started}` : 'new history started today'})`);
   }
   const openingsCount = Object.values(jobsById).reduce((n, j) => n + j.length, 0);
+
+  // --hiring-record FILE: today's openings for the permanent hiring record (scripts/record-history.mjs
+  // adds it to the hiring-history branch). Job types and programs are counted the same way their pages count them.
+  // (Not --snapshot: that one is the newsletter's weekly snapshot, further down.)
+  if (argv.includes('--hiring-record')) {
+    const snapFile = path.resolve(argv[argv.indexOf('--hiring-record') + 1]);
+    const typeChecks = jobTypes.types.map((t) => ({ id: t.id, who: new Set(jobTypeEmployers(t, data.employers).map((r) => r.e.id)), ok: jobTypeMatcher(t) }));
+    const progChecks = missions.missions.map((m) => ({ id: m.id, ok: (title) => m.titles.some((p) => new RegExp(p, 'i').test(title)) }));
+    const snap = makeSnapshot({
+      date: today,
+      builtAt: new Date().toISOString(),
+      employers: data.employers,
+      jobsById,
+      jobCounts,
+      careers,
+      careerSourceIds: Object.keys(jobSources.sources),
+      usajobsIds: data.employers.filter((e) => apiParamsFromJobsUrl(e.jobsUrl)).map((e) => e.id),
+      historyStarted,
+      jobTypesFor: (id, title) => typeChecks.filter((c) => c.who.has(id) && c.ok(title)).map((c) => c.id),
+      programsFor: (title) => progChecks.filter((c) => c.ok(title)).map((c) => c.id),
+    });
+    await mkdir(path.dirname(snapFile), { recursive: true });
+    await writeFile(snapFile, JSON.stringify(snap));
+    console.log(`✓ hiring record: ${snap.totals.openings} openings, ${snap.reads.read} employers read, ${snap.reads.reused} reused, ${snap.reads.failed} failed → ${path.relative(ROOT, snapFile)}`);
+  }
 
   const curated = eventsFile.events.map((e) => ({ ...e, start: e.start, end: e.end || null, allDay: !/T/.test(e.start), venue: e.venue || '' }));
   const eventList = upcoming([...curated, ...pulled], today);

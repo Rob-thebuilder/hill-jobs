@@ -45,7 +45,16 @@ jobs:
         env:
           USAJOBS_API_KEY: ${{ github.event_name != 'pull_request' && secrets.USAJOBS_API_KEY || '' }}
           USAJOBS_EMAIL: ${{ github.event_name != 'pull_request' && secrets.USAJOBS_EMAIL || '' }}
-        run: node scripts/build.mjs --history .cache/title-history.json
+        run: node scripts/build.mjs --history .cache/title-history.json --hiring-record .record/snapshot.json
+      # Today's openings for the permanent hiring record (job "record" below). Uploaded before the
+      # phone checks, so a flaky Chrome run doesn't lose the day.
+      - name: Upload hiring record snapshot
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && hashFiles('.record/snapshot.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hiring-record
+          path: .record/snapshot.json
+          retention-days: 7
       - name: Save build cache
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && hashFiles('.cache/**') != ''
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -76,6 +85,52 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Permanent hiring record: adds today's snapshot to the public `hiring-history` branch
+  # (days/YYYY/YYYY-MM-DD.json plus daily.csv, employers.csv, groups.csv). This is the only job
+  # that can write to the repo, and it only writes that branch. It runs even if the phone checks
+  # failed, as long as the build uploaded a snapshot. SPEC.md §6b.
+  record:
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: hiring-history
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: site
+      - id: snap
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: hiring-record
+          path: record
+      - name: Add today to the hiring-history branch
+        if: steps.snap.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          if git ls-remote --exit-code --heads "$url" hiring-history >/dev/null; then
+            git clone --quiet --depth 1 --branch hiring-history "$url" history
+          else
+            git init --quiet -b hiring-history history
+            git -C history remote add origin "$url"
+          fi
+          node site/scripts/record-history.mjs record/snapshot.json history
+          cd history
+          git add -A
+          if git diff --cached --quiet; then echo "No change to record"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Hiring record: $(node -p 'require("../record/snapshot.json").date')"
+          git push --quiet origin hiring-history
 
   # After the site is live (so the key file is reachable), tell Bing and the other IndexNow
   # engines what changed. A push to main may change any page; the daily rebuild only refreshes
