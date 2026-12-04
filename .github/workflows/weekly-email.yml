@@ -41,10 +41,14 @@ jobs:
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
         run: node scripts/build.mjs --out _site --snapshot snapshot.json
 
+      # With the BEEHIIV_API_KEY and BEEHIIV_PUBLICATION_ID secrets set (beehiiv Pro or Enterprise), the email is
+      # also created as a DRAFT post in beehiiv for approval. Without them, the issue has copy-and-paste steps.
       - name: Build Tuesday's email
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: node scripts/weekly-email.mjs --current snapshot.json --previous previous/snapshot.json --out email.html --issue issue.md --preview-url "$RUN_URL"
+          BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
+          BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
+        run: node scripts/weekly-email.mjs --current snapshot.json --previous previous/snapshot.json --out email.html --issue issue.md --preview-url "$RUN_URL" --beehiiv
 
       - name: Keep this week's snapshot for next week
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
