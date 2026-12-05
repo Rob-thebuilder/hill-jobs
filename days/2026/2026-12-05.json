@@ -1,18 +1,18 @@
 {
  "schema": 1,
  "date": "2026-12-05",
- "builtAt": "2026-12-05T14:19:35.043Z",
+ "builtAt": "2026-12-05T14:48:43.203Z",
  "historyStarted": "2026-12-01",
  "totals": {
-  "openings": 758,
-  "new": 153,
+  "openings": 746,
+  "new": 139,
   "employersWithOpenings": 27,
   "withPay": 79,
   "clearanceInTitle": 22
  },
  "reads": {
-  "read": 24,
-  "reused": 6,
+  "read": 27,
+  "reused": 3,
   "failed": 0,
   "notRead": 0
  },
@@ -36,9 +36,8 @@
    "new": 0
   },
   "aerospace-corp": {
-   "careers": "reused",
-   "readOn": "2026-12-04",
-   "status": "reused",
+   "careers": "read",
+   "status": "read",
    "openings": 3,
    "new": 0
   },
@@ -57,8 +56,8 @@
   "bae-systems": {
    "careers": "read",
    "status": "read",
-   "openings": 36,
-   "new": 26
+   "openings": 30,
+   "new": 20
   },
   "boeing": {
    "careers": "read",
@@ -67,10 +66,9 @@
    "new": 0
   },
   "booz-allen": {
-   "careers": "reused",
-   "readOn": "2026-12-04",
-   "status": "reused",
-   "openings": 7,
+   "careers": "read",
+   "status": "read",
+   "openings": 11,
    "new": 3
   },
   "caci": {
@@ -110,11 +108,10 @@
    "new": 6
   },
   "draper": {
-   "careers": "reused",
-   "readOn": "2026-12-04",
-   "status": "reused",
-   "openings": 18,
-   "new": 13
+   "careers": "read",
+   "status": "read",
+   "openings": 10,
+   "new": 6
   },
   "el-blake": {
    "careers": "read",
@@ -138,8 +135,8 @@
   "kbr": {
    "careers": "read",
    "status": "read",
-   "openings": 7,
-   "new": 1
+   "openings": 5,
+   "new": 0
   },
   "kihomac": {
    "careers": "read",
@@ -226,8 +223,8 @@
    "new": 1
   },
   "engineering": {
-   "openings": 376,
-   "new": 73
+   "openings": 367,
+   "new": 62
   },
   "healthcare": {
    "openings": 1,
@@ -238,8 +235,8 @@
    "new": 1
   },
   "it-cybersecurity": {
-   "openings": 24,
-   "new": 15
+   "openings": 25,
+   "new": 16
   },
   "logistics-supply": {
    "openings": 8,
@@ -272,12 +269,12 @@
    "new": 1
   },
   "f-35": {
-   "openings": 1,
+   "openings": 2,
    "new": 1
   },
   "icbm-sentinel": {
-   "openings": 257,
-   "new": 39
+   "openings": 255,
+   "new": 37
   },
   "networks-data-centers": {
    "openings": 5,
@@ -340,29 +337,23 @@
  {"employer":"air-force-civilian-hill","title":"Human resources assistant","posted":"2026-12-01","firstSeen":"2026-12-01","pay":{"min":34799,"max":56039,"per":"year"},"url":"https://www.usajobs.gov/job/894802800","new":true},
  {"employer":"air-force-civilian-hill","title":"Production Controller(Aircraft)","posted":"2026-12-04","firstSeen":"2026-12-04","pay":{"min":71957,"max":113185,"per":"year"},"url":"https://www.usajobs.gov/job/895266100","new":true},
  {"employer":"bae-systems","title":"Program Scheduler","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133424BR/Program-Scheduler","new":true},
- {"employer":"bae-systems","title":"Lead Electrical Engineer","posted":"2026-11-11","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131584BR/Lead-Electrical-Engineer"},
  {"employer":"bae-systems","title":"Cybersecurity Analyst (ISSO)","posted":"2026-11-11","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/126357BR/Cybersecurity-Analyst-ISSO"},
  {"employer":"bae-systems","title":"Configuration Manager/Data Manager","posted":"2026-11-11","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131250BR/Configuration-Manager-Data-Manager"},
+ {"employer":"bae-systems","title":"Lead Electrical Engineer","posted":"2026-11-11","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131584BR/Lead-Electrical-Engineer"},
  {"employer":"bae-systems","title":"Mk21A Systems Engineer","posted":"2026-10-23","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130940BR/Mk21A-Systems-Engineer"},
  {"employer":"bae-systems","title":"Software Requirements Lead","posted":"2026-11-06","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/129430BR/Software-Requirements-Lead"},
  {"employer":"bae-systems","title":"Flight Test Engineering Analyst/Manager","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131019BR/Flight-Test-Engineering-Analyst-Manager"},
- {"employer":"bae-systems","title":"Senior Software Test Engineer","posted":"2026-11-18","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130224BR/Senior-Software-Test-Engineer"},
  {"employer":"bae-systems","title":"Senior Financial Analyst","posted":"2026-11-19","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130679BR/Senior-Financial-Analyst"},
+ {"employer":"bae-systems","title":"Senior Software Test Engineer","posted":"2026-11-18","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130224BR/Senior-Software-Test-Engineer"},
  {"employer":"bae-systems","title":"Systems Software Engineer","posted":"2026-11-18","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130225BR/Systems-Software-Engineer"},
- {"employer":"bae-systems","title":"Information System Security Engineer (ISSE)","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132364BR/Information-System-Security-Engineer-ISSE","new":true},
- {"employer":"bae-systems","title":"Senior Flight Test Engineer/Analyst","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132313BR/Senior-Flight-Test-Engineer-Analyst","new":true},
- {"employer":"bae-systems","title":"Domain System Administrator","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133348BR/Domain-System-Administrator","new":true},
- {"employer":"bae-systems","title":"Sentinel Future Capabilities Requirements Senior Systems Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131936BR/Sentinel-Future-Capabilities-Requirements-Senior-Systems-Engineer","new":true},
- {"employer":"bae-systems","title":"Mk21A Engineering Manager & Test Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132308BR/Mk21A-Engineering-Manager-Test-Engineer","new":true},
- {"employer":"bae-systems","title":"Production Management Specialist","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132828BR/Production-Management-Specialist","new":true},
- {"employer":"bae-systems","title":"Senior ICBM GN&C Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132128BR/Senior-ICBM-GN-C-Engineer","new":true},
- {"employer":"bae-systems","title":"Modeling and Simulation Lead","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132101BR/Modeling-and-Simulation-Lead","new":true},
- {"employer":"bae-systems","title":"Mk21A Flight Test Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132132BR/Mk21A-Flight-Test-Engineer","new":true},
- {"employer":"bae-systems","title":"Digital Engineering System Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131745BR/Digital-Engineering-System-Engineer","new":true},
- {"employer":"bae-systems","title":"Sentinel ICBM Secondary Launch Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132835BR/Sentinel-ICBM-Secondary-Launch-Engineer","new":true},
- {"employer":"bae-systems","title":"Database Administrator","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133032BR/Database-Administrator","new":true},
- {"employer":"bae-systems","title":"Flight Test Engineer/Analyst","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131709BR/Flight-Test-Engineer-Analyst","new":true},
  {"employer":"bae-systems","title":"Systems Administrator, Infrastructure","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133408BR/Systems-Administrator-Infrastructure","new":true},
+ {"employer":"bae-systems","title":"Modeling and Simulation Lead","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132101BR/Modeling-and-Simulation-Lead","new":true},
+ {"employer":"bae-systems","title":"Database Administrator","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133032BR/Database-Administrator","new":true},
+ {"employer":"bae-systems","title":"Mk21A Flight Test Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132132BR/Mk21A-Flight-Test-Engineer","new":true},
+ {"employer":"bae-systems","title":"Sentinel ICBM Secondary Launch Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132835BR/Sentinel-ICBM-Secondary-Launch-Engineer","new":true},
+ {"employer":"bae-systems","title":"Information System Security Engineer (ISSE)","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132364BR/Information-System-Security-Engineer-ISSE","new":true},
+ {"employer":"bae-systems","title":"Flight Test Engineer/Analyst","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131709BR/Flight-Test-Engineer-Analyst","new":true},
+ {"employer":"bae-systems","title":"Digital Engineering System Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131745BR/Digital-Engineering-System-Engineer","new":true},
  {"employer":"bae-systems","title":"Security Controls Assessor Representative (SCAR)","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132584BR/Security-Controls-Assessor-Representative-SCAR","new":true},
  {"employer":"bae-systems","title":"IT Enterprise Architect","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/129569BR/IT-Enterprise-Architect","new":true},
  {"employer":"bae-systems","title":"Sentinel ICBM Launch Execution Engineeer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132323BR/Sentinel-ICBM-Launch-Execution-Engineeer","new":true},
@@ -379,10 +370,14 @@
  {"employer":"booz-allen","title":"Virtual Desktop Infrastructure Engineer, Mid","posted":"2026-11-09","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Virtual-Desktop-Infrastructure-Engineer--Mid_R0253222"},
  {"employer":"booz-allen","title":"Technical Project Manager","posted":"2026-11-20","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Technical-Project-Manager_R0253957"},
  {"employer":"booz-allen","title":"ICBM Requirements and Integration Manager","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/ICBM-Requirements-and-Integration-Manager_R0254626","new":true},
- {"employer":"booz-allen","title":"Network Engineer","posted":"2026-11-24","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Network-Engineer_R0254172"},
+ {"employer":"booz-allen","title":"DevOps Platform Engineer","posted":"2026-11-05","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Arlington-VA/DevOps-Platform-Engineer_R0253070"},
+ {"employer":"booz-allen","title":"F-35 Sustainment Engineering Analyst","posted":"2026-11-27","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Worth-TX/F-35-Sustainment-Engineering-Analyst_R0254348"},
+ {"employer":"booz-allen","title":"Data Loss Prevention Engineer","posted":"2026-11-17","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Data-Loss-Prevention-Engineer_R0251894"},
+ {"employer":"booz-allen","title":"Network Engineer, Senior","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Network-Engineer--Senior_R0252507","new":true},
+ {"employer":"booz-allen","title":"Kubernetes Infrastructure Engineer","posted":"2026-11-17","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Kubernetes-Infrastructure-Engineer_R0253680"},
  {"employer":"booz-allen","title":"Application Security Engineer","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Application-Security-Engineer_R0247897","new":true},
- {"employer":"booz-allen","title":"Data Loss Prevention Engineer","posted":"2026-11-17","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Data-Loss-Prevenetion-Engineer_R0251896"},
- {"employer":"booz-allen","title":"PKI Engineer","firstSeen":"2026-12-04","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/PKI-Engineer_R0251907","new":true},
+ {"employer":"booz-allen","title":"Application Security Engineer, Lead","posted":"2026-11-19","firstSeen":"2026-12-04","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Application-Security-Engineer--Lead_R0253039"},
+ {"employer":"booz-allen","title":"Network Engineer","posted":"2026-11-24","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Network-Engineer_R0254157"},
  {"employer":"caci","title":"Chinese Operational Language Analyst","posted":"2026-05-28","firstSeen":"2026-12-01","url":"https://searchcareers.caci.com/careers/job/1443148808819"},
  {"employer":"caci","title":"Operational Language Analyst","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://searchcareers.caci.com/careers/job/1443148810181"},
  {"employer":"caci","title":"Spanish Operational Language Analyst","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://searchcareers.caci.com/careers/job/1443154884016","new":true},
@@ -413,19 +408,11 @@
  {"employer":"draper","title":"System Quality Engineer","firstSeen":"2026-12-02","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Principal-System-Quality-Engineer_JR002749","new":true},
  {"employer":"draper","title":"Classified Systems Administrator 2","posted":"2026-11-25","firstSeen":"2026-12-02","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Classified-Systems-Administrator-2_JR003152"},
  {"employer":"draper","title":"Isso 2","posted":"2026-11-25","firstSeen":"2026-12-02","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/ISSO-2_JR003149"},
- {"employer":"draper","title":"Senior Sensor Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Sensor-Electronics-Engineer_JR002812","new":true},
- {"employer":"draper","title":"Principal Hardware Electronic Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Hardware-Electronic-Engineer_JR002805","new":true},
- {"employer":"draper","title":"Senior Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Electronics-Design-Engineer_JR002806","new":true},
  {"employer":"draper","title":"Principal Hardware Instrument Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Hardware-Instrument-Engineer_JR002813","new":true},
- {"employer":"draper","title":"Senior Power Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Power-Electronics-Engineer_JR002799","new":true},
- {"employer":"draper","title":"Principal Power Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Power-Electronics-Engineer_JR002800","new":true},
- {"employer":"draper","title":"Senior Mixed Signal Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Mixed-Signal-Electronics-Design-Engineer_JR002803","new":true},
- {"employer":"draper","title":"Senior Digital Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Digital-Electronics-Design-Engineer_JR002811","new":true},
  {"employer":"draper","title":"ECAD Layout Designer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/ECAD-Layout-Design-Engineer_JR002976","new":true},
- {"employer":"draper","title":"Program Manager II","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Reston-VA/Program-Manager-II_JR002714-1","new":true},
+ {"employer":"draper","title":"Sr. Program Finance Analyst","posted":"2026-12-04","firstSeen":"2026-12-05","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Sr-Program-Finance-Analyst_JR003213","new":true},
  {"employer":"draper","title":"Principal Supply Chain Analyst","posted":"2026-12-04","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Supply-Chain-Analyst_JR003123","new":true},
  {"employer":"draper","title":"Program Finance Analyst 2","posted":"2026-11-25","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Program-Finance-Analyst-2_JR002889"},
- {"employer":"draper","title":"Sr. Supply Chain Specialist","posted":"2026-11-16","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Sr-Supply-Chain-Specialist_JR003142"},
  {"employer":"el-blake","title":"Technical Publications Specialist","posted":"2026-10-19","firstSeen":"2026-12-01","pay":{"min":55000,"max":75000,"per":"year"},"url":"https://elblakecorp.applicantpro.com/jobs/4247746"},
  {"employer":"el-blake","title":"FMS Training Specialist","posted":"2026-10-19","firstSeen":"2026-12-03","pay":{"min":60000,"max":80000,"per":"year"},"url":"https://elblakecorp.applicantpro.com/jobs/4248366"},
  {"employer":"el-blake","title":"Foreign Military Sales (FMS) Subject Matter Expert (SME)","posted":"2026-10-30","firstSeen":"2026-12-01","pay":{"min":80000,"max":100000,"per":"year"},"url":"https://elblakecorp.applicantpro.com/jobs/4261879"},
@@ -442,8 +429,6 @@
  {"employer":"kbr","title":"JR Electrical & Computer Engineer","firstSeen":"2026-12-01","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Electrical---Computer-Engineer_R2128746"},
  {"employer":"kbr","title":"JR Software Engineer","firstSeen":"2026-12-01","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Software-Engineer_R2128745"},
  {"employer":"kbr","title":"JR System Engineer","firstSeen":"2026-12-01","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-System-Engineer_R2128868"},
- {"employer":"kbr","title":"JR Signal Processing Engineer","firstSeen":"2026-12-01","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Signal-Processing-Engineer_R2128869"},
- {"employer":"kbr","title":"Air Force Division Growth Lead","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/Air-Force-Division-Growth-Lead_R3001850","new":true},
  {"employer":"kihomac","title":"Aircraft Electrical System Technician","posted":"2025-08-24","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/12EC1B36EF"},
  {"employer":"kihomac","title":"Airframe and Powerplant Specialist","posted":"2026-06-16","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/929228C242"},
  {"employer":"kihomac","title":"Cleared Electrical Engineer","posted":"2026-06-18","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/B03D633EBB"},
@@ -487,10 +472,10 @@
  {"employer":"lockheed-martin","title":"Software Engineer Staff - Level 4","posted":"2026-10-08","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477046804"},
  {"employer":"lockheed-martin","title":"Software Engineer - Level 2","posted":"2026-10-08","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477030954"},
  {"employer":"lockheed-martin","title":"F-22 Depot IMIS Administrator Lead","posted":"2026-11-23","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477969052"},
- {"employer":"lockheed-martin","title":"Systems Engineer - Level 4","posted":"2026-10-06","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476969208"},
  {"employer":"lockheed-martin","title":"Systems Engineer Stf - E4","posted":"2026-11-25","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996478037553"},
- {"employer":"lockheed-martin","title":"Systems Engineer, Staff","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476391297"},
  {"employer":"lockheed-martin","title":"Project Engineering Asc Mgr - L4","posted":"2026-12-01","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477108478","new":true},
+ {"employer":"lockheed-martin","title":"Systems Engineer, Staff","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476391297"},
+ {"employer":"lockheed-martin","title":"Systems Engineer - Level 4","posted":"2026-10-06","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476969208"},
  {"employer":"lockheed-martin","title":"ERP Business Analyst Sr Stf - E5","posted":"2026-08-20","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476350861"},
  {"employer":"mitre","title":"Cryptography and Nuclear Codes Engineer, Lead","posted":"2026-10-29","firstSeen":"2026-12-01","url":"https://careers.mitre.org/us/en/job/R117892/Cryptography-and-Nuclear-Codes-Engineer-Lead"},
  {"employer":"northrop-grumman","title":"Principal Field Engineer (Hill AFB)","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075690251","new":true},
@@ -980,18 +965,14 @@
  {"employer":"northrop-grumman","title":"Sentinel - Program Cost and Schedule Control Analyst (19850 / 20607)","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075670934","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Principal/Mechanical Engineer - CPLM/NX SME (Secret Clearance) *19343","posted":"2026-12-01","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075646023","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Principal/Sr Principal Systems Engineer (Network Integration) 19578*","posted":"2026-09-01","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073942715"},
- {"employer":"northrop-grumman","title":"Sentinel - Principal Mechanical Engineer MMV (18736*)","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340071717622","new":true},
- {"employer":"northrop-grumman","title":"Sentinel - Nuclear Hardness Survivability Engineer - 20483*","posted":"2026-11-03","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075168544"},
  {"employer":"northrop-grumman","title":"Staff Systems Test Engineer - 20771","posted":"2026-11-23","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075518024"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal/Sr Principal Interface Systems Engineer (18047*)","posted":"2026-12-01","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075673685","new":true},
  {"employer":"northrop-grumman","title":"SkillBridge EHS Engineer 2 / 3- 16432-1","posted":"2026-11-08","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075228806"},
  {"employer":"northrop-grumman","title":"Principal Communications Strategist Level 3 or 4 (LED)","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075665768","new":true},
  {"employer":"northrop-grumman","title":"Systems Test / Principal Systems Test Engineer - 20165","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075317022"},
- {"employer":"northrop-grumman","title":"Mechanical Engineer L3 - Flight Systems Futures -TS Required (18524*)","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340072869505","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Staff Systems Engineer - Lab Test Capability Lead - 20179","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075170861","new":true},
  {"employer":"northrop-grumman","title":"Principal / Cybersecurity Analyst - 19945 19944 19943 - Roy Utah","posted":"2026-11-03","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075169651"},
  {"employer":"northrop-grumman","title":"Principal Computer Systems Analyst - Linux - 20697 - Roy Utah","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075673566","new":true},
- {"employer":"northrop-grumman","title":"Sr Principal Mechanical Engineer (Top Secret Clearance) 20750","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075317546","new":true},
  {"employer":"northrop-grumman","title":"Sr Principal Engineer Mission Assurance - 14114-1","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075527672","new":true},
  {"employer":"northrop-grumman","title":"Senior Principal Supply Chain Subcontract Specialist - 20776","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075642837","new":true},
  {"employer":"northrop-grumman","title":"Cybersecurity Analyst - 19898 - Roy Utah","posted":"2026-11-09","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075232417"},
@@ -1019,6 +1000,8 @@
  {"employer":"northrop-grumman","title":"Embedded Software Engineer 3 / 4-18520","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075673144","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Principal/Sr Principal Mechanical Engineer -Mechanisms (16934)","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340070440913","new":true},
  {"employer":"northrop-grumman","title":"Sentinel Senior Program Manager 3 - 20746","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075667036","new":true},
+ {"employer":"northrop-grumman","title":"Sentinel - Modeling Simulation & Analysis Systems Engineer- *19200","posted":"2026-08-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073375096"},
+ {"employer":"northrop-grumman","title":"Engineer Mechanical - *20383","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075258450"},
  {"employer":"northrop-grumman","title":"Property and Asset Management Analyst - 20141","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340074844064","new":true},
  {"employer":"northrop-grumman","title":"Associate CPLM SME Electrical/ CPLM SME Electrical Engineer - 20678","posted":"2026-11-09","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075146254"},
  {"employer":"northrop-grumman","title":"Staff Engineer Mission Assurance - 20633","posted":"2026-11-10","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075191154"},
@@ -1028,11 +1011,13 @@
  {"employer":"northrop-grumman","title":"Sentinel - Mechanical Engineer/Principal Mechanical Engineer (19653)","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075669490","new":true},
  {"employer":"northrop-grumman","title":"Associate Engineer Mechanical - 18982","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075687798","new":true},
  {"employer":"northrop-grumman","title":"2027 PC Network Support Tech Intern - Roy UT","posted":"2026-12-03","firstSeen":"2026-12-04","url":"https://jobs.northropgrumman.com/careers/job/1340075709979","new":true},
- {"employer":"northrop-grumman","title":"Sentinel - Modeling Simulation & Analysis Systems Engineer- *19200","posted":"2026-08-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073375096"},
- {"employer":"northrop-grumman","title":"Engineer Mechanical - *20383","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075258450"},
+ {"employer":"northrop-grumman","title":"Sentinel - Principal Mechanical Engineer MMV (18736*)","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340071717622","new":true},
+ {"employer":"northrop-grumman","title":"Sr Principal Mechanical Engineer (Top Secret Clearance) 20750","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075317546","new":true},
+ {"employer":"northrop-grumman","title":"Mechanical Engineer L3 - Flight Systems Futures -TS Required (18524*)","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340072869505","new":true},
  {"employer":"northrop-grumman","title":"Staff Systems Engineer - Nuclear Hardness & Survivability -18271","posted":"2026-09-20","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072623673"},
  {"employer":"northrop-grumman","title":"Principal/Sr. Principal Mechanical Engineer - Hardware Design Integration","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074888538","new":true},
  {"employer":"northrop-grumman","title":"Sentinel- Principal/Sr. Principal Program Planning and Scheduling Analyst - (20609/20752/20753/20754)","posted":"2026-11-15","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075141769"},
+ {"employer":"northrop-grumman","title":"Sentinel - Nuclear Hardness Survivability Engineer - 20483*","posted":"2026-11-03","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075168544"},
  {"employer":"northrop-grumman","title":"Industrial Engineer - 19521","posted":"2026-08-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073690647"},
  {"employer":"northrop-grumman","title":"Analyst / Principal Logistics Management Analyst - 15529-1","posted":"2026-11-18","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074622869"},
  {"employer":"northrop-grumman","title":"Sentinel Electronic Technician 3 - 20649","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075555466","new":true},
