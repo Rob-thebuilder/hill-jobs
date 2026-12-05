@@ -88,7 +88,8 @@ test('every listing is recorded in data/TRAINING-REVIEW.md', () => {
 
 test('the homepage links to the page from the hero and the footer', () => {
   const base = renderBase('hill', data.bases.hill, data.employers, site, readBase, null, null, null, {});
-  assert.match(base, /<a class="guide-link" href="\.\/get-trained\/">Get trained for a trade/);
+  assert.match(base, /<a class="guide-link" href="\.\/get-trained\/#trades">Get trained for a trade/);
+  assert.match(base, /<a class="guide-link" href="\.\/get-trained\/#engineering-it">Engineering, IT and cyber/);
   assert.match(base, /<p class="fine">[\s\S]*href="\.\/get-trained\/">Get Trained<\/a>/);
 });
 test('the other pages link to it in their footers', async () => {
