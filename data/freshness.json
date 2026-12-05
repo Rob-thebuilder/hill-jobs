@@ -17,24 +17,19 @@
     },
     {
       "id": "hill-announcement-885616700",
-      "what": "Hill announcement cited in the guide's applying steps (PALACE Acquire)",
+      "what": "Hill announcement cited in the guide (PALACE Acquire): still open, still states the two-page resume limit",
       "url": "https://www.usajobs.gov/job/885616700",
+      "expect": ["may not exceed two pages"],
       "alarm": ["This job announcement has closed", "announcement has closed"],
-      "update": "Swap in a current Hill announcement in templates/guide.html (#applying) and GUIDE-SOURCES.md section 1b"
+      "update": "If it closed, swap in a current Hill announcement in templates/guide.html (#applying), GUIDE-SOURCES.md section 1b and this watch entry. If the two-page wording changed, also check templates/resume-check.html and assets/resume-check.js"
     },
     {
       "id": "hill-announcement-892425000",
-      "what": "Hill announcement cited in the guide's applying steps (Fuel Distribution System Worker)",
+      "what": "Hill announcement cited in the guide (Fuel Distribution System Worker): still open, still states the two-page resume limit",
       "url": "https://www.usajobs.gov/job/892425000",
+      "expect": ["may not exceed two pages"],
       "alarm": ["This job announcement has closed", "announcement has closed"],
-      "update": "Swap in a current Hill announcement in templates/guide.html (#applying) and GUIDE-SOURCES.md section 1b"
-    },
-    {
-      "id": "usajobs-two-page",
-      "what": "OPM: the two-page resume limit (guide and resume checker)",
-      "url": "https://www.opm.gov/policy-data-oversight/hiring-information/merit-hiring-plan-resources/agency-guidance-on-the-two-page-limit-on-resume-length",
-      "expect": ["two-page"],
-      "update": "templates/guide.html (#applying), templates/resume-check.html and assets/resume-check.js (federal length check)"
+      "update": "If it closed, swap in a current Hill announcement in templates/guide.html (#applying), GUIDE-SOURCES.md section 1b and this watch entry. If the two-page wording changed, also check templates/resume-check.html and assets/resume-check.js"
     },
     {
       "id": "opm-schedule-a",
