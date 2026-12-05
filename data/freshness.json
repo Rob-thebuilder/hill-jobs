@@ -31,9 +31,9 @@
     },
     {
       "id": "usajobs-two-page",
-      "what": "USAJOBS two-page resume limit (guide and resume checker)",
-      "url": "https://help.usajobs.gov/faq/application/documents/resume/page-limit",
-      "expect": ["two pages"],
+      "what": "OPM: the two-page resume limit (guide and resume checker)",
+      "url": "https://www.opm.gov/policy-data-oversight/hiring-information/merit-hiring-plan-resources/agency-guidance-on-the-two-page-limit-on-resume-length",
+      "expect": ["two-page"],
       "update": "templates/guide.html (#applying), templates/resume-check.html and assets/resume-check.js (federal length check)"
     },
     {

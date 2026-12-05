@@ -102,6 +102,6 @@ test('data/freshness.json: well-formed watch list, reminders and stale limits', 
 
 test('every watched page is one the site cites or links to', async () => {
   const sources = await readFile(new URL('../data/GUIDE-SOURCES.md', import.meta.url), 'utf8');
-  const extra = [await readFile(new URL('../templates/resume-check.html', import.meta.url), 'utf8'), JSON.stringify(await read('data/programs.json')), JSON.stringify(await read('data/resources.json'))].join('\n');
+  const extra = [await readFile(new URL('../templates/resume-check.html', import.meta.url), 'utf8'), await readFile(new URL('../data/RESUME-CHECK-REVIEW.md', import.meta.url), 'utf8'), JSON.stringify(await read('data/programs.json')), JSON.stringify(await read('data/resources.json'))].join('\n');
   for (const w of config.watch) assert.ok(sources.includes(w.url) || extra.includes(w.url), `${w.id}: ${w.url} isn't cited anywhere`);
 });
