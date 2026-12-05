@@ -14,6 +14,10 @@
     "_note": "Let's Connect form in the footer. Create a free Web3Forms access key at https://web3forms.com using rob@workathill.com (messages go to the email the key was made with), then paste it here. The key is meant to be public: it can only send messages to that inbox. Until it's set, the form stays off the page.",
     "web3formsKey": "9b9a8afc-59c0-4573-b361-b4007c200b3a"
   },
+  "resumeCheck": {
+    "_note": "Resume screen checker at /resume-check/. \"preview\": built for testing, but noindex, marked \"Test version\", and not linked from anywhere on the site (not in the sitemap, site search or Resume tab). \"live\": launched, indexable, in the sitemap and site search, and linked from the Resume tab. \"off\": not built. Test notes and sources: data/RESUME-CHECK-REVIEW.md.",
+    "status": "preview"
+  },
   "_formExample": {
     "formUrl": "https://docs.google.com/forms/d/e/FORM_ID/viewform",
     "companyEntry": "entry.111111111",

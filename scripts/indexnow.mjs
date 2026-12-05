@@ -12,7 +12,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sitemapPaths, indexNowKeyFile } from './build.mjs';
+import { sitemapPaths, indexNowKeyFile, optionalPaths } from './build.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -24,7 +24,7 @@ export function buildSubmission(site, bases, scope = 'all', employers = [], jobT
   const keyFile = indexNowKeyFile(site);
   if (!keyFile) return null;
   const root = site.siteUrl.replace(/\/$/, '');
-  const paths = scope === 'home' ? ['/'] : sitemapPaths(bases, employers, jobTypes, [], missions);
+  const paths = scope === 'home' ? ['/'] : sitemapPaths(bases, employers, jobTypes, [], missions, optionalPaths(site));
   return {
     host: new URL(root).host,
     key: keyFile.body,
