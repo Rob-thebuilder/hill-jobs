@@ -72,3 +72,9 @@ Add events to `data/events.json` (or tell me) as they're announced.
 **Not used:**
 - Third-party aggregators (JobFairX, allevents.in, Eventbrite listings). Their organizers and venues couldn't be verified.
 - Workforce Services' workshop PDFs, which now require a state login.
+
+## Disability services (added 2026-12-05)
+
+| Listing | Free/Paid | Confidence | Evidence and notes |
+|---|---|---|---|
+| Utah Vocational Rehabilitation (Davis and Ogden offices) | Free | high | Part of Workforce Services. [How to apply](https://jobs.utah.gov/usor/vr/apply.html): office map or 1-866-454-8397. Nearest offices per the [Dec 2026 roster](https://jobs.utah.gov/usor/vr/roster.pdf): Davis District, 577 N. Lagoon Dr., Suite 500, Farmington, (385) 489-6015; Ogden District, 950 E. 25th St. #200, (801) 395-7020. Choose to Work specialists help with resumes and interviews ([flyer](https://jobs.utah.gov/usor/vr/employer/ctw.pdf)). ⚑ **Waitlist:** the [Order of Selection page](https://jobs.utah.gov/usor/vr/services/order.html) says the Significant Disability and Disability groups are closed; the card says so. Re-check quarterly. New card kind: "Disability services". |

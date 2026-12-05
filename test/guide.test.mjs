@@ -10,9 +10,9 @@ const template = await read('templates/guide.html');
 const html = renderGuide(site, template);
 const sourcesSheet = await read('data/GUIDE-SOURCES.md');
 
-test('the guide has one h1, the six sections, and an "On this page" list that links to them', () => {
+test('the guide has one h1, the seven sections, and an "On this page" list that links to them', () => {
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
-  const sections = ['federal-or-contractor', 'applying', 'pay', 'clearances', 'getting-on-base', 'preferences'];
+  const sections = ['federal-or-contractor', 'applying', 'pay', 'clearances', 'getting-on-base', 'preferences', 'disability'];
   for (const id of sections) {
     assert.match(html, new RegExp(`<section id="${id}"`), id);
     assert.match(html, new RegExp(`<a href="#${id}">`), `toc link to ${id}`);

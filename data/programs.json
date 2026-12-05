@@ -54,6 +54,24 @@
       "url": "https://jobs.otech.edu/",
       "verified": "2026-11",
       "sourceUrl": "https://jobs.otech.edu/"
+    },
+    {
+      "id": "usajobs-disability",
+      "name": "USAJOBS: Hill jobs open to people with disabilities",
+      "kind": "program",
+      "who": "Federal jobs at Hill that take Schedule A applicants (you need a proof-of-disability letter)",
+      "url": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&hp=disability",
+      "verified": "2026-12",
+      "sourceUrl": "https://help.usajobs.gov/working-in-government/unique-hiring-paths/individuals-with-disabilities"
+    },
+    {
+      "id": "workforce-recruitment-program",
+      "name": "Workforce Recruitment Program (WRP)",
+      "kind": "program",
+      "who": "College students and recent grads with disabilities: a talent pool federal managers hire from",
+      "url": "https://www.dol.gov/agencies/odep/wrp/students",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.dol.gov/agencies/odep/wrp/resources/WRP-Applicant-Eligibility"
     }
   ]
 }

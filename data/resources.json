@@ -156,6 +156,19 @@
       "url": "https://www.careeronestop.org/JobSearch/Resumes/ResumeGuide/Introduction.aspx",
       "verified": "2026-11",
       "sourceUrl": "https://cloudfront.careeronestop.org/JobSearch/Resumes/ResumeGuide/Introduction.aspx"
+    },
+    {
+      "id": "utah-vr",
+      "name": "Utah Vocational Rehabilitation (Davis and Ogden offices)",
+      "cost": "free",
+      "kind": "disability",
+      "description": "Utah's job program for people with disabilities: counseling, training and job placement. There's a waitlist for most applicants right now.",
+      "services": ["Vocational counseling", "Job placement (Choose to Work)", "Resume and interview coaching", "Assistive technology", "Information and referral"],
+      "who": "People whose disability makes it hard to get or keep a job",
+      "city": "Farmington and Ogden",
+      "url": "https://jobs.utah.gov/usor/vr/apply.html",
+      "verified": "2026-12",
+      "sourceUrl": "https://jobs.utah.gov/usor/vr/services/order.html"
     }
   ]
 }

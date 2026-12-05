@@ -135,6 +135,13 @@
       "keywords": ["veteran", "veterans preference", "vets", "vra", "military spouse", "spouse", "disabled veteran", "direct hire", "dha", "vevraa"]
     },
     {
+      "id": "guide-disability",
+      "title": "Job seekers with disabilities: Schedule A and accommodations",
+      "kind": "How hiring works",
+      "path": "how-hiring-works/#disability",
+      "keywords": ["disability", "disabilities", "disabled", "schedule a", "schedule a letter", "proof of disability", "accommodation", "reasonable accommodation", "ada", "vocational rehabilitation", "voc rehab", "vr", "sppc", "selective placement", "self identify", "self-identification", "wrp", "workforce recruitment program"]
+    },
+    {
       "id": "about-recruiters",
       "title": "For recruiters and employers: add or fix a listing",
       "kind": "About",
