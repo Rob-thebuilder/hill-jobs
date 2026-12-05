@@ -43,3 +43,27 @@ test('Trades & Maintenance employers have at least one trades role', () => {
     assert.ok((e.roles || []).some((r) => where(r).some((id) => trades.has(id))), `${e.id} is tagged trades-maintenance but no role is a trade`);
   }
 });
+
+test('look-alike words do not pull jobs into the wrong field', () => {
+  const not = {
+    'Sentinel - Electromagnetic Environmental Effects System Engineer - 17924*': 'environmental',
+    'Principal/Sr. Principal Mechanical Engineer - Environmental Control Systems': 'environmental',
+    'Sentinel - Systems Engineer - Power & Distribution (Levels T03/T04) - 20756': 'logistics-supply',
+    'Power Supply Design Engineer': 'logistics-supply',
+    'Industrial Security Analyst - Level 2/3': 'it-cybersecurity',
+    'International Trade Specialist': 'internships-entry',
+    'Internal Auditor': 'internships-entry',
+    'Business Developer': 'software',
+    'Data Restore Technician': 'retail-food',
+  };
+  for (const [title, id] of Object.entries(not)) assert.ok(!where(title).includes(id), `${title} should not be on ${id}: ${where(title)}`);
+  const is = { 'Industrial Security Analyst - Level 2/3': 'fire-police-security', 'Security Controls Assessor Representative (SCAR)': 'it-cybersecurity', 'Application Security Engineer': 'it-cybersecurity', 'Engineer (Palace Acquire Intern)': 'internships-entry', 'Store Associate': 'retail-food', 'Sentinel Principal / Sr Principal Environmental Engineer - 20680': 'environmental' };
+  for (const [title, id] of Object.entries(is)) assert.ok(where(title).includes(id), `${title} should be on ${id}: ${where(title)}`);
+});
+
+test('Engineering employers have an engineering role, unless they are tagged for other work too', () => {
+  const ok = jobTypeMatcher(jt.types.find((t) => t.id === 'engineering'));
+  for (const e of employers.filter((x) => x.categories.includes('engineering') && x.categories.length === 1)) {
+    assert.ok((e.roles || []).some(ok), `${e.id} is listed only under Engineering but has no engineering role`);
+  }
+});
