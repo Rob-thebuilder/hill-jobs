@@ -54,6 +54,19 @@
       "sourceUrl": "https://jobs.utah.gov/veteran/"
     },
     {
+      "id": "va-vre",
+      "name": "VA Veteran Readiness and Employment (VR&E)",
+      "cost": "free",
+      "kind": "veterans",
+      "description": "VA counseling, training and job help for veterans with a service-connected disability: college or trade school, apprenticeships, resumes and job placement.",
+      "services": ["Career counseling", "College and trade school", "Apprenticeships and OJT", "Resume and job search help", "Job accommodations"],
+      "who": "Veterans with a VA disability rating of 10% or more",
+      "city": "Online (apply at VA.gov)",
+      "url": "https://www.va.gov/careers-employment/vocational-rehabilitation/",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.va.gov/careers-employment/vocational-rehabilitation/eligibility/"
+    },
+    {
       "id": "weber-career-services",
       "name": "Weber State University Career Services",
       "cost": "free",

@@ -78,3 +78,9 @@ Add events to `data/events.json` (or tell me) as they're announced.
 | Listing | Free/Paid | Confidence | Evidence and notes |
 |---|---|---|---|
 | Utah Vocational Rehabilitation (Davis and Ogden offices) | Free | high | Part of Workforce Services. [How to apply](https://jobs.utah.gov/usor/vr/apply.html): office map or 1-866-454-8397. Nearest offices per the [Dec 2026 roster](https://jobs.utah.gov/usor/vr/roster.pdf): Davis District, 577 N. Lagoon Dr., Suite 500, Farmington, (385) 489-6015; Ogden District, 950 E. 25th St. #200, (801) 395-7020. Choose to Work specialists help with resumes and interviews ([flyer](https://jobs.utah.gov/usor/vr/employer/ctw.pdf)). ⚑ **Waitlist:** the [Order of Selection page](https://jobs.utah.gov/usor/vr/services/order.html) says the Significant Disability and Disability groups are closed; the card says so. Re-check quarterly. New card kind: "Disability services". |
+
+## Veterans (added 2026-12-05)
+
+| Listing | Free/Paid | Confidence | Evidence and notes |
+|---|---|---|---|
+| VA Veteran Readiness and Employment (VR&E) | Free | high | [Eligibility](https://www.va.gov/careers-employment/vocational-rehabilitation/eligibility/): rating of at least 10%, no dishonorable discharge; no time limit if discharged on or after Jan 1, 2013; service members with a 20% pre-discharge rating. [Services](https://www.va.gov/careers-employment/vocational-rehabilitation/): counseling, job training, resume development, help finding and keeping a job and accommodations, OJT and apprenticeships, college or trade school. National program, listed as "Online (apply at VA.gov)". ⚑ Weber State students can also meet the campus VetSuccess on Campus counselor ([weber.edu contact page](https://www.weber.edu/military-affiliated/contact.html)); not added since it's students only. |

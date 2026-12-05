@@ -619,6 +619,21 @@
       "url": "https://www.smartscholarship.org/smart",
       "verified": "2026-12",
       "sourceUrl": "https://www.nrl.navy.mil/Careers/Students/SMART-Scholarship-Program/"
+    },
+    {
+      "id": "va-vre",
+      "section": "funding",
+      "name": "VA Veteran Readiness and Employment (VR&E, Chapter 31)",
+      "provider": "Department of Veterans Affairs",
+      "city": "Online (apply at VA.gov)",
+      "length": null,
+      "cost": null,
+      "credential": null,
+      "note": "For veterans with a VA disability rating of 10% or more. A VA counselor builds a plan that can include college, trade school, apprenticeships or on-the-job training.",
+      "search": null,
+      "url": "https://www.va.gov/careers-employment/vocational-rehabilitation/",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.va.gov/careers-employment/vocational-rehabilitation/eligibility/"
     }
   ]
 }

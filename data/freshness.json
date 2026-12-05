@@ -51,6 +51,20 @@
       "url": "https://www.dol.gov/agencies/odep/wrp/students",
       "expect": ["Workforce Recruitment Program"],
       "update": "data/programs.json (workforce-recruitment-program) and templates/guide.html (#disability)"
+    },
+    {
+      "id": "va-vre-eligibility",
+      "what": "VA VR&E: 10% rating, and no time limit for discharges on or after Jan 1, 2013",
+      "url": "https://www.va.gov/careers-employment/vocational-rehabilitation/eligibility/",
+      "expect": ["service-connected disability rating of at least 10%", "no time limit on your eligibility"],
+      "update": "The VR&E bullets in templates/guide.html (#preferences), the va-vre cards in data/resources.json and data/training.json, and GUIDE-SOURCES.md section 5a"
+    },
+    {
+      "id": "opm-structured-interviews",
+      "what": "OPM: structured interviews are usually scored by a panel",
+      "url": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/structured-interviews/",
+      "expect": ["usually scored by a panel", "describe a past behavior"],
+      "update": "The \"Federal jobs\" bullets in templates/guide.html (#interviews) and GUIDE-SOURCES.md section 4a"
     }
   ],
   "reminders": [
