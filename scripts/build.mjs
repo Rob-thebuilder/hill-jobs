@@ -1598,6 +1598,7 @@ export const TRAINING_SECTIONS = {
   apprenticeships: ['Apprenticeships', 'Get paid on the job while you take the required classes. Union programs place you with an employer. For the college programs, you find a job as an apprentice first, then take the classes.'],
   aviation: ['Aircraft mechanic (A&P) schools', 'These Utah programs prepare you for the FAA mechanic exams (airframe and powerplant, or "A&P"). None is in Davis or Weber County yet.'],
   'it-cyber': ['IT and cybersecurity', 'Many IT and cyber jobs at Hill, federal and contractor, need a DoD 8140 qualification, often a certification such as CompTIA Security+. Look up what your job role needs first, then pick a program. Davis Tech lengths are for part-time study (15 hours a week).'],
+  degrees: ['Engineering and computer science degrees', "Hill's federal engineering and software groups and its defense contractors hire engineers and computer scientists with bachelor's degrees. Federal jobs have degree rules, shown first, so check them before you pick a program."],
   funding: ['Paying for training', 'Grants, state help, free tuition and military credentialing programs that can lower what you pay.'],
 };
 const TRAINING_KEYS = ['id', 'section', 'name', 'provider', 'city', 'length', 'cost', 'credential', 'note', 'search', 'url', 'verified', 'sourceUrl'];
