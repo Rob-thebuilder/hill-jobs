@@ -342,7 +342,6 @@
       "description": "Warehousing and distribution of parts for F-35, F-22, F-16, A-10 and C-130 depot work at Hill",
       "categories": [
         "logistics-supply",
-        "trades-maintenance",
         "software-it",
         "admin-business"
       ],
@@ -585,8 +584,7 @@
       "type": "services",
       "description": "Warehouse and distribution support for DLA Distribution at Hill AFB",
       "categories": [
-        "logistics-supply",
-        "trades-maintenance"
+        "logistics-supply"
       ],
       "roles": [
         "Warehouse specialist",
@@ -1216,8 +1214,7 @@
       "description": "Range operations and technical staff for the Utah Test and Training Range, from its range office at Hill AFB",
       "categories": [
         "engineering",
-        "software-it",
-        "trades-maintenance"
+        "software-it"
       ],
       "roles": [
         "Mission operations controller",
