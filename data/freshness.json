@@ -76,6 +76,13 @@
       "how": "RESOURCES-REVIEW.md, PROGRAMS-REVIEW.md, ROLES-REVIEW.md, WORKSITE-REVIEW.md, CONSTRUCTION-REVIEW.md."
     },
     {
+      "id": "dod-union-status",
+      "what": "Union line on Career moves: has DoD union coverage changed? (court case, FY2027 NDAA, new DoD memos)",
+      "next": "2027-01-15",
+      "everyMonths": 3,
+      "how": "Check the AFGE Local 1410 v. DoD case (D. Md., 1:26-cv-02653), whether the FY2027 NDAA passed with a collective bargaining provision, and any new DoD or OPM memo. If coverage changed, rewrite the Unions line in templates/career-moves.html with an official .gov/.mil source and update GUIDE-SOURCES.md section 6."
+    },
+    {
       "id": "resume-check-launch",
       "what": "The resume screen checker is still in preview (not linked from the site)",
       "next": "2026-12-14",
