@@ -69,3 +69,18 @@ A card links to the homepage search only when the term finds employers by their 
 ## Skipped
 - Bridgerland, Mountainland and other tech colleges: outside Davis/Weber commuting range for most Hill job seekers.
 - OO-ALC skilled-trades Direct Hire Authority: hiring, not training; the hiring guide already covers Direct Hire.
+
+## IT and cybersecurity (added 2026-12-05)
+
+New section `it-cyber` on /get-trained/, plus Air Force COOL under funding. Every figure was read on the school's or agency's own page on 2026-12-05.
+
+| Listing | Figures and what the page said | Confidence |
+|---|---|---|
+| DoD 8140 qualification matrices ([public.cyber.mil](https://public.cyber.mil/wid/dod8140/qualifications-matrices)) | Matrices for IT, Cybersecurity and Cyber Enabler work roles, under DoDM 8140.03 (Feb 15, 2023). Each option is mapped to a work role and proficiency level; "consult with a representative from their organization" before enrolling. Who it covers, from the Cyber Exchange FAQ ([public.cyber.mil/?p=53701](https://public.cyber.mil/?p=53701)): "DoD 8140 supports military service member, DoD civilians, and contractor employees performing cyber work". | high |
+| Davis Tech: Information Technology ([page](https://www.davistech.edu/information-technology)) | 20 credit hours; 10 months at 15 hrs/wk; adult cost $2,723 incl. tuition, fees and course materials. Certifications listed: CompTIA A+ Essentials and Practical, Network+, Tech+, AZ-900, LPI Linux Essentials. | high |
+| Davis Tech: Networking and Cybersecurity ([page](https://www.davistech.edu/cybersecurity)) | 30 credit hours; 15 months at 15 hrs/wk; adult cost $4,285 incl. tuition, fees and course materials. Certifications listed include CompTIA Security+, Network+, CySA+, Cisco CCNA, AWS Cloud Practitioner, AZ-900. Students "are encouraged to complete the Information Technology program prior to enrolling". Hybrid options. | high |
+| OTECH: Networking and Cybersecurity ([page](https://www.otech.edu/program/networking-and-cybersecurity/)) | 30 credits (24 core, 6 elective); tuition $3,000; materials subtotal $1,220 in the table (the overview says $1,230), so the card says "about $1,200". Materials include CompTIA A+ Core 1/2, Network+, Security+, CySA+, Linux+. Rolling starts (next Jan 11, 2027). ⚑ No program length or fees total on the page; length left out. | medium-high |
+| Weber State: Cybersecurity and Network Management ([page](https://www.weber.edu/cyber)) | AAS, BS (ABET Computing Accreditation Commission), minor and certificates of proficiency; "a mix of online and in-person classes at the Davis campus in Layton, Utah." Cost varies by credit load, so it's left out. ⚑ The page doesn't mention Security+. | high |
+| Air Force COOL ([myairforcebenefits.us.af.mil](https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits/Air-Force-Credentialing-Opportunities-On-Line-%28AF-COOL%29?serv=22)) | "The AF will pay for the exam(s), books (NTE $500), administrative/application fees, and recertification fees"; one credential at a time; "Funding will not exceed a maximum of $4,500 per lifetime per Air and Space professional"; enlisted Air Force and Space Force; 5-skill level in primary AFSC; supervisor approval; completed while on active duty. | high |
+
+**Left out:** SLCC / Salt Lake Tech programs (Salt Lake County); national online bootcamps; whether a specific certification satisfies a specific Hill job (it depends on the job's work role and level, so the page sends readers to the matrix and the employer).

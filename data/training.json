@@ -1,5 +1,5 @@
 {
-  "_note": "Get Trained page (/get-trained/): schools, apprenticeships and funding that lead to trades jobs at Hill. sourceUrl is internal (never shown). 'search' (optional) links to the homepage search and must find at least one employer by its researched roles. Evidence for every figure is in data/TRAINING-REVIEW.md. Costs and lengths change: re-check them each July, when tech colleges publish new-year tuition.",
+  "_note": "Get Trained page (/get-trained/): schools, apprenticeships, IT and cyber training, and funding that lead to jobs at Hill. sourceUrl is internal (never shown). 'first': true (optional) pins a card above the A–Z list in its section. 'search' (optional) links to the homepage search and must find at least one employer by its researched roles. Evidence for every figure is in data/TRAINING-REVIEW.md. Costs and lengths change: re-check them each July, when tech colleges publish new-year tuition.",
   "checked": "2026-11",
   "training": [
     {
@@ -393,6 +393,82 @@
       "sourceUrl": "https://www.uti.edu/programs/aviation/airframe-powerplant/career-outlook"
     },
     {
+      "id": "dod-8140-matrix",
+      "section": "it-cyber",
+      "first": true,
+      "name": "DoD 8140 qualification matrices: what your job role needs",
+      "provider": "DoD Cyber Exchange (Defense Department)",
+      "city": "Online",
+      "length": null,
+      "cost": "Free",
+      "credential": null,
+      "note": "Covers military, DoD civilian and contractor cyber and IT work. Pick a work role to see which certifications or training count; ask the employer which role a job uses.",
+      "search": "cybersecurity",
+      "url": "https://public.cyber.mil/wid/dod8140/qualifications-matrices",
+      "verified": "2026-12",
+      "sourceUrl": "https://public.cyber.mil/?p=53701"
+    },
+    {
+      "id": "davis-it",
+      "section": "it-cyber",
+      "name": "Information Technology",
+      "provider": "Davis Technical College",
+      "city": "Kaysville",
+      "length": "20 credits, about 10 months at 15 hours a week",
+      "cost": "About $2,723 (tuition, fees and materials)",
+      "credential": "Certificate; prepares for CompTIA A+, Tech+ and Network+, Azure Fundamentals and Linux Essentials",
+      "note": "A good first step: Davis Tech encourages finishing it before Networking and Cybersecurity.",
+      "search": "help desk",
+      "url": "https://www.davistech.edu/information-technology",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.davistech.edu/information-technology"
+    },
+    {
+      "id": "davis-cybersecurity",
+      "section": "it-cyber",
+      "name": "Networking and Cybersecurity",
+      "provider": "Davis Technical College",
+      "city": "Kaysville",
+      "length": "30 credits, about 15 months at 15 hours a week",
+      "cost": "About $4,285 (tuition, fees and materials)",
+      "credential": "Certificate; prepares for CompTIA Security+, Network+ and CySA+, Cisco CCNA, and AWS and Azure fundamentals",
+      "note": "Hybrid options available.",
+      "search": "cybersecurity",
+      "url": "https://www.davistech.edu/cybersecurity",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.davistech.edu/cybersecurity"
+    },
+    {
+      "id": "otech-cybersecurity",
+      "section": "it-cyber",
+      "name": "Networking and Cybersecurity",
+      "provider": "Ogden-Weber Technical College",
+      "city": "Ogden",
+      "length": "30 credits",
+      "cost": "$3,000 tuition, plus about $1,200 in course materials",
+      "credential": "Certificate; course materials cover CompTIA A+, Network+, Security+, CySA+ and Linux+",
+      "note": "Rolling start dates through the year.",
+      "search": "network",
+      "url": "https://www.otech.edu/program/networking-and-cybersecurity/",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.otech.edu/program/networking-and-cybersecurity/"
+    },
+    {
+      "id": "weber-cybersecurity",
+      "section": "it-cyber",
+      "name": "Cybersecurity and Network Management",
+      "provider": "Weber State University",
+      "city": "Layton (Davis campus) and online",
+      "length": null,
+      "cost": null,
+      "credential": "Associate (AAS) or bachelor's (BS, ABET-accredited) degree; shorter certificates of proficiency too",
+      "note": "Classes mix online and in person at Weber State's Davis campus in Layton.",
+      "search": "cybersecurity",
+      "url": "https://www.weber.edu/cyber",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.weber.edu/cyber"
+    },
+    {
       "id": "dws-training-funds",
       "section": "funding",
       "name": "Help paying for training",
@@ -436,6 +512,21 @@
       "url": "https://www.davistech.edu/high-school/schedules/",
       "verified": "2026-11",
       "sourceUrl": "https://www.davistech.edu/media/0jyh01qe/a-b-day-hs-sheet.pdf"
+    },
+    {
+      "id": "af-cool",
+      "section": "funding",
+      "name": "Air Force COOL: certification costs for enlisted Airmen and Guardians",
+      "provider": "Department of the Air Force",
+      "city": "Online (Air Force Virtual Education Center)",
+      "length": null,
+      "cost": null,
+      "credential": null,
+      "note": "Pays exam fees, books (up to $500) and other fees, up to $4,500 per lifetime. Needs a 5-skill level in your primary AFSC and supervisor approval, while on active duty.",
+      "search": null,
+      "url": "https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits/Air-Force-Credentialing-Opportunities-On-Line-%28AF-COOL%29?serv=22",
+      "verified": "2026-12",
+      "sourceUrl": "https://myairforcebenefits.us.af.mil/Benefit-Library/Federal-Benefits/Air-Force-Credentialing-Opportunities-On-Line-%28AF-COOL%29?serv=22"
     }
   ]
 }
