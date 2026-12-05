@@ -1,0 +1,93 @@
+{
+  "_note": "Weekly freshness check (scripts/check-freshness.mjs, .github/workflows/freshness.yml). It opens one 'freshness' issue when something needs a look and closes it when nothing does. WATCH: official pages behind facts on the site; 'expect' phrases must still be on the page, 'alarm' phrases must not appear. If a page changed, re-read it and update what 'update' names. REMINDERS: jobs nothing can check automatically; each is due on 'next' (YYYY-MM-DD). After doing one, move 'next' forward by 'everyMonths' (the monthly Claude task does this in its pull request). 'onlyIf' limits a reminder to a site state. STALE: listings whose 'verified' month is more than this many months old.",
+  "watch": [
+    {
+      "id": "utah-vr-waitlist",
+      "what": "Utah VR waitlist: the Significant Disability and Disability groups are closed",
+      "url": "https://jobs.utah.gov/usor/vr/services/order.html",
+      "expect": ["Significant Disability (SD) and Disability (D) priority categories are closed"],
+      "update": "The \"Expect a waitlist\" line in templates/guide.html (#disability), the Utah VR card in data/resources.json, and GUIDE-SOURCES.md section 5b"
+    },
+    {
+      "id": "utah-vr-phone",
+      "what": "Utah VR's toll-free number for finding an office",
+      "url": "https://jobs.utah.gov/usor/vr/apply.html",
+      "expect": ["866-454-8397"],
+      "update": "templates/guide.html (#disability) and GUIDE-SOURCES.md section 5b"
+    },
+    {
+      "id": "hill-announcement-885616700",
+      "what": "Hill announcement cited in the guide (PALACE Acquire): still open, still states the two-page resume limit",
+      "url": "https://www.usajobs.gov/job/885616700",
+      "expect": ["may not exceed two pages"],
+      "alarm": ["This job announcement has closed", "announcement has closed"],
+      "update": "If it closed, swap in a current Hill announcement in templates/guide.html (#applying), GUIDE-SOURCES.md section 1b and this watch entry. If the two-page wording changed, also check templates/resume-check.html and assets/resume-check.js"
+    },
+    {
+      "id": "hill-announcement-892425000",
+      "what": "Hill announcement cited in the guide (Fuel Distribution System Worker): still open, still states the two-page resume limit",
+      "url": "https://www.usajobs.gov/job/892425000",
+      "expect": ["may not exceed two pages"],
+      "alarm": ["This job announcement has closed", "announcement has closed"],
+      "update": "If it closed, swap in a current Hill announcement in templates/guide.html (#applying), GUIDE-SOURCES.md section 1b and this watch entry. If the two-page wording changed, also check templates/resume-check.html and assets/resume-check.js"
+    },
+    {
+      "id": "opm-schedule-a",
+      "what": "OPM: Schedule A hires without competition",
+      "url": "https://www.opm.gov/policy-data-oversight/disability-employment/hiring/",
+      "expect": ["without requiring them to compete"],
+      "update": "templates/guide.html (#disability) and GUIDE-SOURCES.md section 5b"
+    },
+    {
+      "id": "eeoc-applicants",
+      "what": "EEOC: the ADA covers employers with 15 or more employees",
+      "url": "https://www.eeoc.gov/laws/guidance/job-applicants-and-ada",
+      "expect": ["15 or more employees"],
+      "update": "templates/guide.html (#disability) and GUIDE-SOURCES.md section 5b"
+    },
+    {
+      "id": "wrp",
+      "what": "Workforce Recruitment Program page for students",
+      "url": "https://www.dol.gov/agencies/odep/wrp/students",
+      "expect": ["Workforce Recruitment Program"],
+      "update": "data/programs.json (workforce-recruitment-program) and templates/guide.html (#disability)"
+    }
+  ],
+  "reminders": [
+    {
+      "id": "pay-tables",
+      "what": "New year's GS pay tables (Salt Lake City locality) and Utah WG wage schedules",
+      "next": "2027-01-15",
+      "everyMonths": 12,
+      "how": "Update the pay section of templates/guide.html and GUIDE-SOURCES.md section 2 with the new year's tables from opm.gov."
+    },
+    {
+      "id": "guide-sources-yearly",
+      "what": "Re-read every source on How hiring at Hill works and Career moves",
+      "next": "2027-01-15",
+      "everyMonths": 12,
+      "how": "Open each link in GUIDE-SOURCES.md, confirm each quote is still on the page, and fix any line that changed."
+    },
+    {
+      "id": "review-sheets",
+      "what": "Re-check the review sheets' flagged (⚑) items and \"still waiting\" lists",
+      "next": "2027-03-01",
+      "everyMonths": 3,
+      "how": "RESOURCES-REVIEW.md, PROGRAMS-REVIEW.md, ROLES-REVIEW.md, WORKSITE-REVIEW.md, CONSTRUCTION-REVIEW.md."
+    },
+    {
+      "id": "resume-check-launch",
+      "what": "The resume screen checker is still in preview (not linked from the site)",
+      "next": "2026-12-14",
+      "everyMonths": 1,
+      "onlyIf": "resumeCheck:preview",
+      "how": "Test it with the checklist in data/RESUME-CHECK-REVIEW.md, then set resumeCheck.status to \"live\" in data/site.json."
+    }
+  ],
+  "stale": {
+    "employers": 12,
+    "resources": 6,
+    "programs": 6,
+    "training": 6
+  }
+}
