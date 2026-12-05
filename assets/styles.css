@@ -424,7 +424,7 @@ button { font: inherit; }
 @media (prefers-color-scheme: dark) { .res-card { border-top-color: var(--amber); } }
 .card-top { gap: .5rem; align-items: center; flex-wrap: wrap; }
 .kind { font-size: .8rem; font-weight: 700; color: var(--muted); }
-.res-card h3, .annual-card h3, .event-card h3 { margin: .5rem 0 0; font-size: 1.2rem; line-height: 1.2; font-weight: 900; overflow-wrap: anywhere; }
+.res-card h3, .train-card h4, .annual-card h3, .event-card h3 { margin: .5rem 0 0; font-size: 1.2rem; line-height: 1.2; font-weight: 900; overflow-wrap: anywhere; }
 .badge-free { background: var(--b-federal-bg); color: var(--b-federal); }
 .badge-paid { background: var(--b-subcontractor-bg); color: var(--b-subcontractor); }
 .res-facts { margin: .75rem 0 0; display: grid; gap: .25rem; font-size: .9rem; }
@@ -572,6 +572,19 @@ a.btn-signup:hover { filter: brightness(1.05); }
 /* ---------- Get Trained page ---------- */
 .training { padding-top: 1.5rem; padding-bottom: 3rem; }
 .training .toc { max-width: 760px; }
+.training .train-paths { max-width: none; padding: 0; background: none; border: 0; }
+.path-cards { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .75rem; }
+@media (min-width: 640px) { .path-cards { grid-template-columns: 1fr 1fr; } }
+.path-card { padding: .75rem 1rem 1rem; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 12px; box-shadow: var(--shadow); }
+@media (prefers-color-scheme: dark) { .path-card { border-top-color: var(--amber); } }
+.training .path-link { font-size: 1.2rem; font-weight: 900; }
+.path-card p { margin: .25rem 0 .25rem; color: var(--muted); font-size: .95rem; }
+.path-card ul { margin: 0; padding-left: 1.25rem; }
+.path-also { margin: .75rem 0 0; }
+.path-also a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.train-path { margin-top: 2rem; padding-top: 1rem; border-top: 3px solid var(--line); }
+.path-title { margin: 0; font-size: 1.6rem; font-weight: 900; scroll-margin-top: 4.5rem; }
+.path-intro { margin: .5rem 0 0; max-width: 70ch; }
 .train-checked { margin-top: 1rem; max-width: 70ch; color: var(--muted); font-size: .95rem; }
 .train-card .res-facts div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .4rem; }
 .train-card .desc { font-size: .95rem; }
