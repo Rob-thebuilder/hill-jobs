@@ -655,6 +655,29 @@ try {
     }
   }
 
+  // 11b-5. The clear (X) button at the right end of each search box.
+  for (const [path, sel, word] of [['/', '#q', 'paint'], ['/employers/', '#dq', 'paint'], ['/openings/', '#oq', 'mechanic']]) {
+    for (const w of [390, 1024]) {
+      const p = await openPage(`${ORIGIN}${path}`, { width: w });
+      const vis = `(() => { const b = document.querySelector('${sel} ~ .search-clear'); return !!(b && b.getClientRects().length); })()`;
+      const before = await p.evaluate(vis);
+      await p.evaluate(`(() => { const i = document.querySelector('${sel}'); i.focus(); i.value = ${JSON.stringify(word)}; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+      await sleep(300);
+      const r = await p.evaluate(`(() => {
+        const i = document.querySelector('${sel}'), b = document.querySelector('${sel} ~ .search-clear'), box = i.closest('.search-box');
+        const bb = b.getBoundingClientRect(), xb = box.getBoundingClientRect(), ib = i.getBoundingClientRect();
+        const slash = document.querySelector('${sel} ~ .slash');
+        return { shown: b.getClientRects().length > 0, w: Math.round(bb.width), h: Math.round(bb.height), atRight: bb.left >= ib.right - 1 && bb.right <= xb.right + 1, label: b.getAttribute('aria-label'), slashHidden: !slash || slash.getClientRects().length === 0, search: location.search };
+      })()`);
+      check(`${path} search at ${w}px: X hidden when empty, shown at the right end once you type (44px, labeled)`, !before && r.shown && r.w >= 44 && r.h >= 44 && r.atRight && r.label === 'Clear search' && r.slashHidden, JSON.stringify(r));
+      await p.evaluate(click(`${sel} ~ .search-clear`));
+      await sleep(300);
+      const after = await p.evaluate(`(() => ({ value: document.querySelector('${sel}').value, focused: document.activeElement === document.querySelector('${sel}'), shown: ${vis}, q: new URLSearchParams(location.search).get('q') }))()`);
+      check(`${path} search at ${w}px: tapping X empties the box, keeps the cursor there and resets the results`, after.value === '' && after.focused && !after.shown && !after.q, JSON.stringify(after));
+      await p.close();
+    }
+  }
+
   // 11b-4. News: the page, the hero button and the home page preview.
   {
     const N = `${ORIGIN}/news/`;
