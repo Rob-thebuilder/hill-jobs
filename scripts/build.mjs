@@ -1597,7 +1597,8 @@ export const TRAINING_SECTIONS = {
   certificates: ['Fast certificates', 'Hands-on certificates at the two tech colleges closest to Hill. Davis Tech lengths are for part-time study (15 hours a week). At OTECH, a full-time student finishes about 1 credit a week.'],
   apprenticeships: ['Apprenticeships', 'Get paid on the job while you take the required classes. Union programs place you with an employer. For the college programs, you find a job as an apprentice first, then take the classes.'],
   aviation: ['Aircraft mechanic (A&P) schools', 'These Utah programs prepare you for the FAA mechanic exams (airframe and powerplant, or "A&P"). None is in Davis or Weber County yet.'],
-  funding: ['Paying for training', 'Grants, state help and free tuition that can lower what you pay.'],
+  'it-cyber': ['IT and cybersecurity', 'Many IT and cyber jobs at Hill, federal and contractor, need a DoD 8140 qualification, often a certification such as CompTIA Security+. Look up what your job role needs first, then pick a program. Davis Tech lengths are for part-time study (15 hours a week).'],
+  funding: ['Paying for training', 'Grants, state help, free tuition and military credentialing programs that can lower what you pay.'],
 };
 const TRAINING_KEYS = ['id', 'section', 'name', 'provider', 'city', 'length', 'cost', 'credential', 'note', 'search', 'url', 'verified', 'sourceUrl'];
 const isYearMonth = (s) => /^\d{4}-(0[1-9]|1[0-2])$/.test(s || '');
@@ -1610,7 +1611,8 @@ export function validateTraining(file, searchIndex = null) {
   for (const t of file.training) {
     const at = `training "${t?.id}"`;
     for (const k of TRAINING_KEYS) if (!(k in (t || {}))) errors.push(`${at}: missing "${k}"`);
-    for (const k of Object.keys(t || {})) if (!TRAINING_KEYS.includes(k)) errors.push(`${at}: unknown field "${k}"`);
+    for (const k of Object.keys(t || {})) if (!TRAINING_KEYS.includes(k) && k !== 'first') errors.push(`${at}: unknown field "${k}"`);
+    if ('first' in (t || {}) && t.first !== true) errors.push(`${at}: "first" may only be true (leave it out otherwise)`);
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t?.id || '') || seen.has(t?.id)) errors.push(`${at}: missing, bad or duplicate id`);
     seen.add(t?.id);
     if (!(t?.section in TRAINING_SECTIONS)) errors.push(`${at}: unknown section "${t?.section}"`);
@@ -1651,7 +1653,8 @@ ${jobs}</div>
 export function renderTraining(site, template, file) {
   const root = site.siteUrl.replace(/\/$/, '');
   const prefix = '../';
-  const byProvider = (a, b) => a.provider.localeCompare(b.provider) || a.name.localeCompare(b.name);
+  // Optional "first": true pins a card (like the DoD 8140 lookup) above the A–Z list in its section.
+  const byProvider = (a, b) => (b.first === true) - (a.first === true) || a.provider.localeCompare(b.provider) || a.name.localeCompare(b.name);
   const sections = Object.entries(TRAINING_SECTIONS)
     .map(([key, [heading, intro]]) => {
       const list = file.training.filter((t) => t.section === key).sort(byProvider);

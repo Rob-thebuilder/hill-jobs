@@ -30,6 +30,13 @@
       "keywords": ["a&p school", "airframe and powerplant", "aircraft mechanic", "aviation maintenance", "faa", "mechanic school"]
     },
     {
+      "id": "get-trained-it-cyber",
+      "title": "IT and cybersecurity training, and DoD 8140 certifications",
+      "kind": "Training",
+      "path": "get-trained/#it-cyber",
+      "keywords": ["8140", "8570", "dod 8140", "security+", "security plus", "comptia", "a+", "network+", "cysa+", "it certification", "cyber certification", "cybersecurity training", "it training", "help desk training", "ccna", "iat"]
+    },
+    {
       "id": "get-trained-funding",
       "title": "Paying for training: grants and free tuition",
       "kind": "Training",
