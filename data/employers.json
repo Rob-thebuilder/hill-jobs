@@ -766,6 +766,7 @@
       "type": "services",
       "description": "Radar and network technicians supporting the 84th Radar Evaluation Squadron at Hill AFB",
       "categories": [
+        "trades-maintenance",
         "engineering",
         "software-it"
       ],
@@ -1601,8 +1602,7 @@
       "type": "services",
       "description": "Field technicians on the Hill AFB Optimized Remediation Contract (environmental cleanup)",
       "categories": [
-        "trades-maintenance",
-        "engineering"
+        "trades-maintenance"
       ],
       "roles": [
         "Environmental field technician",
