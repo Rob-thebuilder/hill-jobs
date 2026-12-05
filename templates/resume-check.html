@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+{{analytics}}<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resume Screen Checker for Hill AFB Jobs · {{siteName}}</title>
+<meta name="description" content="Free resume checker for Hill AFB contractor and USAJOBS postings. Paste a job posting and your resume to see missing keywords, possible knockouts and format problems. Runs in your browser; nothing is uploaded.">
+{{robots}}<link rel="canonical" href="{{canonical}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{siteName}}">
+<meta property="og:title" content="Will your resume make it past the screen?">
+<meta property="og:description" content="Free resume checker for Hill AFB contractor and USAJOBS postings. See missing keywords and possible knockouts before you apply.">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{ogImage}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>document.documentElement.className = 'js';</script>
+<script src="../assets/resume-check.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero hero-small">
+  <div class="wrap hero-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">{{siteName}}</a></li><li><a href="../?tab=resume#resume-help">Resume help</a></li><li><span aria-current="page">Resume screen checker</span></li></ol></nav>
+    <h1>Will your resume make it past the screen?</h1>
+    <p class="tagline">Most Hill contractors and USAJOBS filter applications before a person reads them. Paste a job posting and your resume to see what the filter is likely to catch, and what to fix before you apply.</p>
+  </div>
+</header>
+
+<main id="main" class="wrap rc-page">
+{{preview}}  <p class="rc-privacy"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg> Runs in your browser. Your resume is never uploaded or saved.</p>
+
+  <p id="rc-noscript" class="rc-box">The checker needs JavaScript turned on. Everything runs on your own device; nothing is uploaded.</p>
+
+  <form id="rc-form" class="rc-box" aria-label="Resume checker" hidden>
+    <fieldset class="rc-mode">
+      <legend>What kind of job is it?</legend>
+      <label><input type="radio" name="mode" value="contractor" checked> Contractor job</label>
+      <label><input type="radio" name="mode" value="federal"> Federal job (USAJOBS)</label>
+    </fieldset>
+    <div class="rc-inputs">
+      <div class="rc-field">
+        <label for="rc-posting">1. Job posting</label>
+        <p class="rc-hint" id="rc-posting-hint">Copy the whole posting, including the qualifications section.</p>
+        <textarea id="rc-posting" spellcheck="false" aria-describedby="rc-posting-hint" placeholder="Paste the full job posting here…"></textarea>
+      </div>
+      <div class="rc-field">
+        <label for="rc-resume">2. Your resume</label>
+        <p class="rc-hint" id="rc-resume-hint">Open your resume, select all, copy, and paste. If it comes out jumbled here, screening software will probably read it jumbled too.</p>
+        <textarea id="rc-resume" spellcheck="false" aria-describedby="rc-resume-hint" placeholder="Paste your resume text here…"></textarea>
+      </div>
+    </div>
+    <div class="rc-actions">
+      <button type="submit" class="rc-btn rc-primary">Check my resume</button>
+      <button type="button" class="rc-btn" id="rc-example">Load an example</button>
+      <button type="button" class="rc-btn rc-ghost" id="rc-clear">Clear</button>
+    </div>
+    <p id="rc-error" class="rc-error" role="alert" hidden></p>
+  </form>
+
+  <section id="rc-results" class="rc-results" aria-live="polite" hidden></section>
+
+  <section class="rc-box rc-faq" aria-labelledby="rc-faq-h">
+    <h2 id="rc-faq-h">How the screen works</h2>
+    <details>
+      <summary>What is an applicant tracking system (ATS)?</summary>
+      <p>It's the software behind a company's "Apply" button. It reads your resume into fields, asks knockout questions (citizenship, clearance, degree), and ranks you against the posting's wording. Many recruiters only open the applications near the top of that list.</p>
+    </details>
+    <details>
+      <summary>Should I add every missing keyword?</summary>
+      <p>No. Add the ones you can honestly back up in an interview, using the posting's exact wording. Recruiters, hiring managers and background checks will catch anything you can't support, and hidden text or keyword stuffing gets flagged.</p>
+    </details>
+    <details>
+      <summary>What's different about USAJOBS?</summary>
+      <p>Since September 27, 2025, <a class="src" href="https://help.usajobs.gov/faq/application/documents/resume/page-limit" target="_blank" rel="noopener">USAJOBS only accepts resumes of two pages or less</a>. For each job, OPM asks for start and end dates with month and year, and the hours you worked per week. HR checks your resume against your questionnaire answers, so every "expert" answer needs a line in your resume that backs it up. More in <a href="../how-hiring-works/#applying">applying for a federal job, step by step</a>.</p>
+    </details>
+    <details>
+      <summary>What's the fastest way past the screen?</summary>
+      <p>A referral. When someone inside the company or a recruiter submits you, a person usually looks at your application directly. Use this checker to make sure your resume holds up when they do. For a person to review it, try the <a href="../?tab=resume#resume-help">free resume help near Hill</a>.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">Work At Hill is an independent directory and is not affiliated with or endorsed by the U.S. Air Force, the Department of Defense, or any listed employer.</p>
+    <p class="fine">Results are estimates: every company's screening software is set up differently. The checker runs on your device and never sends your resume anywhere. <a href="../">Home</a> · <a href="../employers/">Employers</a> · <a href="../jobs/">Jobs by type</a> · <a href="../openings/">Openings</a> · <a href="../how-hiring-works/">How hiring at Hill works</a> · <a href="../get-trained/">Get Trained</a> · <a href="../building/">Building at Hill</a> · <a href="../news/">News</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>

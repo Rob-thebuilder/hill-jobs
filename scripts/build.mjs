@@ -1393,7 +1393,7 @@ const PRIVACY_CONTACT = `
 `;
 
 // Change this whenever the privacy page's wording changes.
-export const PRIVACY_UPDATED = 'November 28, 2026';
+export const PRIVACY_UPDATED = 'December 5, 2026';
 
 const CONNECT_LINK = `the <a href="../#contact-form">Let's Connect form</a> on the home page`;
 
@@ -1434,6 +1434,7 @@ export function renderPrivacy(site, template) {
     shortVersion: short.join(' '),
     newsletter: newsOn ? privacyNewsletter(contactOn) : '',
     contactForm: contactOn ? PRIVACY_CONTACT : '',
+    resumeCheck: resumeCheckStatus(site) === 'off' ? '' : `    <li><strong>Resume checker:</strong> the job posting and resume you paste into the ${resumeCheckStatus(site) === 'live' ? '<a href="../resume-check/">resume screen checker</a>' : 'resume screen checker'} are read only by your own browser. They're never uploaded, saved or sent anywhere. ${renderAnalytics(site) ? 'Google Analytics counts that a check was run and whether it was for a contractor or federal job, nothing more.' : ''}</li>\n`.replace(' </li>', '</li>'),
     changesEmail: newsOn ? ' A change that affects subscribers is also mentioned in the next weekly email.' : '',
     contact: contact.join('\n'),
   });
@@ -1450,6 +1451,39 @@ export function renderCareerMoves(site, template) {
   });
 }
 
+/**
+ * Resume screen checker (/resume-check/). site.json "resumeCheck.status":
+ *   "off"     not built at all
+ *   "preview" built at /resume-check/ for testing: noindex, a "test version" note, and no links to it
+ *             from the rest of the site (left out of the sitemap, site search and the Resume tab)
+ *   "live"    indexable, in the sitemap and site search, and linked from the Resume tab
+ */
+export function resumeCheckStatus(site) {
+  const s = site?.resumeCheck?.status;
+  return s === 'preview' || s === 'live' ? s : 'off';
+}
+export function validateResumeCheck(site) {
+  if (site?.resumeCheck === undefined) return [];
+  const s = site.resumeCheck?.status;
+  return ['off', 'preview', 'live'].includes(s) ? [] : [`resumeCheck.status must be "off", "preview" or "live" (got ${JSON.stringify(s)})`];
+}
+/** Site paths that exist only when a switch in site.json turns them on (sitemap, IndexNow). */
+export function optionalPaths(site) {
+  return resumeCheckStatus(site) === 'live' ? ['/resume-check/'] : [];
+}
+export function renderResumeCheck(site, template) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const preview = resumeCheckStatus(site) === 'preview';
+  return fill(template, {
+    analytics: renderAnalytics(site),
+    siteName: esc(site.siteName),
+    canonical: esc(`${root}/resume-check/`),
+    ogImage: esc(`${root}/assets/og.png`),
+    robots: preview ? '<meta name="robots" content="noindex">\n' : '',
+    preview: preview ? '  <p class="rc-preview" role="note"><strong>Test version.</strong> This page is still being tested and isn\'t linked from the rest of the site yet.</p>\n' : '',
+  });
+}
+
 export function renderGuide(site, template) {
   const root = site.siteUrl.replace(/\/$/, '');
   return fill(template, {
@@ -1461,16 +1495,16 @@ export function renderGuide(site, template) {
 }
 
 /** Every indexable page the build writes. /thanks/ is left out: it's noindex. */
-export function sitemapPaths(bases, employers = [], jobTypes = null, startIds = [], missions = null) {
+export function sitemapPaths(bases, employers = [], jobTypes = null, startIds = [], missions = null, extra = []) {
   const jobs = jobTypes?.types?.length ? ['/jobs/', ...jobTypes.types.map(jobTypePath)] : [];
   const progs = missions?.missions?.length ? ['/programs/', ...missions.missions.map(missionPath)] : [];
-  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/news/', '/how-hiring-works/', '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
+  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/news/', '/how-hiring-works/', ...extra, '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
 }
 
 /** sitemap.xml for the indexable pages; lastmod is the build date (YYYY-MM-DD). */
 export function renderSitemap(site, bases, date, employers = [], jobTypes = null, startIds = [], missions = null) {
   const root = site.siteUrl.replace(/\/$/, '');
-  const urls = sitemapPaths(bases, employers, jobTypes, startIds, missions)
+  const urls = sitemapPaths(bases, employers, jobTypes, startIds, missions, optionalPaths(site))
     .map((p) => `  <url>\n    <loc>${esc(root + p)}</loc>\n    <lastmod>${esc(date)}</lastmod>\n  </url>`)
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
@@ -1903,7 +1937,7 @@ function renderResource(r) {
 </article></li>`;
 }
 
-export function renderResourcesPanel(resources, prefix = './') {
+export function renderResourcesPanel(resources, prefix = './', checkerLive = false) {
   const free = resources.filter((r) => r.cost === 'free' && r.kind !== 'builder');
   const builders = resources.filter((r) => r.kind === 'builder');
   const paid = resources.filter((r) => r.cost === 'paid');
@@ -1912,7 +1946,7 @@ export function renderResourcesPanel(resources, prefix = './') {
 <h2 id="resume-heading">Resume Resources Near Hill</h2>
 <p>Free resume resources are available at the base, state job centers and local colleges. They review and explain federal resumes and run workshops. Free online resume builders and paid local resume professionals are listed after.</p>
 <p>Applying for a federal job for the first time? Read <a href="${prefix}how-hiring-works/">how hiring at Hill works</a>: pay, clearances, getting on base and hiring preferences.</p>
-</div>
+${checkerLive ? `<p class="rc-callout">Will your resume get past the screening software? <a href="${prefix}resume-check/">Check it against a job posting</a>: missing keywords, likely knockouts and USAJOBS format problems. It runs in your browser, and nothing is uploaded.</p>\n` : ''}</div>
 <h3 class="group-title">Resources <span class="group-n">${free.length}</span></h3>
 <ul class="res-grid">
 ${free.sort(byName).map(renderResource).join('\n')}
@@ -2122,6 +2156,12 @@ export function validateSitePages(file) {
 export function pageEntries(sitePages, extras = {}, training = []) {
   const out = [];
   for (const p of sitePages || []) out.push({ id: `s-${p.id}`, kind: p.kind, title: p.title, path: p.path, keywords: p.keywords });
+  if (extras.resumeCheckLive) {
+    out.push({
+      id: 's-resume-check', kind: 'Resume help', title: 'Resume screen checker: will your resume pass the screen?', path: 'resume-check/',
+      keywords: ['resume checker', 'resume check', 'resume scanner', 'resume score', 'ats', 'applicant tracking system', 'keywords', 'resume keywords', 'screening', 'knockout questions', 'federal resume', 'usajobs resume', 'specialized experience'],
+    });
+  }
   // Job-type pages: found by their name and by every employer role they list ("machinist", "isso").
   for (const t of extras.jobTypes?.types || []) {
     const roles = [...new Set(jobTypeEmployers(t, extras.employers || []).flatMap((r) => r.roles))];
@@ -2206,7 +2246,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     newsLink: `<a class="news-btn" href="${prefix}news/">${MEGAPHONE}News</a>`,
     newsPreview: renderNewsPreview(extras.news || [], prefix),
     openingsLink: `<a class="guide-link" href="${prefix}openings/">${extras.openingsCount ? `Latest openings (${extras.openingsCount})` : 'Latest openings'} <span aria-hidden="true">→</span></a>`,
-    resourcesPanel: renderResourcesPanel(extras.resources || [], prefix),
+    resourcesPanel: renderResourcesPanel(extras.resources || [], prefix, extras.resumeCheckLive),
     moreWays: moreWays.section,
     moreWaysEmptyLink: moreWays.emptyLink,
     moreWaysFooterLink: moreWays.footerLink,
@@ -2294,6 +2334,7 @@ async function main() {
     ...validateContact(site).map((e) => `site.json contact: ${e}`),
     ...validateAnalytics(site).map((e) => `site.json: ${e}`),
     ...validateIndexNow(site).map((e) => `site.json: ${e}`),
+    ...validateResumeCheck(site).map((e) => `site.json: ${e}`),
     ...validatePaths(pathsFile, startCtx).map((e) => `paths.json: ${e}`),
     ...validateMissions(missions, data.employers).map((e) => `missions.json: ${e}`),
     ...validateConstruction(constructionFile, data.employers, missions).map((e) => `construction.json: ${e}`),
@@ -2432,6 +2473,7 @@ async function main() {
   const curated = eventsFile.events.map((e) => ({ ...e, start: e.start, end: e.end || null, allDay: !/T/.test(e.start), venue: e.venue || '' }));
   const eventList = upcoming([...curated, ...pulled], today);
   const extras = { news: newsFile.items, resources: resourcesFile.resources, events: eventList, annual: eventsFile.annual, eventsChecked, programs: programsFile.programs, openingsCount, paths: pathsFile.paths };
+  extras.resumeCheckLive = resumeCheckStatus(site) === 'live';
   extras.pages = pageEntries(sitePagesFile.pages, { ...extras, jobTypes, missions, employers: data.employers }, trainingFile.training);
 
   if (!contactReady(site) && !site.form) console.warn('WARN: no contact.web3formsKey or "form" config in data/site.json; "Suggest a change" and recruiter links are left out.');
@@ -2539,6 +2581,14 @@ async function main() {
   await mkdir(path.join(DIST, 'career-moves'), { recursive: true });
   await writeFile(path.join(DIST, 'career-moves', 'index.html'), withSecurityMeta(renderCareerMoves(site, movesTemplate)));
 
+  // Resume screen checker: runs in the visitor's browser (assets/resume-check.js); see data/RESUME-CHECK-REVIEW.md.
+  if (resumeCheckStatus(site) !== 'off') {
+    const rcTemplate = await readFile(path.join(ROOT, 'templates/resume-check.html'), 'utf8');
+    await mkdir(path.join(DIST, 'resume-check'), { recursive: true });
+    await writeFile(path.join(DIST, 'resume-check', 'index.html'), withSecurityMeta(renderResumeCheck(site, rcTemplate)));
+    console.log(`✓ wrote /resume-check/ (${resumeCheckStatus(site)})`);
+  }
+
   // "How hiring at Hill works" guide (every fact sourced; see data/GUIDE-SOURCES.md).
   const guideTemplate = await readFile(path.join(ROOT, 'templates/guide.html'), 'utf8');
   await mkdir(path.join(DIST, 'how-hiring-works'), { recursive: true });
@@ -2570,7 +2620,7 @@ async function main() {
   const startIds = pathsFile.paths.filter((p) => !p.href).map((p) => p.id);
   await writeFile(path.join(DIST, 'sitemap.xml'), renderSitemap(site, data.bases, today, data.employers, jobTypes, startIds, missions));
   await writeFile(path.join(DIST, 'robots.txt'), renderRobots(site));
-  console.log(`✓ wrote sitemap.xml (${sitemapPaths(data.bases, data.employers, jobTypes, startIds, missions).length} pages) and robots.txt`);
+  console.log(`✓ wrote sitemap.xml (${sitemapPaths(data.bases, data.employers, jobTypes, startIds, missions, optionalPaths(site)).length} pages) and robots.txt`);
   const keyFile = indexNowKeyFile(site);
   if (keyFile) {
     await writeFile(path.join(DIST, keyFile.name), keyFile.body);

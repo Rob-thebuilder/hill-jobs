@@ -1068,8 +1068,54 @@ try {
     await home.close();
   }
 
+  // 11l. Resume screen checker (only when site.json turns it on): runs both examples on small phones,
+  // with no sideways scroll, 44 px buttons and AA contrast in both themes.
+  const RC = `${ORIGIN}/resume-check/`;
+  const hasChecker = await stat(path.join(DIST, 'resume-check', 'index.html')).then(() => true, () => false);
+  if (hasChecker) {
+    const runExample = (mode) => `(async () => {
+      document.querySelector('input[name=mode][value=${mode}]').click();
+      document.querySelector('#rc-example').click();
+      await new Promise((r) => setTimeout(r, 150));
+      const out = document.querySelector('#rc-results');
+      return {
+        sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length,
+        form: !document.querySelector('#rc-form').hidden, shown: !out.hidden,
+        boxes: out.querySelectorAll('.rc-box').length, ring: !!out.querySelector('.rc-ring'),
+        spec: !!out.querySelector('.rc-spec'), chips: out.querySelectorAll('.rc-chip').length,
+        small: [...document.querySelectorAll('.rc-btn, .rc-mode label, .crumbs a, .site-footer a')].filter((a) => a.getClientRects().length).map((a) => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter((x) => x.h < 44 || x.w < 44),
+      };
+    })()`;
+    for (const [w, h] of [[320, 640], [390, 844]]) {
+      const p = await openPage(RC, { width: w, height: h });
+      const c = await p.evaluate(runExample('contractor'));
+      check(`resume checker: contractor example runs at ${w} px with no sideways scroll and 44 px buttons`, c.sw <= w && c.h1 === 1 && c.form && c.shown && c.ring && c.boxes >= 4 && c.chips > 3 && c.small.length === 0, JSON.stringify(c).slice(0, 300));
+      const f = await p.evaluate(runExample('federal'));
+      check(`resume checker: federal example shows the specialized experience paragraph at ${w} px`, f.sw <= w && f.shown && f.spec && f.boxes >= 5, JSON.stringify(f).slice(0, 300));
+      await p.close();
+    }
+    {
+      const p = await openPage(RC, { width: 390, js: false });
+      const r = await p.evaluate(`({ form: !!document.querySelector('#rc-form:not([hidden])'), note: document.querySelector('#rc-noscript').getClientRects().length > 0 })`);
+      check('resume checker without JavaScript: says it needs JavaScript instead of showing a dead form', !r.form && r.note, JSON.stringify(r));
+      await p.close();
+    }
+    const rcSels = "const sels = ['h1', '.tagline', '.crumbs a', '.rc-privacy', '.rc-preview', '.rc-hint', '.rc-mode legend', '.rc-mode label', '.rc-field label', '.rc-btn', '.rc-score h2', '.rc-score p', '.rc-check strong', '.rc-check p', '.rc-chip', '.rc-tag', '.rc-near li', '.rc-spec', 'mark.rc-y', 'mark.rc-n', '.rc-honesty', '.rc-faq summary', '.site-footer p', '.site-footer a'];";
+    const RC_CONTRAST = CONTRAST.replace(/const sels = \[[^\]]*\];/, rcSels);
+    for (const scheme of ['light', 'dark']) {
+      for (const mode of ['contractor', 'federal']) {
+        const p = await openPage(RC, { width: 390, scheme });
+        await p.evaluate(runExample(mode));
+        const res = await p.evaluate(RC_CONTRAST);
+        const bad = res.filter((x) => !x.ok);
+        check(`resume checker contrast WCAG AA, ${mode} results, ${scheme} theme`, bad.length === 0 && res.length > 30, bad.length ? [...new Map(bad.map((b) => [b.sel, b])).values()].map((b) => `${b.sel} ${b.ratio}:1`).join('; ') : `${res.length} elements`);
+        await p.close();
+      }
+    }
+  }
+
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
-  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'news/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/']) {
+  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'news/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/', ...(hasChecker ? ['resume-check/'] : [])]) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
     await sleep(300);
     await p.close();
