@@ -580,8 +580,8 @@ try {
     const T = `${ORIGIN}/get-trained/`;
     for (const w of [320, 390, 414, 768]) {
       const p = await openPage(T, { width: w });
-      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelectorAll('h1').length, sections: document.querySelectorAll('main section').length, cards: document.querySelectorAll('.train-card').length })`);
-      check(`get-trained page: no sideways scroll at ${w}px, one h1, seven sections`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections === 7 && r.cards > 20, JSON.stringify(r));
+      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelectorAll('h1').length, sections: document.querySelectorAll('main section').length, cards: document.querySelectorAll('.train-card').length, paths: document.querySelectorAll('main .train-path').length })`);
+      check(`get-trained page: no sideways scroll at ${w}px, one h1, two paths, seven sections`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections === 9 && r.paths === 2 && r.cards > 20, JSON.stringify(r));
       await p.close();
     }
     const trainSels = "const sels = ['h1', '.eyebrow a', '.tagline', '.training h2', '.training h3', '.training p', '.training li', '.training a', '.training dt', '.training dd', '.kind', '.site-footer p', '.site-footer a'];";
@@ -602,7 +602,7 @@ try {
     {
       const p = await openPage(H, { width: 390 });
       const loaded = p.nextLoad();
-      await p.evaluate(click('.guide-link[href$="get-trained/"]'));
+      await p.evaluate(click('.guide-link[href$="get-trained/#trades"]'));
       await loaded;
       const path = await p.evaluate('location.pathname');
       check('the hero "Get trained" link opens the page', path === '/get-trained/', path);

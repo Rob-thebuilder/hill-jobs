@@ -22,7 +22,7 @@
       "title": "No degree? Start a trade at Hill",
       "intro": "Many jobs at Hill are hands-on trades. Here's where to train, how to pay for it, and who hires.",
       "items": [
-        { "ref": "page:get-trained", "note": "Trade schools and apprenticeships near Hill, with costs and how long they take." },
+        { "ref": "page:get-trained-trades", "note": "Trade schools and apprenticeships near Hill, with costs and how long they take." },
         { "ref": "training-section:apprenticeships", "note": "Paid work while you take the required classes, through union and college programs." },
         { "ref": "training-section:funding", "note": "Help paying for training." },
         { "ref": "jobtype:aircraft-mechanic" },
@@ -41,6 +41,7 @@
       "items": [
         { "ref": "program:pathways-students" },
         { "ref": "program:pathways-recent-graduates" },
+        { "ref": "training-section:degrees", "note": "Which degrees count for federal engineer and computer scientist jobs, and engineering and computer science programs near Hill." },
         { "ref": "employer:af-civilian-career-training", "note": "Paid Air Force intern and trainee programs (PALACE Acquire, Copper Cap, PCIP) with positions at Hill." },
         { "ref": "openings:internships-entry", "note": "Current openings from employers with internships and entry-level jobs." },
         { "ref": "program:utah-aerospace-pathway" },

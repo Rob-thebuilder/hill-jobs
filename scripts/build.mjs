@@ -393,7 +393,7 @@ ${shown.map(titleItem).join('\n')}
       ? `      <li>Federal jobs use a long, detailed resume. <a href="${prefix}?tab=resume#resume-help">Free federal resume help near Hill</a>.</li>`
       : `      <li>Many contractor sites screen resumes by keyword. Match the wording in the posting. <a href="${prefix}?tab=resume#resume-help">Free resume help near Hill</a>.</li>`,
     e.categories.includes('trades-maintenance')
-      ? `      <li>Need a certificate first? <a href="${prefix}get-trained/">Trade schools and apprenticeships near Hill</a>.</li>`
+      ? `      <li>Need a certificate first? <a href="${prefix}get-trained/#trades">Trade schools and apprenticeships near Hill</a>.</li>`
       : '',
     `      <li><a href="${prefix}?tab=events#events">Upcoming job fairs and hiring events</a>, where recruiters often meet applicants in person.</li>`,
   ].filter(Boolean).join('\n') + '\n';
@@ -587,7 +587,8 @@ ${what}${open}
   const tips = [
     `<li>${esc(PAY_TIPS[t.pay])} <a href="${prefix}how-hiring-works/#pay">How pay works at Hill</a>.</li>`,
     `<li>Federal or contractor? <a href="${prefix}how-hiring-works/#federal-or-contractor">The difference, and how each one hires</a>.</li>`,
-    t.trades ? `<li>Need a certificate or apprenticeship first? <a href="${prefix}get-trained/">Trade schools and apprenticeships near Hill</a>.</li>` : '',
+    t.trades ? `<li>Need a certificate or apprenticeship first? <a href="${prefix}get-trained/#trades">Trade schools and apprenticeships near Hill</a>.</li>` : '',
+    TRAINING_TIPS[t.id] ? `<li>${esc(TRAINING_TIPS[t.id][1])} <a href="${prefix}get-trained/#${TRAINING_TIPS[t.id][0]}">${esc(TRAINING_TIPS[t.id][2])}</a>.</li>` : '',
     `<li><a href="${prefix}?tab=resume#resume-help">Free resume help near Hill</a>, and <a href="${prefix}?tab=events#events">upcoming job fairs</a>.</li>`,
   ].filter(Boolean).join('\n      ');
 
@@ -813,7 +814,7 @@ ${ranked.map(({ e, n: k }) => `      <li><a href="../openings/?employer=${encode
 
 // ---------- Start here (/start/<id>/) ----------
 
-const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained: schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], news: ['news/', 'News: hiring and growth at Hill'], employers: ['employers/', 'Employer Directory'], jobs: ['jobs/', 'Jobs by type'] };
+const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained for a Job at Hill'], 'get-trained-trades': ['get-trained/#trades', 'Get Trained: skilled trades schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], news: ['news/', 'News: hiring and growth at Hill'], employers: ['employers/', 'Employer Directory'], jobs: ['jobs/', 'Jobs by type'] };
 
 /** Section titles of the hiring guide, from its template: { id: title }. */
 export function guideSections(guideTemplate) {
@@ -1599,13 +1600,27 @@ export const TRAINING_SECTIONS = {
   aviation: ['Aircraft mechanic (A&P) schools', 'These Utah programs prepare you for the FAA mechanic exams (airframe and powerplant, or "A&P"). None is in Davis or Weber County yet.'],
   'it-cyber': ['IT and cybersecurity', 'Many IT and cyber jobs at Hill, federal and contractor, need a DoD 8140 qualification, often a certification such as CompTIA Security+. Look up what your job role needs first, then pick a program. Davis Tech lengths are for part-time study (15 hours a week).'],
   degrees: ['Engineering and computer science degrees', "Hill's federal engineering and software groups and its defense contractors hire engineers and computer scientists with bachelor's degrees. Federal jobs have degree rules, shown first, so check them before you pick a program."],
-  funding: ['Paying for training', 'Grants, state help, free tuition and military credentialing programs that can lower what you pay.'],
+  funding: ['Paying for training', 'Grants, state help, free tuition, military credentialing programs and scholarships, for either path.'],
+};
+/** Job-type pages that aren't trades link to their half of Get Trained: [section, lead-in, link text]. */
+export const TRAINING_TIPS = {
+  engineering: ['degrees', 'Federal engineer jobs have specific degree rules.', 'Which degrees count, and engineering schools near Hill'],
+  software: ['degrees', 'Federal computer scientist jobs have specific degree rules.', 'Which degrees count, and computer science programs near Hill'],
+  'it-cybersecurity': ['it-cyber', 'Many IT and cyber jobs need a DoD 8140 certification, such as Security+.', 'IT and cyber training near Hill'],
+};
+/** The page's two paths. Each TRAINING_SECTIONS key sits in at most one group; the rest (funding) are shared and come after both. */
+export const TRAINING_GROUPS = {
+  trades: ['Skilled trades', 'Hands-on jobs: welding, machining, composites, inspection (NDI), electrical, plumbing, HVAC and aircraft maintenance. Most start with a certificate or an apprenticeship, not a college degree. Federal trades jobs at Hill are paid by the hour on the Wage Grade (WG) scale.', ['certificates', 'apprenticeships', 'aviation']],
+  'engineering-it': ['Engineering, IT and cyber', "IT, cybersecurity, engineering and software jobs. IT and cyber jobs often need a certification. Engineering and computer scientist jobs usually need a bachelor's degree. Federal jobs in this group are paid on the General Schedule (GS).", ['it-cyber', 'degrees']],
 };
 const TRAINING_KEYS = ['id', 'section', 'name', 'provider', 'city', 'length', 'cost', 'credential', 'note', 'search', 'url', 'verified', 'sourceUrl'];
 const isYearMonth = (s) => /^\d{4}-(0[1-9]|1[0-2])$/.test(s || '');
 
 export function validateTraining(file, searchIndex = null) {
   const errors = [];
+  const inGroups = Object.values(TRAINING_GROUPS).flatMap(([, , keys]) => keys);
+  for (const k of inGroups) if (!TRAINING_SECTIONS[k]) errors.push(`TRAINING_GROUPS: unknown section "${k}"`);
+  if (new Set(inGroups).size !== inGroups.length) errors.push('TRAINING_GROUPS: a section is in more than one group');
   if (!Array.isArray(file?.training)) return ['"training" must be a list'];
   if (!isYearMonth(file.checked)) errors.push('"checked" must be YYYY-MM');
   const seen = new Set();
@@ -1634,7 +1649,7 @@ export function validateTraining(file, searchIndex = null) {
   return errors;
 }
 
-function renderTrainingCard(t, prefix) {
+function renderTrainingCard(t, prefix, level = 3) {
   const id = `t-${t.id}`;
   const facts = [['Length', t.length], ['Cost', t.cost], ['Credential', t.credential]].filter(([, v]) => v);
   const jobs = t.search
@@ -1642,7 +1657,7 @@ function renderTrainingCard(t, prefix) {
     : '';
   return `<li><article class="res-card train-card" aria-labelledby="${esc(id)}">
 <div class="card-top"><span class="kind">${esc(t.provider)}</span></div>
-<h3 id="${esc(id)}">${esc(t.name)}</h3>
+<h${level} id="${esc(id)}">${esc(t.name)}</h${level}>
 <dl class="res-facts"><div><dt>Where</dt><dd>${esc(t.city)}</dd></div>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 ${t.note ? `<p class="desc">${esc(t.note)}</p>\n` : ''}<div class="card-actions"><a class="btn-outline" href="${esc(t.url)}" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(t.name)}, ${esc(t.provider)}</span>${NEW_TAB}</a>
 ${jobs}</div>
@@ -1650,28 +1665,46 @@ ${jobs}</div>
 </article></li>`;
 }
 
-/** The Get Trained page: one section per TRAINING_SECTIONS key, cards A–Z by provider, then name. */
+/** The Get Trained page: two paths (TRAINING_GROUPS), each with its sections, then the shared sections. Cards A–Z by provider, then name. */
 export function renderTraining(site, template, file) {
   const root = site.siteUrl.replace(/\/$/, '');
   const prefix = '../';
   // Optional "first": true pins a card (like the DoD 8140 lookup) above the A–Z list in its section.
   const byProvider = (a, b) => (b.first === true) - (a.first === true) || a.provider.localeCompare(b.provider) || a.name.localeCompare(b.name);
-  const sections = Object.entries(TRAINING_SECTIONS)
-    .map(([key, [heading, intro]]) => {
-      const list = file.training.filter((t) => t.section === key).sort(byProvider);
-      return `  <section id="${key}" aria-labelledby="h-${key}">
-    <h2 id="h-${key}" class="group-title">${esc(heading)} <span class="group-n">${list.length}</span></h2>
-    <p class="note">${esc(intro)}</p>
-    <ul class="res-grid">
-${list.map((t) => renderTrainingCard(t, prefix)).join('\n')}
-    </ul>
-  </section>`;
-    })
+  const grouped = new Set(Object.values(TRAINING_GROUPS).flatMap(([, , keys]) => keys));
+  const section = (key, h, indent) => {
+    const [heading, intro] = TRAINING_SECTIONS[key];
+    const list = file.training.filter((t) => t.section === key).sort(byProvider);
+    const pad = ' '.repeat(indent);
+    return `${pad}<section id="${key}" aria-labelledby="h-${key}">
+${pad}  <h${h} id="h-${key}" class="group-title">${esc(heading)} <span class="group-n">${list.length}</span></h${h}>
+${pad}  <p class="note">${esc(intro)}</p>
+${pad}  <ul class="res-grid">
+${list.map((t) => renderTrainingCard(t, prefix, h + 1)).join('\n')}
+${pad}  </ul>
+${pad}</section>`;
+  };
+  const groups = Object.entries(TRAINING_GROUPS).map(([id, [heading, intro, keys]]) => `  <section id="${id}" class="train-path" aria-labelledby="h-${id}">
+    <h2 id="h-${id}" class="path-title">${esc(heading)}</h2>
+    <p class="path-intro">${esc(intro)}</p>
+${keys.map((k) => section(k, 3, 4)).join('\n')}
+  </section>`);
+  const shared = Object.keys(TRAINING_SECTIONS).filter((k) => !grouped.has(k)).map((k) => section(k, 2, 2));
+  const sections = [...groups, ...shared].join('\n');
+  const count = (keys) => file.training.filter((t) => keys.includes(t.section)).length;
+  const toc = Object.entries(TRAINING_GROUPS)
+    .map(([id, [heading, intro, keys]]) => `      <li class="path-card">
+        <a class="path-link" href="#${id}">${esc(heading)} <span aria-hidden="true">→</span></a>
+        <p>${esc(intro.split('. ')[0].replace(/\.$/, ''))}. ${count(keys)} programs and resources.</p>
+        <ul>
+${keys.map((k) => `          <li><a href="#${k}">${esc(TRAINING_SECTIONS[k][0])}</a></li>`).join('\n')}
+        </ul>
+      </li>`)
     .join('\n');
-  const toc = Object.entries(TRAINING_SECTIONS)
-    .map(([key, [heading]]) => `      <li><a href="#${key}">${esc(heading)}</a></li>`)
-    .concat('      <li><a href="#more-paths">More paths into Hill</a></li>')
-    .join('\n');
+  const alsoLinks = Object.keys(TRAINING_SECTIONS).filter((k) => !grouped.has(k))
+    .map((k) => `<a href="#${k}">${esc(TRAINING_SECTIONS[k][0])}</a>`)
+    .concat('<a href="#more-paths">More paths into Hill</a>')
+    .join(' · ');
   return fill(template, {
     siteName: esc(site.siteName),
     analytics: renderAnalytics(site),
@@ -1680,6 +1713,7 @@ ${list.map((t) => renderTrainingCard(t, prefix)).join('\n')}
     count: String(file.training.length),
     checked: verifiedLabel(file.checked),
     toc,
+    alsoLinks,
     sections,
   });
 }

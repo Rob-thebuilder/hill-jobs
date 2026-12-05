@@ -10,10 +10,17 @@
     },
     {
       "id": "get-trained",
-      "title": "Get Trained: schools and apprenticeships for Hill trades",
+      "title": "Get Trained: skilled trades schools and apprenticeships",
       "kind": "Training",
-      "path": "get-trained/",
-      "keywords": ["training", "trade school", "school", "college", "tech college", "certificate", "certification", "classes", "course", "trades", "learn a trade", "career change"]
+      "path": "get-trained/#trades",
+      "keywords": ["training", "trade school", "school", "college", "tech college", "certificate", "certification", "classes", "course", "trades", "skilled trades", "learn a trade", "career change"]
+    },
+    {
+      "id": "get-trained-engineering-it",
+      "title": "Get Trained: engineering, IT and cyber certifications and degrees",
+      "kind": "Training",
+      "path": "get-trained/#engineering-it",
+      "keywords": ["engineering", "engineer training", "stem", "tech career", "it training", "computer science", "software", "programming", "coding"]
     },
     {
       "id": "get-trained-apprenticeships",
