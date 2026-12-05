@@ -60,6 +60,22 @@ Pages read in a browser on 2026-11-30. Hill announcements close and change, so *
 | ⚑ Hill's visitor pass process, visitor center and hours | https://www.hill.af.mil/News/Article-Display/Article/3737475/new-visitor-access-procedures-at-hill-afb/ | hill.af.mil blocks automated reading (403). **Linked only, not quoted.** Opened in a browser by the site owner on 2026-11-16: still describes how visitors get on base. |
 | ⚑ DoD visitor rules (DoDM 5200.08 Vol. 3) | https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/520008_vol3.pdf | Blocked (403). **Not used.** |
 
+## 4a. Job interviews (added 2026-12-05)
+Pages read 2026-12-05.
+
+| Claim | Source | Quote |
+|---|---|---|
+| Many federal interviews are structured: same questions for every applicant, scored against set standards | https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/structured-interviews/ | "structured interviews, which employ rules for eliciting, observing, and evaluating responses"; very high structure means "asking all applicants the same exact set of pre-defined lead and probe" questions; scoring follows "benchmarks of proficiency" |
+| Usually scored by a panel, each member rating on their own | same | "Structured interviews are usually scored by a panel in which each member rates applicant responses individually." |
+| In person, by phone or by video | same | The page says structured interviews can be given in person, by telephone or by video. |
+| Behavioral and situational questions | same | "Behavioral description interview questions ask applicants to describe a past behavior"; "Situational interview questions ask applicants to describe what they would do" |
+| SAR: situation, action, result; Workforce Services worksheet | https://jobs.utah.gov/jobseeker/oltools/writingsar.pdf | "Situation - Action - Result"; "The SAR technique answers behavior-based questions and provides examples that show your skills and experience." |
+| Free online interviewing workshop (sign-in) and common interview questions | https://jobs.utah.gov/jobseeker/js.html | Under "Interviewing": "Interviewing Online Workshop (sign-in required)", "Common Interview Questions", "SAR Technique", "Mock Interview Evaluation" |
+| In-person interview help at the Clearfield and Ogden job centers and Weber State, Davis Tech and OTECH career offices | `data/RESOURCES-REVIEW.md` rows for those listings | Already verified there ("Interview help" / "Interview practice" services). |
+| "Reread the duties and qualifications…", "Ask the recruiter…", "be ready to say whether you hold a clearance" | — | Advice, not a factual claim. |
+
+⚑ Not used: the Air Force Sustainment Center's "Interview Tips" PDF for Wage Grade careers (afsc.af.mil) didn't load for automated reading. Worth reading in a browser; if it describes how depot interviews at Hill work, it's the best source to add.
+
 ## 5. Veteran and military spouse preferences
 | Claim | Source | Quote |
 |---|---|---|
@@ -70,6 +86,17 @@ Pages read in a browser on 2026-11-30. Hill announcements close and change, so *
 | Military spouse noncompetitive authority: who's eligible | https://www.opm.gov/fedshirevets/hiring-officials/strategic-recruitment-and-hiring/military-spouses-family-members/ | "non-competitively appoint a military spouse who meets certain criteria"; spouses of active-duty members, of members with a 100% disability from active-duty service, and of members killed on active duty |
 | Contractors: VEVRAA nondiscrimination and affirmative action for protected veterans | https://www.dol.gov/agencies/ofccp/vevraa | "prohibits federal contractors and subcontractors from discriminating in employment against protected veterans"; "requires employers take affirmative action to recruit, hire, promote, and retain these individuals" |
 | ✗ DoD Military Spouse Preference program | No readable official description found (the DCPAS military spouse page doesn't describe it) | **Cut** from the page. |
+
+### 5a. VA Veteran Readiness and Employment (added 2026-12-05)
+Section heading changed to "Veterans and military spouses" (the #preferences anchor is unchanged). Pages read 2026-12-05.
+
+| Claim | Source | Quote |
+|---|---|---|
+| Veterans: rating of at least 10%, no dishonorable discharge | https://www.va.gov/careers-employment/vocational-rehabilitation/eligibility/ | "You didn't receive a dishonorable discharge"; "You have a service-connected disability rating of at least 10% from VA" |
+| No time limit if discharged on or after Jan 1, 2013 | same | "There's no time limit on your eligibility." (for discharge on or after January 1, 2013; before that, "your basic period of eligibility ends 12 years from 1 of these dates, whichever comes later") |
+| Service members with a 20% pre-discharge rating can apply | same | "You have a 20% or higher pre-discharge disability rating (memorandum rating)" (plus leaving the military soon) |
+| Apply online, or with an accredited representative | same | Lists four ways to apply: online, by mail (VA Form 28-1900), in person, or with help from an accredited representative |
+| What it can include: college or trade school, apprenticeships and OJT, resume help, finding and keeping a job, accommodations; depends on the plan | https://www.va.gov/careers-employment/vocational-rehabilitation/ | "Depending on your needs and goals, we may provide these services"; "Employment services such as job training, resume development, and other work-readiness support"; "Help finding and keeping a job, including the use of special employer incentives and job accommodations"; "On-the-job training (OJT), apprenticeships, and non-paid work experiences"; "Post-secondary education and training at a college, vocational, technical, or business school" |
 
 ## 5b. Job seekers with disabilities (added 2026-12-05)
 Pages read 2026-12-05. **Re-check Utah VR's waitlist (Order of Selection) each quarter**: when a priority group reopens, update the "Expect a waitlist" line on the guide and the Utah VR card in `resources.json`.

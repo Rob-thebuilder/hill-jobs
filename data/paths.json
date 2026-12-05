@@ -9,9 +9,11 @@
       "items": [
         { "ref": "program:dod-skillbridge", "note": "In your last 180 days of service: an internship with a civilian employer while still on active duty." },
         { "ref": "guide:preferences", "note": "Veterans' preference, the VRA and 30% disability paths, and when preference doesn't apply." },
+        { "ref": "resource:va-vre", "note": "VA help with training, school and finding work for veterans with a VA disability rating of 10% or more." },
         { "ref": "resource:hill-mfrc" },
         { "ref": "resource:dws-veterans" },
         { "ref": "guide:applying", "note": "What a federal announcement asks of you, step by step." },
+        { "ref": "guide:interviews", "note": "What federal panel interviews look like, how to answer, and where to practice for free." },
         { "ref": "page:cleared", "note": "If you hold a clearance from your service, these openings mention one in the title." },
         { "ref": "page:openings" }
       ]
@@ -30,7 +32,8 @@
         { "ref": "jobtype:painting-coatings" },
         { "ref": "jobtype:custodial-facilities" },
         { "ref": "guide:pay", "note": "Federal trades jobs are paid by the hour on the WG scale." },
-        { "ref": "program:otech-job-board" }
+        { "ref": "program:otech-job-board" },
+        { "ref": "guide:interviews", "note": "What federal panel interviews look like, how to answer, and where to practice for free." }
       ]
     },
     {
@@ -47,7 +50,8 @@
         { "ref": "program:utah-aerospace-pathway" },
         { "ref": "resource:weber-career-services" },
         { "ref": "resource:davis-tech-career" },
-        { "ref": "resource:otech-success-center" }
+        { "ref": "resource:otech-success-center" },
+        { "ref": "guide:interviews", "note": "What federal panel interviews look like, how to answer, and where to practice for free." }
       ]
     },
     {
@@ -70,6 +74,7 @@
         { "ref": "resource:hill-mfrc" },
         { "ref": "resource:dws-veterans" },
         { "ref": "guide:applying", "note": "What a federal announcement asks of you, step by step." },
+        { "ref": "guide:interviews", "note": "What federal panel interviews look like, how to answer, and where to practice for free." },
         { "ref": "page:openings" },
         { "ref": "page:employers", "note": "Every employer near Hill, with a link to each one's own careers site." }
       ]
@@ -85,6 +90,7 @@
         { "ref": "resource:utah-vr" },
         { "ref": "program:workforce-recruitment-program", "note": "In college or graduated recently? Federal managers search this talent pool for interns and new hires." },
         { "ref": "guide:preferences", "note": "Veterans with a 30% or higher service-connected disability have a hiring path of their own." },
+        { "ref": "resource:va-vre", "note": "VA help with training, school and finding work for veterans with a VA disability rating of 10% or more." },
         { "ref": "resource:dws-clearfield", "note": "Utah's state job center near the base: job coaching, resume and interview help for anyone." },
         { "ref": "page:employers", "note": "Every employer near Hill, with a link to each one's own careers site." }
       ]

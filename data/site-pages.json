@@ -150,10 +150,17 @@
     },
     {
       "id": "guide-preferences",
-      "title": "Veteran and military spouse preferences",
+      "title": "Veterans and military spouses: preferences and VA's VR&E",
       "kind": "How hiring works",
       "path": "how-hiring-works/#h-preferences",
-      "keywords": ["veteran", "veterans preference", "vets", "vra", "military spouse", "spouse", "disabled veteran", "direct hire", "dha", "vevraa"]
+      "keywords": ["veteran", "veterans preference", "vets", "vra", "military spouse", "spouse", "disabled veteran", "direct hire", "dha", "vevraa", "vr&e", "vre", "voc rehab", "veteran readiness", "veteran readiness and employment", "chapter 31", "va disability"]
+    },
+    {
+      "id": "guide-interviews",
+      "title": "Job interviews: federal panel interviews and how to prepare",
+      "kind": "How hiring works",
+      "path": "how-hiring-works/#h-interviews",
+      "keywords": ["interview", "interviews", "interviewing", "panel interview", "structured interview", "behavioral questions", "interview questions", "mock interview", "practice interview", "sar", "star method", "interview tips"]
     },
     {
       "id": "guide-disability",
