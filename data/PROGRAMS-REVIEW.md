@@ -22,3 +22,10 @@ Checked 2026-11-09. Every listed link returned HTTP 200 in the link check. **On 
 - **OO-ALC "Find a Career" (hill.af.mil)**: hill.af.mil blocks automated checks (403), so it couldn't be verified. It's also a single employer.
 - **Utah Veterans & Military Affairs employment page**: mostly links to Workforce Services, which is already listed.
 - **Helmets to Hardhats** and **VA Veteran Readiness & Employment**: national, not Hill-specific.
+
+## Added 2026-12-05 (job seekers with disabilities)
+
+| Listed | Why it's current | Note |
+|---|---|---|
+| USAJOBS: Hill jobs open to people with disabilities (`hp=disability`) | Same URL pattern as the Pathways entries; DISABILITY is the hiring-path code in the [USAJOBS code list](https://developer.usajobs.gov/api-reference/get-codelist-hiringpaths) | Results load by script, so a non-browser fetch shows "0". Open it in a browser to see the current count. |
+| Workforce Recruitment Program (WRP) | [DOL WRP students page](https://www.dol.gov/agencies/odep/wrp/students): fall 2026 cycle; [eligibility](https://www.dol.gov/agencies/odep/wrp/resources/WRP-Applicant-Eligibility) requires Schedule A eligibility | National, not Hill-specific (the Nov 9 rule skipped national programs). Included because it feeds federal internships and hires, Air Force included, and is the main path for students with disabilities. Drop it if you'd rather keep the list Hill-only. |

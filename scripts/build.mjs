@@ -1922,6 +1922,7 @@ export const RESOURCE_KINDS = {
   college: 'College career center',
   private: 'Private resume writer',
   builder: 'Online resume builder',
+  disability: 'Disability services',
 };
 
 function renderResource(r) {

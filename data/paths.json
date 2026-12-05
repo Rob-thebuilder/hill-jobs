@@ -72,6 +72,21 @@
         { "ref": "page:openings" },
         { "ref": "page:employers", "note": "Every employer near Hill, with a link to each one's own careers site." }
       ]
+    },
+    {
+      "id": "disability",
+      "label": "Have a disability",
+      "title": "Job seekers with disabilities",
+      "intro": "Federal and contractor jobs at Hill are open to people with disabilities. Here's the special federal hiring path, your rights when you apply, and free help in Utah.",
+      "items": [
+        { "ref": "guide:disability", "note": "Schedule A, the proof-of-disability letter, asking for accommodations, and what contractors can ask." },
+        { "ref": "program:usajobs-disability" },
+        { "ref": "resource:utah-vr" },
+        { "ref": "program:workforce-recruitment-program", "note": "In college or graduated recently? Federal managers search this talent pool for interns and new hires." },
+        { "ref": "guide:preferences", "note": "Veterans with a 30% or higher service-connected disability have a hiring path of their own." },
+        { "ref": "resource:dws-clearfield", "note": "Utah's state job center near the base: job coaching, resume and interview help for anyone." },
+        { "ref": "page:employers", "note": "Every employer near Hill, with a link to each one's own careers site." }
+      ]
     }
   ]
 }
