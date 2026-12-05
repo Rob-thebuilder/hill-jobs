@@ -581,7 +581,7 @@ try {
     for (const w of [320, 390, 414, 768]) {
       const p = await openPage(T, { width: w });
       const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelectorAll('h1').length, sections: document.querySelectorAll('main section').length, cards: document.querySelectorAll('.train-card').length })`);
-      check(`get-trained page: no sideways scroll at ${w}px, one h1, six sections`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections === 6 && r.cards > 20, JSON.stringify(r));
+      check(`get-trained page: no sideways scroll at ${w}px, one h1, seven sections`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections === 7 && r.cards > 20, JSON.stringify(r));
       await p.close();
     }
     const trainSels = "const sels = ['h1', '.eyebrow a', '.tagline', '.training h2', '.training h3', '.training p', '.training li', '.training a', '.training dt', '.training dd', '.kind', '.site-footer p', '.site-footer a'];";
