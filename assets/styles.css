@@ -140,7 +140,17 @@ button { font: inherit; }
   padding: .9rem 0;
 }
 .search input::placeholder { color: #5f6b7d; opacity: 1; }
-.search input::-webkit-search-cancel-button { cursor: pointer; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; } /* our own X instead */
+/* The clear (X) button: only when the box has text (and JavaScript is on); a full 44px tap target. */
+.search-clear {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; margin-right: -.35rem; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: #4a5568; cursor: pointer;
+}
+.search-clear:hover { background: #eef1f6; color: #0f1b2d; }
+.search-clear:focus-visible { outline: 3px solid #1d4ed8; outline-offset: -3px; }
+.search input:placeholder-shown ~ .search-clear, html:not(.js) .search-clear { display: none; }
+.search input:not(:placeholder-shown) ~ .slash { display: none; }
 .slash {
   font: 700 .85rem/1 var(--font);
   border: 1px solid #b8c1cf; border-radius: 6px; padding: .3rem .5rem; color: #4a5568;

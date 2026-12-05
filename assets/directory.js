@@ -123,3 +123,15 @@
   input.value = state.q;
   render();
 })();
+
+// The X at the right end of a search box: empty the box, update the results, keep typing.
+// (CSS shows the X only when the box has text, so it follows every way the value changes.)
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest && e.target.closest('.search-clear');
+  if (!btn) return;
+  const box = btn.closest('.search-box')?.querySelector('input');
+  if (!box) return;
+  box.value = '';
+  box.dispatchEvent(new Event('input', { bubbles: true }));
+  box.focus();
+});
