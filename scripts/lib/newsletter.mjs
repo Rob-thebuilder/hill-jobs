@@ -3,6 +3,8 @@
 // beehiiv's Free plan has no API for creating posts, so this module only builds the issue
 // (from data/newsletter-plan.json plus this week's jobs and events) for a person to paste into beehiiv.
 
+import { renderNewsletterSponsor, sponsorConflicts } from './sponsors.mjs';
+
 const MAX_TITLES_PER_EMPLOYER = 8;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -174,7 +176,7 @@ function trainingFacts(t) {
  * automatic sections are filled). `employers` and `training` are the site's data lists.
  * Returns { subject, preview, body, newCount, eventCount, warnings }.
  */
-export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, employers = [], training = [], projects = [], site, today, sendDate }) {
+export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, employers = [], training = [], projects = [], sponsor = null, site, today, sendDate }) {
   const fresh = newTitles(current, previous);
   const horizon = new Date(ymdToUtc(today) + 31 * 864e5).toISOString().slice(0, 10);
   const events = (current.events || []).filter((e) => e.start.slice(0, 10) >= today && e.start.slice(0, 10) <= horizon);
@@ -215,6 +217,10 @@ export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, 
     parts.push(`<p>${esc(tip.body)}</p>`);
     parts.push(`<p>${tip.links.map((l) => link(l.url, l.label)).join(' · ')}</p>`);
   }
+
+  // Sponsor: labeled and set off by rules, between the tip and the training pick (sponsorConflicts warns if they overlap).
+  warnings.push(...sponsorConflicts(sponsor, issue));
+  parts.push(...renderNewsletterSponsor(sponsor));
 
   // 5. Trades & training
   const course = issue && training.find((t) => t.id === issue.training);

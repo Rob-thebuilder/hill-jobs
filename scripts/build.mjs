@@ -22,6 +22,7 @@ import { jobsByEmployer, applyHistory, isNew, payLabel, payRange, mentionsCleara
 import { mountainDate, apiParamsFromJobsUrl } from './lib/usajobs.mjs';
 import { makeSnapshot } from './lib/snapshot.mjs';
 import { newsletterReady, subscribeLink, validSubscribeUrl, validatePlan } from './lib/newsletter.mjs';
+import { advertiseStatus, validateAdvertise, validateSponsors, pickSponsor, renderSponsorSlot } from './lib/sponsors.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUDGET_BYTES = 100 * 1024;
@@ -537,7 +538,7 @@ const PAY_TIPS = {
 };
 
 /** One job type's page: who hires for it at Hill, the matching roles, and live matching openings. */
-export function renderJobType(t, jobTypes, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobs = null) {
+export function renderJobType(t, jobTypes, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobs = null, sponsor = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
   const prefix = '../../';
@@ -635,6 +636,7 @@ ${related.map((r) => `      <li><a href="../${esc(r.id)}/">${esc(r.name)} jobs</
     cards: cards.join('\n'),
     tips,
     related: relatedHtml,
+    sponsorSlot: renderSponsorSlot(sponsor, site, '../../', 'job_type'),
   });
 }
 
@@ -1212,6 +1214,8 @@ export function renderAnalytics(site) {
     function send(e) {
       var s = e.target && e.target.closest ? e.target.closest('a[data-signup]') : null;
       if (s && !(e.type === 'auxclick' && e.button !== 1)) gtag('event', 'newsletter_signup_click', { placement: s.getAttribute('data-signup'), transport_type: 'beacon' });
+      var sp = e.target && e.target.closest ? e.target.closest('a[data-sponsor]') : null;
+      if (sp && !(e.type === 'auxclick' && e.button !== 1)) gtag('event', 'sponsor_click', { sponsor_id: sp.getAttribute('data-sponsor'), placement: sp.getAttribute('data-placement'), transport_type: 'beacon' });
       var a = e.target && e.target.closest ? e.target.closest('a[data-employer]') : null;
       if (!a || (e.type === 'auxclick' && e.button !== 1)) return;
       var parts = location.pathname.split('/').filter(Boolean);
@@ -1332,7 +1336,8 @@ export const LISTING_TOPICS = [
 export function renderUpdateForm(site) {
   if (!contactReady(site)) return '';
   const root = site.siteUrl.replace(/\/$/, '');
-  const options = LISTING_TOPICS.map(([v, label]) => `<option value="${esc(label)}" data-topic="${v}">${esc(label)}</option>`).join('');
+  const topics = advertiseStatus(site) === 'live' ? [...LISTING_TOPICS.slice(0, -1), ['sponsor', 'Sponsor or advertise'], LISTING_TOPICS.at(-1)] : LISTING_TOPICS;
+  const options = topics.map(([v, label]) => `<option value="${esc(label)}" data-topic="${v}">${esc(label)}</option>`).join('');
   return `<form class="contact" id="update-form" action="${WEB3FORMS_ACTION}" method="post" aria-labelledby="update-title">
       <h2 class="signup-title" id="update-title">Add or fix a listing</h2>
       <p class="signup-lead">Tell me what to add or change. I check every request by hand, usually within a few days.</p>
@@ -1370,6 +1375,7 @@ export function renderAbout(site, template, employerCount) {
     updateForm: updateForm
       ? updateForm
       : '<p>A request form will be posted here soon.</p>',
+    advertiseLine: advertiseStatus(site) === 'live' ? '    <p>Want to reach people looking for work at Hill? See <a href="../advertise/">how sponsor spots work</a>. Listings stay free and A–Z either way.</p>\n' : '',
   });
 }
 
@@ -1414,7 +1420,7 @@ function privacyNewsletter(contactOn) {
 `;
 }
 
-export function renderPrivacy(site, template) {
+export function renderPrivacy(site, template, { sponsorsOn = false } = {}) {
   const newsOn = newsletterReady(site);
   const contactOn = contactReady(site);
   const short = renderAnalytics(site)
@@ -1436,6 +1442,7 @@ export function renderPrivacy(site, template) {
     newsletter: newsOn ? privacyNewsletter(contactOn) : '',
     contactForm: contactOn ? PRIVACY_CONTACT : '',
     resumeCheck: resumeCheckStatus(site) === 'off' ? '' : `    <li><strong>Resume checker:</strong> the job posting and resume you paste into the ${resumeCheckStatus(site) === 'live' ? '<a href="../resume-check/">resume screen checker</a>' : 'resume screen checker'} are read only by your own browser. They're never uploaded, saved or sent anywhere. ${renderAnalytics(site) ? 'Google Analytics counts that a check was run and whether it was for a contractor or federal job, nothing more.' : ''}</li>\n`.replace(' </li>', '</li>'),
+    sponsors: sponsorsOn ? `    <li><strong>Sponsors:</strong> sponsor boxes are labeled "Sponsored". ${renderAnalytics(site) ? 'Google Analytics counts clicks on a sponsor\'s link (which sponsor and which kind of page), and sponsors see only that count.' : 'Sponsors get nothing about you.'} Work At Hill never shares your name, email or anything else with a sponsor.</li>\n` : '',
     changesEmail: newsOn ? ' A change that affects subscribers is also mentioned in the next weekly email.' : '',
     contact: contact.join('\n'),
   });
@@ -1470,7 +1477,46 @@ export function validateResumeCheck(site) {
 }
 /** Site paths that exist only when a switch in site.json turns them on (sitemap, IndexNow). */
 export function optionalPaths(site) {
-  return resumeCheckStatus(site) === 'live' ? ['/resume-check/'] : [];
+  return [
+    ...(resumeCheckStatus(site) === 'live' ? ['/resume-check/'] : []),
+    ...(advertiseStatus(site) === 'live' ? ['/advertise/'] : []),
+  ];
+}
+
+/**
+ * Sponsor page (/advertise/): who sponsors reach, the spots, the rules and rates. Built from
+ * site.json "advertise" (see scripts/lib/sponsors.mjs). Audience numbers appear only when Rob
+ * fills them in from Google Analytics and beehiiv; nothing is estimated.
+ */
+export function renderAdvertise(site, template, counts = {}) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const preview = advertiseStatus(site) === 'preview';
+  const a = site.advertise || {};
+  const n = (v) => Number(v).toLocaleString('en-US');
+  const asOf = a.audience?.asOf ? ` (as of ${dateLabel(a.audience.asOf)})` : '';
+  const audience = [];
+  if (a.audience?.monthlyVisitors) audience.push(`<strong>${n(a.audience.monthlyVisitors)}</strong> people a month use the site${asOf}.`);
+  if (a.audience?.subscribers) audience.push(`<strong>${n(a.audience.subscribers)}</strong> people get the Tuesday email${asOf}.`);
+  if (counts.employers) audience.push(`They come to compare the ${n(counts.employers)} employers hiring at Hill${counts.jobTypes ? ` across ${n(counts.jobTypes)} kinds of work` : ''}, find training, and get ready to apply.`);
+  if (newsletterReady(site)) audience.push('The Tuesday email goes out weekly with new jobs near Hill, an employer spotlight, a get-hired tip and upcoming job fairs.');
+  const LABEL = { newsletter: 'Tuesday email', site: 'On the site', training: 'Training and resume help' };
+  const rates = Array.isArray(a.rates) && a.rates.length
+    ? `    <ul>\n${a.rates.map((r) => `      <li><strong>${esc(LABEL[r.placement] || r.placement)}:</strong> ${esc(r.price)}</li>`).join('\n')}\n    </ul>\n`
+    : '    <p>Rates on request. Spots are limited so each sponsor gets noticed.</p>\n';
+  const startLink = contactReady(site)
+    ? 'Tell me what you\'d like to promote and when with the <a href="../about/?topic=sponsor#update">request form on the About page</a>. I reply within a few days.'
+    : 'A way to get in touch will be posted here soon.';
+  return fill(template, {
+    analytics: renderAnalytics(site),
+    siteName: esc(site.siteName),
+    canonical: esc(`${root}/advertise/`),
+    ogImage: esc(`${root}/assets/og.png`),
+    robots: preview ? '<meta name="robots" content="noindex">\n' : '',
+    preview: preview ? '  <p class="rc-preview" role="note"><strong>Draft.</strong> This page isn\'t linked from the rest of the site yet.</p>\n' : '',
+    audience: audience.map((x) => `      <li>${x}</li>\n`).join(''),
+    rates,
+    startLink,
+  });
 }
 export function renderResumeCheck(site, template) {
   const root = site.siteUrl.replace(/\/$/, '');
@@ -2290,6 +2336,8 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     moreWaysEmptyLink: moreWays.emptyLink,
     moreWaysFooterLink: moreWays.footerLink,
     eventsPanel: renderEventsPanel(extras.events || [], extras.annual || [], extras.eventsChecked || ''),
+    sponsorSlot: renderSponsorSlot(extras.sponsor || null, site, prefix, 'home'),
+    advertiseFooterLink: advertiseStatus(site) === 'live' ? `<a href="${prefix}advertise/">Sponsor</a> · ` : '',
   });
 }
 
@@ -2347,6 +2395,7 @@ async function main() {
   const missions = await readJson('data/missions.json');
   const constructionFile = await readJson('data/construction.json');
   const newsFile = await readJson('data/news.json');
+  const sponsorsFile = await readJson('data/sponsors.json');
   const startCtx = {
     programs: programsFile.programs, resources: resourcesFile.resources, training: trainingFile.training, jobTypes, employers: data.employers,
     guide: guideSections(await readFile(path.join(ROOT, 'templates/guide.html'), 'utf8')),
@@ -2374,6 +2423,8 @@ async function main() {
     ...validateAnalytics(site).map((e) => `site.json: ${e}`),
     ...validateIndexNow(site).map((e) => `site.json: ${e}`),
     ...validateResumeCheck(site).map((e) => `site.json: ${e}`),
+    ...validateAdvertise(site).map((e) => `site.json: ${e}`),
+    ...validateSponsors(sponsorsFile, data.employers, trainingFile.training).map((e) => `sponsors.json: ${e}`),
     ...validatePaths(pathsFile, startCtx).map((e) => `paths.json: ${e}`),
     ...validateMissions(missions, data.employers).map((e) => `missions.json: ${e}`),
     ...validateConstruction(constructionFile, data.employers, missions).map((e) => `construction.json: ${e}`),
@@ -2513,6 +2564,10 @@ async function main() {
   const eventList = upcoming([...curated, ...pulled], today);
   const extras = { news: newsFile.items, resources: resourcesFile.resources, events: eventList, annual: eventsFile.annual, eventsChecked, programs: programsFile.programs, openingsCount, paths: pathsFile.paths };
   extras.resumeCheckLive = resumeCheckStatus(site) === 'live';
+  // Today's site sponsor (approved, in its dates), or none. It never touches listings or their order.
+  const siteSponsor = pickSponsor(sponsorsFile, 'site', today);
+  extras.sponsor = siteSponsor;
+  if (siteSponsor) console.log(`✓ sponsor box: ${siteSponsor.name} (labeled Sponsored)`);
   extras.pages = pageEntries(sitePagesFile.pages, { ...extras, jobTypes, missions, employers: data.employers }, trainingFile.training);
 
   if (!contactReady(site) && !site.form) console.warn('WARN: no contact.web3formsKey or "form" config in data/site.json; "Suggest a change" and recruiter links are left out.');
@@ -2547,7 +2602,7 @@ async function main() {
   // Privacy page (always: it also covers what browsing collects, which is nothing).
   const privacyTemplate = await readFile(path.join(ROOT, 'templates/privacy.html'), 'utf8');
   await mkdir(path.join(DIST, 'privacy'), { recursive: true });
-  await writeFile(path.join(DIST, 'privacy', 'index.html'), withSecurityMeta(renderPrivacy(site, privacyTemplate)));
+  await writeFile(path.join(DIST, 'privacy', 'index.html'), withSecurityMeta(renderPrivacy(site, privacyTemplate, { sponsorsOn: advertiseStatus(site) === 'live' || (sponsorsFile.sponsors || []).some((s) => s.approved === true) })));
 
   // Employer Directory: every Hill employer on one page, grouped by type.
   const dirTemplate = await readFile(path.join(ROOT, 'templates/employers.html'), 'utf8');
@@ -2572,7 +2627,7 @@ async function main() {
   for (const t of jobTypes.types) {
     const dir = path.join(DIST, 'jobs', t.id);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderJobType(t, jobTypes, data.bases.hill, data.employers, site, jobTypeTemplate, jobCounts, careerTitles, today, jobsById)));
+    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderJobType(t, jobTypes, data.bases.hill, data.employers, site, jobTypeTemplate, jobCounts, careerTitles, today, jobsById, siteSponsor)));
   }
   console.log(`✓ wrote ${jobTypes.types.length} job-type pages and /jobs/`);
 
@@ -2626,6 +2681,14 @@ async function main() {
     await mkdir(path.join(DIST, 'resume-check'), { recursive: true });
     await writeFile(path.join(DIST, 'resume-check', 'index.html'), withSecurityMeta(renderResumeCheck(site, rcTemplate)));
     console.log(`✓ wrote /resume-check/ (${resumeCheckStatus(site)})`);
+  }
+
+  // Sponsor page (/advertise/): the rules and the spots. See scripts/lib/sponsors.mjs.
+  if (advertiseStatus(site) !== 'off') {
+    const adTemplate = await readFile(path.join(ROOT, 'templates/advertise.html'), 'utf8');
+    await mkdir(path.join(DIST, 'advertise'), { recursive: true });
+    await writeFile(path.join(DIST, 'advertise', 'index.html'), withSecurityMeta(renderAdvertise(site, adTemplate, { employers: data.employers.filter((e) => e.base === 'hill').length, jobTypes: jobTypes.types.length })));
+    console.log(`✓ wrote /advertise/ (${advertiseStatus(site)})`);
   }
 
   // "How hiring at Hill works" guide (every fact sourced; see data/GUIDE-SOURCES.md).

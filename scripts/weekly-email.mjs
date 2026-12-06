@@ -13,6 +13,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { renderWeeklyEmail, renderDraftIssue, newsletterReady, nextTuesday, validatePlan } from './lib/newsletter.mjs';
+import { pickSponsor, validateSponsors } from './lib/sponsors.mjs';
 import { mountainDate } from './lib/usajobs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,6 +37,7 @@ const [site, plan, employersFile, trainingFile, constructionFile, current] = awa
   readJson(path.join(ROOT, 'data/construction.json')),
   readJson(currentPath),
 ]);
+const sponsorsFile = await readJson(path.join(ROOT, 'data/sponsors.json'));
 const previousPath = arg('--previous');
 const previous = previousPath && existsSync(previousPath) ? await readJson(previousPath) : null;
 
@@ -52,16 +54,24 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(sendDate)) {
   process.exit(2);
 }
 const issue = plan.issues.find((i) => i.sendDate === sendDate) || null;
+const sponsorErrors = validateSponsors(sponsorsFile, employersFile.employers, trainingFile.training);
+if (sponsorErrors.length) {
+  console.error(`✗ data/sponsors.json has ${sponsorErrors.length} error(s):\n  - ${sponsorErrors.join('\n  - ')}`);
+  process.exit(1);
+}
+// The sponsor running on the send date, if any (approved and in its dates).
+const sponsor = pickSponsor(sponsorsFile, 'newsletter', sendDate);
 const email = renderWeeklyEmail({
   current, previous, issue, tips: plan.tips,
   employers: employersFile.employers, training: trainingFile.training, projects: constructionFile.projects,
-  site, today, sendDate,
+  sponsor, site, today, sendDate,
 });
 
 const out = arg('--out');
 if (out) await writeFile(out, `<!-- Subject: ${email.subject} -->\n<!-- Preview text: ${email.preview} -->\n${email.body}\n`);
 console.log(`Send date: ${sendDate}${issue ? ` (plan: "${issue.headline}")` : ' (no plan entry)'}`);
 console.log(`Subject: ${email.subject}`);
+if (sponsor) console.log(`Sponsor: ${sponsor.name} (labeled SPONSORED)`);
 console.log(`${previous ? `${email.newCount} new job titles since last week` : 'First run: no previous snapshot, so no "new jobs" list'}; ${email.eventCount} events`);
 for (const w of email.warnings) console.warn(`WARN: ${w}`);
 
