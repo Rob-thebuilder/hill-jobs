@@ -78,3 +78,16 @@ test('the weekly freshness check watches both new sources', () => {
   assert.ok(urls.includes(VAE));
   assert.ok(urls.includes(OPM));
 });
+
+test('AFSC interviewing tips: competency-based interviews, and interview training for Hill employees', async () => {
+  const AFSC = 'https://www.afsc.af.mil/Portals/24/documents/AFSC%20Wage%20Grade%20Career%20Path/Shared%20Documents/7%20-%20Interview/Interview%20Tips.pdf';
+  assert.match(interviews, /<strong>competency based<\/strong>/);
+  assert.match(interviews, /Already work at Hill\? Employees can get interview training through Hill's Education and Training Office/);
+  assert.ok(interviews.includes(`href="${AFSC}"`));
+  const moves = await read('templates/career-moves.html');
+  assert.match(moves, /<strong>Interview training:<\/strong> Hill employees can get it through the Education and Training Office/);
+  assert.match(moves, /href="\.\.\/how-hiring-works\/#interviews"/);
+  assert.ok(sheet.includes(AFSC));
+  const skip = JSON.parse(await read('data/link-check.json')).skipDomains.map((d) => d.domain);
+  assert.ok(skip.includes('afsc.af.mil'));
+});
