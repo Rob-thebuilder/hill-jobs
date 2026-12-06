@@ -67,3 +67,45 @@ test('Engineering employers have an engineering role, unless they are tagged for
     assert.ok((e.roles || []).some(ok), `${e.id} is listed only under Engineering but has no engineering role`);
   }
 });
+
+test('program, contracts, writing, logistics, manufacturing and science titles land on their pages (Dec 6 openings)', () => {
+  const cases = {
+    'Sentinel Principal Project Management - 20481': 'business-finance',
+    'Program Cost and Schedule Control Analyst': 'business-finance',
+    'Sentinel - Principal Configuration Analyst - 16313': 'business-finance',
+    'Contract Administrator (Level 2 or Level 3)': 'business-finance',
+    'Principal / Sr Principal Proposal Analyst - Level 3 or 4': 'business-finance',
+    'Strategic Buyer': 'business-finance',
+    'Director of Programs 1 - Launch Center': 'business-finance',
+    'Electrical Systems Architect/ Principal Electrical Systems Architect*': 'engineering',
+    'Test Conductor / Principal Test Conductor - 20772': 'engineering',
+    'Computer Aided Design Operator 3 - Sustaining Engineering (17835)': 'engineering',
+    'ECAD Layout Designer': 'engineering',
+    'Structural Engineering Support (HSTAB) Principal F-16-214': 'engineering',
+    'HR Specialist (Classification & Recruitment/Placement)': 'admin-hr',
+    'Paralegal 3/4': 'admin-hr',
+    'Sentinel - Technical Editor / Writer - 18881 18882': 'admin-hr',
+    'Aircraft Equipment Expediter 2/3 (B-Shift)': 'logistics-supply',
+    'Driver Heavy Vehicles Level 2': 'logistics-supply',
+    'Transportation Assistant': 'logistics-supply',
+    'Manufacturing Technician – Level 2': 'sheet-metal-machinist',
+    'Maintenance Technician Level 3/4': 'custodial-facilities',
+    'Occupational safety and health specialist': 'environmental',
+    Physicist: 'science',
+    Chemist: 'science',
+    Mathematician: 'science',
+    'Operations Research Analyst': 'science',
+    'Research Scientist Sr - E3': 'science',
+  };
+  for (const [title, id] of Object.entries(cases)) assert.ok(where(title).includes(id), `${title}: ${where(title)}`);
+});
+
+test('the wider business rules do not pull in engineers, and science does not take software titles', () => {
+  for (const t of ['Sentinel - Subcontract Technical Engineer (T02 - T03) - 19139*', 'Sentinel - Systems/Principal Systems Engineer - Supplier Management - 18920', 'Project Engineering Manager']) {
+    assert.ok(!where(t).includes('business-finance'), `${t}: ${where(t)}`);
+  }
+  for (const t of ['Computer Scientist', 'Data Scientist']) {
+    assert.ok(!where(t).includes('science'), `${t}: ${where(t)}`);
+    assert.ok(where(t).includes('software'), `${t}: ${where(t)}`);
+  }
+});
