@@ -65,9 +65,9 @@ date,employer,status,openings,new,usajobs,careers,read_on
 2026-12-06,aerospace-corp,reused,2,0,,reused,2026-12-05
 2026-12-06,af-civilian-career-training,read,17,0,read,,
 2026-12-06,air-force-civilian-hill,read,28,5,read,,
-2026-12-06,bae-systems,read,30,20,,read,
+2026-12-06,bae-systems,read,36,26,,read,
 2026-12-06,boeing,read,1,0,,read,
-2026-12-06,booz-allen,reused,13,5,,reused,2026-12-05
+2026-12-06,booz-allen,read,11,5,,read,
 2026-12-06,caci,read,3,1,,read,
 2026-12-06,canvas,read,1,1,,read,
 2026-12-06,credence,read,3,1,,read,
@@ -77,12 +77,12 @@ date,employer,status,openings,new,usajobs,careers,read_on
 2026-12-06,draper,reused,10,7,,reused,2026-12-05
 2026-12-06,el-blake,read,7,0,,read,
 2026-12-06,es3,read,4,0,,read,
-2026-12-06,guidehouse,reused,0,0,,reused,2026-12-05
+2026-12-06,guidehouse,read,0,0,,read,
 2026-12-06,kbr,read,7,1,,read,
 2026-12-06,kihomac,read,21,1,,read,
 2026-12-06,l3harris,read,0,0,,read,
 2026-12-06,leidos,read,6,3,,read,
-2026-12-06,lockheed-martin,read,17,4,,read,
+2026-12-06,lockheed-martin,read,17,3,,read,
 2026-12-06,mitre,read,1,0,,read,
 2026-12-06,northrop-grumman,read,543,56,,read,
 2026-12-06,parc-hill,reused,2,1,,reused,2026-12-05
