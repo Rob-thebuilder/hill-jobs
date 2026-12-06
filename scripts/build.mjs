@@ -2048,7 +2048,7 @@ function renderAnnual(a) {
 }
 
 const MORE_CALENDARS = [
-  ['Utah Workforce Services (jobs.utah.gov)', 'https://jobs.utah.gov/'],
+  ['Utah Workforce Services events calendar', 'https://jobs.utah.gov/department/events.html'],
   ['Air Force civilian hiring events', 'https://afciviliancareers.com/events/'],
   ['Utah Veterans and Military Affairs events', 'https://veterans.utah.gov/events/'],
   ['Layton City job-seeker news', 'https://lcecon.laytoncityutah.gov/tag/job-seekers/'],
