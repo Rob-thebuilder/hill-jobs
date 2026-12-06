@@ -545,7 +545,7 @@ try {
     for (const w of [320, 390, 414]) {
       const p = await openPage(G, { width: w });
       const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelectorAll('h1').length, sections: document.querySelectorAll('main section').length })`);
-      check(`guide page: no sideways scroll at ${w}px, one h1, nine sections`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections === 9, JSON.stringify(r));
+      check(`guide page: no sideways scroll at ${w}px, one h1, ten sections`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections === 10, JSON.stringify(r));
       await p.close();
     }
     const guideSels = "const sels = ['h1', '.eyebrow a', '.tagline', '.guide h2', '.guide h3', '.guide p', '.guide li', '.guide a', '.guide-note', '.site-footer p', '.site-footer a'];";

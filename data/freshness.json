@@ -53,6 +53,20 @@
       "update": "data/programs.json (workforce-recruitment-program) and templates/guide.html (#disability)"
     },
     {
+      "id": "tsp-matching",
+      "what": "TSP: 1% automatic, matching on the first 5%, auto-enrollment at 5%",
+      "url": "https://www.tsp.gov/making-contributions/contribution-types/",
+      "expect": ["first 5% of pay that you contribute", "automatically enrolled at 5%"],
+      "update": "The TSP bullet in templates/guide.html (#after-offer) and GUIDE-SOURCES.md section 4c"
+    },
+    {
+      "id": "fehb-government-share",
+      "what": "FEHB: government pays the lesser of 72% of the weighted average or 75% of the plan",
+      "url": "https://www.opm.gov/healthcare-insurance/healthcare/reference-materials/reference/cost-of-insurance/",
+      "expect": ["72 percent", "75 percent of the total premium"],
+      "update": "The health insurance bullet in templates/guide.html (#after-offer) and GUIDE-SOURCES.md section 4c"
+    },
+    {
       "id": "va-vre-eligibility",
       "what": "VA VR&E: 10% rating, and no time limit for discharges on or after Jan 1, 2013",
       "url": "https://www.va.gov/careers-employment/vocational-rehabilitation/eligibility/",

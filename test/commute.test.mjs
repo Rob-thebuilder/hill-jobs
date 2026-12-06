@@ -11,11 +11,11 @@ const html = renderGuide(site, template);
 const section = html.match(/<section id="commute"[\s\S]*?<\/section>/)?.[0] || '';
 const FS = 'https://www.hill.af.mil/About-Us/Fact-Sheets/Display/Article/837849/mass-transportation-benefit-program/';
 
-test('guide: "Getting to work at Hill" comes right after "Getting on base for an interview"', () => {
+test('guide: "Getting to work at Hill" comes after "Getting on base for an interview" and "After the offer"', () => {
   assert.ok(section, 'section missing');
   assert.equal(guideSections(template).commute, 'Getting to work at Hill');
   assert.ok(html.indexOf('<section id="getting-on-base"') < html.indexOf('<section id="commute"'));
-  assert.match(html, /<li><a href="#getting-on-base">[^<]+<\/a><\/li>\s*<li><a href="#commute">Getting to work at Hill<\/a><\/li>/);
+  assert.match(html, /<li><a href="#getting-on-base">[^<]+<\/a><\/li>\s*<li><a href="#after-offer">After the offer<\/a><\/li>\s*<li><a href="#commute">Getting to work at Hill<\/a><\/li>/);
   assert.deepEqual([...section.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), ['Defense Department employees: the transit benefit', 'Vanpools', 'Contractor employees']);
 });
 

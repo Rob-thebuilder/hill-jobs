@@ -156,6 +156,13 @@
       "keywords": ["veteran", "veterans preference", "vets", "vra", "military spouse", "spouse", "disabled veteran", "direct hire", "dha", "vevraa", "vr&e", "vre", "voc rehab", "veteran readiness", "veteran readiness and employment", "chapter 31", "va disability"]
     },
     {
+      "id": "guide-after-offer",
+      "title": "After the offer: tentative and firm offers, starting step, benefits",
+      "kind": "How hiring works",
+      "path": "how-hiring-works/#h-after-offer",
+      "keywords": ["job offer", "offer", "tentative offer", "tentative job offer", "firm offer", "final offer", "official offer", "negotiate", "negotiate salary", "starting step", "superior qualifications", "leave credit", "probation", "probationary period", "trial period", "benefits", "fers", "tsp", "thrift savings", "fehb", "health insurance", "annual leave", "sick leave", "drug test", "background check", "service contract act"]
+    },
+    {
       "id": "guide-commute",
       "title": "Getting to work at Hill: FrontRunner, vanpools and the transit benefit",
       "kind": "How hiring works",
