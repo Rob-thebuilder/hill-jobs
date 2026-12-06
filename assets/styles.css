@@ -946,3 +946,15 @@ mark.rc-n { background: var(--rc-bad-bg); color: var(--rc-bad); text-decoration:
 .rc-offscreen { position: fixed; top: 0; left: -9999px; opacity: 0; }
 .rc-callout { margin-top: 1rem; padding: 1rem 1.1rem; border-radius: 12px; border: 2px solid var(--amber); background: var(--surface); max-width: 65ch; }
 .rc-callout a { font-weight: 800; }
+
+/* Sponsor box: the only paid spot. Always labeled, set apart from the listings (scripts/lib/sponsors.mjs). */
+.sponsor {
+  margin-top: 2rem; margin-bottom: 1.5rem; padding: .9rem 1rem;
+  border: 1px dashed var(--line); border-radius: 12px; background: var(--surface);
+}
+.sponsor p { margin: .3rem 0 0; }
+.sponsor .sponsor-label { margin: 0; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sponsor .sponsor-head { font-weight: 800; }
+.sponsor .sponsor-cta a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.sponsor .sponsor-by, .sponsor .sponsor-fine { color: var(--muted); font-size: .85rem; }
+.sponsor .sponsor-fine a { display: inline-flex; align-items: center; min-height: 44px; }

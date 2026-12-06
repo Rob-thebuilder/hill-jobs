@@ -1,0 +1,19 @@
+{
+  "_note": "The only paid spots on Work At Hill. Each sponsor is labeled \"Sponsored\", sits apart from the listings, and never changes who's listed, the A–Z order, job counts or search results. A sponsor shows only when \"approved\" is true and today is between \"start\" and \"end\" (Mountain time). placements: \"site\" (a box on the home page and the Jobs by type pages) and/or \"newsletter\" (one block in the Tuesday email). Several running at once take turns by day. kind \"employer\" needs employerId (a listed employer) so the email never makes the same employer the spotlight; a school can set trainingIds for the same reason. Before setting approved: check it's about getting a job at Hill, and that it isn't a conflict of interest. Copy can't promise ranking or a guaranteed job or interview. See _example for every field.",
+  "_example": {
+    "id": "example-school",
+    "name": "Example Technical College",
+    "kind": "training",
+    "trainingIds": [],
+    "employerId": null,
+    "placements": ["site", "newsletter"],
+    "headline": "Night classes in aircraft sheet metal",
+    "body": "A 12-week evening course in Ogden for people aiming at WG-3806 sheet metal jobs. Next class starts in February.",
+    "linkText": "See the course",
+    "url": "https://example.com/sheet-metal",
+    "start": "2027-02-01",
+    "end": "2027-02-28",
+    "approved": false
+  },
+  "sponsors": []
+}
