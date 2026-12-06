@@ -14,6 +14,7 @@
         { "ref": "resource:dws-veterans" },
         { "ref": "guide:applying", "note": "What a federal announcement asks of you, step by step." },
         { "ref": "guide:interviews", "note": "What federal panel interviews look like, how to answer, and where to practice for free." },
+        { "ref": "guide:commute", "note": "FrontRunner, vanpools, and the transit benefit that helps pay for them if you work for the Defense Department." },
         { "ref": "page:cleared", "note": "If you hold a clearance from your service, these openings mention one in the title." },
         { "ref": "page:openings" }
       ]
@@ -33,7 +34,8 @@
         { "ref": "jobtype:custodial-facilities" },
         { "ref": "guide:pay", "note": "Federal trades jobs are paid by the hour on the WG scale." },
         { "ref": "program:otech-job-board" },
-        { "ref": "guide:interviews", "note": "What federal panel interviews look like, how to answer, and where to practice for free." }
+        { "ref": "guide:interviews", "note": "What federal panel interviews look like, how to answer, and where to practice for free." },
+        { "ref": "guide:commute", "note": "FrontRunner, vanpools, and the transit benefit that helps pay for them if you work for the Defense Department." }
       ]
     },
     {
@@ -51,7 +53,8 @@
         { "ref": "resource:weber-career-services" },
         { "ref": "resource:davis-tech-career" },
         { "ref": "resource:otech-success-center" },
-        { "ref": "guide:interviews", "note": "What federal panel interviews look like, how to answer, and where to practice for free." }
+        { "ref": "guide:interviews", "note": "What federal panel interviews look like, how to answer, and where to practice for free." },
+        { "ref": "guide:commute", "note": "FrontRunner, vanpools, and the transit benefit that helps pay for them if you work for the Defense Department." }
       ]
     },
     {
@@ -75,6 +78,7 @@
         { "ref": "resource:dws-veterans" },
         { "ref": "guide:applying", "note": "What a federal announcement asks of you, step by step." },
         { "ref": "guide:interviews", "note": "What federal panel interviews look like, how to answer, and where to practice for free." },
+        { "ref": "guide:commute", "note": "FrontRunner, vanpools, and the transit benefit that helps pay for them if you work for the Defense Department." },
         { "ref": "page:openings" },
         { "ref": "page:employers", "note": "Every employer near Hill, with a link to each one's own careers site." }
       ]

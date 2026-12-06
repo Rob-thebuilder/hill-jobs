@@ -78,6 +78,23 @@ Pages read 2026-12-05.
 
 ⚑ The rest of the PDF (pages 2–11, "Job Interview Tips") is general advice (research the company, dress, arrive early) and isn't specific to Hill or Wage Grade jobs, so it isn't used. No date is shown in the PDF. afsc.af.mil refuses automated requests, so the link check skips it (`data/link-check.json`).
 
+## 4b. Getting to work at Hill (added 2026-12-06)
+hill.af.mil pages were read in a browser on 2026-12-06 (the site refuses automated requests). Pages read 2026-12-06.
+
+| Claim | Source | Quote |
+|---|---|---|
+| DoD civilians, military and NAF employees; covers FrontRunner and vanpools at Hill | https://www.hill.af.mil/About-Us/Fact-Sheets/Display/Article/837849/mass-transportation-benefit-program/ (Hill AFB fact sheet, "Mass Transportation Benefit Program") | "an applicant must be a DOD Federal Employee; civilian, military, or non-appropriated fund (NAF) employee who is paid and employed by the Defense Department"; "For Hill, this means use of FrontRunner and van pools." |
+| At least 10 days a month; telework, leave and TDY don't count; paid on a debit card | same | "Commute at least 10 days per month to qualify."; "temporary duty, leave, and telework do not count as a commute"; "The subsidy is issued to participants on a debit card which is used to “pay” the local transit provider." (The page also says "at least 10 days or 50% each month"; the guide uses the 10-day rule it repeats in the eligibility list.) |
+| To apply: find a vanpool or FrontRunner schedule, then email hill.tip@us.af.mil; 6 to 8 weeks | same | "Once you’ve identified a vanpool or FrontRunner schedule that suits you, begin the application process … Email your application to hill.tip@us.af.mil."; "your benefits could take 6-8 weeks to be applied to your TRANServe Debit Card." Named staff contacts on the page are left off the site (they change). |
+| Little to no out-of-pocket cost | https://www.hill.af.mil/News/Article-Display/Article/4058893/transportation-program-offers-options-for-base-commuters/ (Hill AFB, Feb. 6, 2025) | "The MTBP provides incentives to employees who commute so there will be little to no out-of-pocket expense." |
+| More than 160 UTA vans run on base; pick-up points include FrontRunner stations near the base | same | Photo caption: "about 650 participants and more than 160 Utah Transit Authority vans that run on base. Vans have various pick up and drop off locations, including FrontRunner stations close to the base." |
+| Legal monthly limit $340 in 2026 | https://www.transportation.gov/sites/dot.gov/files/2025-11/TSB%202026-01%20Non-DOT%20Transit%20Benefit%20Increase%20to%20%24340.pdf (TRANServe bulletin TSB 2026-01, Nov. 17, 2025) | "As of January 1, 2026, the maximum mass transit exclusion from income has been set by the Internal Revenue Service (IRS) at $340." |
+| $350 starting January 1, 2027 | https://www.transportation.gov/sites/dot.gov/files/2026-11/TSB_2027-03_Non-DOT_Transit_Benefit_Increase_to_%24350.pdf (TSB 2027-03, Nov. 10, 2026) | "Effective January 1, 2027, the maximum mass transit exclusion from income has been set by the Internal Revenue Service" at $350. ⚑ The bulletin asks each agency to authorize the increase, so the guide calls it the legal limit, not what every participant gets. |
+| Only for Defense Department employees (contractors: ask your employer) | https://www.hill.af.mil/About-Us/Fact-Sheets/Display/Article/837849/mass-transportation-benefit-program/ | Eligibility as above. The contractor sentence is advice. |
+| UTA Vanpool and trip planner links | rideuta.com | Plain links for finding a van and planning a trip; no claims are made from them (rideuta.com is not .gov). |
+
+⚑ Left out: bus routes. A 2022 Hill article says no UTA buses run on base, but UTA's April 2025 changes rerouted Route 628 (Layton Westside, Clearfield–Layton FrontRunner stations) to serve Hill AFB. Those details are on UTA's site, not a .gov or .mil page, so the guide just links UTA's trip planner.
+
 ## 5. Veteran and military spouse preferences
 | Claim | Source | Quote |
 |---|---|---|
