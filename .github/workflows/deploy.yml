@@ -62,6 +62,8 @@ jobs:
           path: .cache
           key: build-cache-${{ github.run_id }}
       - name: Phone checks (headless Chrome)
+        # A stuck Chrome otherwise hangs until GitHub's 6-hour default (seen Dec 6 on PR #60; a rerun passed in 1 minute).
+        timeout-minutes: 10
         env:
           CHROME: /usr/bin/google-chrome
           CHROME_FLAGS: --no-sandbox

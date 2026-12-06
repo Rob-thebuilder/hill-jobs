@@ -842,7 +842,7 @@
         "Administrative assistant"
       ],
       "worksite": { "onBase": true },
-      "jobsUrl": "https://jobs.amwater.com/",
+      "jobsUrl": "https://jobs.amwater.com/search/?q=&locationsearch=Utah",
       "secondaryUrl": null,
       "verified": "2026-11",
       "sourceUrl": "https://www.waterworld.com/wastewater-treatment/article/16214894/american-water-awarded-water-wastewater-contract-for-utah-air-force-base"
@@ -1338,7 +1338,7 @@
         "ICBM transformation program manager",
         "Program analyst"
       ],
-      "jobsUrl": "https://careers-spa.icims.com/jobs/search?ss=1",
+      "jobsUrl": "https://spa.jibeapply.com/jobs?location=Utah&stretch=50&stretchUnit=MILES",
       "secondaryUrl": null,
       "verified": "2026-11",
       "sourceUrl": "https://www.clearancejobs.com/jobs/9301228"

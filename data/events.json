@@ -5,11 +5,11 @@
       "id": "utah-virtual-job-fair-2027-01",
       "title": "Utah Statewide Virtual Job Fair",
       "type": "job-fair",
-      "start": "2027-01-14",
+      "start": "2027-01-07T10:00",
       "city": "Online (statewide)",
       "host": "Utah Department of Workforce Services",
-      "url": "https://jobs.utah.gov/",
-      "sourceUrl": "https://www.utah.gov/pmn/files/1497469.pdf"
+      "url": "https://calendar.time.ly/m8f731qv/stream;event=78530265;instance=20270107100000?lang=en-US",
+      "sourceUrl": "https://calendar.time.ly/m8f731qv/stream;event=78530265;instance=20270107100000?lang=en-US"
     },
     {
       "id": "weber-spring-fair-2027-01",
@@ -62,9 +62,9 @@
       "id": "utah-virtual-job-fair",
       "title": "Utah Statewide Virtual Job Fair",
       "type": "job-fair",
-      "timing": "About every two months (2026: January, March, May, July, September, November), with a prep workshop the day before",
+      "timing": "About every two months, with a prep workshop the day before. Register by signing in to My Job Search at jobs.utah.gov; the fair is on your dashboard",
       "host": "Utah Department of Workforce Services",
-      "url": "https://jobs.utah.gov/",
+      "url": "https://jobs.utah.gov/department/events.html",
       "sourceUrl": "https://jobs.utah.gov/department/press/2026/010526.html"
     },
     {
@@ -134,9 +134,9 @@
       "id": "federal-resume-workshop",
       "title": "Two-page federal resume workshop",
       "type": "workshop",
-      "timing": "Offered from time to time at the Clearfield Employment Center; announced by Layton City Economic Development",
+      "timing": "Offered from time to time at the Clearfield Employment Center. Watch the Workforce Services events calendar, or ask the center",
       "host": "Utah Department of Workforce Services",
-      "url": "https://lcecon.laytoncityutah.gov/tag/job-seekers/",
+      "url": "https://jobs.utah.gov/department/events.html",
       "sourceUrl": "https://lcecon.laytoncityutah.gov/?p=9183"
     }
   ]
