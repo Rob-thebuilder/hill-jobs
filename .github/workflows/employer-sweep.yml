@@ -1,0 +1,48 @@
+name: Annual employer sweep
+
+# The yearly deep version of the weekly employer-leads check: about 3 years of USAspending data plus current
+# Hiring Our Heroes jobs, every company not on the site, in one new issue labeled employer-sweep.
+# Early January, once the last fiscal year's Defense contract data has been published (it runs ~90 days late).
+# The "WorkAtHill annual employer sweep" Claude task reads this issue a week later. Run it by hand any time.
+on:
+  schedule:
+    - cron: '0 15 4 1 *' # January 4, 15:00 UTC (8 am Mountain)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Find employers (3-year sweep)
+        run: node scripts/find-employers.mjs --sweep --report sweep.md --count counts.txt --parts-dir parts
+      # A new issue each year; last year's open sweep issue is closed. Long reports continue in comments.
+      - name: Open the employer-sweep issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create employer-sweep --color 1d76db --description "Yearly list of companies to review (annual employer sweep)" 2>/dev/null || true
+          for old in $(gh issue list --label employer-sweep --state open --json number --jq '.[].number'); do
+            gh issue close "$old" --comment "Replaced by the $(date -u +%Y) sweep."
+          done
+          url=$(gh issue create --title "Annual employer sweep: $(date -u +%F)" --label employer-sweep --body-file parts/1.md)
+          echo "Opened $url"
+          n=2
+          while [ -f "parts/$n.md" ]; do
+            gh issue comment "$url" --body-file "parts/$n.md"
+            n=$((n + 1))
+          done
+      - name: Summary
+        if: always()
+        run: test -f sweep.md && cat sweep.md >> "$GITHUB_STEP_SUMMARY" || true
