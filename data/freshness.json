@@ -69,6 +69,13 @@
   ],
   "reminders": [
     {
+      "id": "transit-benefit-limit",
+      "what": "Next year's federal transit benefit limit (TRANServe bulletin, usually in November)",
+      "next": "2027-11-15",
+      "everyMonths": 12,
+      "how": "Update the limit sentence in the #commute section of templates/guide.html and GUIDE-SOURCES.md section 4b with the new TRANServe bulletin from transportation.gov."
+    },
+    {
       "id": "pay-tables",
       "what": "New year's GS pay tables (Salt Lake City locality) and Utah WG wage schedules",
       "next": "2027-01-15",
