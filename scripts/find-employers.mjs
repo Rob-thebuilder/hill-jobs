@@ -6,9 +6,13 @@
 // Nothing is added to employers.json; the report is for a person to review (see data/CANDIDATES.md).
 // Node 20+ built-ins only.
 // Usage: node scripts/find-employers.mjs [--report leads.md] [--count counts.txt] [--prev last-issue.md]
+//        node scripts/find-employers.mjs --sweep [--report sweep.md] [--count counts.txt] [--parts-dir parts]
+//   --sweep is the yearly deep check: USAspending over discovery.json "sweep.days" (about 3 years), every company
+//   not on the site listed (no week-to-week memory), and companies reviewed before with only contract activity listed
+//   too, so they get their yearly second look. --parts-dir writes the report in issue-sized pieces (1.md, 2.md, ...).
 //   counts.txt gets "<new this week> <reviewed before, hiring again> <still to review>".
 //   --prev is the last employer-leads issue body; its hidden state keeps a company "new" for one week only.
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { makeClient } from './lib/careers.mjs';
@@ -313,7 +317,7 @@ export const redactAmounts = (s) => AMOUNT.reduce((t, re) => t.replace(re, '[amo
 
 const cell = (s) => redactAmounts(s).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 
-export function renderReport(c, { date, failed = {}, state = {} }) {
+export function renderReport(c, { date, failed = {}, state = {}, sweep = false }) {
   const table = (rows, extra) =>
     rows.length
       ? '| Company | Seen in | Latest | Evidence |\n|---|---|---|---|\n' +
@@ -321,6 +325,7 @@ export function renderReport(c, { date, failed = {}, state = {} }) {
       : 'None.';
   const failures = Object.entries(failed);
   const pending = c.pending || [];
+  if (sweep) return renderSweep(c, { date, failures, table });
   return [
     `Employer leads for ${date}: companies with Hill-area activity that aren't on the site yet.`,
     '',
@@ -346,6 +351,45 @@ export function renderReport(c, { date, failed = {}, state = {} }) {
   ].join('\n');
 }
 
+function renderSweep(c, { date, failures, table }) {
+  const never = [...c.new, ...(c.pending || [])];
+  const quiet = c.reviewedQuiet || [];
+  return [
+    `Annual employer sweep for ${date}: every company with Hill-area activity in about the last 3 years that isn't on the site.`,
+    '',
+    'Review each one the usual way (data/CANDIDATES.md): a real Hill presence, its own careers page with a current Hill-area opening, and 3+ kinds of roles. Construction, supply-only and staffing-for-a-client firms are skipped. Nothing here is added automatically. This issue is a one-time list; the weekly employer-leads check is unchanged.',
+    '',
+    `## Never reviewed (${never.length})`,
+    table(never),
+    '',
+    `## Reviewed before, hiring again (${c.returning.length})`,
+    'Already in data/CANDIDATES.md but not on the site, with a current Hill-related job posting. They may now qualify.',
+    table(c.returning, (r) => (normalizeName(r.reviewedAs) !== normalizeName(r.name) ? ` (as "${cell(r.reviewedAs)}")` : '')),
+    '',
+    `## Reviewed before, contract activity only (${quiet.length})`,
+    'Already in data/CANDIDATES.md, with Hill contract activity but no job posting found. Worth a yearly look at their careers pages.',
+    table(quiet, (r) => (normalizeName(r.reviewedAs) !== normalizeName(r.name) ? ` (as "${cell(r.reviewedAs)}")` : '')),
+    '',
+    `On the site already: ${c.onSite.length} employers seen in the sweep. Ignored (government offices): ${c.ignored.length}.`,
+    ...(failures.length ? ['', '## Sources that failed', ...failures.map(([k, v]) => `- ${k}: ${v}`)] : []),
+  ].join('\n');
+}
+
+/** Splits a report at line breaks into pieces of at most `max` characters (GitHub issues and comments cap at 65,536). */
+export function splitReport(md, max = 60_000) {
+  const parts = [];
+  let cur = '';
+  for (const line of String(md).split('\n')) {
+    const piece = line.length > max ? line.slice(0, max - 1) + '…' : line;
+    if (cur && cur.length + 1 + piece.length > max) {
+      parts.push(cur);
+      cur = piece;
+    } else cur = cur ? `${cur}\n${piece}` : piece;
+  }
+  if (cur || !parts.length) parts.push(cur);
+  return parts.map((p, i, all) => (all.length > 1 ? `${p}\n\n_Part ${i + 1} of ${all.length}._` : p));
+}
+
 // ---------- main ----------
 
 async function main() {
@@ -353,7 +397,9 @@ async function main() {
     const i = process.argv.indexOf(name);
     return i > -1 ? process.argv[i + 1] : null;
   };
+  const sweep = process.argv.includes('--sweep');
   const cfg = JSON.parse(await readFile(path.join(ROOT, 'data/discovery.json'), 'utf8'));
+  if (sweep) cfg.usaspending = { ...cfg.usaspending, days: cfg.sweep.days, maxPages: cfg.sweep.maxPages };
   const { employers } = JSON.parse(await readFile(path.join(ROOT, 'data/employers.json'), 'utf8'));
   const reviewed = reviewedNames(await readFile(path.join(ROOT, 'data/CANDIDATES.md'), 'utf8'));
   const hill = new RegExp(cfg.hillPattern, 'i');
@@ -374,14 +420,20 @@ async function main() {
   }
 
   const prevPath = arg('--prev');
-  const prev = prevPath ? readState(await readFile(prevPath, 'utf8').catch(() => '')) : {};
+  const prev = prevPath && !sweep ? readState(await readFile(prevPath, 'utf8').catch(() => '')) : {};
   const date = new Date().toISOString().slice(0, 10);
   const c = classifyLeads(leads, { employers, reviewed, aliases: cfg.aliases, ignore: cfg.ignore, state: prev });
   const state = nextState(prev, c.new, date);
-  const report = renderReport(c, { date, failed, state });
+  const report = renderReport(c, { date, failed, state, sweep });
   const counts = { fresh: c.new.length, returning: c.returning.length, pending: c.pending.length };
   const reportPath = arg('--report');
   if (reportPath) await writeFile(reportPath, report + '\n');
+  const partsDir = arg('--parts-dir');
+  if (partsDir) {
+    await mkdir(partsDir, { recursive: true });
+    const parts = splitReport(report);
+    for (const [i, p] of parts.entries()) await writeFile(path.join(partsDir, `${i + 1}.md`), p + '\n');
+  }
   const countPath = arg('--count');
   if (countPath) await writeFile(countPath, `${counts.fresh} ${counts.returning} ${counts.pending}\n`);
   console.log(report);

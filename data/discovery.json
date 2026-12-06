@@ -15,6 +15,11 @@
     "excludePscGroups": ["C", "Y", "Z"],
     "maxPages": 8
   },
+  "sweep": {
+    "_note": "The yearly deep check (--sweep, .github/workflows/employer-sweep.yml): about 3 years of USAspending data, read further.",
+    "days": 1095,
+    "maxPages": 40
+  },
   "aliases": {
     "engineering and software system solutions": "es3",
     "trinzic": "kbr",

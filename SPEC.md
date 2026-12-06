@@ -115,6 +115,9 @@ I will draft ~25–40 employers: federal employers (e.g., Ogden Air Logistics Co
   - a recommendation
 - **Not added:** supply-only contractors (fuel, parts, software licenses) are left out because they have no Hill workforce. Construction contractors are flagged, since their crews are temporary.
 - **Approval:** candidates wait in `data/CANDIDATES.md` until you approve them, and only then are they added to `employers.json`.
+- **Ongoing checks:**
+  - Weekly (Mondays): `.github/workflows/employer-leads.yml` opens or updates the `employer-leads` issue; the "WorkAtHill weekly employer scan" Claude task then researches those leads plus news, DoD contract announcements and job boards, logs a new round in `CANDIDATES.md`, and opens an `employer-scan-YYYY-MM-DD` pull request. Merging that PR is the approval.
+  - Yearly (January): `.github/workflows/employer-sweep.yml` runs `find-employers.mjs --sweep` (about 3 years of USAspending data, settings in `data/discovery.json` → `sweep`) and opens an `employer-sweep` issue. The "WorkAtHill annual employer sweep" Claude task works through it a week later, rechecks every listed employer and every earlier maybe, and opens an `employer-sweep-YYYY` pull request.
 
 ## 4a. Tabs, resume help and events
 

@@ -13,6 +13,7 @@ import {
   renderReport,
   readState,
   nextState,
+  splitReport,
 } from '../scripts/find-employers.mjs';
 
 const read = (p) => readFile(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -36,6 +37,8 @@ test('discovery settings are valid', () => {
   const ids = new Set(employers.map((e) => e.id));
   for (const [alias, id] of Object.entries(cfg.aliases)) assert.ok(ids.has(id), `alias "${alias}" points at unknown employer ${id}`);
   assert.doesNotThrow(() => new RegExp(cfg.hillPattern));
+  assert.ok(cfg.sweep.days >= 730 && cfg.sweep.days <= 1830, 'the yearly sweep looks back 2-5 years');
+  assert.ok(cfg.sweep.maxPages >= cfg.usaspending.maxPages);
 });
 
 test('names are normalized: case, punctuation, "&" and company-type endings', () => {
@@ -235,4 +238,50 @@ test('contract dollar amounts never reach the report, even cut off mid-number', 
   const md = renderReport(c, { date: '2026-12-07' });
   assert.ok(!md.includes('$16') && !md.includes('233,789'), md);
   assert.match(md, /CONTRACT CEILING OF \[amount removed\]/);
+});
+
+test('annual sweep: lists never-reviewed, hiring-again and contract-only companies, with no weekly memory', () => {
+  const leads = [
+    { name: 'Acme Aero LLC', source: 'USAspending: contract at Hill', date: '2024-03-01', evidence: 'Repair', url: 'https://y' },
+    { name: 'ManTech International Corporation', source: 'Hiring Our Heroes', date: '2026-11-10', evidence: 'QA' },
+    { name: 'Old Contract Co', source: 'USAspending: contract at Hill', date: '2025-09-01', evidence: 'Grounds' },
+  ];
+  const c = classifyLeads(leads, { employers, reviewed: ['ManTech', 'Old Contract Co'], aliases: cfg.aliases, ignore: cfg.ignore });
+  const md = renderReport(c, { date: '2027-01-04', sweep: true, state: { x: '2027-01-04' } });
+  assert.match(md, /^Annual employer sweep for 2027-01-04/);
+  assert.match(md, /## Never reviewed \(1\)\n\| Company/);
+  assert.match(md, /## Reviewed before, hiring again \(1\)/);
+  assert.match(md, /## Reviewed before, contract activity only \(1\)/);
+  assert.match(md, /\| Old Contract Co \|/);
+  assert.ok(!md.includes('employer-leads-state'), 'the sweep never touches the weekly check\'s memory');
+  assert.ok(!md.includes('<details>'), 'no collapsible blocks, so the report can be split across comments');
+});
+
+test('annual sweep: contract dollar amounts are removed there too', () => {
+  const c = classifyLeads([{ name: 'Acme', source: 'USAspending: contract at Hill', date: '2025-01-01', evidence: 'CEILING OF $16,233,789.65' }], { employers: [], reviewed: [], aliases: {}, ignore: [] });
+  const md = renderReport(c, { date: '2027-01-04', sweep: true });
+  assert.ok(!md.includes('16,233'));
+  assert.match(md, /\[amount removed\]/);
+});
+
+test('long reports split at line breaks into issue-sized parts', () => {
+  assert.deepEqual(splitReport('short'), ['short']);
+  const lines = Array.from({ length: 50 }, (_, i) => `| row ${i} | ${'x'.repeat(30)} |`);
+  const parts = splitReport(lines.join('\n'), 200);
+  assert.ok(parts.length > 1);
+  for (const p of parts) assert.ok(p.length <= 200 + 30, 'each part stays under the limit (plus its footer)');
+  assert.match(parts.at(-1), /_Part \d+ of \d+\._$/);
+  const body = parts.map((p) => p.replace(/\n\n_Part \d+ of \d+\._$/, '')).join('\n');
+  assert.equal(body, lines.join('\n'), 'nothing is lost or reordered');
+  assert.ok(splitReport('y'.repeat(500), 100)[0].length <= 100, 'one over-long line is cut, never left too big');
+});
+
+test('the annual sweep workflow runs the sweep and opens an employer-sweep issue', async () => {
+  const yml = await read('.github/workflows/employer-sweep.yml');
+  assert.match(yml, /find-employers\.mjs --sweep/);
+  assert.match(yml, /--parts-dir parts/);
+  assert.match(yml, /--label employer-sweep/);
+  assert.match(yml, /workflow_dispatch/);
+  assert.match(yml, /issues: write/);
+  assert.ok(!/contents: write/.test(yml));
 });
