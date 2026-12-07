@@ -69,6 +69,21 @@
   ],
   "reminders": [
     {
+      "id": "ooalc-recruiting-email",
+      "what": "OO-ALC's Direct Hire resume email (OO-ALC.Staff.Recruiting@us.af.mil) is still on Hill's Employment page",
+      "next": "2027-03-07",
+      "everyMonths": 3,
+      "how": "hill.af.mil blocks automated checks, so open https://www.hill.af.mil/About-Us/Employment/ and https://www.hill.af.mil/Home/Ogden-ALC/Opportunities/ in a browser. If the address changed or the Direct Hiring section is gone, update the Direct Hire step in templates/guide.html (#applying) and GUIDE-SOURCES.md section 1b."
+    },
+    {
+      "id": "afsc-resume-dropbox",
+      "what": "AFSC resume dropboxes (including a Hill AFB one) say they return in January 2027",
+      "next": "2027-01-15",
+      "everyMonths": 1,
+      "how": "Open https://www.afsc.af.mil/About-Us/Jobs/ in a browser (it blocks automated checks). If the Hill AFB resume dropbox is back, add it next to the OO-ALC email in the Direct Hire step of templates/guide.html (#applying) with a GUIDE-SOURCES.md row, then delete this reminder.",
+      "_added": "2026-12-07: page read in a browser said \"THE RESUME DROPBOXES WILL RETURN IN JANUARY OF 2027\"."
+    },
+    {
       "id": "transit-benefit-limit",
       "what": "Next year's federal transit benefit limit (TRANServe bulletin, usually in November)",
       "next": "2027-11-15",
