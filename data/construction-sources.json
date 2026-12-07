@@ -1,5 +1,5 @@
 {
-  "_note": "Settings for scripts/find-construction.mjs (the weekly Construction watch issue). It lists new construction contracts at Hill (USAspending), upcoming construction notices (SAM.gov, only when the SAM_API_KEY Actions secret is set) and news stories, for a person to review. Nothing on the site changes automatically: add or update cards in data/construction.json by hand. Every request checks robots.txt first and uses an honest User-Agent. Dollar amounts are removed from everything before the issue is written. 'feeds' are RSS or Atom feeds; a feed that fails is listed in the issue so it can be fixed or removed ('checked' says when each was last seen working). 'watch' maps a construction.json id to words that mean a story is about that card. Edit freely.",
+  "_note": "Settings for scripts/find-construction.mjs (the weekly Construction watch issue). It lists new construction contracts at Hill (USAspending), upcoming construction notices (SAM.gov, only when the SAM_API_KEY Actions secret is set) and news stories, for a person to review. Nothing on the site changes automatically: add or update cards in data/construction.json by hand. Every request checks robots.txt first and uses an honest User-Agent. Dollar amounts are removed from everything before the issue is written. 'feeds' are RSS or Atom feeds; a feed that fails is listed in the issue so it can be fixed or removed ('checked' says when each was last seen working). The Standard-Examiner (standard.net) was removed in Dec 2026: it no longer publishes any RSS feed. 'watch' maps a construction.json id to words that mean a story is about that card. Edit freely.",
   "hillPattern": "\\bHill (AFB|Air Force Base)\\b|\\bHAFB\\b|\\bFalcon Hill\\b|\\bRoy Innovation Center\\b|\\bOgden Air Logistics\\b|\\bOO-ALC\\b",
   "buildPattern": "\\bconstruct\\w*|\\bground ?break\\w*|\\bbreaks? ground\\b|\\bribbon[- ]cutting\\b|\\bhangars?\\b|\\bnew (building|facility|campus|office|headquarters)\\b|\\bexpan\\w+|\\bmilitary construction\\b|\\bMILCON\\b|\\brenovat\\w+|\\bfacilit(y|ies)\\b",
   "newsDays": 45,
@@ -19,8 +19,8 @@
   },
   "feeds": [
     { "name": "Deseret News", "url": "https://www.deseret.com/arc/outboundfeeds/rss/?outputType=xml", "checked": "2026-12" },
-    { "name": "Standard-Examiner", "url": "https://www.standard.net/feed/", "checked": null },
-    { "name": "Utah Business", "url": "https://www.utahbusiness.com/feed/", "checked": null }
+    { "name": "Utah Business", "url": "https://www.utahbusiness.com/arc/outboundfeeds/rss/?outputType=xml", "checked": "2026-12" },
+    { "name": "KSL", "url": "https://www.ksl.com/rss/news", "checked": "2026-12" }
   ],
   "watch": {
     "east-campus": ["east campus", "f-35 and t-7a", "t-7a and f-35"],
