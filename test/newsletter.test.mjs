@@ -135,7 +135,7 @@ const snapshot = (titles, events = []) => ({
   ],
   events,
 });
-const issue1 = plan.issues[0];
+const issue1 = plan.issues.find((i) => i.sendDate === '2027-01-05');
 const build = (over = {}) => renderWeeklyEmail({
   current: snapshot({}), previous: snapshot({}), issue: issue1, tips: plan.tips, employers, training,
   site: ready, today: '2027-01-04', sendDate: '2027-01-05', ...over,
@@ -157,15 +157,15 @@ test('a planned issue has all six sections in order, filled from the data files'
   const e = build({ current: snapshot({ kihomac: ['Sheet Metal Technician', 'Aerospace Coater'] }, events), previous: snapshot({ kihomac: [] }) });
   const heads = [...e.body.matchAll(/<h2>([^<]*)<\/h2>/g)].map((m) => m[1]);
   assert.deepEqual(heads, [
-    "Welcome to Work At Hill&#39;s Tuesday email",
+    'Happy New Year: January hiring season is here',
     'New jobs near Hill this week',
-    'Employer spotlight: 419th Fighter Wing (Air Force Reserve technicians)',
+    'Employer spotlight: Air Force Civilian Career Training (PALACE Acquire, PCIP, interns)',
     'Get-hired tip: Let USAJOBS do the searching',
     'Trades &amp; training: Composites',
     'Upcoming events',
   ]);
   assert.match(e.body, /KIHOMAC<\/a> \(2 new\)/);
-  assert.match(e.body, /href="https:\/\/workathill\.com\/employers\/419th-fighter-wing\/">More on Work At Hill/);
+  assert.match(e.body, /href="https:\/\/workathill\.com\/employers\/af-civilian-career-training\/">More on Work At Hill/);
   assert.match(e.body, /Davis Technical College, Kaysville · 25 credits/);
   assert.match(e.body, /href="https:\/\/help\.usajobs\.gov\/how-to\/search\/save"/);
   assert.match(e.body, /Thu, Jan 14<\/strong>: <a href="https:\/\/jobs\.utah\.gov\/">Utah Statewide Virtual Job Fair<\/a> · Online \(statewide\)/);
@@ -178,7 +178,7 @@ test('a planned issue has all six sections in order, filled from the data files'
 
 test('every planned issue renders without warnings or template code', () => {
   for (const issue of plan.issues) {
-    const e = build({ issue, sendDate: issue.sendDate });
+    const e = build({ issue, sendDate: issue.sendDate, projects });
     assert.deepEqual(e.warnings, [], issue.sendDate);
     assert.ok(!/\{\{|\{%/.test(e.body), issue.sendDate);
   }
@@ -209,7 +209,7 @@ test('the draft issue has the paste checklist, warnings, and stays under GitHub\
   assert.match(md, /post title: `Hill jobs this week \(Jan 5\)/);
   assert.match(md, /schedule it for \*\*Tue, Jan 5, 6:00 a\.m\.\*\* Mountain/);
   assert.match(md, /\[this run\]\(https:\/\/github\.com\/x\/y\/actions\/runs\/1\)/);
-  assert.match(md, /---\n\n<h2>Welcome/);
+  assert.match(md, /---\n\n<h2>Happy New Year/);
   const warned = renderDraftIssue({ email: build({ issue: null, sendDate: '2027-06-01' }), sendDate: '2027-06-01' });
   assert.match(warned, /> \[!WARNING\]\n> No issue in data\/newsletter-plan\.json/);
   const huge = { ...build(), body: '<p>x</p>\n'.repeat(20_000) };
@@ -239,19 +239,19 @@ test('weekly-email.mjs writes the planned preview, and no draft issue before bee
     const issue = path.join(dir, 'issue.md');
     const r = await runWeekly(['--current', path.join(dir, 'cur.json'), '--previous', path.join(dir, 'prev.json'), '--out', out, '--issue', issue, '--send-date', '2027-01-05']);
     assert.equal(r.code, 0, r.text);
-    assert.match(r.text, /Send date: 2027-01-05 \(plan: "Welcome/);
+    assert.match(r.text, /Send date: 2027-01-05 \(plan: "Happy New Year/);
     assert.match(r.text, /1 new job titles since last week/);
     const html = await readFile(out, 'utf8');
     assert.match(html, /^<!-- Subject: Hill jobs this week \(Jan 5\): 1 new job and 0 events -->/);
     assert.match(html, /Aerospace Coater/);
-    assert.match(html, /Employer spotlight: 419th Fighter Wing/);
+    assert.match(html, /Employer spotlight: Air Force Civilian Career Training/);
     if (!newsletterReady(baseSite)) {
       assert.match(r.text, /No draft issue: data\/site\.json newsletter\.subscribeUrl is not set yet/);
       assert.equal(existsSync(issue), false);
     } else {
       assert.match(r.text, /Wrote the draft issue/);
       assert.match(await readFile(issue, 'utf8'), /schedule it for \*\*Tue, Jan 5, 6:00 a\.m\.\*\* Mountain/);
-      assert.match(await readFile(`${issue}.title`, 'utf8'), /^Newsletter draft: 2027-01-05 · Welcome/);
+      assert.match(await readFile(`${issue}.title`, 'utf8'), /^Newsletter draft: 2027-01-05 · Happy New Year/);
     }
   } finally {
     await rm(dir, { recursive: true, force: true });
