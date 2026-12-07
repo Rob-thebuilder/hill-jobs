@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "date": "2026-12-07",
- "builtAt": "2026-12-07T14:37:55.501Z",
+ "builtAt": "2026-12-07T21:59:38.703Z",
  "historyStarted": "2026-12-01",
  "totals": {
-  "openings": 762,
-  "new": 126,
+  "openings": 757,
+  "new": 139,
   "employersWithOpenings": 27,
-  "withPay": 82,
-  "clearanceInTitle": 23
+  "withPay": 84,
+  "clearanceInTitle": 25
  },
  "reads": {
   "read": 30,
@@ -56,8 +56,8 @@
   "bae-systems": {
    "careers": "read",
    "status": "read",
-   "openings": 36,
-   "new": 26
+   "openings": 32,
+   "new": 23
   },
   "boeing": {
    "careers": "read",
@@ -68,8 +68,8 @@
   "booz-allen": {
    "careers": "read",
    "status": "read",
-   "openings": 10,
-   "new": 5
+   "openings": 12,
+   "new": 6
   },
   "caci": {
    "careers": "read",
@@ -86,7 +86,7 @@
   "credence": {
    "careers": "read",
    "status": "read",
-   "openings": 3,
+   "openings": 2,
    "new": 1
   },
   "deca-hill-commissary": {
@@ -104,14 +104,14 @@
   "dla-hill": {
    "usajobs": "read",
    "status": "read",
-   "openings": 6,
-   "new": 5
+   "openings": 7,
+   "new": 6
   },
   "draper": {
    "careers": "read",
    "status": "read",
-   "openings": 18,
-   "new": 13
+   "openings": 16,
+   "new": 11
   },
   "el-blake": {
    "careers": "read",
@@ -134,7 +134,7 @@
   "kbr": {
    "careers": "read",
    "status": "read",
-   "openings": 7,
+   "openings": 4,
    "new": 1
   },
   "kihomac": {
@@ -158,8 +158,8 @@
   "lockheed-martin": {
    "careers": "read",
    "status": "read",
-   "openings": 17,
-   "new": 4
+   "openings": 18,
+   "new": 5
   },
   "mitre": {
    "careers": "read",
@@ -171,7 +171,7 @@
    "careers": "read",
    "status": "read",
    "openings": 541,
-   "new": 45
+   "new": 59
   },
   "parc-hill": {
    "careers": "read",
@@ -194,8 +194,8 @@
   "usace": {
    "usajobs": "read",
    "status": "read",
-   "openings": 2,
-   "new": 2
+   "openings": 3,
+   "new": 3
   }
  },
  "jobTypes": {
@@ -204,24 +204,24 @@
    "new": 1
   },
   "aircraft-mechanic": {
-   "openings": 12,
-   "new": 0
+   "openings": 13,
+   "new": 1
   },
   "avionics-electronics": {
    "openings": 3,
    "new": 2
   },
   "business-finance": {
-   "openings": 15,
-   "new": 7
+   "openings": 16,
+   "new": 8
   },
   "custodial-facilities": {
    "openings": 11,
    "new": 2
   },
   "engineering": {
-   "openings": 450,
-   "new": 61
+   "openings": 445,
+   "new": 67
   },
   "environmental": {
    "openings": 2,
@@ -237,15 +237,15 @@
   },
   "it-cybersecurity": {
    "openings": 34,
-   "new": 23
+   "new": 22
   },
   "logistics-supply": {
-   "openings": 12,
-   "new": 3
+   "openings": 13,
+   "new": 4
   },
   "ndi-quality": {
-   "openings": 2,
-   "new": 0
+   "openings": 3,
+   "new": 1
   },
   "retail-food": {
    "openings": 4,
@@ -256,12 +256,12 @@
    "new": 0
   },
   "sheet-metal-machinist": {
-   "openings": 19,
-   "new": 2
+   "openings": 20,
+   "new": 3
   },
   "software": {
-   "openings": 29,
-   "new": 1
+   "openings": 31,
+   "new": 4
   }
  },
  "programs": {
@@ -278,12 +278,12 @@
    "new": 1
   },
   "icbm-sentinel": {
-   "openings": 257,
-   "new": 25
+   "openings": 258,
+   "new": 28
   },
   "networks-data-centers": {
-   "openings": 5,
-   "new": 4
+   "openings": 4,
+   "new": 3
   }
  },
  "openings": [
@@ -349,7 +349,6 @@
  {"employer":"bae-systems","title":"Configuration Manager/Data Manager","posted":"2026-11-11","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131250BR/Configuration-Manager-Data-Manager"},
  {"employer":"bae-systems","title":"Lead Electrical Engineer","posted":"2026-11-11","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131584BR/Lead-Electrical-Engineer"},
  {"employer":"bae-systems","title":"Mk21A Systems Engineer","posted":"2026-10-23","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130940BR/Mk21A-Systems-Engineer"},
- {"employer":"bae-systems","title":"Software Requirements Lead","posted":"2026-11-06","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/129430BR/Software-Requirements-Lead"},
  {"employer":"bae-systems","title":"Flight Test Engineering Analyst/Manager","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131019BR/Flight-Test-Engineering-Analyst-Manager"},
  {"employer":"bae-systems","title":"Senior Financial Analyst","posted":"2026-11-19","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130679BR/Senior-Financial-Analyst"},
  {"employer":"bae-systems","title":"Senior Software Test Engineer","posted":"2026-11-18","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130224BR/Senior-Software-Test-Engineer"},
@@ -359,27 +358,24 @@
  {"employer":"bae-systems","title":"Database Administrator","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133032BR/Database-Administrator","new":true},
  {"employer":"bae-systems","title":"Mk21A Flight Test Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132132BR/Mk21A-Flight-Test-Engineer","new":true},
  {"employer":"bae-systems","title":"Sentinel ICBM Secondary Launch Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132835BR/Sentinel-ICBM-Secondary-Launch-Engineer","new":true},
- {"employer":"bae-systems","title":"Information System Security Engineer (ISSE)","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132364BR/Information-System-Security-Engineer-ISSE","new":true},
- {"employer":"bae-systems","title":"Flight Test Engineer/Analyst","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131709BR/Flight-Test-Engineer-Analyst","new":true},
- {"employer":"bae-systems","title":"Digital Engineering System Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131745BR/Digital-Engineering-System-Engineer","new":true},
- {"employer":"bae-systems","title":"Senior Flight Test Engineer/Analyst","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132313BR/Senior-Flight-Test-Engineer-Analyst","new":true},
- {"employer":"bae-systems","title":"Sentinel Future Capabilities Requirements Senior Systems Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131936BR/Sentinel-Future-Capabilities-Requirements-Senior-Systems-Engineer","new":true},
- {"employer":"bae-systems","title":"Domain System Administrator","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133348BR/Domain-System-Administrator","new":true},
  {"employer":"bae-systems","title":"ICBM Futures - Sr Mechanical Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132665BR/ICBM-Futures-Sr-Mechanical-Engineer","new":true},
  {"employer":"bae-systems","title":"Mk21A Engineering Manager & Test Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132308BR/Mk21A-Engineering-Manager-Test-Engineer","new":true},
  {"employer":"bae-systems","title":"Security Controls Assessor Representative (SCAR)","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132584BR/Security-Controls-Assessor-Representative-SCAR","new":true},
  {"employer":"bae-systems","title":"Production Management Specialist","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132828BR/Production-Management-Specialist","new":true},
- {"employer":"bae-systems","title":"Sentinel ICBM Launch Execution Engineeer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132323BR/Sentinel-ICBM-Launch-Execution-Engineeer","new":true},
+ {"employer":"bae-systems","title":"Information System Security Engineer (ISSE)","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132364BR/Information-System-Security-Engineer-ISSE","new":true},
+ {"employer":"bae-systems","title":"Digital Engineering System Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131745BR/Digital-Engineering-System-Engineer","new":true},
+ {"employer":"bae-systems","title":"Flight Test Engineer/Analyst","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131709BR/Flight-Test-Engineer-Analyst","new":true},
  {"employer":"bae-systems","title":"IT Enterprise Architect","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/129569BR/IT-Enterprise-Architect","new":true},
- {"employer":"bae-systems","title":"Senior ICBM GN&C Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132128BR/Senior-ICBM-GN-C-Engineer","new":true},
- {"employer":"bae-systems","title":"Nuclear Environments Section Manager","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133178BR/Nuclear-Environments-Section-Manager","new":true},
+ {"employer":"bae-systems","title":"Sentinel ICBM Launch Execution Engineeer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132323BR/Sentinel-ICBM-Launch-Execution-Engineeer","new":true},
+ {"employer":"bae-systems","title":"Software Project Manager Lead","posted":"2026-12-07","firstSeen":"2026-12-07","url":"https://jobs.baesystems.com/global/en/job/129430BR/Software-Project-Manager-Lead","new":true},
  {"employer":"bae-systems","title":"Post Boost Branch Program Manager","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133205BR/Post-Boost-Branch-Program-Manager","new":true},
- {"employer":"bae-systems","title":"System Safety Manager","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130583BR/System-Safety-Manager"},
- {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician","new":true},
+ {"employer":"bae-systems","title":"Nuclear Environments Section Manager","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133178BR/Nuclear-Environments-Section-Manager","new":true},
  {"employer":"bae-systems","title":"Fuze MOD Project Technical Manager","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132529BR/Fuze-MOD-Project-Technical-Manager","new":true},
  {"employer":"bae-systems","title":"Supervisory Acquisition Program Manager","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132463BR/Supervisory-Acquisition-Program-Manager","new":true},
  {"employer":"bae-systems","title":"Future Payload Capabilities Lead Test PM","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132466BR/Future-Payload-Capabilities-Lead-Test-PM","new":true},
+ {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician","new":true},
  {"employer":"bae-systems","title":"ICBM Futures - Program Manager","posted":"2026-12-03","firstSeen":"2026-12-03","url":"https://jobs.baesystems.com/global/en/job/131987BR/ICBM-Futures-Program-Manager","new":true},
+ {"employer":"bae-systems","title":"System Safety Manager","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130583BR/System-Safety-Manager"},
  {"employer":"boeing","title":"Radiation Effects Engineer, Mid-Career or Senior Level","firstSeen":"2026-12-01","url":"https://jobs.boeing.com/job/ogden/radiation-effects-engineer-mid-career-or-senior-level/185/103226594480"},
  {"employer":"booz-allen","title":"Virtual Desktop Infrastructure Engineer, Mid","posted":"2026-11-09","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Virtual-Desktop-Infrastructure-Engineer--Mid_R0253222"},
  {"employer":"booz-allen","title":"Technical Project Manager","posted":"2026-11-20","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Technical-Project-Manager_R0253957"},
@@ -391,13 +387,14 @@
  {"employer":"booz-allen","title":"Kubernetes Infrastructure Engineer","posted":"2026-11-17","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Kubernetes-Infrastructure-Engineer_R0253680"},
  {"employer":"booz-allen","title":"Cybersecurity PKI Engineer","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Cybersecurity-PKI-Engineer_R0251692","new":true},
  {"employer":"booz-allen","title":"Application Security Engineer","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Application-Security-Engineer_R0251884","new":true},
+ {"employer":"booz-allen","title":"Network Engineer","posted":"2026-11-24","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Network-Engineer_R0254172"},
+ {"employer":"booz-allen","title":"Network Security Engineer","firstSeen":"2026-12-03","url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Network-Security-Engineer_R0251891","new":true},
+ {"employer":"caci","title":"Operational Language Analyst","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://searchcareers.caci.com/careers/job/1443148810181"},
  {"employer":"caci","title":"Spanish Operational Language Analyst","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://searchcareers.caci.com/careers/job/1443154884016","new":true},
  {"employer":"caci","title":"Chinese Operational Language Analyst","posted":"2026-05-28","firstSeen":"2026-12-01","url":"https://searchcareers.caci.com/careers/job/1443148808819"},
- {"employer":"caci","title":"Operational Language Analyst","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://searchcareers.caci.com/careers/job/1443148810181"},
  {"employer":"canvas","title":"10068 - Mechanical Engineer - Senior","posted":"2026-12-07","firstSeen":"2026-12-01","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hurlburt-Airfield-FL/XMLNAME-10068---Mechanical-Engineer---Senior_JR100888","new":true},
  {"employer":"canvas","title":"ICBM Secondary Launch Capability (SLC) Command and Control Test Engineer","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hill-AFB-UT/ICBM-Secondary-Launch-Capability--SLC--Command-and-Control-Test-Engineer_JR100960"},
  {"employer":"credence","title":"Program and Logistics Manager, Senior F-16 WAM (Secret)-120","posted":"2026-12-03","firstSeen":"2026-12-03","url":"https://apply.workable.com/j/58F5E59A87","new":true},
- {"employer":"credence","title":"Program Manager B-52 (WBD) - (Part-Time) - 01.3.11","posted":"2026-09-09","firstSeen":"2026-12-03","url":"https://apply.workable.com/j/F882E7ADB5"},
  {"employer":"credence","title":"Structural Engineering Support (HSTAB) Principal F-16-214","posted":"2026-11-06","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/24412D9530"},
  {"employer":"deca-hill-commissary","title":"Sales Store Checker","posted":"2026-04-01","firstSeen":"2026-12-01","pay":{"min":17.47,"max":21.46,"per":"hour"},"url":"https://www.usajobs.gov/job/863402000"},
  {"employer":"deca-hill-commissary","title":"Store Associate","posted":"2026-05-01","firstSeen":"2026-12-01","pay":{"min":17.82,"max":23.28,"per":"hour"},"url":"https://www.usajobs.gov/job/867105800"},
@@ -417,6 +414,7 @@
  {"employer":"dla-hill","title":"IT Specialist (APPSW/OS)","posted":"2026-12-04","firstSeen":"2026-12-05","pay":{"min":89508,"max":133142,"per":"year"},"url":"https://www.usajobs.gov/job/895354100","new":true},
  {"employer":"dla-hill","title":"IT Specialist (INFOSEC)","posted":"2026-12-04","firstSeen":"2026-12-03","pay":{"min":89508,"max":133142,"per":"year"},"url":"https://www.usajobs.gov/job/895355200","new":true},
  {"employer":"dla-hill","title":"Transportation Assistant","posted":"2026-12-04","firstSeen":"2026-12-05","pay":{"min":50460,"max":65599,"per":"year"},"url":"https://www.usajobs.gov/job/895365900","new":true},
+ {"employer":"dla-hill","title":"Inventory Management Specialist","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":74678,"max":97087,"per":"year"},"url":"https://www.usajobs.gov/job/895618900","new":true},
  {"employer":"draper","title":"Principal Digital Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Principal-Digital-Engineer_JR000964","new":true},
  {"employer":"draper","title":"Senior Embedded Software Engineer","posted":"2026-11-24","firstSeen":"2026-12-02","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Senior-Software-Engineer_JR002450"},
  {"employer":"draper","title":"System Quality Engineer","firstSeen":"2026-12-02","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Principal-System-Quality-Engineer_JR002749","new":true},
@@ -425,13 +423,11 @@
  {"employer":"draper","title":"Senior Sensor Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Sensor-Electronics-Engineer_JR002812","new":true},
  {"employer":"draper","title":"Principal Hardware Electronic Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Hardware-Electronic-Engineer_JR002805","new":true},
  {"employer":"draper","title":"Senior Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Electronics-Design-Engineer_JR002806","new":true},
+ {"employer":"draper","title":"Electronics Hardware Design Engineer","posted":"2026-12-07","firstSeen":"2026-12-07","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Electronics-Hardware-Design-Engineer_JR002807","new":true},
  {"employer":"draper","title":"Principal Hardware Instrument Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Hardware-Instrument-Engineer_JR002813","new":true},
  {"employer":"draper","title":"Senior Power Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Power-Electronics-Engineer_JR002799","new":true},
+ {"employer":"draper","title":"Principal Power Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Power-Electronics-Engineer_JR002800","new":true},
  {"employer":"draper","title":"Senior Mixed Signal Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Mixed-Signal-Electronics-Design-Engineer_JR002803","new":true},
- {"employer":"draper","title":"Senior Digital Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Digital-Electronics-Design-Engineer_JR002811","new":true},
- {"employer":"draper","title":"ECAD Layout Designer","posted":"2026-12-02","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/ECAD-Layout-Design-Engineer_JR002976","new":true},
- {"employer":"draper","title":"Sr. Program Finance Analyst","posted":"2026-12-04","firstSeen":"2026-12-05","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Sr-Program-Finance-Analyst_JR003213","new":true},
- {"employer":"draper","title":"Principal Supply Chain Analyst","posted":"2026-12-04","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Supply-Chain-Analyst_JR003123","new":true},
  {"employer":"draper","title":"Program Finance Analyst 2","posted":"2026-11-25","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Program-Finance-Analyst-2_JR002889"},
  {"employer":"draper","title":"Sr. Supply Chain Specialist","posted":"2026-11-16","firstSeen":"2026-12-04","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Sr-Supply-Chain-Specialist_JR003142"},
  {"employer":"draper","title":"Program Finance Analyst 3","posted":"2026-12-04","firstSeen":"2026-12-05","url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Program-Finance-Analyst-3_JR003214","new":true},
@@ -449,9 +445,6 @@
  {"employer":"kbr","title":"USAF-PBL EPBL Lead Engineering Technician","posted":"2026-11-18","firstSeen":"2026-12-01","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Hill-AFB-Utah/USAF-PBL-EPBL-Lead-Engineering-Technician_R3001598"},
  {"employer":"kbr","title":"Special Operations Physical Therapist, (Camp Williams Draper, UT)","posted":"2026-11-19","firstSeen":"2026-12-01","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Hill-AFB-Utah/Special-Operations-Physical-Therapist---Camp-Williams-Draper--UT-_R3001696"},
  {"employer":"kbr","title":"JR Electrical & Computer Engineer","firstSeen":"2026-12-01","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Electrical---Computer-Engineer_R2128746"},
- {"employer":"kbr","title":"JR Software Engineer","firstSeen":"2026-12-01","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Software-Engineer_R2128745"},
- {"employer":"kbr","title":"JR System Engineer","firstSeen":"2026-12-01","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-System-Engineer_R2128868"},
- {"employer":"kbr","title":"JR Signal Processing Engineer","firstSeen":"2026-12-01","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Signal-Processing-Engineer_R2128869"},
  {"employer":"kbr","title":"Air Force Division Growth Lead","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/Air-Force-Division-Growth-Lead_R3001850","new":true},
  {"employer":"kihomac","title":"Aircraft Electrical System Technician","posted":"2025-08-24","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/12EC1B36EF"},
  {"employer":"kihomac","title":"Airframe and Powerplant Specialist","posted":"2026-06-16","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/929228C242"},
@@ -474,43 +467,42 @@
  {"employer":"kihomac","title":"Systems Engineer II","posted":"2026-07-07","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/23D721A49F"},
  {"employer":"kihomac","title":"Systems Requirements Engineer","posted":"2026-10-14","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/F735A0965B"},
  {"employer":"kihomac","title":"Systems Verification Engineer","posted":"2026-10-14","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/30389BE87C"},
- {"employer":"leidos","title":"SATCOM IP Network Support Analyst","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Sunset-UT/SATCOM-IP-Network-Support-Analyst_R-00188178","new":true},
  {"employer":"leidos","title":"AISR NOC Technician III","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Sunset-UT/AISR-NOC-Technician-III_R-00194727","new":true},
  {"employer":"leidos","title":"SATCOM IP Network Support Specialist","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Sunset-UT/SATCOM-IP-Network-Support-Specialist_R-00195149","new":true},
  {"employer":"leidos","title":"Cybersecurity Training Coordinator","posted":"2026-11-12","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Sunset-UT/Cybersecurity-Training-Coordinator_R-00196640"},
  {"employer":"leidos","title":"Missile Defense Agency (MDA) NOC Technician III","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Ogden-UT/Missile-Defense-Agency--MDA--NOC-Technician-III_R-00196723","new":true},
  {"employer":"leidos","title":"Program Analyst","posted":"2026-11-23","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Sunset-UT/Program-Analyst_R-00197402"},
+ {"employer":"leidos","title":"Child Military and Family Life Counselor - Hill AFB","posted":"2026-12-07","firstSeen":"2026-12-07","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Ogden-UT/Child-Military-and-Family-Life-Counselor---Hill-AFB_R-00198553","new":true},
  {"employer":"leidos","title":"TS Mission Lead - SOC","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Whitehall-OH/TS-Mission-Lead---SOC_R-00193519","new":true},
  {"employer":"leidos","title":"Cyber Threat Intelligence & SOAR Automation Analyst","posted":"2026-11-11","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Whitehall-OH/Cyber-Threat-Intelligence---SOAR-Automation-Analyst_R-00194150-1"},
  {"employer":"leidos","title":"Cloud Security Team Lead","posted":"2026-11-16","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Whitehall-OH/Cloud-Security-Team-Lead_R-00197080"},
  {"employer":"leidos","title":"Lead Cyber Security Trainer","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Odenton-MD/Lead-Cyber-Security-Trainer_R-00191840","new":true},
- {"employer":"lockheed-martin","title":"Systems Engineer III (Senior) - Secret clearance","posted":"2026-11-09","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477786259"},
- {"employer":"lockheed-martin","title":"Systems Engineer - E2","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://lockheedmartin.eightfold.ai/careers/job/996478246333","new":true},
- {"employer":"lockheed-martin","title":"Systems Engineer Sr - E3","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996478173028","new":true},
- {"employer":"lockheed-martin","title":"Software Engineer - Level 2","posted":"2026-10-08","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477030954"},
- {"employer":"lockheed-martin","title":"Software Engineer Staff - Level 4","posted":"2026-10-08","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477046804"},
- {"employer":"lockheed-martin","title":"Systems Engineer Stf - E4","posted":"2026-11-25","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996478035762"},
- {"employer":"lockheed-martin","title":"Research Science Mgr - L5","posted":"2026-11-25","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996478015148"},
- {"employer":"lockheed-martin","title":"Research Scientist Sr - E3","posted":"2026-11-12","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477906028"},
+ {"employer":"lockheed-martin","title":"Systems Engineer Sr - E3","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996478173331","new":true},
  {"employer":"lockheed-martin","title":"Hardware Engineer Sr - E3","posted":"2026-11-18","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477990886"},
- {"employer":"lockheed-martin","title":"Stress Analyst - Clearance Required","posted":"2026-11-13","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477912566"},
- {"employer":"lockheed-martin","title":"Structures Technician, F-35 - Level 4","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://lockheedmartin.eightfold.ai/careers/job/996478259098","new":true},
- {"employer":"lockheed-martin","title":"Multi Functional Info Systems Analyst Sr - Database Admin Lvl 3","posted":"2026-08-31","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476671814"},
+ {"employer":"lockheed-martin","title":"Quality Assurance Inspector - Level 4","posted":"2026-12-07","firstSeen":"2026-12-07","url":"https://lockheedmartin.eightfold.ai/careers/job/996478307602","new":true},
+ {"employer":"lockheed-martin","title":"Systems Engineer III (Senior) - Secret clearance","posted":"2026-11-09","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477786259"},
+ {"employer":"lockheed-martin","title":"Software Engineer Staff - Level 4","posted":"2026-10-08","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477046804"},
+ {"employer":"lockheed-martin","title":"Systems Engineer Stf - E4","posted":"2026-11-25","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996478037553"},
  {"employer":"lockheed-martin","title":"Systems Engineer - Level 4","posted":"2026-10-06","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476969208"},
+ {"employer":"lockheed-martin","title":"Software Engineer - Level 2","posted":"2026-10-08","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477030954"},
+ {"employer":"lockheed-martin","title":"Project Engineering Asc Mgr - L4","posted":"2026-12-01","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477108478","new":true},
  {"employer":"lockheed-martin","title":"Systems Engineer, Staff","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476391297"},
  {"employer":"lockheed-martin","title":"F-22 Depot IMIS Administrator Lead","posted":"2026-11-23","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477969052"},
- {"employer":"lockheed-martin","title":"Project Engineering Asc Mgr - L4","posted":"2026-12-01","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477108478","new":true},
+ {"employer":"lockheed-martin","title":"Research Science Mgr - L5","posted":"2026-11-25","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996478015148"},
+ {"employer":"lockheed-martin","title":"Research Scientist Sr - E3","posted":"2026-11-12","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477906028"},
+ {"employer":"lockheed-martin","title":"Systems Engineer - E2","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://lockheedmartin.eightfold.ai/careers/job/996478246333","new":true},
+ {"employer":"lockheed-martin","title":"Structures Technician, F-35 - Level 4","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://lockheedmartin.eightfold.ai/careers/job/996478259098","new":true},
+ {"employer":"lockheed-martin","title":"Stress Analyst - Clearance Required","posted":"2026-11-13","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477912566"},
+ {"employer":"lockheed-martin","title":"Multi Functional Info Systems Analyst Sr - Database Admin Lvl 3","posted":"2026-08-31","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476671814"},
  {"employer":"lockheed-martin","title":"ERP Business Analyst Sr Stf - E5","posted":"2026-08-20","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476350861"},
  {"employer":"mitre","title":"Cryptography and Nuclear Codes Engineer, Lead","posted":"2026-10-29","firstSeen":"2026-12-01","url":"https://careers.mitre.org/us/en/job/R117892/Cryptography-and-Nuclear-Codes-Engineer-Lead"},
  {"employer":"northrop-grumman","title":"Principal Field Engineer (Hill AFB)","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075690251","new":true},
  {"employer":"northrop-grumman","title":"Non-Destructive Testing (NDT) Engineer 3","posted":"2026-09-21","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073329540"},
  {"employer":"northrop-grumman","title":"Tool Engineering Manager 3","posted":"2026-08-25","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073906905"},
  {"employer":"northrop-grumman","title":"Composite Bonder Technician - Entry Level (Shift - B)","posted":"2026-10-11","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074645819"},
- {"employer":"northrop-grumman","title":"Manager Mission Assurance 1","posted":"2026-10-18","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074830532"},
  {"employer":"northrop-grumman","title":"Computer Aided Design Operator 3 - Sustaining Engineering (17835)","posted":"2026-09-15","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074283488"},
  {"employer":"northrop-grumman","title":"Industrial Security Analyst - Level 2/3","posted":"2026-11-11","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075296306"},
  {"employer":"northrop-grumman","title":"Manager General Manufacturing 1","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075626987"},
- {"employer":"northrop-grumman","title":"Manager Manufacturing Engineering 2","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075619658"},
  {"employer":"northrop-grumman","title":"Principal / Sr Principal Systems Engineer - 19366","posted":"2026-11-18","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075277374"},
  {"employer":"northrop-grumman","title":"Staff Production Planner and Scheduler (Level 5)","posted":"2026-10-01","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074430112"},
  {"employer":"northrop-grumman","title":"Tool Engineer 2/3","posted":"2026-09-21","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074409971"},
@@ -523,8 +515,6 @@
  {"employer":"northrop-grumman","title":"Principal/Sr. Principal Manufacturing Engineer 3/4","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075670239","new":true},
  {"employer":"northrop-grumman","title":"Principal Systems Engineer - Integrator - Sustaining Engineering (17836)","posted":"2026-09-23","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074216528"},
  {"employer":"northrop-grumman","title":"Principal RF Electrical Engineer - 17842","posted":"2026-09-15","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074239224"},
- {"employer":"northrop-grumman","title":"Staff Engineer Process - Level 5","posted":"2026-10-06","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074528303"},
- {"employer":"northrop-grumman","title":"Principal Engineer Process - Level 3","posted":"2026-10-06","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074528433"},
  {"employer":"northrop-grumman","title":"Aircraft Structures Mechanic 2","posted":"2026-06-07","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072087830"},
  {"employer":"northrop-grumman","title":"Aircraft Equipment Expediter 2/3 (B-Shift)","posted":"2026-11-02","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074956967"},
  {"employer":"northrop-grumman","title":"Aircraft Inspector 2/3","posted":"2026-10-01","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074573990"},
@@ -533,7 +523,6 @@
  {"employer":"northrop-grumman","title":"Composite Bonder Technician 1","posted":"2026-06-02","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072019636"},
  {"employer":"northrop-grumman","title":"Manufacturing Technician – Entry Level","posted":"2026-06-03","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072019192"},
  {"employer":"northrop-grumman","title":"Manufacturing Technician – Level 1","posted":"2026-06-03","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072019370"},
- {"employer":"northrop-grumman","title":"Dimension Control Technician Level 3/4","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074770479"},
  {"employer":"northrop-grumman","title":"Maintenance Technician Level 3/4","posted":"2026-09-09","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074243058"},
  {"employer":"northrop-grumman","title":"Tooling/Principal Tooling Engineer Level 2/3 (B-shift)","posted":"2026-11-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075201503"},
  {"employer":"northrop-grumman","title":"Principal/Sr Principal Project Management","posted":"2026-10-19","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074805549"},
@@ -542,7 +531,6 @@
  {"employer":"northrop-grumman","title":"Principal Graphic Designer","posted":"2026-11-15","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075356007"},
  {"employer":"northrop-grumman","title":"Manufacturing Technician – Level 3","posted":"2026-10-20","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074862130"},
  {"employer":"northrop-grumman","title":"Systems Test Engineer - 17838","posted":"2026-10-11","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074411455"},
- {"employer":"northrop-grumman","title":"Manager Business Management 3","posted":"2026-11-11","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075167429"},
  {"employer":"northrop-grumman","title":"Structural Engineer/Principal Structural Engineer","posted":"2026-09-22","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073762586"},
  {"employer":"northrop-grumman","title":"Manufacturing Technician – Level 2","posted":"2026-08-18","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073740624"},
  {"employer":"northrop-grumman","title":"Supply Chain Subcontract Specialist - 20059","posted":"2026-11-18","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075353022"},
@@ -551,7 +539,6 @@
  {"employer":"northrop-grumman","title":"Supply Chain Technical Coordinator 2 OR 3 - WEEKEND DAYS","posted":"2026-09-21","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074411750"},
  {"employer":"northrop-grumman","title":"Automation Technician - Level 3/Level 4","posted":"2026-12-03","firstSeen":"2026-12-05","url":"https://jobs.northropgrumman.com/careers/job/1340075652170","new":true},
  {"employer":"northrop-grumman","title":"HR Business Partner - Clearfield UT","posted":"2026-10-20","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074859163"},
- {"employer":"northrop-grumman","title":"Sr Principal Engineer Process","posted":"2026-10-06","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074528415"},
  {"employer":"northrop-grumman","title":"Principal / Sr. Principal Facilities Engineer (Level 3 or 4)","posted":"2026-10-06","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074650726"},
  {"employer":"northrop-grumman","title":"Composite Bonder Technician 1/2 (Shift - B)","posted":"2026-10-11","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074646347"},
  {"employer":"northrop-grumman","title":"Aircraft Inspector 1/2","posted":"2026-09-08","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074154479"},
@@ -578,7 +565,6 @@
  {"employer":"northrop-grumman","title":"Principal/Sr. Principal Engineer Manufacturing Level 3/4","posted":"2026-11-15","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074843997"},
  {"employer":"northrop-grumman","title":"Supply Chain Technical Coordinator Level 3 or 4","posted":"2026-10-28","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074795079"},
  {"employer":"northrop-grumman","title":"Manager Energetics Engineering 2","posted":"2026-11-11","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075238736"},
- {"employer":"northrop-grumman","title":"Manager Aeronautical Engineering 2 - Liaison/MRB Engineering","posted":"2026-11-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075368429"},
  {"employer":"northrop-grumman","title":"Manager Supply Chain Programs 3","posted":"2026-08-22","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073589845"},
  {"employer":"northrop-grumman","title":"Supply Chain Technical Coordinator 2","posted":"2026-11-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075303034"},
  {"employer":"northrop-grumman","title":"ICBM-S - Staff Systems Engineer - Sustaining Engineering - 17843","posted":"2026-09-12","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074274208"},
@@ -591,7 +577,6 @@
  {"employer":"northrop-grumman","title":"Composite Bonder Technician 3 (Shift - B)","posted":"2026-10-11","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074646458"},
  {"employer":"northrop-grumman","title":"Principal Compliance and Ethics Investigator","posted":"2026-11-22","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075515186"},
  {"employer":"northrop-grumman","title":"Associate Quality Engineer","posted":"2026-11-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075370655"},
- {"employer":"northrop-grumman","title":"Associate/Manufacturing Analyst Level 1/2","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075548759"},
  {"employer":"northrop-grumman","title":"Aircraft Structures Mechanic - Entry Level","posted":"2026-06-02","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072020291"},
  {"employer":"northrop-grumman","title":"Prin Engineer Quality / Sr Prin Engineer Quality","posted":"2026-11-01","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075075265"},
  {"employer":"northrop-grumman","title":"Sr. Principal/ Principal Controls Engineer","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075534658"},
@@ -599,6 +584,13 @@
  {"employer":"northrop-grumman","title":"Manager Business Management 1 - (20711)","posted":"2026-11-23","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075405590"},
  {"employer":"northrop-grumman","title":"Composite Bonder Technician - Entry Level","posted":"2026-06-02","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072019752"},
  {"employer":"northrop-grumman","title":"Network Operations Center Engineer*","posted":"2026-10-20","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074845792"},
+ {"employer":"northrop-grumman","title":"Dimension Control Technician Level 3/4","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074770479"},
+ {"employer":"northrop-grumman","title":"Principal Engineer Process - Level 3","posted":"2026-10-06","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074528433"},
+ {"employer":"northrop-grumman","title":"Manager Manufacturing Engineering 2","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075619658"},
+ {"employer":"northrop-grumman","title":"Site Manager Level 2","posted":"2026-12-06","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075556497","new":true},
+ {"employer":"northrop-grumman","title":"Aircraft Structures Mechanic 2/3 - Military & Veterans Encouraged to Apply","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340074212811","new":true},
+ {"employer":"northrop-grumman","title":"Machinist 2/3 - B Shift","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340075738773","new":true},
+ {"employer":"northrop-grumman","title":"Manager Aeronautical Engineering 2 - Liaison/MRB Engineering","posted":"2026-11-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075368429"},
  {"employer":"northrop-grumman","title":"Tooling/ Principal Tooling Engineer Level 2/3","posted":"2026-11-22","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075167473"},
  {"employer":"northrop-grumman","title":"Maintenance Janitor Level 1 or Level 2 (Second Shift)","posted":"2026-04-22","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340071472373"},
  {"employer":"northrop-grumman","title":"Maintenance Technician Level 3 or Level 4 - (Nights)","posted":"2026-08-20","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073857552"},
@@ -612,15 +604,12 @@
  {"employer":"northrop-grumman","title":"Sentinel - MMV Mechanical Engineer/Principal (Secret Clearance) 20095","posted":"2026-09-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074519055"},
  {"employer":"northrop-grumman","title":"Sentinel-Principal Material Process Engineer 18002","posted":"2026-10-12","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074745945"},
  {"employer":"northrop-grumman","title":"Sentinel PLM Systems Engineering Manager 3- 20054","posted":"2026-11-04","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075170275"},
- {"employer":"northrop-grumman","title":"Sr. Principal Employee Communications Representative","posted":"2026-11-05","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074355792"},
  {"employer":"northrop-grumman","title":"Program Cost and Schedule Control Analyst","posted":"2026-10-13","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074748192"},
- {"employer":"northrop-grumman","title":"Staff Cybersecurity Analyst - 20418 - Roy Utah","posted":"2026-10-19","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074834518"},
  {"employer":"northrop-grumman","title":"Sentinel Industrial / Principal Industrial Engineer - 20688","posted":"2026-11-30","firstSeen":"2026-12-02","url":"https://jobs.northropgrumman.com/careers/job/1340075650962"},
  {"employer":"northrop-grumman","title":"Project Manager III","posted":"2026-11-30","firstSeen":"2026-12-02","url":"https://jobs.northropgrumman.com/careers/job/1340075651657"},
  {"employer":"northrop-grumman","title":"Sentinel Civil Design Engineer / Principal Civil Design Engineer - 17065*","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340070949222"},
  {"employer":"northrop-grumman","title":"Sr Principal/Principal Cybersecurity Analyst - 19900 19874 - Roy UT","posted":"2026-10-18","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074647254"},
  {"employer":"northrop-grumman","title":"Sentinel - Mechanical Engineer level 2 or 3 (17122*)","posted":"2026-11-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072923596"},
- {"employer":"northrop-grumman","title":"Principal/ Sr. Principal Design Engineer - TDP - 17937*","posted":"2026-11-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074424979"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal or Sr. Principal Mechanical Engineer ICM (17007)","posted":"2026-11-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072923609"},
  {"employer":"northrop-grumman","title":"Principal/Sr. Principal Mechanical Engineer - Environmental Control Systems","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340070949531"},
  {"employer":"northrop-grumman","title":"Sentinel Principal/Sr. Principal Mechanical Engineer-Launch Systems Infrastructure","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072788015"},
@@ -640,9 +629,7 @@
  {"employer":"northrop-grumman","title":"Principal Computer Systems Analyst - Linux - 20081- Roy Utah","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075532168"},
  {"employer":"northrop-grumman","title":"Sr. Staff Systems Engineer - INF Hardness Lead - 19219","posted":"2026-07-27","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073146071"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal / Senior Principal Systems Engineer - 18044*","posted":"2026-11-02","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073329671"},
- {"employer":"northrop-grumman","title":"Sr Staff Engineer Guidance Navigation Control - 19981","posted":"2026-09-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074523461"},
  {"employer":"northrop-grumman","title":"Flight Systems Futures Sr Principal Mechanical Engineer (Top Secret Clearance) 19017","posted":"2026-11-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075367451"},
- {"employer":"northrop-grumman","title":"Sentinel - Sr. Staff Systems Engineer - 20504","posted":"2026-11-23","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075532151"},
  {"employer":"northrop-grumman","title":"Sentinel - Thread Support Staff Systems Engineer - 18056*","posted":"2026-06-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072103361"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Systems Engineer - 19830","posted":"2026-10-21","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074892131"},
  {"employer":"northrop-grumman","title":"Principal Computer Systems Analyst - 20055 - Roy Utah","posted":"2026-11-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075632714"},
@@ -658,14 +645,10 @@
  {"employer":"northrop-grumman","title":"Sentinel - Staff Systems Engineer - Lab Test Capability Lead - 20179","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075170861","new":true},
  {"employer":"northrop-grumman","title":"Principal / Cybersecurity Analyst - 19945 19944 19943 - Roy Utah","posted":"2026-11-03","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075169651"},
  {"employer":"northrop-grumman","title":"Principal Computer Systems Analyst - Linux - 20697 - Roy Utah","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075673566","new":true},
- {"employer":"northrop-grumman","title":"Sr Principal Engineer Mission Assurance - 14114-1","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075527672","new":true},
  {"employer":"northrop-grumman","title":"Senior Principal Supply Chain Subcontract Specialist - 20776","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075642837","new":true},
  {"employer":"northrop-grumman","title":"Cybersecurity Analyst - 19898 - Roy Utah","posted":"2026-11-09","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075232417"},
- {"employer":"northrop-grumman","title":"Sentinel - PE&O Program Manager 3 - 20759","posted":"2026-12-01","firstSeen":"2026-12-02","url":"https://jobs.northropgrumman.com/careers/job/1340075650644","new":true},
- {"employer":"northrop-grumman","title":"Sentinel - Principal / Sr Principal Systems Engineer - 19035","posted":"2026-12-01","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075672968","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Mechanical Engineer L2/L3 (19649*)","posted":"2026-12-01","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075143537","new":true},
  {"employer":"northrop-grumman","title":"Sentinel Configuration Management and Project Change Engineering Manager 3- 20668","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075396943"},
- {"employer":"northrop-grumman","title":"Paralegal 3/4","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075672281","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Sr. Principal Mechanical Engineer (19687)","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340073907044","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Modeling Simulation & Analysis Systems Engineer- *19200","posted":"2026-08-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073375096"},
  {"employer":"northrop-grumman","title":"Engineer Mechanical - *20383","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075258450"},
@@ -722,9 +705,7 @@
  {"employer":"northrop-grumman","title":"Sentinel - Principal/Sr Principal Guidance Navigation & Control Engineer (15109-1*)","posted":"2026-11-11","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075289629"},
  {"employer":"northrop-grumman","title":"Computer Support 3 - 19946 - Roy Utah","posted":"2026-11-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074338087"},
  {"employer":"northrop-grumman","title":"Sentinel - Sr. Staff Systems Engineer Technical Lead - 19357*","posted":"2026-11-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073590330"},
- {"employer":"northrop-grumman","title":"Material Process Engineering Manager 2 (4256-2)","posted":"2026-11-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075317616"},
  {"employer":"northrop-grumman","title":"Sentinel Principal/Sr Principal Project Management - 20628","posted":"2026-11-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075371338"},
- {"employer":"northrop-grumman","title":"Sentinel - Staff Systems Engineer - 19619*","posted":"2026-10-28","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075056807"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal / Sr Principal Systems Engineer - 20093","posted":"2026-11-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075072047"},
  {"employer":"northrop-grumman","title":"Staff Data Engineer - 19933","posted":"2026-11-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075513462"},
  {"employer":"northrop-grumman","title":"Computer Systems Analyst 2 - Linux - 20686 - Roy Utah","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075532907"},
@@ -778,13 +759,11 @@
  {"employer":"northrop-grumman","title":"Sentinel - Staff Systems Engineer - 17136","posted":"2026-05-26","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340071878162"},
  {"employer":"northrop-grumman","title":"Sentinel - Associate / Systems Engineer - MS&A - 19233*","posted":"2026-07-27","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073326036"},
  {"employer":"northrop-grumman","title":"Sentinel - Subcontract Technical Engineer (T02 - T03) - 19139*","posted":"2026-08-11","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072848553"},
- {"employer":"northrop-grumman","title":"Staff Systems Engineer - Verification Lead - Futures","posted":"2026-11-04","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075185719"},
  {"employer":"northrop-grumman","title":"Sentinel - Human System Integration Engineer (T03/T04) - 17919*","posted":"2026-07-07","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340071795982"},
  {"employer":"northrop-grumman","title":"Sentinel - Nuclear Surety Systems Engineer 2/3 - 18404*","posted":"2026-04-05","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340071019232"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal/Sr Principal Engineer Systems Engineer - 17356","posted":"2026-08-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073487861"},
  {"employer":"northrop-grumman","title":"Sentinel - Nuclear Surety Systems / Principal Systems Engineer - 17316","posted":"2026-04-05","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340070485183"},
  {"employer":"northrop-grumman","title":"Sentinel - Staff Engineer Systems - Network Risk & Compliance Lead - 19787","posted":"2026-09-09","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074238355"},
- {"employer":"northrop-grumman","title":"Sentinel - Nuclear Surety Systems Engineer Levels 2/3 - 18389*","posted":"2026-04-04","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340070709457"},
  {"employer":"northrop-grumman","title":"Systems Engineer - 18512","posted":"2026-10-26","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074793831"},
  {"employer":"northrop-grumman","title":"Sentinel - Systems Safety Engineer - 17902*","posted":"2026-08-06","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340071471064"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Systems Engineer - 18410","posted":"2026-07-19","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073064873"},
@@ -812,8 +791,6 @@
  {"employer":"northrop-grumman","title":"Sentinel - Sr Principal Logistics Engineer (20106)","posted":"2026-11-04","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075166842"},
  {"employer":"northrop-grumman","title":"Sentinel - Sr Principal MMV Mechanical Engineer (Secret Clearance) - 19064","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075684226","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Principal/Sr Principal Mechanical Engineer Mechanisms","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340074519287","new":true},
- {"employer":"northrop-grumman","title":"Computer Support 2 - 20097 20488 20489 - Roy Utah","posted":"2026-11-01","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075059853"},
- {"employer":"northrop-grumman","title":"Contract Administrator/ Principal Contract Administrator - 20765","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075643357","new":true},
  {"employer":"northrop-grumman","title":"Sr Principal Mechanical Engineer - Missile Subsystems","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340071991644","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Staff Mechanical Engineer - Interfaces (19690)","posted":"2026-08-27","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073906467"},
  {"employer":"northrop-grumman","title":"Principal / Sr. Principal Mechanical Engineer - 19524*","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073546685","new":true},
@@ -827,10 +804,8 @@
  {"employer":"northrop-grumman","title":"Principal/Sr Principal Engineer Systems-17345","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075028213","new":true},
  {"employer":"northrop-grumman","title":"Sentinel Senior Program Manager 3 - 20746","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075667036","new":true},
  {"employer":"northrop-grumman","title":"Staff Systems Engineer - Nuclear Hardness & Survivability -18271","posted":"2026-09-20","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072623673"},
- {"employer":"northrop-grumman","title":"Principal/Sr. Principal Mechanical Engineer - Hardware Design Integration","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074888538"},
  {"employer":"northrop-grumman","title":"Sentinel- Principal/Sr. Principal Program Planning and Scheduling Analyst - (20609/20752/20753/20754)","posted":"2026-11-15","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075141769"},
  {"employer":"northrop-grumman","title":"Sr Principal Material Process Engineer Components -17366","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340071570284","new":true},
- {"employer":"northrop-grumman","title":"Sentinel - Mechanical Engineer Level 2 or 3 - Mechanical Systems","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340073066489","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Mechanical Engineer/Principal Mechanical Engineer (19653)","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075669490","new":true},
  {"employer":"northrop-grumman","title":"Associate Engineer Mechanical - 18982","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075687798","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Mechanical Engineer MMV (18736*)","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340071717622","new":true},
@@ -838,7 +813,6 @@
  {"employer":"northrop-grumman","title":"Mechanical Engineer L3 - Flight Systems Futures -TS Required (18524*)","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340072869505","new":true},
  {"employer":"northrop-grumman","title":"Property and Asset Management Analyst - 20141","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340074844064","new":true},
  {"employer":"northrop-grumman","title":"Associate CPLM SME Electrical/ CPLM SME Electrical Engineer - 20678","posted":"2026-11-09","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075146254"},
- {"employer":"northrop-grumman","title":"Staff Engineer Mission Assurance - 20633","posted":"2026-11-10","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075191154"},
  {"employer":"northrop-grumman","title":"Sentinel - Systems Engineer / Principal Systems Engineer - 17999","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075693466","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Nuclear Hardness Survivability Engineer - 20483*","posted":"2026-11-03","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075168544"},
  {"employer":"northrop-grumman","title":"Sentinel - Sr Principal Post Flight Analysis Systems Engineer - 20147","posted":"2026-10-06","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074573083"},
@@ -879,7 +853,6 @@
  {"employer":"northrop-grumman","title":"Aerospace Vehicle Equipment Lead Systems Engineer (T3/4) - 19883","posted":"2026-09-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074537029"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal/Sr. Principal Technical Services Engineer - 18369","posted":"2026-10-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075021694"},
  {"employer":"northrop-grumman","title":"Launch Systems Deputy Programs Director 2","posted":"2026-11-02","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074560380"},
- {"employer":"northrop-grumman","title":"Principal / Sr. Principal Electrical Engineer - 20703","posted":"2026-11-09","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075238636"},
  {"employer":"northrop-grumman","title":"Principal/Sr Principal Electrical Engineer - 20350 & 20351","posted":"2026-11-09","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075190363"},
  {"employer":"northrop-grumman","title":"Sr Principal Systems Engineer - Wing Test Capability Lead - 20177","posted":"2026-11-04","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075171630"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Program Planning and Scheduling Analyst (14837/20629)","posted":"2026-11-18","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075426120"},
@@ -900,7 +873,6 @@
  {"employer":"northrop-grumman","title":"Sentinel - Nuclear Hardness & Survivability Engineer (T03 / T04) - 20577","posted":"2026-11-22","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075313135"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal / Sr Principal GN&C Systems Engineer - 20730*","posted":"2026-11-11","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075293070"},
  {"employer":"northrop-grumman","title":"Sentinel - Systems / Principal Systems Engineer - MS&A - 20105","posted":"2026-11-08","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074780098"},
- {"employer":"northrop-grumman","title":"NG Fellow 1 – SDS Guidance Navigation and Control (GN&C)","posted":"2026-11-22","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075254988"},
  {"employer":"northrop-grumman","title":"Sentinel SEIT Deputy Specialty SE Engineering Manager 3 - 16266-1","posted":"2026-11-22","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075515822"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Systems Engineer - 20774*","posted":"2026-11-22","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075423810"},
  {"employer":"northrop-grumman","title":"Principal / Sr Principal - Nuclear Hardness (NH&S) Engineer - 20368","posted":"2026-11-22","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075312718"},
@@ -951,7 +923,6 @@
  {"employer":"northrop-grumman","title":"Principal / Cybersecurity Analyst - 19085 - Roy Utah","posted":"2026-09-14","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072707401"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal / Sr. Principal Systems Engineer - 19420","posted":"2026-10-13","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073518386"},
  {"employer":"northrop-grumman","title":"Sentinel Principal Structural Engineer - 20388","posted":"2026-11-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074647946"},
- {"employer":"northrop-grumman","title":"Strategic Sourcing Director (Global Supply Chain)","posted":"2026-11-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075356028"},
  {"employer":"northrop-grumman","title":"Sentinel Systems Engineering Manager 2- 20735","posted":"2026-11-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075298993"},
  {"employer":"northrop-grumman","title":"Sentinel Manager 2 - Supplier Management Team Lead (SMTL) - (20682)","posted":"2026-11-09","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075235457"},
  {"employer":"northrop-grumman","title":"Software Department Manager 3 - 8551-1","posted":"2026-11-10","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075167005"},
@@ -960,11 +931,9 @@
  {"employer":"northrop-grumman","title":"Sentinel Software Reliability Systems Engineering Manager 2 -18052","posted":"2026-11-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072288423"},
  {"employer":"northrop-grumman","title":"Sentinel Deputy Director - Business Management","posted":"2026-10-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075073800"},
  {"employer":"northrop-grumman","title":"Specialty Analysis Department Manager 3 - 19972","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074338560"},
- {"employer":"northrop-grumman","title":"Test Conductor / Principal Test Conductor - 20772","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075397074"},
  {"employer":"northrop-grumman","title":"Sentinel - Systems/Principal Systems Engineer","posted":"2026-09-07","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074212785"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Systems Engineer - Modeling Simulation (MS&A) - 19866","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074299112"},
  {"employer":"northrop-grumman","title":"Sentinel Sr Principal Software Systems Engineer - 19840","posted":"2026-09-02","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074159908"},
- {"employer":"northrop-grumman","title":"Sentinel - Principal / Sr. Principal Systems Engineer (GN&C) - 20066","posted":"2026-10-26","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074792308"},
  {"employer":"northrop-grumman","title":"Principal Engineer Mission Assurance - 13173-3","posted":"2026-11-11","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075294568"},
  {"employer":"northrop-grumman","title":"Sentinel - Systems Engineer (20083)","posted":"2026-11-04","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074845308"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal/Senior System Engineer - 16703","posted":"2026-09-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074559061"},
@@ -992,7 +961,6 @@
  {"employer":"northrop-grumman","title":"Principal/Sr. Principal Engineer Electrical - 19663 19662 19661 19660 19659**","posted":"2026-09-08","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073709741"},
  {"employer":"northrop-grumman","title":"Sentinel - Systems / Principal Systems Safety Engineer - 17900*","posted":"2026-10-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075072053"},
  {"employer":"northrop-grumman","title":"Sentinel - Sr. Principal Configuration Analyst - 18004","posted":"2026-11-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075372303"},
- {"employer":"northrop-grumman","title":"Principal Business Management Analyst (19873)","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074563442"},
  {"employer":"northrop-grumman","title":"Sr Principal Contract Administrator (12908-1)","posted":"2026-11-23","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075422839"},
  {"employer":"northrop-grumman","title":"Staff Software Quality Engineer - 17934","posted":"2026-10-05","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073793717"},
  {"employer":"northrop-grumman","title":"Sentinel - Systems / Principal Systems Engineer (MS&A) - 20079","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074517049"},
@@ -1002,7 +970,6 @@
  {"employer":"northrop-grumman","title":"Sentinel - Systems Engineer (20084)","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075516409"},
  {"employer":"northrop-grumman","title":"Sentinel - Systems Engineer / Principal Systems Engineer - 20173","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075534639"},
  {"employer":"northrop-grumman","title":"Associate Systems Engineer/Systems Engineer 11205-1","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073547774"},
- {"employer":"northrop-grumman","title":"Staff Systems Test Engineer - 20636","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075513274"},
  {"employer":"northrop-grumman","title":"Project Management/Principal Project Management - 20543","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075295593"},
  {"employer":"northrop-grumman","title":"Sentinel Launch Execution Systems Engineering Manager 3- 19106","posted":"2026-07-09","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072828525"},
  {"employer":"northrop-grumman","title":"Sentinel Command Systems Node Integration Manager 3 - 18150","posted":"2026-11-24","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075553973"},
@@ -1015,7 +982,6 @@
  {"employer":"northrop-grumman","title":"Principal / Sr Principal Modeling Simulation Systems Engineer - 18976","posted":"2026-11-03","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075144460"},
  {"employer":"northrop-grumman","title":"Business Process Analyst/ Principal Business Process Analyst (20766)","posted":"2026-11-23","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075373559"},
  {"employer":"northrop-grumman","title":"Sentinel - Technical Assessment Lead Systems Engineer (T5) - 20704","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075360742"},
- {"employer":"northrop-grumman","title":"Sentinel - Principal / Sr Principal Cost Modeling Engineer - 18975","posted":"2026-08-23","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072634592"},
  {"employer":"northrop-grumman","title":"Sentinel - Systems Engineer - Guidance Navigation & Control (GN&C) - 20073","posted":"2026-10-04","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074526423"},
  {"employer":"northrop-grumman","title":"Sr Principal Project Management - 17083","posted":"2026-10-21","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340071721753"},
  {"employer":"northrop-grumman","title":"Sentinel - Staff Systems Engineer - Flight Test Capability Lead - 20180","posted":"2026-11-04","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075170853"},
@@ -1028,26 +994,55 @@
  {"employer":"northrop-grumman","title":"Sentinel - Supplier Management Program Execution Technical Lead - 19549","posted":"2026-08-09","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073518814"},
  {"employer":"northrop-grumman","title":"Sentinel Project Manager/Principal Project Manager - 8429-1","posted":"2026-10-28","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074883486"},
  {"employer":"northrop-grumman","title":"Sentinel - Sr Principal Systems Engineer - 20178","posted":"2026-11-04","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075170976"},
- {"employer":"northrop-grumman","title":"Principal / Sr Principal Engineer Mechanical","posted":"2026-10-04","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074228894"},
- {"employer":"northrop-grumman","title":"Sentinel Supplier Manufacturing / Principal Supplier Manufacturing Engineer - 20405","posted":"2026-10-12","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074706284"},
  {"employer":"northrop-grumman","title":"Sentinel CMDM-Data Management Segment Section Manager 2 - 13077-1","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075533354"},
  {"employer":"northrop-grumman","title":"Sentinel Principal /Sr Principal Systems Software Analyst - 20407*","posted":"2026-10-21","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074836412"},
- {"employer":"northrop-grumman","title":"Sentinel Principal Project Management -16701*","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073729788"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Configuration Analyst - 17989*","posted":"2026-10-05","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340072574762"},
- {"employer":"northrop-grumman","title":"Sentinel - Civil Engineer / Principal Civil Engineer - No clearance required for consideration *17094","posted":"2026-08-03","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340071718112"},
+ {"employer":"northrop-grumman","title":"Sentinel Principal Project Management -16701*","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073729788"},
  {"employer":"northrop-grumman","title":"Director of Program Management 1","posted":"2026-11-23","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075517801"},
- {"employer":"northrop-grumman","title":"Manager Mission Assurance 2 (13646-2)","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340075673131","new":true},
+ {"employer":"northrop-grumman","title":"Principal / Sr Principal Engineer Mechanical","posted":"2026-10-04","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074228894"},
+ {"employer":"northrop-grumman","title":"Sentinel Supplier Manufacturing / Principal Supplier Manufacturing Engineer - 20405","posted":"2026-10-12","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074706284"},
+ {"employer":"northrop-grumman","title":"Sentinel - Civil Engineer / Principal Civil Engineer - No clearance required for consideration *17094","posted":"2026-08-03","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340071718112"},
+ {"employer":"northrop-grumman","title":"Computer Support 2 - 20097 20488 20489 - Roy Utah","posted":"2026-11-01","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075059853"},
+ {"employer":"northrop-grumman","title":"Sentinel - Principal / Sr Principal Systems Engineer - 19035","posted":"2026-12-01","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075672968","new":true},
+ {"employer":"northrop-grumman","title":"Material Process Engineering Manager 2 (4256-2)","posted":"2026-11-29","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075317616"},
+ {"employer":"northrop-grumman","title":"Sr. Principal Employee Communications Representative","posted":"2026-11-05","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074355792"},
+ {"employer":"northrop-grumman","title":"Sr Principal Engineer Mission Assurance - 14114-1","posted":"2026-12-01","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075527672","new":true},
+ {"employer":"northrop-grumman","title":"Quality Analyst / Principal Quality Analyst - 20798","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340075554401","new":true},
+ {"employer":"northrop-grumman","title":"Sentinel - Staff Systems Engineer - 19619*","posted":"2026-10-28","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075056807"},
+ {"employer":"northrop-grumman","title":"Principal / Sr. Principal Electrical Engineer - 20703","posted":"2026-11-09","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075238636"},
+ {"employer":"northrop-grumman","title":"Sentinel - Mechanical Engineer Level 2 or 3 - Mechanical Systems","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340073066489","new":true},
+ {"employer":"northrop-grumman","title":"Principal/Sr. Principal Mechanical Engineer - Hardware Design Integration","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074888538"},
+ {"employer":"northrop-grumman","title":"Staff Systems Engineer - Verification Lead - Futures","posted":"2026-11-04","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075185719"},
+ {"employer":"northrop-grumman","title":"Sentinel - Sr. Staff Systems Engineer - 20504","posted":"2026-11-23","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075532151"},
+ {"employer":"northrop-grumman","title":"NG Fellow 1 – SDS Guidance Navigation and Control (GN&C)","posted":"2026-11-22","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075254988"},
+ {"employer":"northrop-grumman","title":"Sentinel - Principal / Sr Principal Cost Modeling Engineer - 18975","posted":"2026-12-06","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075741423","new":true},
+ {"employer":"northrop-grumman","title":"Staff Cybersecurity Analyst - 20418 - Roy Utah","posted":"2026-10-19","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074834518"},
+ {"employer":"northrop-grumman","title":"Staff Data Scientist-20017","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340075743735","new":true},
  {"employer":"northrop-grumman","title":"Sentinel - Principal/Sr Principal Mechanical Design Engineer (17104)","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340072634642","new":true},
+ {"employer":"northrop-grumman","title":"Sr Staff Engineer Guidance Navigation Control (Top Secret Clearance) 19981","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340074523461","new":true},
  {"employer":"northrop-grumman","title":"Sr Principal Mechanical Engineer (Secret Clearance) 18989","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340075314524","new":true},
+ {"employer":"northrop-grumman","title":"Manager Mission Assurance 2 (13646-2)","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340075673131","new":true},
+ {"employer":"northrop-grumman","title":"Sentinel -Sr Staff Design Integration Lead Mechanical Engineer (Secret Clearance) 20807","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340075688192","new":true},
+ {"employer":"northrop-grumman","title":"Sentinel - Principal Systems Engineer (MS&A) - 20792","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340075553546","new":true},
+ {"employer":"northrop-grumman","title":"Principal Business Management Analyst (19873)","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074563442"},
+ {"employer":"northrop-grumman","title":"Principal/ Sr. Principal Construction Design Engineer - 17937*","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340074424979","new":true},
+ {"employer":"northrop-grumman","title":"Sentinel - PE&O Program Manager 3 - 20759","posted":"2026-12-01","firstSeen":"2026-12-02","url":"https://jobs.northropgrumman.com/careers/job/1340075650644","new":true},
+ {"employer":"northrop-grumman","title":"Defense Systems Paralegal 3/4","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340075672281","new":true},
+ {"employer":"northrop-grumman","title":"Sentinel - Sr. Principal Systems Engineer (20790)","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340075743983","new":true},
+ {"employer":"northrop-grumman","title":"Sr Principal Engineer Software Quality - 20718","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340075631652","new":true},
+ {"employer":"northrop-grumman","title":"Contract Administrator/ Principal Contract Administrator - 20765","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075643357","new":true},
+ {"employer":"northrop-grumman","title":"Sentinel Principal Software Engineer - 16905","posted":"2026-12-06","firstSeen":"2026-12-07","url":"https://jobs.northropgrumman.com/careers/job/1340075373985","new":true},
+ {"employer":"northrop-grumman","title":"Sentinel - Principal / Sr. Principal Systems Engineer (GN&C) - 20066","posted":"2026-10-26","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074792308"},
  {"employer":"northrop-grumman","title":"Sentinel Electronic Technician 3 - 20649","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075555466"},
  {"employer":"northrop-grumman","title":"Systems Test Engineer (EMI) - 20647","posted":"2026-11-03","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075167577"},
  {"employer":"northrop-grumman","title":"Industrial Engineer - 19521","posted":"2026-08-17","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340073690647"},
- {"employer":"northrop-grumman","title":"Analyst / Principal Logistics Management Analyst - 15529-1","posted":"2026-11-18","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074622869"},
+ {"employer":"northrop-grumman","title":"Analyst / Principal Logistics Management Analyst - 15529-1","posted":"2026-12-06","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340074622869","new":true},
  {"employer":"parc-hill","title":"Lead Janitor","firstSeen":"2026-12-01","url":"https://servicesourceinc.wd1.myworkdayjobs.com/ServiceSource_Staff/job/Hill-AFB-UT/Lead-Janitor_2026-9414"},
  {"employer":"parc-hill","title":"Janitor - HAFB","posted":"2026-12-03","firstSeen":"2026-12-03","url":"https://servicesourceinc.wd1.myworkdayjobs.com/ServiceSource_Staff/job/Hill-AFB-UT/Janitor---HAFB_2026-9470-1","new":true},
  {"employer":"systems-implementers","title":"Java Web Developer","posted":"2026-11-10","firstSeen":"2026-12-01","pay":{"min":80000,"max":90000,"per":"year"},"url":"https://systemsimplementers.isolvedhire.com/jobs/1903217"},
  {"employer":"torch-technologies","title":"Electrical Engineer, Senior","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://starfish.wd501.myworkdayjobs.com/Careers/job/Utah---Hill-AFB/Electrical-Engineer---Senior_R2235"},
  {"employer":"usace","title":"Realty Specialist","posted":"2026-12-01","firstSeen":"2026-12-01","pay":{"min":89508,"max":116362,"per":"year"},"url":"https://www.usajobs.gov/job/894775900","new":true},
- {"employer":"usace","title":"Supervisory Interdisciplinary","posted":"2026-12-03","firstSeen":"2026-12-03","pay":{"min":125776,"max":163514,"per":"year"},"url":"https://www.usajobs.gov/job/895078400","new":true}
+ {"employer":"usace","title":"Supervisory Interdisciplinary","posted":"2026-12-03","firstSeen":"2026-12-03","pay":{"min":125776,"max":163514,"per":"year"},"url":"https://www.usajobs.gov/job/895078400","new":true},
+ {"employer":"usace","title":"Program Manager (Stakeholder Engagement)","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":106437,"max":138370,"per":"year"},"url":"https://www.usajobs.gov/job/895566100","new":true}
  ]
 }
