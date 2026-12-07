@@ -19,7 +19,8 @@
   },
   "feeds": [
     { "name": "Deseret News", "url": "https://www.deseret.com/arc/outboundfeeds/rss/?outputType=xml", "checked": "2026-12" },
-    { "name": "Utah Business", "url": "https://www.utahbusiness.com/arc/outboundfeeds/rss/?outputType=xml", "checked": "2026-12" }
+    { "name": "Utah Business", "url": "https://www.utahbusiness.com/arc/outboundfeeds/rss/?outputType=xml", "checked": "2026-12" },
+    { "name": "KSL", "url": "https://www.ksl.com/rss/news", "checked": "2026-12" }
   ],
   "watch": {
     "east-campus": ["east campus", "f-35 and t-7a", "t-7a and f-35"],
