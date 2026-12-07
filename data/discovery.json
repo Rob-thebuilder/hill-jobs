@@ -42,7 +42,8 @@
     "systems planning and analysis": "spa",
     "hydrogeologic": "hgl",
     "american water operations and maintenance": "american-water-hill",
-    "engineering software system solutions": "es3"
+    "engineering software system solutions": "es3",
+    "general dynamics information technology": "gdit"
   },
   "ignore": [
     "ogden air logistics center",

@@ -63,6 +63,7 @@
     "peraton": "iCIMS board; no adapter.",
     "system-high": "Paycom job board; no adapter.",
     "american-systems": "iCIMS board; no adapter.",
-    "gmre": "Paylocity job board; no adapter."
+    "gmre": "Paylocity job board; no adapter.",
+    "gdit": "Job search runs on Workday (gdit.wd5.myworkdayjobs.com, site External_Career_Site); not added as a source until the tenant and a Utah search are checked in a browser."
   }
 }

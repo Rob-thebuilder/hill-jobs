@@ -1734,6 +1734,36 @@
       "secondaryUrl": null,
       "verified": "2026-11",
       "sourceUrl": "https://gmre-inc.com/careers/"
+    },
+    {
+      "id": "gdit",
+      "base": "hill",
+      "name": "General Dynamics Information Technology (GDIT)",
+      "type": "services",
+      "description": "F-35 systems administrators on base at Hill AFB, plus security staff for Air Force special programs in Ogden",
+      "categories": [
+        "software-it",
+        "admin-business"
+      ],
+      "roles": [
+        "Systems administrator (F-35)",
+        "Activity security representative",
+        "Program security representative",
+        "COMSEC manager",
+        "COMSEC logistics analyst",
+        "Information systems security manager (ISSM)",
+        "Information system security engineer (ISSE)",
+        "Asset manager"
+      ],
+      "worksite": { "onBase": true },
+      "aliases": [
+        "GDIT",
+        "General Dynamics"
+      ],
+      "jobsUrl": "https://www.gdit.com/careers/search/?q=Utah",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://www.gdit.com/careers/job/316d87c05/f-35-systems-administrator-active-secret-clearance/"
     }
   ]
 }

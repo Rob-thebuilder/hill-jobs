@@ -2,6 +2,60 @@
 
 Researched 2026-11-09 by four research agents plus a careers-link check.
 
+## Round 11 (2026-12-07): weekly scan
+
+Sources: the 10 "new this week" companies in the employer-leads issue (#26, refreshed 2026-12-07; none under "Reviewed before, hiring again"), 16 rechecks (all seven Round 10 strong leads plus the Round 7–9 maybes), and a news and job-board hunt for Nov 30 – Dec 7 (DoD contract announcements, Hill news, ClearanceJobs' Hill AFB list, USAJOBS). Same rule as Rounds 7–9: a real Hill workforce, the company's own careers board showing a Hill-area opening today, and 3+ kinds of Hill roles.
+
+**Pages that couldn't be opened this week:** this run was unattended, and many careers boards (iCIMS, Workday, ApplicantPro, isolvedhire, UKG, PrismHR) and war.gov/defense.gov never loaded. DoD announcements were read from forth.news copies instead. Several "not added" rows below are "couldn't check", not "no Hill jobs".
+
+### Added (1)
+| Employer | Hill opening today | Evidence |
+|---|---|---|
+| General Dynamics Information Technology (GDIT) | F-35 Systems Administrator, "Arlington, Virginia; Hill AFB, Utah (Onsite Workplace)", req RQ231505, Apply Now open on GDIT's own board | [posting](https://www.gdit.com/careers/job/316d87c05/f-35-systems-administrator-active-secret-clearance/). GDIT's own site also has Ogden, UT postings for Air Force special-access programs (#AirforceSAPOpportunities): activity and program security reps, COMSEC manager, COMSEC logistics analyst, ISSM II, ISSE I, asset manager. Those pages say "Ogden" and "HQ Air Force", not Hill by name, so they are medium confidence in ROLES-REVIEW.md. Rechecked from Rounds 7 and 8. The "View jobs" link is GDIT's search with `?q=Utah`; its results load by JavaScript, so check it in a browser. |
+
+### Researched, not added
+| Employer | Why not yet |
+|---|---|
+| PeopleTec | Huntsville employee-owned firm. Its own iCIMS board has Systems Engineer, Junior Systems Engineer and Junior Cyber Security Specialist for "our Hill Air Force Base team in Ogden, Utah" (classified cybersecurity contract). Pages came back as undated stored copies, and that's two kinds of roles. Strong fit; recheck. |
+| PE Systems | Logistics Manager SME (PR 1501) at Hill AFB, posted Dec 1 (freehire.me, ClearanceJobs); earlier Hill postings: journeyman avionics engineer, material management SME. Its own UKG board couldn't be opened. Recheck. |
+| Davidson Technologies | Round 3 "weak". Now posting Sentinel engineering jobs in Roy, UT on ClearanceJobs: Entry Level Systems Engineer (MBSE), posted Dec 7; its Utah page (Nov 18 copy) also listed technical expert (architect), software engineer and software systems engineer. Its own ApplicantPro board (davidsontech.applicantpro.com) couldn't be opened. Likely qualifies; recheck first next week. |
+| Serco | DOL TAP Employment Navigator, "US-UT-Hill AFB", on its own iCIMS board (undated stored copy). One role only. |
+| Stage 4 Solutions | Transition Assistance Program (TAP) support contract at the Hill Military and Family Readiness Center (Sep 2026 – Aug 2027). No careers board or Hill posting found. |
+| Strategic Technology Institute (STi) | Its own jobs page runs on JSfirm (off limits). ClearanceJobs' STi Hill AFB page shows no jobs today. Aircraft Mechanic II (309th CMXG) on aggregators from May 2026. |
+| Goldbelt Frontier | goldbelt.com now sends applicants to talent.goldbelt.com (couldn't be opened). Biomedical Equipment Technician II in Ogden on CareerBuilder ("12 days ago"). Still one job family. |
+| Kay and Associates (KAI) | Own site couldn't be opened. Aggregator Hill postings (aircraft mechanic II, site supervisor, aircraft painter/blaster, material expeditor at the 309th CMXG/MXSG) are still marked "pending contract award". |
+| Tactical Air Support | Its careers page lists one job: Aircraft Mechanic, Reno, NV. No Hill jobs today. |
+| Maintenance Engineers | No website or careers board found. |
+| Mission Support Inc. | missionsupport.us is a "new website coming soon" page (Building Z-15, Freeport Center, Clearfield) with no careers link. |
+| R2C | Own board found: r2cinc.applicantpro.com. Its Hill "Material Support Technician - Layton, UT" posting says "This position has been closed". |
+| AllSource Global Management | Its PrismHR posting now redirects to a login page. Not checked. |
+| ManTech | Hill job pages on its own site (Range Management Liaison, posted 2026-06-11; ILS Manager, 2025) only came back as stored copies; the live board couldn't be searched. Recheck. |
+| Woodbury Technologies | Its website (woodburytech.com) couldn't be opened. Recheck. |
+| Integrits | BrightMove board (portalGK=35835) lists 11 jobs: Edwards AFB, San Diego and Lihue. None in Utah. |
+| CW Resources | Its Betterteam board (cwresources-3.betterteam.com) lists 24 jobs, none in Utah; its UKG board couldn't be opened. |
+| HQE Systems | Careers page loads its jobs by JavaScript; couldn't be read. |
+| EMCOR Government Services | iCIMS board couldn't be opened. Aggregator titles show "HVAC Technician (DISA)" in Ogden. Recheck. |
+| Hurricane Consulting (HCI) | Own board still not found (its site, hc-inc.net, couldn't be opened). General maintenance worker at Hill still on aggregators. |
+
+### Skipped (by the usual rules)
+| Employer | Why |
+|---|---|
+| ALAMIHI | Portable toilet rental and servicing. |
+| Crawford Environmental Services | Remediation work at Malmstrom AFB, Montana (Hill contracting office only). |
+| Rio Vista Management | Building demolition (construction). |
+| Paragon Micro, Carahsoft Technology, AccessAgility | Software and IT resale or support renewals. |
+| Sunhillo, Automated Precision | Maintenance or repair of equipment they make or sell (radar data equipment, a machine spindle). |
+| Bihrle Applied Research | SBIR software order (flight-model software), a few months long. Product work, not a Hill workforce. |
+| TEKsystems, 22nd Century Technologies | Staffing firms recruiting for clients (Hill network admin; HVAC design engineer, DISA cloud role). |
+| Cape Fox Federal Integrators | Posting is at Dugway, not Hill. |
+| BC Customs | Honeyville parts maker on a Navy order (Crane, Indiana). |
+| Energy Systems Group | Energy upgrades at Hill (construction). |
+| Clyde Inc. | Facilities technician in Ogden, not Hill work. |
+
+### Notes
+- DoD announcements Nov 30 – Dec 4: the only Hill entry was Amentum (already listed): an ICBM systems engineering and integration task order run by the Nuclear Weapons Center at Hill. Amentum's card lists warehouse roles only; add engineering roles once it posts them at Hill.
+- Hill Signal shows an occupational medicine and audiology services solicitation at Hill (award expected Dec 2026 – Jan 2027), possibly Chickasaw's recompete.
+
 ## Round 10 (2026-12-06): full USAspending comb, FY2024 to today
 
 Source: every Hill-area contract record in USAspending, pulled directly from its API: 3,411 prime contracts performed at Hill (ZIP 84056), 377 Air Force contracts performed in nearby ZIPs (Clearfield, Layton, Roy, Riverdale, Ogden, Kaysville, Syracuse, Brigham City), 45 subcontracts performed at Hill, and 623 subcontracts won by Hill-area companies. That's 865 companies. 42 are already on the site and 98 were reviewed in earlier rounds. Of the 724 never reviewed, 323 had at least one service contract; the rest were equipment, software, furniture, construction or rentals. Hand-sorting the 323 left the companies below. **No one was added this round**: careers boards still need to be opened to confirm a Hill opening today (the weekly scan picks these up first).
