@@ -2,6 +2,45 @@
 
 Researched 2026-11-09 by four research agents plus a careers-link check.
 
+## Round 10 (2026-12-06): full USAspending comb, FY2024 to today
+
+Source: every Hill-area contract record in USAspending, pulled directly from its API: 3,411 prime contracts performed at Hill (ZIP 84056), 377 Air Force contracts performed in nearby ZIPs (Clearfield, Layton, Roy, Riverdale, Ogden, Kaysville, Syracuse, Brigham City), 45 subcontracts performed at Hill, and 623 subcontracts won by Hill-area companies. That's 865 companies. 42 are already on the site and 98 were reviewed in earlier rounds. Of the 724 never reviewed, 323 had at least one service contract; the rest were equipment, software, furniture, construction or rentals. Hand-sorting the 323 left the companies below. **No one was added this round**: careers boards still need to be opened to confirm a Hill opening today (the weekly scan picks these up first).
+
+### Strong leads: on-base workforce, Hill postings found (confirm the company's own board)
+| Employer | What we found |
+|---|---|
+| AllSource Global Management | Overhead production support and AMXP operations task orders at Hill (skilled labor for the depot). Its own PrismHR board has posted a Material Support Technician, "Division: Hill AFB" (Layton). The board needs a login to browse, so check it in a browser. |
+| R2C (R2C, Inc.) | Recheck of Round 7: 8 overhead production support awards at Hill (skilled labor). Material Support Technician (MXSG) postings at Hill, $34.16/hr SCA, Apr 2026 (career.com, Teal). Own board still not found. |
+| Maintenance Engineers | Grounds maintenance at Hill AFB and Little Mountain (15 awards, latest Oct 2025). Women-owned HUBZone firm based in Phoenix. Grounds/pest-control spray tech posting with jobsite Hill AFB (Tallo). Entry-level trades fit; find its own board. |
+| Goldbelt Frontier | Biomedical equipment technician and administrative services at Hill (Army contract). BMET II and III postings in Ogden on Goldbelt's own iCIMS board (careers-goldbelt.icims.com). Only one job family so far: check for a third role. |
+| Mission Support Inc. (Merrill Corporation) | Clearfield depot-level repair shop for aircraft subassemblies (since 1990), with Air Force B-52 strut and duct repair contracts worked in Clearfield. Aircraft sheet metal mechanic postings in Clearfield. Not on base, but a local trades employer doing Air Force depot work: Rob's call on scope. |
+| Strategic Technology Institute (STi) | Already a maybe (Round 3). Now posting Aircraft Mechanic II at Hill under the Depot On-Site Contract Augmentee Teams 5 (DOCAT5) task order for the 309th CMXG (ClearanceJobs). If its own board shows 3+ Hill roles, it qualifies. |
+| Kay and Associates (KAI) | Reviewed before. Aircraft Mechanic II and Machinist postings at the 309th CMXG, Hill AFB, marked "pending contract award". Recheck once the award is final. |
+
+### Worth a look: on-base service contracts, no postings found yet
+| Employer | Hill work in the contract data |
+|---|---|
+| T Square Logistics Services | Transient alert services at Hill (flight line). |
+| OM Group | Support services for the Hill Enterprise Data Center. |
+| LOGMET | Depot on-site contractor augmentee teams (DOCAT4) for the 309th AMXG / 576th AMXS. DOCAT5 now appears to be STi's. |
+| Titan Facility Services | Environmental cleaning for the Hill clinic (Defense Health Agency, several bases). |
+| Chickasaw Business Solutions | Occupational medicine services at Hill (Round 3 note: recompete pending). |
+| Haight Bey & Associates | Contractor logistics support off an Air Force IDIQ, performed near Hill. |
+| Design Criteria Inc. (Roy) | Small local shop: circuit card repair and manufacture for ICBM and DMSP programs. No careers page found. |
+| Mark G. Miller Inc. | Engineering services near Hill, including a subcontract to Jacobs. |
+| Moore Good Ideas | Engineering and computer science support at Hill (7 awards). |
+| Nelson Enterprise Technology Services | Information system security technicians at Hill. |
+| Katmai Professional Services | Training support at Hill. |
+| Leader Communications, Parsons, CGI Federal, Anautics | Software and engineering support at Hill (on the Round 3 "worth a look" list). |
+| Aerobotix | One full-time on-site engineering technician for its inlet-coating robot. Too small on its own. |
+
+### Name fixes
+- "L3 Technologies, Inc." in contract data is L3Harris (already listed). Added to `discovery.json` aliases.
+- STS Government Solutions (F-16 integration engineering) and STS Systems Support (industrial plant equipment support for the 309th CMXG) hold Hill contracts. Check whether they belong with STS Systems Defense (listed) before adding roles or aliases.
+
+### Skipped (by the usual rules)
+Architect-engineer design firms (Michael Baker, HDR, AJC Architects, Architectural Design West, CRSA, GSBS, Architectural Nexus, Burns & McDonnell); construction and demolition (Sahara Palms, Rio Vista Management, Pure Enviro-Management, Schoonmaker, Legacy First, Target Contractors); IT and cloud resale (Advantaged Solutions, Carahsoft, Paragon Micro, Sterling, Microsoft, Oracle, AWS, Google); equipment service visits (Stratasys, 3D Systems, JEOL, FEI, LK Metrology and similar); clinic staffing contracts of one or two people (pharmacists, nurses, dental assistants); chapel, lodging, telecom and one-off training orders.
+
 ## Round 9 (2026-11-30): first weekly employer-leads issue (#26)
 
 Source: the 53 "new this week" companies in issue #26. All came from USAspending (Hiring Our Heroes had no jobs mentioning Hill AFB that day). Same rule as Round 7: a real Hill workforce, the company's own careers board showing a Hill-area opening today, and 3+ kinds of roles. **No one was added this round.** Most were one-off purchases or visits, not jobs at Hill.
