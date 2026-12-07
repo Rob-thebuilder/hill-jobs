@@ -1,0 +1,49 @@
+name: Weekly WARN layoff watch
+
+# New layoff and closing notices filed with Utah Workforce Services that matter to Hill job seekers:
+# near Hill, from a company on the site or in CANDIDATES.md, or statewide. A new issue (label warn-watch)
+# only when something new turns up. Settings: data/warn-watch.json.
+on:
+  schedule:
+    - cron: '0 15 * * 1' # Mondays 15:00 UTC (8–9 am Mountain), after the construction watch
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      # The last warn-watch issue (open or closed) carries a hidden list of notices already reported,
+      # so each notice is "new" only once.
+      - name: Get last week's list
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh issue list --label warn-watch --state all --limit 1 --json body --jq '.[0].body // ""' > last-issue.md || true
+      - name: Read the WARN notices
+        run: node scripts/warn-watch.mjs --report warn.md --count count.txt --prev last-issue.md
+      - name: Open the warn-watch issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          read -r total < count.txt
+          if [ "$total" -gt 0 ]; then
+            gh label create warn-watch --color d93f0b --description "Utah layoff notices near Hill or from Hill companies" 2>/dev/null || true
+            gh issue create --title "WARN watch: $(date -u +%F)" --label warn-watch --body-file warn.md
+          else
+            echo "Nothing new this week"
+          fi
+      - name: Summary
+        if: always()
+        run: test -f warn.md && cat warn.md >> "$GITHUB_STEP_SUMMARY" || true

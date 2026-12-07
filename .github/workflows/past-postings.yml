@@ -1,0 +1,60 @@
+name: Past USAJOBS postings
+
+# Every USAJOBS posting that listed Hill AFB, month by month, from the official USAJOBS Historic JOA API
+# (no key needed). Writes past-postings/ on the public `hiring-history` branch: one file per month, plus
+# postings.csv and SUMMARY.md (the jobs Hill posts again and again). Each run pulls the last 2 full
+# months again so statuses settle. To fill in history, run it by hand with "months" set to 36 (~10 min).
+on:
+  schedule:
+    - cron: '17 15 3 * *' # the 3rd of each month, 15:17 UTC (8–9 am Mountain)
+  workflow_dispatch:
+    inputs:
+      months:
+        description: 'How many full months to (re)record, ending last month (36 = three years)'
+        required: false
+        default: '2'
+
+permissions:
+  contents: write # only this job's push to hiring-history; it never touches main
+
+concurrency:
+  group: hiring-history # the same group as deploy.yml's daily record, so the two never push at once
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: site
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Add past postings to the hiring-history branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MONTHS: ${{ github.event.inputs.months || '2' }}
+        run: |
+          set -euo pipefail
+          case "$MONTHS" in ''|*[!0-9]*) echo "months must be a number"; exit 2;; esac
+          url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          if git ls-remote --exit-code --heads "$url" hiring-history >/dev/null; then
+            git clone --quiet --depth 1 --branch hiring-history "$url" history
+          else
+            git init --quiet -b hiring-history history
+            git -C history remote add origin "$url"
+          fi
+          node site/scripts/record-past-postings.mjs history --months "$MONTHS"
+          cd history
+          git add -A
+          if git diff --cached --quiet; then echo "No change to record"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Past USAJOBS postings: $(date -u +%F)"
+          git push --quiet origin hiring-history
+      - name: Summary
+        if: always()
+        run: test -f history/past-postings/SUMMARY.md && head -c 60000 history/past-postings/SUMMARY.md >> "$GITHUB_STEP_SUMMARY" || true

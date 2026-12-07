@@ -1,0 +1,7 @@
+{
+  "_note": "Settings for scripts/warn-watch.mjs (the weekly WARN layoff watch). Utah Workforce Services posts a WARN notice when a company with 100+ workers plans a mass layoff or closing (60 days' notice). The watch reads that page and opens an issue when a new notice is near Hill (the Northern Utah places in data/locations.json plus 'places' here), from a company on the site or reviewed in CANDIDATES.md (matched by name, using data/discovery.json aliases), or statewide with no city named. Nothing on the site changes automatically. 'lookbackDays' limits the first run (and any notice the page adds late) to recent ones. Page format checked in a browser 2026-12-06: one table per year under an h2 heading, columns Date of Notice | Company Name | Location | Affected Workers.",
+  "url": "https://jobs.utah.gov/employer/business/warnnotices.html",
+  "places": ["Davis County", "Weber County", "Box Elder County", "Cache County", "Morgan County", "Northern Utah"],
+  "statewidePattern": "\\bstate ?wide\\b|\\bstate of utah\\b|^\\s*utah\\s*$|\\bnationwide\\b|\\bmultiple\\b|\\bvarious\\b",
+  "lookbackDays": 365
+}
