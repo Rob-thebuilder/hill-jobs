@@ -10,6 +10,8 @@ USAJOBS and the employers' careers sites. Written automatically by the site's de
 - `daily.csv`: one row per day (openings, new this week, employers hiring, how many sources were read).
 - `employers.csv`: one row per employer per day, with how it was read.
 - `groups.csv`: openings per job type and per program, per day.
+- `past-postings/`: every USAJOBS posting that listed Hill AFB, month by month, back before this
+  record started (its own README; written monthly by scripts/record-past-postings.mjs).
 
 ## Read status (use it before comparing days)
 Each employer has a `status`:
