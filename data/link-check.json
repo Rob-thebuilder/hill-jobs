@@ -7,6 +7,6 @@
     { "domain": "jobs.saic.com", "why": "SAIC careers site returns 403 to every automated request (SAIC card). Checked by hand 2026-11-16: the Utah search (search/jobs?q=utah) showed 2 openings." },
     { "domain": "toyon.com", "why": "Toyon careers site returns 403 to automated requests (Toyon Research card). Checked by hand 2026-11-16: careers page loads and lists Clearfield, UT openings." },
     { "domain": "afsc.af.mil", "why": "Air Force Sustainment Center site refuses automated requests. Link: the Wage Grade interviewing tips PDF cited in the guide's Job interviews section. Checked by hand in a browser 2026-12-06: 11 pages, loads." },
-    { "domain": "hill.af.mil", "why": "Air Force public sites return 403 to automated requests. Links: hiring guide (visitor access) and the DISA card (Orion Cyber Operations Center release). Both checked by hand 2026-11-16." }
+    { "domain": "hill.af.mil", "why": "Air Force public sites return 403 to automated requests. Links: hiring guide (visitor access; Employment page for the OO-ALC Direct Hire email, checked by hand 2026-12-07) and the DISA card (Orion Cyber Operations Center release). Both checked by hand 2026-11-16." }
   ]
 }
