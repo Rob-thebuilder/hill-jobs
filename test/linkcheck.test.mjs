@@ -18,6 +18,9 @@ test('link-check settings are valid', () => {
 test('bot refusals are BLOCKED, dead links are BROKEN', () => {
   for (const s of [401, 403, 429, 999]) assert.equal(classify({ status: s }, cfg), 'BLOCKED', String(s));
   assert.equal(classify({ status: 'error', detail: 'timed out after 15 s' }, cfg), 'BLOCKED');
+  assert.equal(classify({ status: 'error', detail: 'UND_ERR_CONNECT_TIMEOUT' }, cfg), 'BLOCKED');
+  assert.equal(classify({ status: 'error', detail: 'ETIMEDOUT' }, cfg), 'BLOCKED');
+  assert.equal(classify({ status: 'error', detail: 'ECONNREFUSED' }, cfg), 'BROKEN');
   assert.equal(classify({ status: 200, wall: 'Workday maintenance page' }, cfg), 'BLOCKED');
   for (const s of [404, 410, 500]) assert.equal(classify({ status: s }, cfg), 'BROKEN', String(s));
   assert.equal(classify({ status: 'error', detail: 'ENOTFOUND' }, cfg), 'BROKEN');
@@ -48,6 +51,14 @@ test('a redirect to a Workday maintenance page counts as blocked, not moved', as
   setFetch(async (url) => (url.includes('myworkdayjobs') ? res(302, { location: 'https://static.community.workday.com/maintenance-page.html' }) : res(200)));
   const r = await checkUrl('https://x.wd5.myworkdayjobs.com/External', { retries: 0 });
   assert.equal(r.wall, 'Workday maintenance page');
+  assert.equal(classify(r, cfg), 'BLOCKED');
+  setFetch((...a) => fetch(...a));
+});
+
+test('eCFR sending the checker to the Federal Register unblock page counts as blocked, not moved', async () => {
+  setFetch(async (url) => (url.includes('ecfr.gov') ? res(302, { location: 'https://unblock.federalregister.gov/' }) : res(200)));
+  const r = await checkUrl('https://www.ecfr.gov/current/title-5/section-300.604', { retries: 0 });
+  assert.equal(r.wall, 'Federal Register bot check');
   assert.equal(classify(r, cfg), 'BLOCKED');
   setFetch((...a) => fetch(...a));
 });
