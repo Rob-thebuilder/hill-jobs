@@ -120,6 +120,40 @@
       "updated": "2026-07-16",
       "verified": "2026-12",
       "sourceUrl": "https://www.edwards.af.mil/News/AFMC-News/Article/4584594/joint-task-force-castle-activated-at-hill-afb/"
+    },
+    {
+      "id": "northrop-east-gate-3",
+      "name": "Northrop Grumman East Gate 3: B-21 Raider manufacturing",
+      "where": "nearby",
+      "city": "Layton (Northrop's East Gate campus)",
+      "status": "open",
+      "what": "New manufacturing buildings of about 845,000 square feet at Northrop Grumman's East Gate campus in Layton, adding production capacity for the B-21 Raider bomber. Northrop's Clearfield–Layton plants now top 2 million square feet.",
+      "jobs": "Aircraft manufacturing jobs on the B-21 program. Northrop says the East Gate campus has room for 1,500 employees by 2032.",
+      "opens": "Opened September 9, 2026",
+      "employers": ["northrop-grumman"],
+      "program": null,
+      "url": "https://www.northropgrumman.com/what-we-do/events/b-21-east-gate-3-grand-opening",
+      "sourceLabel": "Northrop Grumman",
+      "updated": "2026-09-09",
+      "verified": "2026-12",
+      "sourceUrl": "https://aiaa.org/2026/09/22/northrop-grumman-adds-utah-manufacturing-capacity-for-b-21-raider/"
+    },
+    {
+      "id": "kihomac-layton-expansion",
+      "name": "KIHOMAC Layton plant expansion",
+      "where": "nearby",
+      "city": "Layton",
+      "status": "planned",
+      "what": "KIHOMAC is expanding its existing Layton facility to grow its engineering and advanced manufacturing work on military and commercial aircraft parts and repairs.",
+      "jobs": "177 new jobs expected, which the state describes as skilled engineering and fabrication jobs.",
+      "opens": "Not announced yet",
+      "employers": ["kihomac"],
+      "program": null,
+      "url": "https://www.utahbusiness.com/press-releases/2026/09/11/kihomac-expands-manufacturing-operation-layton-utah-davis-county/",
+      "sourceLabel": "State announcement (Utah Business)",
+      "updated": "2026-09-11",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.areadevelopment.com/newsitems/9-13-2026/kihomac-davis-county-utah.shtml"
     }
   ]
 }

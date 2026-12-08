@@ -158,6 +158,7 @@ async function main() {
     resources: (await read('data/resources.json')).resources,
     programs: (await read('data/programs.json')).programs,
     training: (await read('data/training.json')).training,
+    nearby: (await read('data/nearby.json')).employers,
   };
   const watch = await runWatch(config.watch);
   const due = dueReminders(config.reminders, today, site);

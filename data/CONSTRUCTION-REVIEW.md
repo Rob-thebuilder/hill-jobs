@@ -26,3 +26,10 @@ House rules for this page (same as the rest of the site):
 - Draper: opening date.
 - More Falcon Hill buildings (Woodbury Corporation), and any FY2027 Hill military construction in the defense bill.
 - The weekly **Construction watch** issue lists new construction contracts at Hill and news to review.
+
+## Added 2026-12-07 (leads sweep)
+
+| Project | Facts on the card | Evidence (as published) |
+|---|---|---|
+| Northrop Grumman East Gate 3 (B-21) | Opened Sept 9, 2026 at the East Gate campus in Layton; about 845,000 sq ft; B-21 Raider production; Clearfield–Layton plants now 2M+ sq ft; campus room for 1,500 employees by 2032 | [Northrop Grumman event page](https://www.northropgrumman.com/what-we-do/events/b-21-east-gate-3-grand-opening): "several facilities totaling approximately 845,000 square feet", footprint between Clearfield and Layton "more than two million square feet", East Gate campus "capacity for 1,500 employees by 2032". AIAA news summary of Defense Daily (Sept 22, 2026). `where` is "Next to the base" (Layton borders Hill); Northrop is building its own plant, so it's named. Not tied to a Hill program, so `program` is null. |
+| KIHOMAC Layton plant expansion | Expansion of its existing Layton facility; engineering and advanced manufacturing; 177 new jobs expected; no opening date | [Utah Business press release](https://www.utahbusiness.com/press-releases/2026/09/11/kihomac-expands-manufacturing-operation-layton-utah-davis-county/) (Sept 11, 2026): "expected to create 177 new jobs"; GOED calls them "skilled engineering and fabrication jobs"; KIHOMAC's president: "grow our engineering and advanced manufacturing capabilities". Area Development (Sept 13, 2026). The capital figure is left off the page (money rule); it can go in the newsletter. Status "Planned" until a building or move-in date is announced. |

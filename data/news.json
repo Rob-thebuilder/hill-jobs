@@ -38,6 +38,30 @@
       "sourceUrl": "https://www.defconlevel.com/alert/2026-11-10-u-s-army-corps-of-engineers-sacramento-district-usace-sacramento-district-advances-new-aircraft-maintenance-campus-at-hill-air-force-base"
     },
     {
+      "id": "kihomac-layton-expansion",
+      "date": "2026-09-11",
+      "category": "hiring",
+      "headline": "KIHOMAC plans 177 new jobs in Layton",
+      "summary": "Aerospace company KIHOMAC is expanding its Layton facility to grow its engineering and advanced manufacturing work. The state expects the project to create 177 jobs.",
+      "jobs": "Skilled engineering and fabrication jobs, according to the state's announcement.",
+      "related": "employers/kihomac/",
+      "url": "https://www.utahbusiness.com/press-releases/2026/09/11/kihomac-expands-manufacturing-operation-layton-utah-davis-county/",
+      "sourceLabel": "State announcement (Utah Business)",
+      "sourceUrl": "https://www.areadevelopment.com/newsitems/9-13-2026/kihomac-davis-county-utah.shtml"
+    },
+    {
+      "id": "northrop-east-gate-3-opens",
+      "date": "2026-09-09",
+      "category": "construction",
+      "headline": "Northrop Grumman opens a new B-21 plant in Layton",
+      "summary": "Northrop Grumman opened East Gate 3, about 845,000 square feet of new manufacturing space at its Layton campus for the B-21 Raider bomber. Its plants between Clearfield and Layton now cover more than 2 million square feet.",
+      "jobs": "Aircraft manufacturing jobs. Northrop says the East Gate campus has room for 1,500 employees by 2032.",
+      "related": "building/#b-northrop-east-gate-3",
+      "url": "https://www.northropgrumman.com/what-we-do/events/b-21-east-gate-3-grand-opening",
+      "sourceLabel": "Northrop Grumman",
+      "sourceUrl": "https://aiaa.org/2026/09/22/northrop-grumman-adds-utah-manufacturing-capacity-for-b-21-raider/"
+    },
+    {
       "id": "jtf-castle-activated",
       "date": "2026-07-16",
       "category": "base",
