@@ -133,7 +133,7 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
 ### Resume help (`data/resources.json`)
 - **Who is listed:**
   - Free help near Hill comes first: the base Military & Family Readiness Center, Utah Workforce Services job centers in Clearfield and Ogden, its veteran services, Weber State, Davis Tech and Ogden-Weber Tech career centers, and the Davis and Weber county libraries' free online job tools (kind `library`). Free national nonprofits for veterans (VR&E, Hire Heroes USA) are listed too, since veterans are a large share of Hill applicants.
-  - Free online resume builders follow under "Build Your Resume Online" (`#resume-builders`): the USAJOBS Resume Builder, the Utah Workforce Services Resume Builder, the CareerOneStop Resume Guide and Hiring Our Heroes' Resume Engine (military-to-civilian, for contractor jobs). A note says federal jobs only accept resumes up to two pages. Builders must be free (the build checks it).
+  - Free online resume builders follow under "Build Your Resume Online" (`#resume-builders`): the USAJOBS Resume Builder, the Utah Workforce Services Resume Builder, the CareerOneStop Resume Guide and Hiring Our Heroes' Resume Engine (the veteran-specific option: turns military experience into a civilian resume). A note says federal jobs only accept resumes up to two pages. Builders must be free (the build checks it).
   - Paid local resume professionals in Davis and Weber counties follow, under a note that Work At Hill doesn't endorse them and nobody pays to be listed.
   - National firms with "local" landing pages and Salt Lake County firms are left out.
 - **Fields:**
