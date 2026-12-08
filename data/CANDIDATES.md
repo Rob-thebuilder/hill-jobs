@@ -1841,3 +1841,18 @@ Falcon Hill has no public tenant list; tenants were found by building address in
 - **On-base employers:** credit unions, child care, medical, food service, NAF, the museum, schools, housing, fuel and custodial.
 - **Careers links:** checked separately for every "add" candidate, preferring the employer's own careers site filtered to Hill or Utah.
 - **Gaps:** hill.af.mil, aerospace.org and mitre.org block automated reading, so facts from them came from search results. Subcontractors don't appear in USAspending at all (e.g., Tactical Air Support has many Hill aircraft-mechanic postings but no direct contract).
+
+---
+
+# Off-base aerospace list (2026-12-07)
+
+Rob chose (Dec 7) to show aerospace plants **near** Hill that were skipped as supply-only, in their own section at the bottom of `/employers/` (`data/nearby.json`, SPEC 4b-2a). They stay out of `employers.json`.
+
+| Employer | Listed? | Careers link | Evidence |
+|---|---|---|---|
+| Williams International | yes | [williams-int.com/careers](https://www.williams-int.com/careers/) (UKG board) | Ogden jet-engine maker: [Ogden City release](https://www.ogdencity.gov/DocumentCenter/View/32956) on its Ogden expansion; Ogden postings for CNC machinists, special process technicians, engineers, and paid machining internships for Utah tech college students (OTECH job board, Jan 2026). |
+| Parker Aerospace (Parker Hannifin) | yes | [parker.com careers](https://www.parker.com/us/en/careers.html) (search by location) | Commercial Flight Controls Division, Ogden: postings for assemblers/testers, CMM inspectors, machinists, manufacturing and test engineers (Parker job IDs 59237, 62625, 66294, posted 2026). ⚑ **Possible Hill workforce:** Parker's Military Flight Controls Division has posted a sustaining engineer "based in Ogden, UT at Hill Air Force Base" (repair station, legacy hydraulic flight controls) and a "Lean Plant Manager – Military Flight Controls Division (Hill Air Force Base)". Recheck in the weekly scan; if 3+ kinds of Hill roles show on Parker's own board, it moves to the directory and leaves `nearby.json`. |
+| Barnes Aerospace | yes | [barnesaero.com/careers](https://www.barnesaero.com/careers) (lists Ogden, UT; UKG board) | Ogden division, 1025 S Depot Dr: CNC machinists, welders, assemblers, chemical process operators, manufacturing and quality engineers (2026 postings). |
+| Janicki Industries | yes | [janicki.com/careers](https://www.janicki.com/careers/) (lists Layton, UT) | Layton plant machines large carbon-fiber and aluminum structures for aerospace and space: mill technicians, CNC programmers, mechatronics and production technicians (OTECH job board, 2026). |
+| Apogee Worx | yes | [apogeeworx.com/careers](https://www.apogeeworx.com/careers/) (resumes to the HR email on that page) | Ogden, 1400 W 4400 S. [GO Utah (2021)](https://business.utah.gov/news/aerospace-company-apogee-worx-will-expand-its-ogden-location/): aircraft systems integration with contracts upgrading Ogden ALC-supported aircraft such as the A-10C; up to 100 new jobs over eight years. Careers page (Dec 2026): 15 openings: engineers and interns, designer, technical writer, production, sheet metal and avionics technicians, logistician. |
+| Petersen Inc. | not yet | petersenincorporated.com couldn't be opened by the automated check | Ogden fabricator and machine shop (welders, machinists, NDE inspectors). Add once its own careers page is confirmed in a browser. |

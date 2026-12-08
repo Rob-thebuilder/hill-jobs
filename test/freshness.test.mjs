@@ -95,7 +95,7 @@ test('data/freshness.json: well-formed watch list, reminders and stale limits', 
     if (r.onlyIf) assert.equal(r.onlyIf, 'resumeCheck:preview');
   }
   for (const [file, n] of Object.entries(config.stale)) {
-    assert.ok(['employers', 'resources', 'programs', 'training'].includes(file), file);
+    assert.ok(['employers', 'resources', 'programs', 'training', 'nearby'].includes(file), file);
     assert.ok(Number.isInteger(n) && n > 0);
   }
 });

@@ -1,0 +1,50 @@
+{
+  "_note": "Aerospace employers near Hill AFB, off base (SPEC 4b-2a). They make or repair aircraft and engine parts in Davis and Weber counties but don't staff Hill itself, so they stay out of employers.json (supply-only rule, SPEC 4) and show in their own section at the bottom of /employers/. No job counts, not in search. Evidence is in CANDIDATES.md under 'Off-base aerospace list'. sourceUrl is internal and never shown.",
+  "employers": [
+    {
+      "id": "williams-international",
+      "name": "Williams International",
+      "city": "Ogden",
+      "what": "Designs and builds small jet engines for military and business aircraft. Hires machinists, technicians and engineers, with paid machining internships.",
+      "url": "https://www.williams-int.com/careers/",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.ogdencity.gov/DocumentCenter/View/32956"
+    },
+    {
+      "id": "parker-aerospace-ogden",
+      "name": "Parker Aerospace (Parker Hannifin)",
+      "city": "Ogden",
+      "what": "Commercial Flight Controls Division: builds and repairs flight control actuators. Hires assemblers, testers, machinists, inspectors and engineers.",
+      "url": "https://www.parker.com/us/en/careers.html",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.careerbuilder.com/job-details/senior-manufacturing-engineer-repair-overhaul-ogden-ut--f3e10763-5530-4563-8b68-ca4d6e619613"
+    },
+    {
+      "id": "barnes-aerospace-ogden",
+      "name": "Barnes Aerospace",
+      "city": "Ogden",
+      "what": "Ogden division makes jet engine parts. Hires CNC machinists, welders, assemblers, process operators and engineers.",
+      "url": "https://www.barnesaero.com/careers",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.barnesaero.com/careers"
+    },
+    {
+      "id": "janicki-layton",
+      "name": "Janicki Industries",
+      "city": "Layton",
+      "what": "Machines large carbon-fiber and aluminum parts for aircraft and space vehicles. Hires mill technicians, CNC programmers and production technicians.",
+      "url": "https://www.janicki.com/careers/",
+      "verified": "2026-12",
+      "sourceUrl": "https://jobs.otech.edu/job/30993/machinistmill-technician"
+    },
+    {
+      "id": "apogee-worx",
+      "name": "Apogee Worx",
+      "city": "Ogden",
+      "what": "Designs and builds upgrade kits for military aircraft such as the A-10C. Hires engineers, avionics and sheet metal technicians, and logisticians.",
+      "url": "https://www.apogeeworx.com/careers/",
+      "verified": "2026-12",
+      "sourceUrl": "https://business.utah.gov/news/aerospace-company-apogee-worx-will-expand-its-ogden-location/"
+    }
+  ]
+}

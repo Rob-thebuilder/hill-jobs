@@ -182,6 +182,58 @@
       "url": "https://jobs.utah.gov/usor/vr/apply.html",
       "verified": "2026-12",
       "sourceUrl": "https://jobs.utah.gov/usor/vr/services/order.html"
+    },
+    {
+      "id": "hire-heroes-usa",
+      "name": "Hire Heroes USA",
+      "cost": "free",
+      "kind": "veterans",
+      "description": "Nonprofit that rewrites your resume one-on-one with a career advisor, plus mock interviews and mentoring. Free for veterans and military spouses.",
+      "services": ["Resume rewrite", "Career advisor", "Mock interviews", "Mentoring"],
+      "who": "Transitioning service members, veterans and military spouses",
+      "city": "Online (national)",
+      "url": "https://www.hireheroesusa.org/job-seekers/our-services/",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.hireheroesusa.org/job-seekers/our-services/"
+    },
+    {
+      "id": "resume-engine",
+      "name": "Resume Engine (Hiring Our Heroes)",
+      "cost": "free",
+      "kind": "builder",
+      "description": "Turns military experience into a civilian resume, with an optional free review by a resume expert. Best for contractor jobs; use USAJOBS for federal ones.",
+      "services": ["Military-to-civilian", "Free expert review", "Civilian resumes"],
+      "who": "Veterans and transitioning service members",
+      "city": "Online",
+      "url": "https://resumeengine.org",
+      "verified": "2026-12",
+      "sourceUrl": "https://news.va.gov/150284/turn-military-experience-civilian-ready-resume/"
+    },
+    {
+      "id": "davis-county-library",
+      "name": "Davis County Library",
+      "cost": "free",
+      "kind": "library",
+      "description": "Free online job-search and career research tools with a library card: Vocations & Careers, plus LearningExpress practice tests.",
+      "services": ["Career research", "Job-search help", "Practice tests"],
+      "who": "Davis County Library cardholders",
+      "city": "Davis County",
+      "url": "https://www.daviscountyutah.gov/library/digital-library",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.daviscountyutah.gov/library/digital-library/detail/vocations-careers-gale-onefile"
+    },
+    {
+      "id": "weber-county-library",
+      "name": "Weber County Library",
+      "cost": "free",
+      "kind": "library",
+      "description": "LearningExpress Library, free with a library card, helps you find a job or change careers. Cards are free to Weber and Davis county residents.",
+      "services": ["Job-search help", "Career change", "Practice tests"],
+      "who": "Weber and Davis county residents (free card)",
+      "city": "Weber County",
+      "url": "https://www.weberpl.lib.ut.us/research-learn/online-research-and-learning-resources",
+      "verified": "2026-12",
+      "sourceUrl": "https://weberpl.lib.ut.us/use-your-library/get-a-library-card"
     }
   ]
 }

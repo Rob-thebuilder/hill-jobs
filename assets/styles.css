@@ -602,6 +602,13 @@ a.btn-signup:hover { filter: brightness(1.05); }
 /* ---------- Employer Directory page ---------- */
 .dir-group { margin-top: 1.75rem; scroll-margin-top: 1rem; }
 .dir-group .group-title { margin-bottom: .75rem; }
+.dir-nearby { margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line, rgba(127,127,127,.25)); scroll-margin-top: 1rem; }
+.nearby-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
+.nearby-item { line-height: 1.45; }
+.nearby-item > a { font-weight: 600; }
+.nearby-city { color: var(--muted); font-size: .9rem; }
+.nearby-what { font-size: .95rem; }
+.nearby-checked { color: var(--muted); font-size: .8rem; white-space: nowrap; }
 .results .empty-title { padding: 1rem 0; font-weight: 800; }
 .hero-small h1 { font-size: clamp(2rem, 8vw, 3rem); }
 .back-home { display: inline-flex; align-items: center; min-height: 44px; color: var(--amber); text-decoration: none; }

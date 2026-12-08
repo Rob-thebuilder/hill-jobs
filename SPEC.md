@@ -132,12 +132,12 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
 
 ### Resume help (`data/resources.json`)
 - **Who is listed:**
-  - Free help near Hill comes first: the base Military & Family Readiness Center, Utah Workforce Services job centers in Clearfield and Ogden, its veteran services, and Weber State, Davis Tech and Ogden-Weber Tech career centers.
-  - Free online resume builders follow under "Build Your Resume Online" (`#resume-builders`): the USAJOBS Resume Builder, the Utah Workforce Services Resume Builder and the CareerOneStop Resume Guide. A note says federal jobs only accept resumes up to two pages. Builders must be free (the build checks it).
+  - Free help near Hill comes first: the base Military & Family Readiness Center, Utah Workforce Services job centers in Clearfield and Ogden, its veteran services, Weber State, Davis Tech and Ogden-Weber Tech career centers, and the Davis and Weber county libraries' free online job tools (kind `library`). Free national nonprofits for veterans (VR&E, Hire Heroes USA) are listed too, since veterans are a large share of Hill applicants.
+  - Free online resume builders follow under "Build Your Resume Online" (`#resume-builders`): the USAJOBS Resume Builder, the Utah Workforce Services Resume Builder, the CareerOneStop Resume Guide and Hiring Our Heroes' Resume Engine (military-to-civilian, for contractor jobs). A note says federal jobs only accept resumes up to two pages. Builders must be free (the build checks it).
   - Paid local resume professionals in Davis and Weber counties follow, under a note that Work At Hill doesn't endorse them and nobody pays to be listed.
   - National firms with "local" landing pages and Salt Lake County firms are left out.
 - **Fields:**
-  - `id`, `name`, `cost` (`free`/`paid`), `kind` (Military & family, State job center, Veterans, College career center, Private resume writer, Online resume builder), `description` (≤160), `services` (1–6), `who` (eligibility), `city`, `url`, `verified` (YYYY-MM).
+  - `id`, `name`, `cost` (`free`/`paid`), `kind` (Military & family, State job center, Veterans, College career center, Private resume writer, Online resume builder, Disability services, Public library), `description` (≤160), `services` (1–6), `who` (eligibility), `city`, `url`, `verified` (YYYY-MM).
   - `sourceUrl` is internal, never shown, and required.
 - **Approval:** `data/RESOURCES-REVIEW.md` records evidence and confidence, and you approve every listing.
 
@@ -153,7 +153,7 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
   - A repeating series shows its next date with "repeats (N more dates)".
 - **The Events tab** lists:
   - upcoming events (date, type, time, place, host, details link)
-  - "Yearly events to watch for" (the `annual` list: the Hill AFB hiring event, Utah's virtual job fair, college fairs, the federal resume workshop)
+  - "Yearly events to watch for" (the `annual` list: the Hill AFB hiring event, Utah's virtual job fair, college fairs, the federal resume workshop, and the IRS Ogden Service Center hiring events, labeled "near Hill, not on base")
   - links to more event calendars
   - when the calendars were last checked
   - When nothing is dated, it says so plainly rather than showing a blank list.
@@ -178,6 +178,12 @@ One shareable page listing every Hill employer, grouped by type (Prime contracto
 - **Search box and type pills ("All" plus one per type):** `assets/directory.js` runs the shared search in `assets/search.js`. Groups with no matches hide, and the URL keeps `?q=` and `?type=` so a filtered view can be shared.
 - **Layout:** one column under 640 px.
 - **Linked from:** the homepage hero ("Employer Directory →") and the footer of every page.
+
+## 4b-2a. Aerospace employers near Hill, off base (`data/nearby.json`)
+- **What it is:** a short list at the bottom of `/employers/` of aerospace plants in Davis and Weber counties that make or repair aircraft and engine parts but don't staff Hill itself (Williams International, Parker Aerospace, Barnes Aerospace, Janicki, Apogee Worx). They fail the supply-only rule in §4, so they never go in `employers.json`; this section lets people looking for work "around Hill" find them without blurring the main directory.
+- **Each entry:** name linked to the company's own careers site (new tab), city, one line on what they make and who they hire (≤160), and the month it was checked. No cards, no job counts, no employer pages, not in search or the Tuesday email.
+- **Fields:** `id`, `name`, `city`, `what`, `url`, `verified` (YYYY-MM) and `sourceUrl` (internal). The build rejects an id that is also in `employers.json`, so a company is listed in one place only. If one later shows a real Hill workforce, it moves to the directory through `CANDIDATES.md` as usual.
+- **Kept current:** the weekly link check covers every link, and the freshness check flags entries not re-checked in 12 months. Evidence lives in `CANDIDATES.md` under "Off-base aerospace list".
 
 ## 4b-3. Employer pages (`/employers/<id>/`)
 

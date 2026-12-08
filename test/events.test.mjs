@@ -168,8 +168,13 @@ test('online resume builders must be free', () => {
 test('resume help: free listings first, then online builders, then paid with the no-endorsement note', () => {
   const html = renderResourcesPanel(structuredClone(resources.resources));
   const text = strip(html);
-  assert.ok(text.indexOf('Resources 7') < text.indexOf('Build Your Resume Online 3'));
-  assert.ok(text.indexOf('Build Your Resume Online 3') < text.indexOf('Resume Professionals'));
+  const freeN = resources.resources.filter((r) => r.cost === 'free' && r.kind !== 'builder').length;
+  const builderN = resources.resources.filter((r) => r.kind === 'builder').length;
+  const freeAt = text.indexOf(`Resources ${freeN}`);
+  const buildersAt = text.indexOf(`Build Your Resume Online ${builderN}`);
+  assert.ok(freeAt > -1 && buildersAt > -1, 'both group headings show their counts');
+  assert.ok(freeAt < buildersAt);
+  assert.ok(buildersAt < text.indexOf('Resume Professionals'));
   assert.match(html, /<h3 class="group-title" id="resume-builders">/);
   assert.match(text, /only accept resumes up to two pages/);
   for (const r of resources.resources) assert.ok(html.includes(r.name.replace(/&/g, '&amp;')), r.name);

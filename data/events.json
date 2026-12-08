@@ -138,6 +138,15 @@
       "host": "Utah Department of Workforce Services",
       "url": "https://jobs.utah.gov/department/events.html",
       "sourceUrl": "https://lcecon.laytoncityutah.gov/?p=9183"
+    },
+    {
+      "id": "irs-ogden-hiring-events",
+      "title": "IRS Ogden Service Center hiring events (near Hill, not on base)",
+      "type": "job-fair",
+      "timing": "Several times a year, often at the Davis Conference Center in Layton. Apply on USAJOBS first; qualified applicants can get a tentative offer on the spot",
+      "host": "Internal Revenue Service",
+      "url": "https://www.jobs.irs.gov/events",
+      "sourceUrl": "https://www.usajobs.gov/event/5414"
     }
   ]
 }

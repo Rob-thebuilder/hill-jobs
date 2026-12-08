@@ -280,8 +280,51 @@ export const GROUP_TITLES = {
   services: 'Services & support',
 };
 
+// ---------- Aerospace employers near Hill, off base (data/nearby.json) ----------
+// Plants in Davis and Weber counties that make or repair aerospace parts but don't staff Hill itself
+// (SPEC 4b-2a). Kept apart from the directory: no cards, no job counts, not in search.
+
+const NEARBY_KEYS = ['id', 'name', 'city', 'what', 'url', 'verified', 'sourceUrl'];
+
+/** Checks data/nearby.json. `employers` catches a company that is already in the main directory. */
+export function validateNearby(file, employers = []) {
+  const errors = [];
+  if (!Array.isArray(file?.employers)) return ['"employers" must be a list'];
+  const listed = new Set(employers.map((e) => e.id));
+  const seen = new Set();
+  for (const n of file.employers) {
+    const at = `nearby "${n?.id}"`;
+    for (const k of NEARBY_KEYS) if (!(k in (n || {}))) errors.push(`${at}: missing "${k}"`);
+    for (const k of Object.keys(n || {})) if (!NEARBY_KEYS.includes(k)) errors.push(`${at}: unknown field "${k}"`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n?.id || '') || seen.has(n?.id)) errors.push(`${at}: missing, bad or duplicate id`);
+    seen.add(n?.id);
+    if (listed.has(n?.id)) errors.push(`${at}: already in employers.json; list it in one place only`);
+    if (!isText(n?.name, 80) || !isText(n?.city, 40)) errors.push(`${at}: name (≤80) and city (≤40) are required`);
+    if (!isText(n?.what, 160)) errors.push(`${at}: "what" must be 1–160 characters`);
+    if (!isHttps(n?.url) || !isHttps(n?.sourceUrl)) errors.push(`${at}: url and sourceUrl must be https`);
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(n?.verified || '')) errors.push(`${at}: verified must be YYYY-MM`);
+  }
+  return errors;
+}
+
+/** The "Aerospace employers near Hill (off base)" section at the bottom of /employers/. Empty list → nothing. */
+export function renderNearby(list) {
+  if (!list?.length) return '';
+  const items = [...list]
+    .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true }))
+    .map((n) => `        <li class="nearby-item"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.name)}${NEW_TAB}</a> <span class="nearby-city">${esc(n.city)}</span><br><span class="nearby-what">${esc(n.what)}</span> <span class="nearby-checked">Checked ${verifiedLabel(n.verified)}</span></li>`)
+    .join('\n');
+  return `    <section class="dir-nearby" id="nearby" aria-labelledby="g-nearby">
+      <h2 class="group-title" id="g-nearby">Aerospace employers near Hill (off base) <span class="group-n">${list.length}</span></h2>
+      <p class="note">These companies build or repair aircraft and engine parts in Davis and Weber counties. Their jobs are at their own plants, not on Hill AFB, so they're listed here instead of in the directory above. Links go to each company's own careers site.</p>
+      <ul class="nearby-list">
+${items}
+      </ul>
+    </section>`;
+}
+
 /** All employers for a base on one page, grouped by type, A–Z within each group. Built at deploy time. */
-export function renderDirectory(baseId, base, allEmployers, site, template, jobCounts = null, synonyms = null, careerTitles = null, pages = null) {
+export function renderDirectory(baseId, base, allEmployers, site, template, jobCounts = null, synonyms = null, careerTitles = null, pages = null, nearby = null) {
   const employers = allEmployers
     .filter((e) => e.base === baseId)
     .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true }));
@@ -307,6 +350,7 @@ ${list.map((e) => renderCard(e, site, jobCounts, 'h3', '../')).join('\n')}
     count: countText(employers.length),
     typeChips: renderChips(employers).typeChips,
     groups,
+    nearby: renderNearby(nearby),
     searchData: searchData(employers, synonyms, jobCounts, careerTitles, pages, '../'),
   });
 }
@@ -2007,6 +2051,7 @@ export const RESOURCE_KINDS = {
   private: 'Private resume writer',
   builder: 'Online resume builder',
   disability: 'Disability services',
+  library: 'Public library',
 };
 
 function renderResource(r) {
@@ -2029,7 +2074,7 @@ export function renderResourcesPanel(resources, prefix = './', checkerLive = fal
   const byName = (a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true });
   return `<div class="panel-intro">
 <h2 id="resume-heading">Resume Resources Near Hill</h2>
-<p>Free resume resources are available at the base, state job centers and local colleges. They review and explain federal resumes and run workshops. Free online resume builders and paid local resume professionals are listed after.</p>
+<p>Free resume resources are available at the base, state job centers, local colleges and public libraries. They review and explain federal resumes and run workshops. Free online resume builders and paid local resume professionals are listed after.</p>
 <p>Applying for a federal job for the first time? Read <a href="${prefix}how-hiring-works/">how hiring at Hill works</a>: pay, clearances, getting on base and hiring preferences.</p>
 ${checkerLive ? `<p class="rc-callout">Will your resume get past the screening software? <a href="${prefix}resume-check/">Check it against a job posting</a>: missing keywords, likely knockouts and USAJOBS format problems. It runs in your browser, and nothing is uploaded.</p>\n` : ''}</div>
 <h3 class="group-title">Resources <span class="group-n">${free.length}</span></h3>
@@ -2395,6 +2440,7 @@ async function main() {
   const missions = await readJson('data/missions.json');
   const constructionFile = await readJson('data/construction.json');
   const newsFile = await readJson('data/news.json');
+  const nearbyFile = await readJson('data/nearby.json');
   const sponsorsFile = await readJson('data/sponsors.json');
   const startCtx = {
     programs: programsFile.programs, resources: resourcesFile.resources, training: trainingFile.training, jobTypes, employers: data.employers,
@@ -2429,6 +2475,7 @@ async function main() {
     ...validateMissions(missions, data.employers).map((e) => `missions.json: ${e}`),
     ...validateConstruction(constructionFile, data.employers, missions).map((e) => `construction.json: ${e}`),
     ...validateNews(newsFile, { projects: constructionFile.projects, employers: data.employers, missions, jobTypes }).map((e) => `news.json: ${e}`),
+    ...validateNearby(nearbyFile, data.employers).map((e) => `nearby.json: ${e}`),
   ];
   if (errors.length) {
     console.error(`✗ ${errors.length} data error(s):\n  - ${errors.join('\n  - ')}`);
@@ -2607,7 +2654,7 @@ async function main() {
   // Employer Directory: every Hill employer on one page, grouped by type.
   const dirTemplate = await readFile(path.join(ROOT, 'templates/employers.html'), 'utf8');
   await mkdir(path.join(DIST, 'employers'), { recursive: true });
-  await writeFile(path.join(DIST, 'employers', 'index.html'), withSecurityMeta(renderDirectory('hill', data.bases.hill, data.employers, site, dirTemplate, jobCounts, synonyms, careerTitles, extras.pages)));
+  await writeFile(path.join(DIST, 'employers', 'index.html'), withSecurityMeta(renderDirectory('hill', data.bases.hill, data.employers, site, dirTemplate, jobCounts, synonyms, careerTitles, extras.pages, nearbyFile.employers)));
 
   // One page per Hill employer, linked from every card.
   const empTemplate = await readFile(path.join(ROOT, 'templates/employer.html'), 'utf8');
