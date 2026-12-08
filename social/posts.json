@@ -1,0 +1,112 @@
+{
+  "_note": "Instagram post queue for @workathill. The Instagram workflow (.github/workflows/instagram.yml) publishes each post whose publishAt has passed, once, if it is no more than 36 hours late; older ones are skipped so a stale post (like 'new jobs this week') never goes out days later. A post goes out only when it is on main and the repo variable IG_AUTOPOST is 'on', so merging this file is the approval. Images: run `node scripts/make-social-images.mjs` after editing a card; it writes assets/social/<id>.jpg (1080×1350 JPEG, the only format Instagram's API takes), which the site publishes at https://workathill.com/assets/social/<id>.jpg. Captions: up to 2,200 characters and 5 hashtags. Times are Mountain (−07:00).",
+  "profile": {
+    "username": "workathill",
+    "name": "Work At Hill · Hill AFB Jobs",
+    "category": "Website",
+    "bio": "Hill AFB jobs in one place: federal + contractor.\nFree for job seekers. Not affiliated with USAF/DoD.\nNew jobs every Tuesday ⬇️",
+    "links": [
+      { "title": "Get Hill jobs every Tuesday", "url": "https://workathill.beehiiv.com/subscribe?utm_source=instagram&utm_medium=social&utm_campaign=bio" },
+      { "title": "Work At Hill", "url": "https://workathill.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio" }
+    ],
+    "picture": "assets/social/profile.jpg"
+  },
+  "posts": [
+    {
+      "id": "2026-12-08-welcome",
+      "publishAt": "2026-12-08T12:00:00-07:00",
+      "source": "Newsletter Dec 8: lead",
+      "card": {
+        "kicker": "Work At Hill",
+        "title": "Every Hill AFB job search, in one place",
+        "lines": ["Federal and contractor jobs", "70+ employers, listed A–Z", "Each one linked to where you apply", "Free for job seekers"]
+      },
+      "alt": "Navy graphic with the Work At Hill jet logo: Every Hill AFB job search, in one place. Federal and contractor jobs, 70+ employers listed A to Z, each linked to where you apply, free for job seekers. workathill.com",
+      "caption": "Want a job at Hill AFB? Work At Hill puts federal and contractor jobs in one place: 70+ employers hiring at and around the base, each linked straight to where you apply.\n\nIt's free for job seekers, and nobody pays to rank higher.\n\nEvery Tuesday our email brings the week's new Hill jobs, one employer worth knowing, a get-hired tip, a training pick and upcoming job fairs.\n\nJanuary is usually a busy hiring month, so December is a good time to get your resume and USAJOBS profile ready.\n\nGet the Tuesday email: link in bio.\n\n#HillAFB #UtahJobs #DavisCounty #OgdenUtah #FederalJobs"
+    },
+    {
+      "id": "2026-12-11-new-jobs",
+      "publishAt": "2026-12-11T12:00:00-07:00",
+      "source": "Newsletter Dec 8: new jobs",
+      "card": {
+        "kicker": "New this week",
+        "title": "27 new jobs near Hill",
+        "lines": ["Draper · 9", "Northrop Grumman · 5", "DLA · 3", "KBR (Trinzic) · 3", "75th Medical Group · 2", "Air Force civilian · 2", "+ 3 more employers"]
+      },
+      "alt": "Graphic titled 27 new jobs near Hill. Draper 9, Northrop Grumman 5, DLA 3, KBR Trinzic 3, 75th Medical Group 2, Air Force civilian 2, plus 3 more employers. workathill.com",
+      "caption": "27 new job titles went up around Hill AFB in the week before our Dec. 8 email. A few of them:\n\n• Senior Embedded Software Engineer (Draper)\n• Automation Technician (Northrop Grumman, Roy)\n• Transportation Assistant (Defense Logistics Agency)\n• Production Controller (Aircraft) (Air Force civilian)\n• Electronic Integrated Systems Mechanic (419th Fighter Wing)\n• JR Software Engineer (KBR / Trinzic)\n\nFederal postings can close within days, so check them soon. Every listing links straight to the employer's own site.\n\nFull list: workathill.com/openings (link in bio). New jobs land in your inbox every Tuesday.\n\n#HillAFB #UtahJobs #FederalJobs #DefenseJobs #NowHiring"
+    },
+    {
+      "id": "2026-12-15-who-can-apply",
+      "publishAt": "2026-12-15T12:00:00-07:00",
+      "source": "Newsletter Dec 8: tip (who-can-apply)",
+      "card": {
+        "kicker": "Get-hired tip",
+        "title": "Check who can apply before you start",
+        "lines": ["On USAJOBS, find “This job is open to” near the top", "“The public” = any U.S. citizen or national", "Other postings are only for certain groups", "Posted twice? Apply to each one"]
+      },
+      "alt": "Tip graphic: Check who can apply before you start. On USAJOBS, find This job is open to near the top. The public means any U.S. citizen or national. Other postings are only for certain groups. Posted twice? Apply to each one.",
+      "caption": "Before you spend an hour on a federal application, read one line first.\n\nEvery USAJOBS posting has a \"This job is open to\" section near the top.\n\n✅ \"The public\" means any U.S. citizen or national can apply.\n🔒 Other postings are only for certain groups, like current federal employees, veterans or military spouses. Applications from outside those groups get rejected.\n🔁 Some Hill jobs are posted twice: once for the public and once for federal employees. To be considered under both, apply to each one.\n\nMore on how federal hiring at Hill works: workathill.com/how-hiring-works (link in bio).\n\n#HillAFB #USAJOBS #FederalJobs #UtahJobs #JobSearchTips"
+    },
+    {
+      "id": "2026-12-18-419th-spotlight",
+      "publishAt": "2026-12-18T12:00:00-07:00",
+      "source": "Newsletter Dec 8: employer spotlight (419th-fighter-wing)",
+      "card": {
+        "kicker": "Employer spotlight",
+        "title": "419th Fighter Wing",
+        "lines": ["Air Force Reserve F-35 wing at Hill", "Hires civil-service Air Reserve Technicians", "F-35 mechanics, LO techs, avionics, ordnance, engines", "Reserve membership required"]
+      },
+      "alt": "Employer spotlight graphic: 419th Fighter Wing. Air Force Reserve F-35 wing at Hill. Hires civil-service Air Reserve Technicians: F-35 mechanics, LO techs, avionics, ordnance, engines. Reserve membership required.",
+      "caption": "Employer spotlight: the 419th Fighter Wing 🛩️\n\nThe 419th is the Air Force Reserve F-35 wing at Hill. Besides Reservists, it hires Air Reserve Technicians: civil-service employees who keep the wing's jets flying full time and also serve in the Reserve. Reserve membership is required for these jobs.\n\nRoles include:\n• Aircraft mechanic (F-35)\n• Low observable (LO) technician\n• Electronic integrated systems mechanic\n• Aircraft ordnance systems mechanic\n• Aircraft engine mechanic\n• Sheet metal mechanic\n\nTheir openings post on USAJOBS. We link to the 419th's current listings at workathill.com (link in bio).\n\n#HillAFB #419thFW #F35 #AircraftMaintenance #AirForceReserve"
+    },
+    {
+      "id": "2026-12-22-east-campus",
+      "publishAt": "2026-12-22T12:00:00-07:00",
+      "source": "Newsletter Dec 8: Building at Hill (east-campus)",
+      "card": {
+        "kicker": "Building at Hill",
+        "title": "East Campus: new F-35 and T-7A depot",
+        "lines": ["About 1 million sq ft of depot buildings planned", "Utilities, roads and airfield paving under way now", "Whole campus by 2032", "Hiring now: construction trades"]
+      },
+      "alt": "Building at Hill graphic: East Campus, new F-35 and T-7A depot. About 1 million square feet of depot buildings planned. Utilities, roads and airfield paving under way now. Whole campus by 2032. Hiring now: construction trades.",
+      "caption": "New buildings mean new jobs. 🏗️\n\nOn Hill's east side, crews are putting in utilities, roads and airfield paving for East Campus, a new aircraft maintenance campus. It's the first of several projects that will add about 1 million square feet of F-35 and T-7A depot buildings, with the whole campus planned by 2032.\n\nJobs it means:\n🔧 Now: electricians, plumbers and pipefitters, equipment operators, paving crews\n✈️ Later: a bigger depot workforce at the Ogden Air Logistics Complex\n\nNext up: an F-35 maintenance hangar and composite repair shop. The Army Corps of Engineers plans to pick a builder by September 2027.\n\nEvery project near Hill: workathill.com/building (link in bio).\n\n#HillAFB #BuildingAtHill #F35 #UtahConstruction #SkilledTrades"
+    },
+    {
+      "id": "2026-12-26-networking",
+      "publishAt": "2026-12-26T10:00:00-07:00",
+      "source": "Newsletter Dec 8: upcoming events (Warrior Revival, Dec 27)",
+      "card": {
+        "kicker": "Tomorrow in Ogden",
+        "title": "Military Networking",
+        "lines": ["Sunday, Dec. 27 · 10–11 a.m.", "Steve's Black Sabbath BBQ", "1895 Washington Blvd, Ogden", "Hosted by Warrior Revival"]
+      },
+      "alt": "Event graphic: Tomorrow in Ogden, Military Networking. Sunday, December 27, 10 to 11 a.m. Steve's Black Sabbath BBQ, 1895 Washington Blvd, Ogden. Hosted by Warrior Revival.",
+      "caption": "Getting out of the military, or already out and looking for your next job? Tomorrow's a good hour to spend.\n\n📅 Sunday, Dec. 27, 10–11 a.m.\n📍 Steve's Black Sabbath BBQ, 1895 Washington Blvd, Ogden\n🤝 Military Networking, hosted by Warrior Revival\n\nIt meets the last Sunday of every month. Details are on the Utah Department of Veterans and Military Affairs events calendar.\n\nMore job fairs and hiring events near Hill: workathill.com (link in bio).\n\n#HillAFB #OgdenUtah #VeteranJobs #MilitaryTransition #Networking"
+    },
+    {
+      "id": "2026-12-29-otech-composites",
+      "publishAt": "2026-12-29T12:00:00-07:00",
+      "source": "Newsletter Dec 8: training pick (otech-composites)",
+      "card": {
+        "kicker": "Training pick",
+        "title": "Composites certificate at OTECH",
+        "lines": ["Ogden-Weber Technical College, Ogden", "20 credits", "$2,000 tuition + about $190 materials", "Leads to F-35 composite repair work"]
+      },
+      "alt": "Training pick graphic: Composites certificate at OTECH. Ogden-Weber Technical College, Ogden. 20 credits. 2,000 dollars tuition plus about 190 dollars in materials. Leads to F-35 composite repair work.",
+      "caption": "Training pick: the Composites certificate at Ogden-Weber Technical College (OTECH) in Ogden.\n\n📚 20 credits\n💵 $2,000 tuition, plus about $190 in materials\n🎓 Certificate\n\nWhy it matters at Hill: F-35 depot work includes composite and low-observable coatings repair, and Hill is planning a new F-35 composite repair shop on East Campus. Composites training is one way in.\n\nCheck otech.edu for start dates and financial aid. More training that leads to Hill jobs: workathill.com (link in bio).\n\n#HillAFB #OgdenUtah #Composites #F35 #TradeSchool"
+    },
+    {
+      "id": "2027-01-02-january-checklist",
+      "publishAt": "2027-01-02T10:00:00-07:00",
+      "source": "Newsletter Dec 8: lead (get resume and USAJOBS profile ready before January)",
+      "card": {
+        "kicker": "January hiring season",
+        "title": "3 things to do this week",
+        "lines": ["1. Trim your federal resume to 2 pages", "2. Save a USAJOBS search for Hill AFB", "3. Sign up for Utah's virtual job fair at jobs.utah.gov"]
+      },
+      "alt": "Checklist graphic: January hiring season, 3 things to do this week. 1, trim your federal resume to 2 pages. 2, save a USAJOBS search for Hill AFB. 3, sign up for Utah's virtual job fair at jobs.utah.gov.",
+      "caption": "January is usually one of the busiest hiring months around Hill. Three things to do this week:\n\n1️⃣ Trim your federal resume to two pages. USAJOBS won't take a longer one.\n2️⃣ Save a USAJOBS search for Hill AFB, Utah, and turn on daily emails. Some federal jobs open and close within days.\n3️⃣ Sign up for Utah's statewide virtual job fair. Log in at jobs.utah.gov, open My Job Search, and find the fair on your dashboard. You can attend from your phone.\n\nWant new Hill jobs every Tuesday? Link in bio.\n\n#HillAFB #UtahJobs #FederalJobs #USAJOBS #NewYearNewJob"
+    }
+  ]
+}
