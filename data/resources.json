@@ -201,7 +201,7 @@
       "name": "Resume Engine (Hiring Our Heroes)",
       "cost": "free",
       "kind": "builder",
-      "description": "Turns military experience into a civilian resume, with an optional free review by a resume expert. Best for contractor jobs; use USAJOBS for federal ones.",
+      "description": "Turns military experience into a civilian resume, with an optional free review by a resume expert. Applying for a federal job? Also see the USAJOBS builder.",
       "services": ["Military-to-civilian", "Free expert review", "Civilian resumes"],
       "who": "Veterans and transitioning service members",
       "city": "Online",
