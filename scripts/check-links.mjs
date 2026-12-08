@@ -77,6 +77,8 @@ export const onDomain = (host, domain) => host === domain || host.endsWith(`.${d
 function botWall(res, url) {
   const u = new URL(url);
   if (onDomain(u.hostname, 'static.community.workday.com') || u.pathname.includes('/wday/drs/outage')) return 'Workday maintenance page';
+  // eCFR and the Federal Register send bots to a "request access" page instead of the regulation.
+  if (onDomain(u.hostname, 'unblock.federalregister.gov')) return 'Federal Register bot check';
   if (res && res.headers?.get('cf-mitigated') === 'challenge') return 'Cloudflare challenge';
   if (res && [403, 503].includes(res.status) && /cloudflare/i.test(res.headers?.get('server') || '')) return 'Cloudflare';
   return null;
@@ -184,7 +186,9 @@ export async function checkUrl(url, { retries = 2, pauseMs = 2000 } = {}) {
 /** OK, BLOCKED or BROKEN for one result, using the settings in data/link-check.json. */
 export function classify(r, cfg) {
   if (r.wall) return 'BLOCKED';
-  if (r.status === 'error') return /timed out/.test(r.detail || '') ? 'BLOCKED' : 'BROKEN';
+  // Any timeout (ours, or a connect timeout from the network stack) means the site didn't answer a bot in time,
+  // the same as a refusal. Hosts that don't exist (ENOTFOUND) or refuse connections (ECONNREFUSED) are still BROKEN.
+  if (r.status === 'error') return /timed out|UND_ERR_CONNECT_TIMEOUT|ETIMEDOUT/.test(r.detail || '') ? 'BLOCKED' : 'BROKEN';
   if ((cfg.blockedStatuses || []).includes(r.status)) return 'BLOCKED';
   return r.status >= 400 ? 'BROKEN' : 'OK';
 }
