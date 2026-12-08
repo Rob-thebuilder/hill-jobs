@@ -844,7 +844,13 @@ try {
     r = await p.evaluate(HITS);
     check('site search: typing "federal resume" shows resume help', r.shown && r.links.some((h) => h.includes('?tab=resume')), r.links.join(' '));
     await p.evaluate(`document.querySelector('#page-hits a[href*="#r-"]').click()`);
-    await sleep(800);
+    // Smooth scrolling takes longer the further down the card is, so wait for it to stop (up to 4 s), not a fixed time.
+    for (let i = 0, last = -1; i < 20; i++) {
+      await sleep(200);
+      const y = await p.evaluate('scrollY');
+      if (y === last) break;
+      last = y;
+    }
     const at = await p.evaluate(`(() => {
       const id = decodeURIComponent(new URL(document.querySelector('#page-hits a[href*="#r-"]').href).hash.slice(1));
       const t = document.getElementById(id);
