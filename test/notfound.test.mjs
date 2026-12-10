@@ -14,6 +14,7 @@ test('404 page: noindex, no analytics, and every link is root-absolute so it wor
   assert.ok(!html.includes('{{'), 'all placeholders filled');
   const refs = [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(refs.length > 5);
-  for (const r of refs) assert.match(r, /^\//, `${r} must start with /`);
+  // Site links are root-absolute; the only off-site link is the footer's Instagram profile.
+  for (const r of refs) if (r !== 'https://www.instagram.com/workathill/') assert.match(r, /^\//, `${r} must start with /`);
   for (const p of ['/', '/employers/', '/jobs/', '/get-trained/', '/about/']) assert.ok(refs.includes(p), p);
 });
