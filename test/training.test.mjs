@@ -72,7 +72,8 @@ test('every entry is shown once, with a safe new-tab link and no internal source
     if (!shown.has(t.sourceUrl)) assert.ok(!html.includes(t.sourceUrl), `${t.id}: sourceUrl must not appear`);
   }
   const external = [...html.matchAll(/<a [^>]*href="https?:[^"]*"[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
-  assert.equal(external.length, file.training.length);
+  // One link per entry, plus the footer's Instagram link.
+  assert.equal(external.filter((a) => !a.includes('instagram.com/workathill')).length, file.training.length);
   for (const a of external) assert.match(a, /target="_blank" rel="noopener"[\s\S]*opens in new tab/, a);
 });
 
