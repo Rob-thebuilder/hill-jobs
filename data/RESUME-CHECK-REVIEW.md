@@ -32,7 +32,7 @@ The page is built and live at https://workathill.com/resume-check/, but in **pre
 
 | Fact | Source |
 |---|---|
-| USAJOBS only accepts resumes of two pages or less, starting September 27, 2025 | [USAJOBS help: page limit](https://help.usajobs.gov/faq/application/documents/resume/page-limit); [OPM press release, Sep 2, 2025](https://piv.opm.gov/news/opm-implements-two-page-resume-standard-to-streamline-federal-hiring); [OPM agency guidance](https://www.opm.gov/policy-data-oversight/hiring-information/merit-hiring-plan-resources/agency-guidance-on-the-two-page-limit-on-resume-length) |
+| USAJOBS only accepts resumes of two pages or less, starting September 27, 2025 | [USAJOBS help: page limit](https://usajobshelp.opm.gov/hc/en-us/articles/52879511643411-How-to-add-a-resume-to-your-profile); [OPM press release, Sep 2, 2025](https://piv.opm.gov/news/opm-implements-two-page-resume-standard-to-streamline-federal-hiring); [OPM agency guidance](https://www.opm.gov/policy-data-oversight/hiring-information/merit-hiring-plan-resources/agency-guidance-on-the-two-page-limit-on-resume-length) |
 | For each job: start and end dates with month/year, and hours worked per week | OPM "Applicant Guidance on the Two-Page Resume Limit" ([copy on jobs.irs.gov](https://jobs.irs.gov/sites/default/files/2025-12/guidance-for-applicants-on-2-page-resume%20(1).pdf)) |
 | HR checks your resume against your questionnaire answers | Hill announcements cited in `GUIDE-SOURCES.md` (885616700, 892425000) |
 

@@ -167,7 +167,7 @@ test('a planned issue has all six sections in order, filled from the data files'
   assert.match(e.body, /KIHOMAC<\/a> \(2 new\)/);
   assert.match(e.body, /href="https:\/\/workathill\.com\/employers\/af-civilian-career-training\/">More on Work At Hill/);
   assert.match(e.body, /Davis Technical College, Kaysville · 25 credits/);
-  assert.match(e.body, /href="https:\/\/help\.usajobs\.gov\/how-to\/search\/save"/);
+  assert.match(e.body, /href="https:\/\/usajobshelp\.opm\.gov\/hc\/en-us\/articles\/52888108907411-Create-a-job-alert-to-get-new-jobs-emailed-to-you"/);
   assert.match(e.body, /Thu, Jan 14<\/strong>: <a href="https:\/\/jobs\.utah\.gov\/">Utah Statewide Virtual Job Fair<\/a> · Online \(statewide\)/);
   assert.ok(!e.body.includes('Far Future Fair') && !e.body.includes('Last Week'));
   assert.match(e.body, /not affiliated with or endorsed by/);

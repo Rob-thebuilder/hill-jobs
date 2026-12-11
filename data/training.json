@@ -397,16 +397,16 @@
       "section": "it-cyber",
       "first": true,
       "name": "DoD 8140 qualification matrices: what your job role needs",
-      "provider": "DoD Cyber Exchange (Defense Department)",
+      "provider": "DoW CIO Workforce Innovation Directorate (Defense Department)",
       "city": "Online",
       "length": null,
       "cost": "Free",
       "credential": null,
-      "note": "Covers military, DoD civilian and contractor cyber and IT work. Pick a work role to see which certifications or training count; ask the employer which role a job uses.",
+      "note": "For DoD civilian and contractor cyber and IT jobs. Open the dashboard's 8140 Qualification Matrix, pick a work role, and ask the employer which role a job uses.",
       "search": "cybersecurity",
-      "url": "https://public.cyber.mil/wid/dod8140/qualifications-matrices",
+      "url": "https://www.cyberworkforce.mil/DoD-8140/8140-Dashboard/",
       "verified": "2026-12",
-      "sourceUrl": "https://public.cyber.mil/?p=53701"
+      "sourceUrl": "https://www.cyberworkforce.mil/DoD-8140/Sample-DCWF-Work-Role-Qualification-Matrix/"
     },
     {
       "id": "davis-it",

@@ -33,7 +33,7 @@ test('"first" must be true when present', () => {
 test('IT and cyber entries come from official pages, and Air Force COOL is under funding', () => {
   const it = file.training.filter((t) => t.section === 'it-cyber');
   assert.equal(it.length, 5);
-  for (const t of it) assert.match(new URL(t.url).hostname, /(davistech\.edu|otech\.edu|weber\.edu|cyber\.mil)$/, t.id);
+  for (const t of it) assert.match(new URL(t.url).hostname, /(davistech\.edu|otech\.edu|weber\.edu|cyber\.mil|cyberworkforce\.mil)$/, t.id);
   const cool = file.training.find((t) => t.id === 'af-cool');
   assert.equal(cool.section, 'funding');
   assert.match(new URL(cool.url).hostname, /\.af\.mil$/);
