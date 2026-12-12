@@ -409,6 +409,21 @@
       "sourceUrl": "https://www.cyberworkforce.mil/DoD-8140/Sample-DCWF-Work-Role-Qualification-Matrix/"
     },
     {
+      "id": "davis-catalyst-cybersecurity",
+      "section": "it-cyber",
+      "name": "Cybersecurity for high school students (Davis Catalyst Center)",
+      "provider": "Davis School District",
+      "city": "Kaysville",
+      "length": null,
+      "cost": null,
+      "credential": "Prepares for CompTIA Security+; optional Weber State Cybersecurity Essentials certificate",
+      "note": "For Davis School District high schoolers: networking, security audits for local businesses, ethical hacking. Apply through the Catalyst Center.",
+      "search": "cybersecurity",
+      "url": "https://catalyst.davis.k12.ut.us/o/cace/page/cybersecurity",
+      "verified": "2026-12",
+      "sourceUrl": "https://catalyst.davis.k12.ut.us/o/cace/page/apply-now"
+    },
+    {
       "id": "davis-it",
       "section": "it-cyber",
       "name": "Information Technology",

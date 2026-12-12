@@ -108,6 +108,30 @@
       "url": "https://www.draper.com/media-center/news-releases/detail/27315/draper-breaks-ground-on-new-building-at-hill-air-force-base",
       "sourceLabel": "Draper announcement",
       "sourceUrl": "https://www.ffkr.com/?p=19677"
+    },
+    {
+      "id": "williams-ogden-expansion",
+      "date": "2025-03-12",
+      "category": "hiring",
+      "headline": "Williams International is adding 300+ jobs in Ogden",
+      "summary": "Williams International, which designs and builds small jet engines and has been in Ogden since 1978, is expanding its Ogden operations. Ogden City says the expansion adds more than 300 high-wage aerospace jobs to the 900-plus people who already work there, over the coming years.",
+      "jobs": "Machinists, technicians and engineers. Williams also offers paid machining internships. It's off base, on the list of aerospace employers near Hill.",
+      "related": null,
+      "url": "https://www.ogdencity.gov/DocumentCenter/View/32956",
+      "sourceLabel": "Ogden City",
+      "sourceUrl": "https://www.ogdencity.gov/DocumentCenter/View/32956"
+    },
+    {
+      "id": "east-gate-business-park",
+      "date": "2025-06-28",
+      "category": "construction",
+      "headline": "Layton's East Gate business park next to Hill keeps growing",
+      "summary": "JL Ventures is building out 55 acres in Layton's East Gate Business Park, next to Hill's east gate: one 168,000-square-foot building finished in January 2025, two more totaling nearly 500,000 square feet under way, and about 1 million square feet planned through 2028. Northrop Grumman is the named tenant.",
+      "jobs": "Manufacturing, light industrial and office jobs. The Northern Utah Economic Alliance says the park can support several thousand jobs when it's finished.",
+      "related": "building/",
+      "url": "https://nuea.org/2025/06/28/jl-ventures-advances-major-east-gate-development-adjacent-to-hill-air-force-base/",
+      "sourceLabel": "Northern Utah Economic Alliance",
+      "sourceUrl": "https://nuea.org/2025/06/28/jl-ventures-advances-major-east-gate-development-adjacent-to-hill-air-force-base/"
     }
   ]
 }
