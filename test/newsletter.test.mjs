@@ -297,3 +297,30 @@ test('the draft checklist reminds you that builders and dollar figures go in bee
   const md = renderDraftIssue({ email: build({ projects }), sendDate: '2027-01-05' });
   assert.match(md, /Building at Hill: add the builder or dollar figure in beehiiv if you want them \(they never go in GitHub\)/);
 });
+
+// ---------- New on Work At Hill ----------
+
+test('siteNews: optional, 1–4 items, each with text, label and an https link', () => {
+  const issue = plan.issues[0];
+  const withNews = (siteNews) => ({ ...plan, issues: [{ ...issue, siteNews }] });
+  const ok = [{ text: 'A new section for high school students.', label: 'Get Trained', url: 'https://workathill.com/get-trained/#high-school' }];
+  assert.deepEqual(validatePlan(withNews(ok), employers, training), []);
+  assert.match(validatePlan(withNews([]), employers, training).join(' '), /siteNews must be a list of 1 to 4/);
+  assert.match(validatePlan(withNews(Array(5).fill(ok[0])), employers, training).join(' '), /siteNews must be a list of 1 to 4/);
+  assert.match(validatePlan(withNews([{ ...ok[0], url: 'http://workathill.com/' }]), employers, training).join(' '), /url must be https/);
+  assert.match(validatePlan(withNews([{ ...ok[0], text: 'x'.repeat(241) }]), employers, training).join(' '), /text is missing or over 240/);
+  assert.match(validatePlan(withNews([{ ...ok[0], label: '' }]), employers, training).join(' '), /label is missing/);
+});
+
+test('siteNews renders as "New on Work At Hill" right under the lead, and not at all when left out', () => {
+  const current = { employers: [], events: [] };
+  const base = { current, previous: null, tips: plan.tips, employers, training, site: ready, today: '2026-12-14', sendDate: '2026-12-15' };
+  const issue = plan.issues.find((i) => i.sendDate === '2026-12-15');
+  assert.ok(issue.siteNews?.length, 'the Dec 15 issue has site news');
+  const { body } = renderWeeklyEmail({ ...base, issue });
+  assert.match(body, /<h2>New on Work At Hill<\/h2>/);
+  assert.ok(body.indexOf('New on Work At Hill') < body.indexOf('New jobs near Hill this week'), 'comes before the new jobs');
+  for (const n of issue.siteNews) assert.ok(body.includes(n.url.replace(/&/g, '&amp;')), n.url);
+  const { siteNews, ...plain } = issue;
+  assert.doesNotMatch(renderWeeklyEmail({ ...base, issue: plain }).body, /New on Work At Hill/);
+});
