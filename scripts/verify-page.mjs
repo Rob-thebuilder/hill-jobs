@@ -730,7 +730,7 @@ try {
     }
   }
 
-  // 11c. The Employer Directory page.
+  // 11c. The Contractors and Employers page.
   {
     const D = `${ORIGIN}/employers/`;
     for (const w of [320, 390, 414, 639, 768]) {
@@ -775,7 +775,7 @@ try {
       await p.evaluate(click('.guide-link[href$="employers/"]'));
       await loaded;
       const path = await p.evaluate('location.pathname');
-      check('the hero "Employer Directory" link opens the directory', path === '/employers/', path);
+      check('the hero "Contractors and Employers" link opens the directory', path === '/employers/', path);
       await p.close();
     }
   }

@@ -270,7 +270,7 @@ export function searchData(employers, synonyms, jobCounts, careerTitles = null, 
 }
 
 
-// ---------- Employer Directory page (/employers/) ----------
+// ---------- Contractors and Employers page (/employers/) ----------
 
 /** Plural headings for the directory's groups, in LABELS.types order. */
 export const GROUP_TITLES = {
@@ -344,9 +344,10 @@ ${list.map((e) => renderCard(e, site, jobCounts, 'h3', '../')).join('\n')}
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
     baseLabel: esc(label),
+    baseName: esc(base.name),
     canonical: esc(`${root}/employers/`),
     ogImage: esc(`${root}/assets/og.png`),
-    description: esc(`All ${countText(employers.length)} near ${label}, grouped by type: prime contractors, federal agencies, suppliers and base services, with direct links to each careers page.`),
+    description: esc(`All ${employers.length} contractors and employers at and near ${label}, grouped by type: prime contractors, federal agencies, suppliers and base services, with direct links to each careers page.`),
     count: countText(employers.length),
     typeChips: renderChips(employers).typeChips,
     groups,
@@ -752,11 +753,11 @@ export function renderOpenings(jobsById, employers, jobTypes, base, site, templa
   const n = rows.length;
   const tagline = n
     ? `${n} opening${n === 1 ? '' : 's'} from ${countText(employerCount)}, checked <time datetime="${esc(today)}">${dateLabel(today)}</time>.${newCount ? ` ${newCount} new this week.` : ''}`
-    : 'Openings couldn’t be read today. Every employer’s careers site is in the <a class="hero-link" href="../employers/">Employer Directory</a>.';
+    : 'Openings couldn’t be read today. Every employer’s careers site is in the <a class="hero-link" href="../employers/">list of Hill contractors and employers</a>.';
   const list = n
     ? `    <ul class="op-list" id="olist">\n${rows.map((r) => renderOpeningRow(r)).join('\n')}\n    </ul>`
     : '';
-  const note = 'Titles come from USAJOBS and each employer’s careers site, for employers whose job lists can be read automatically (others are in the <a href="../employers/">Employer Directory</a>). Each link opens the posting on the employer’s own site, where you apply. Openings change daily, so check the details there.';
+  const note = 'Titles come from USAJOBS and each employer’s careers site, for employers whose job lists can be read automatically (others are in the <a href="../employers/">list of Hill contractors and employers</a>). Each link opens the posting on the employer’s own site, where you apply. Openings change daily, so check the details there.';
   const canonical = `${root}/openings/`;
   const breadcrumbs = JSON.stringify({
     '@context': 'https://schema.org',
@@ -860,7 +861,7 @@ ${ranked.map(({ e, n: k }) => `      <li><a href="../openings/?employer=${encode
 
 // ---------- Start here (/start/<id>/) ----------
 
-const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained for a Job at Hill'], 'get-trained-trades': ['get-trained/#trades', 'Get Trained: skilled trades schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], news: ['news/', 'News: hiring and growth at Hill'], employers: ['employers/', 'Employer Directory'], jobs: ['jobs/', 'Jobs by type'] };
+const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained for a Job at Hill'], 'get-trained-trades': ['get-trained/#trades', 'Get Trained: skilled trades schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], news: ['news/', 'News: hiring and growth at Hill'], employers: ['employers/', 'Hill AFB Contractors and Employers'], jobs: ['jobs/', 'Jobs by type'] };
 
 /** Section titles of the hiring guide, from its template: { id: title }. */
 export function guideSections(guideTemplate) {
@@ -2652,7 +2653,7 @@ async function main() {
   await mkdir(path.join(DIST, 'privacy'), { recursive: true });
   await writeFile(path.join(DIST, 'privacy', 'index.html'), withSecurityMeta(renderPrivacy(site, privacyTemplate, { sponsorsOn: advertiseStatus(site) === 'live' || (sponsorsFile.sponsors || []).some((s) => s.approved === true) })));
 
-  // Employer Directory: every Hill employer on one page, grouped by type.
+  // Contractors and Employers: every Hill employer on one page, grouped by type.
   const dirTemplate = await readFile(path.join(ROOT, 'templates/employers.html'), 'utf8');
   await mkdir(path.join(DIST, 'employers'), { recursive: true });
   await writeFile(path.join(DIST, 'employers', 'index.html'), withSecurityMeta(renderDirectory('hill', data.bases.hill, data.employers, site, dirTemplate, jobCounts, synonyms, careerTitles, extras.pages, nearbyFile.employers)));
