@@ -1690,6 +1690,7 @@ export const TRAINING_SECTIONS = {
   aviation: ['Aircraft mechanic (A&P) schools', 'These Utah programs prepare you for the FAA mechanic exams (airframe and powerplant, or "A&P"). None is in Davis or Weber County yet.'],
   'it-cyber': ['IT and cybersecurity', 'Many IT and cyber jobs at Hill, federal and contractor, need a DoD 8140 qualification, often a certification such as CompTIA Security+. Look up what your job role needs first, then pick a program. Davis Tech lengths are for part-time study (15 hours a week).'],
   degrees: ['Engineering and computer science degrees', "Hill's federal engineering and software groups and its defense contractors hire engineers and computer scientists with bachelor's degrees. Federal jobs have degree rules, shown first, so check them before you pick a program."],
+  'high-school': ['For high school students', 'Programs only for students still in high school, run by the local school districts. You earn high school credit, and many also earn college credit or prepare you for a certification before you graduate. Not in high school? Use the two paths above.'],
   funding: ['Paying for training', 'Grants, state help, free tuition, military credentialing programs and scholarships, for either path.'],
 };
 /** Job-type pages that aren't trades link to their half of Get Trained: [section, lead-in, link text]. */
@@ -1791,7 +1792,7 @@ ${keys.map((k) => `          <li><a href="#${k}">${esc(TRAINING_SECTIONS[k][0])}
         </ul>
       </li>`)
     .join('\n');
-  const alsoLinks = Object.keys(TRAINING_SECTIONS).filter((k) => !grouped.has(k))
+  const alsoLinks = Object.keys(TRAINING_SECTIONS).filter((k) => !grouped.has(k) && k !== 'high-school')
     .map((k) => `<a href="#${k}">${esc(TRAINING_SECTIONS[k][0])}</a>`)
     .concat('<a href="#more-paths">More paths into Hill</a>')
     .join(' · ');
