@@ -3,15 +3,15 @@
   "tips": {
     "usajobs-saved-search": {
       "title": "Let USAJOBS do the searching",
-      "body": "Sign in to USAJOBS, search for jobs at Hill AFB, Utah, and click Save search. You can keep up to 10 saved searches and get new matches by email daily, weekly or monthly. Some federal jobs open and close within days, so daily emails mean you won't miss one. Saved searches expire after a year, so renew yours when USAJOBS reminds you.",
+      "body": "Sign in to USAJOBS, search for jobs at Hill AFB, Utah, and select Turn on job alert. You can keep up to 10 job alerts and get new matches by email daily, weekly or monthly. Some federal jobs open and close within days, so daily emails mean you won't miss one. Alerts expire after a year, so renew yours in your USAJOBS profile.",
       "links": [
         {
           "label": "More ways to find Hill jobs",
           "url": "https://workathill.com/#more-ways"
         },
         {
-          "label": "USAJOBS: save a job search",
-          "url": "https://help.usajobs.gov/how-to/search/save"
+          "label": "USAJOBS: create a job alert",
+          "url": "https://usajobshelp.opm.gov/hc/en-us/articles/52888108907411-Create-a-job-alert-to-get-new-jobs-emailed-to-you"
         }
       ]
     },
@@ -24,8 +24,8 @@
           "url": "https://workathill.com/?tab=resume"
         },
         {
-          "label": "USAJOBS: resume page limit",
-          "url": "https://help.usajobs.gov/faq/application/documents/resume/page-limit"
+          "label": "USAJOBS: add a resume (two pages max)",
+          "url": "https://usajobshelp.opm.gov/hc/en-us/articles/52879511643411-How-to-add-a-resume-to-your-profile"
         }
       ]
     },
@@ -178,8 +178,8 @@
           "url": "https://workathill.com/how-hiring-works/#h-applying"
         },
         {
-          "label": "USAJOBS: who the job is open to",
-          "url": "https://help.usajobs.gov/how-to/job-announcement/this-job-is-open-to"
+          "label": "USAJOBS: how to read a job announcement",
+          "url": "https://usajobshelp.opm.gov/hc/en-us/articles/52880875811091-How-to-understand-the-job-announcement"
         }
       ]
     },
@@ -206,8 +206,8 @@
           "url": "https://workathill.com/how-hiring-works/#h-federal"
         },
         {
-          "label": "USAJOBS: how much experience you need",
-          "url": "https://help.usajobs.gov/faq/application/qualifications/experience"
+          "label": "USAJOBS: eligibility vs. qualifications",
+          "url": "https://usajobshelp.opm.gov/hc/en-us/articles/52854004090643-What-is-the-difference-between-eligibility-and-qualifications"
         }
       ]
     },
@@ -217,7 +217,7 @@
       "links": [
         {
           "label": "USAJOBS: see your application status",
-          "url": "https://help.usajobs.gov/how-to/application/status"
+          "url": "https://usajobshelp.opm.gov/hc/en-us/articles/52879898157843-How-to-see-your-application-and-job-status"
         },
         {
           "label": "More ways to find Hill jobs",
@@ -330,7 +330,7 @@
     {
       "sendDate": "2027-02-23",
       "headline": "Students and recent grads: federal jobs built for you",
-      "lead": "If you're in school, or you finished a degree or certificate recently, Pathways jobs are paid federal internships and trainee jobs meant for you. They post on USAJOBS like any other federal job, so set up a saved search for them. High school juniors and seniors can also take Davis Tech and OTECH classes tuition-free.",
+      "lead": "If you're in school, or you finished a degree or certificate recently, Pathways jobs are paid federal internships and trainee jobs meant for you. They post on USAJOBS like any other federal job, so set up a USAJOBS job alert for them. High school juniors and seniors can also take Davis Tech and OTECH classes tuition-free.",
       "spotlight": "aafes-hill-exchange",
       "tip": "pathways",
       "training": "davis-high-school"

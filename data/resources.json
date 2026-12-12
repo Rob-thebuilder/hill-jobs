@@ -140,9 +140,9 @@
       "services": ["Federal resumes", "Step-by-step builder", "Two-page check"],
       "who": "Anyone applying for federal jobs (USAJOBS sign-in)",
       "city": "Online",
-      "url": "https://help.usajobs.gov/how-to/account/documents/resume/build",
+      "url": "https://usajobshelp.opm.gov/hc/en-us/articles/52879511643411-How-to-add-a-resume-to-your-profile",
       "verified": "2026-11",
-      "sourceUrl": "https://help.usajobs.gov/faq/application/documents/resume/page-limit"
+      "sourceUrl": "https://usajobshelp.opm.gov/hc/en-us/articles/52879511643411-How-to-add-a-resume-to-your-profile"
     },
     {
       "id": "utah-dws-resume-builder",
