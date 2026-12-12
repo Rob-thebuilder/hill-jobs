@@ -247,7 +247,7 @@ date,employer,status,openings,new,usajobs,careers,read_on
 2026-12-12,air-force-civilian-hill,read,23,5,read,,
 2026-12-12,bae-systems,read,36,7,,read,
 2026-12-12,boeing,read,6,5,,read,
-2026-12-12,booz-allen,read,9,0,,read,
+2026-12-12,booz-allen,read,9,1,,read,
 2026-12-12,caci,read,3,0,,read,
 2026-12-12,canvas,read,2,1,,read,
 2026-12-12,credence,read,2,0,,read,
@@ -257,7 +257,7 @@ date,employer,status,openings,new,usajobs,careers,read_on
 2026-12-12,draper,reused,16,1,,reused,2026-12-09
 2026-12-12,el-blake,read,7,0,,read,
 2026-12-12,es3,read,4,0,,read,
-2026-12-12,guidehouse,reused,0,0,,reused,2026-12-11
+2026-12-12,guidehouse,read,0,0,,read,
 2026-12-12,kbr,read,6,0,,read,
 2026-12-12,kihomac,read,19,0,,read,
 2026-12-12,l3harris,read,0,0,,read,
