@@ -1764,6 +1764,30 @@
       "secondaryUrl": null,
       "verified": "2026-12",
       "sourceUrl": "https://www.gdit.com/careers/job/316d87c05/f-35-systems-administrator-active-secret-clearance/"
+    },
+    {
+      "id": "dcs-corp",
+      "base": "hill",
+      "name": "DCS Corporation",
+      "type": "services",
+      "description": "Engineers on base at Hill AFB for the Air Force's command, control, communications and battle management office",
+      "categories": [
+        "engineering"
+      ],
+      "roles": [
+        "Electrical engineer",
+        "Test engineer",
+        "General/interdisciplinary engineer"
+      ],
+      "worksite": { "onBase": true },
+      "aliases": [
+        "DCS",
+        "DCS Corp"
+      ],
+      "jobsUrl": "https://phh.tbe.taleo.net/phh04/ats/careers/v2/jobSearch?act=redirectCwsV2&cws=37&org=DCSCORP2",
+      "secondaryUrl": "https://www.clearancejobs.com/jobs/dcs-corporation/utah",
+      "verified": "2026-12",
+      "sourceUrl": "https://phh.tbe.taleo.net/phh04/ats/careers/requisition.jsp?org=DCSCORP2&cws=37&rid=8667"
     }
   ]
 }

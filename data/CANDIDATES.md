@@ -2,6 +2,47 @@
 
 Researched 2026-11-09 by four research agents plus a careers-link check.
 
+## Round 12 (2026-12-12): ClearanceJobs town-by-town sweep, checked in a real browser
+
+Sources: every ClearanceJobs posting listed in Hill AFB (122), Clearfield (124), Layton (30), Ogden (110) and Roy (443, all but 2 Northrop Grumman) on 2026-12-12, read in the built-in browser on Rob's Mac, so careers boards that wouldn't open in unattended runs could be checked this time. The employer-leads check (`find-employers.mjs`) was also rerun: 0 new contract leads since Dec 7 (Defense contract data runs about 90 days late), and Hiring Our Heroes wouldn't load from the workspace. Same rule as Rounds 7–11: a real Hill workforce, the company's own careers board showing a Hill-area opening today, and 3+ kinds of roles.
+
+### Added (1)
+| Employer | Hill openings today | Evidence |
+|---|---|---|
+| DCS Corporation | Electrical Engineer, Senior (posted Nov 11); Test Engineer, Principal (Nov 10); General/Interdisciplinary Engineer, Senior (Nov 24). All "at Hill AFB in Ogden Utah" for AFLCMC/C3BM. | DCS's own Taleo board (job feed read in the browser): [rid 8667](https://phh.tbe.taleo.net/phh04/ats/careers/requisition.jsp?org=DCSCORP2&cws=37&rid=8667), [rid 8675](https://phh.tbe.taleo.net/phh04/ats/careers/requisition.jsp?org=DCSCORP2&cws=37&rid=8675), [rid 8717](https://phh.tbe.taleo.net/phh04/ats/careers/requisition.jsp?org=DCSCORP2&cws=37&rid=8717). Was a Round 3 maybe with one role. |
+
+### Name fix
+- **Potawatomi Federal Solutions** postings at Hill (Computer Hardware Engineer, Senior Data Scientist) are on the Taleo board Command Cyber Solutions uses (org PFS, cws 51). Potawatomi is Command Cyber's parent, already listed. Added to `discovery.json` aliases; no new card.
+
+### Close: recheck next week
+| Employer | What we found |
+|---|---|
+| Modern Technology Solutions (MTSI) | Own board (talent.mtsi-va.com): System Architecture Engineer and Senior Test Operations Engineer, "Hill AFB, UT" and Ogden, for ICBM test work at the Air Force Nuclear Weapons Center. Two kinds of roles; one more qualifies it. |
+| Davidson Technologies | Own ApplicantPro board now opens: Software Systems Engineer (MBSE) and Technical Expert (Architect), Roy, UT (Sentinel). Two roles. |
+| Peerless Technologies | F-22 Program Office support at Hill: Journeyman Avionics Engineer and Senior Software Engineer (ClearanceJobs, posted this month), plus older A&A manager, safety manager, test and evaluation manager and PM postings. Its own careers page (epeerless.com/careers) loads but its job list didn't appear in the browser. Ask Rob to open it; it qualifies if the list shows the Hill jobs. |
+| M.C. Dean | Own board (careers.mcdean.com) lists 5 Ogden trades jobs: Electrical Critical Facility Technician 2, 3 and 4, Mechanical Critical Facility Technician 2 and 3 (Secret clearance, Utah journeyman license). The postings don't name the site. A cleared critical-facility (data center) team in Ogden may be at Hill, but nothing found says so. Good trades fit if confirmed. |
+| Textron Systems | Round 3 "weak". Now 3 ClearanceJobs postings list Hill Air Force Base among several sites (Wilmington, MA; Hunt Valley, MD): Sr. Program Manager, Systems Engineer IV, Electrical Engineer III. Own board not checked. |
+| PGTEK | Round 7 "weak". Now 3 Ogden postings on ClearanceJobs (Senior ServiceNow Administrator, Private Cloud Automation Engineer, Cloud Services Engineer). Own board not checked. |
+| DecisionPoint | Three Hill/Ogden postings (technical lead and program manager, JWICS ISSO/ISSM, computer technician), but the technician one is 6+ months old. Own board not checked. |
+
+### Checked, not added
+| Employer | Why |
+|---|---|
+| Sentar | 3 Ogden/Roy postings on ClearanceJobs (up to 5 months old). Its own ClearCompany board (apply.clearcompany.com/sentar, 62 jobs) shows no Utah locations. |
+| Goldbelt | Ogden cybersecurity and OT security postings are 6+ months old; BMET postings already noted in Round 10–11. |
+| JTEC Consulting | Oracle EBS business architects; the postings say Robins, Tinker or Hill. Not Hill-specific. |
+| Auria, NexGen Data Systems, Optimum Governmental Solutions, Blue Sky Innovative Solutions | Two postings each. Blue Sky's are 4 months old. |
+| Accora Federal, BigBear.ai, Encode, Entelligence, McBride Consulting, PDS Defense, CELESTAR, IC-CAP, Optimal Solutions, gTANGIBLE | One posting each. |
+| Everforth (ECS), RMantra / RMentras, Total Force Alliance, Lightgrid | SATCOM, TRIP NOC and MDA NOC technician postings at Hill (several also list Scott AFB). These look like teammates on the network-operations work Leidos and C3EL (both listed) also post for. Everforth's Hill postings run through Apex Systems. Not separate Hill employers on their own boards. |
+| General Atomics (GA-SI) | Engineer III in Kaysville. Off base; a fit for the off-base aerospace list (`nearby.json`) if it posts more there. |
+| Allied Universal | Security officers in Clearfield and Ogden; not shown to be Hill work. |
+
+### Skipped (by the usual rules)
+| Employer | Why |
+|---|---|
+| TEKsystems, 22nd Century Technologies, Insight Global, Artech, System One, Zachary Piper Solutions, Dunhill Professional Search, Catapult Staffing, PALADIN Consulting | Staffing firms recruiting for clients. |
+| Department of the Army / Department of Defense (realty specialist, logistics management specialist, electronics mechanic) | Federal postings already covered by the U.S. Army Corps of Engineers and USAJOBS cards. |
+
 ## Round 11 (2026-12-07): weekly scan
 
 Sources: the 10 "new this week" companies in the employer-leads issue (#26, refreshed 2026-12-07; none under "Reviewed before, hiring again"), 16 rechecks (all seven Round 10 strong leads plus the Round 7–9 maybes), and a news and job-board hunt for Nov 30 – Dec 7 (DoD contract announcements, Hill news, ClearanceJobs' Hill AFB list, USAJOBS). Same rule as Rounds 7–9: a real Hill workforce, the company's own careers board showing a Hill-area opening today, and 3+ kinds of Hill roles.
