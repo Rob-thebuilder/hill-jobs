@@ -113,6 +113,15 @@ export function validatePlan(plan, employers, training, projects = null) {
       if (!Array.isArray(issue.building) || issue.building.length < 1 || issue.building.length > 2) errors.push(`${at}: building must be a list of 1 or 2 construction.json ids`);
       else if (projects) for (const id of issue.building) if (!projects.some((p) => p.id === id)) errors.push(`${at}: building "${id}" is not a construction.json id`);
     }
+    // Optional: 1–4 "New on Work At Hill" items (what changed on the site that week), each { text, label, url }.
+    if (issue.siteNews !== undefined) {
+      if (!Array.isArray(issue.siteNews) || issue.siteNews.length < 1 || issue.siteNews.length > 4) errors.push(`${at}: siteNews must be a list of 1 to 4 items`);
+      else for (const [n, item] of issue.siteNews.entries()) {
+        if (!isText(item?.text, 240)) errors.push(`${at}: siteNews ${n + 1} text is missing or over 240 characters`);
+        if (!isText(item?.label, 40)) errors.push(`${at}: siteNews ${n + 1} label is missing or over 40 characters`);
+        if (!httpsUrl(item?.url)) errors.push(`${at}: siteNews ${n + 1} url must be https`);
+      }
+    }
   }
   return errors;
 }
@@ -192,6 +201,12 @@ export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, 
   } else {
     warnings.push(`No issue in data/newsletter-plan.json for ${sendDate}: write a lead, and pick a spotlight, tip and training item by hand.`);
     parts.push(`<p>Here's what's new for job seekers around Hill AFB this week.</p>`);
+  }
+
+  // 1b. New on Work At Hill: the plan's optional siteNews items.
+  if (Array.isArray(issue?.siteNews) && issue.siteNews.length) {
+    parts.push(`<h2>New on Work At Hill</h2>`);
+    parts.push(`<ul>${issue.siteNews.map((n) => `<li>${esc(n.text)} ${link(n.url, n.label)}</li>`).join('')}</ul>`);
   }
 
   // 2. New openings

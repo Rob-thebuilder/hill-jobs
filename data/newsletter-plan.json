@@ -1,5 +1,5 @@
 {
-  "_note": "The Tuesday email plan. The Monday weekly-email workflow finds the issue whose sendDate is the next day, fills in the employer spotlight (employers.json), the tip (below) and the training item (training.json), adds the new jobs and events, and opens a 'Newsletter draft' GitHub issue to paste into beehiiv. Employer spotlights go A–Z. The build checks every id and date. To add weeks, append to 'issues'; to add tips, add to 'tips'. Optional per issue: \"building\": [1 or 2 construction.json ids] to feature on Building at Hill; left out, the email features one project in turn.",
+  "_note": "The Tuesday email plan. The Monday weekly-email workflow finds the issue whose sendDate is the next day, fills in the employer spotlight (employers.json), the tip (below) and the training item (training.json), adds the new jobs and events, and opens a 'Newsletter draft' GitHub issue to paste into beehiiv. Employer spotlights go A–Z. The build checks every id and date. To add weeks, append to 'issues'; to add tips, add to 'tips'. Optional per issue: \"building\": [1 or 2 construction.json ids] to feature on Building at Hill; left out, the email features one project in turn. Optional: \"siteNews\": 1 to 4 { text, label, url } items for a \"New on Work At Hill\" section under the lead.",
   "tips": {
     "usajobs-saved-search": {
       "title": "Let USAJOBS do the searching",
@@ -247,6 +247,28 @@
       "training": "dod-8140-matrix",
       "building": [
         "northrop-legacy-building"
+      ],
+      "siteNews": [
+        {
+          "text": "High school students in Davis School District can study cybersecurity at the Davis Catalyst Center. It's in a new section of Get Trained just for high school programs.",
+          "label": "For high school students",
+          "url": "https://workathill.com/get-trained/#high-school"
+        },
+        {
+          "text": "DCS Corporation is now on the list: engineers on base at Hill for the Air Force's command, control, communications and battle management office.",
+          "label": "DCS Corporation",
+          "url": "https://workathill.com/employers/dcs-corp/"
+        },
+        {
+          "text": "In Hill news: Williams International is adding 300+ jobs in Ogden, and the East Gate business park next to the base, home of Northrop Grumman's B-21 plant, keeps growing.",
+          "label": "Hill news",
+          "url": "https://workathill.com/news/"
+        },
+        {
+          "text": "Need to upload a transcript or DD-214? Weber County Library has public computers and scanners, and free test proctoring at all five branches, including Roy.",
+          "label": "Free job-search help",
+          "url": "https://workathill.com/?tab=resume#r-weber-county-library"
+        }
       ]
     },
     {
