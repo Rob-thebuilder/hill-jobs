@@ -7,9 +7,12 @@ import { readFile, stat } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { LABELS } from './build.mjs';
+import { LABELS, TRAINING_SECTIONS, TRAINING_GROUPS } from './build.mjs';
 import { createRequire } from 'node:module';
 import { launchChrome } from './lib/chrome.mjs';
+
+// Get Trained: one <section> per path, one per training section, plus "More paths into Hill".
+const TRAINED_SECTIONS = Object.keys(TRAINING_GROUPS).length + Object.keys(TRAINING_SECTIONS).length + 1;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // VERIFY_DIST=/path checks another build (e.g. one made with --site to preview the email signup).
@@ -581,7 +584,7 @@ try {
     for (const w of [320, 390, 414, 768]) {
       const p = await openPage(T, { width: w });
       const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelectorAll('h1').length, sections: document.querySelectorAll('main section').length, cards: document.querySelectorAll('.train-card').length, paths: document.querySelectorAll('main .train-path').length })`);
-      check(`get-trained page: no sideways scroll at ${w}px, one h1, two paths, seven sections`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections === 9 && r.paths === 2 && r.cards > 20, JSON.stringify(r));
+      check(`get-trained page: no sideways scroll at ${w}px, one h1, two paths, ${TRAINED_SECTIONS} sections`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections === TRAINED_SECTIONS && r.paths === 2 && r.cards > 20, JSON.stringify(r));
       await p.close();
     }
     const trainSels = "const sels = ['h1', '.eyebrow a', '.tagline', '.training h2', '.training h3', '.training p', '.training li', '.training a', '.training dt', '.training dd', '.kind', '.site-footer p', '.site-footer a'];";
