@@ -69,6 +69,21 @@ def find_filters(con, view, cols):
     return f"({af}) and ({ut})", af_cols, ut_cols
 
 
+def diagnose(con, view, cols, af_cols):
+    """Prints, to the run log, how the Air Force and location fields look, so the filters can be checked."""
+    af = " or ".join(f"{q(c)} ilike '%air force%'" for c in af_cols) or "false"
+    print(f"Air Force columns: {af_cols}; Air Force rows: {con.execute(f'select count(*) from {view} where {af}').fetchone()[0]:,}")
+    for c in af_cols:
+        print(f"  {c}:", con.execute(f"select {q(c)}, count(*) n from {view} where {q(c)} ilike '%air force%' group by 1 order by n desc limit 8").fetchall())
+    for c, _ in cols:
+        if any(k in c.lower() for k in ("state", "duty", "county", "cbsa", "city", "location", "locality", "country")):
+            top = con.execute(f"select cast({q(c)} as varchar) v, count(*) n from {view} where {af} group by 1 order by n desc limit 12").fetchall()
+            print(f"  Air Force rows by {c}:", [(v, n) for v, n in top if n >= MIN_GROUP])
+            ut = con.execute(f"select count(*) from {view} where cast({q(c)} as varchar) ilike '%utah%' or upper(cast({q(c)} as varchar)) in {UTAH}").fetchone()[0]
+            print(f"  All rows with Utah in {c}: {ut:,}")
+    print(flush=True)
+
+
 def counts(con, view, where, col):
     rows = con.execute(
         f"select cast({q(col)} as varchar) v, count(*) n from {view} where {where} group by 1 order by n desc, v limit {TOP}"
@@ -94,6 +109,8 @@ def main():
     cols = [(r[0], r[1]) for r in con.execute("describe employment").fetchall()]
     schema["employment"] = cols
     where, af_cols, ut_cols = find_filters(con, "employment", cols)
+    print("COLUMNS:", ", ".join(f"{c} ({t})" for c, t in cols), flush=True)
+    diagnose(con, "employment", cols, af_cols)
     numbers["employment"] = {"month": f"{emp['year']}-{str(emp['month']).zfill(2)}", "airForceColumns": af_cols, "utahColumns": ut_cols}
     md.append(f"# Air Force civilians in Utah (OPM Federal Workforce Data)\n\nEmployment month: {numbers['employment']['month']}. Groups under {MIN_GROUP} left out.\n")
     md.append(f"All federal rows in the file: {con.execute('select count(*) from employment').fetchone()[0]:,}\n")
