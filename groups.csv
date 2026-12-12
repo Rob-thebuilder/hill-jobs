@@ -168,11 +168,11 @@ date,kind,id,openings,new
 2026-12-12,job-type,avionics-electronics,2,1
 2026-12-12,job-type,business-finance,16,4
 2026-12-12,job-type,custodial-facilities,11,1
-2026-12-12,job-type,engineering,460,69
+2026-12-12,job-type,engineering,457,69
 2026-12-12,job-type,environmental,2,0
 2026-12-12,job-type,healthcare,1,0
 2026-12-12,job-type,internships-entry,6,0
-2026-12-12,job-type,it-cybersecurity,31,8
+2026-12-12,job-type,it-cybersecurity,29,8
 2026-12-12,job-type,logistics-supply,8,2
 2026-12-12,job-type,ndi-quality,3,1
 2026-12-12,job-type,retail-food,4,0
@@ -182,5 +182,5 @@ date,kind,id,openings,new
 2026-12-12,program,depot,1,0
 2026-12-12,program,f-16,2,0
 2026-12-12,program,f-35,2,0
-2026-12-12,program,icbm-sentinel,269,39
+2026-12-12,program,icbm-sentinel,270,39
 2026-12-12,program,networks-data-centers,3,2
