@@ -27,7 +27,8 @@ test('directory lists every employer once, grouped by type, A–Z within each gr
 
 test('directory page: one h1, search box, All + type pills, careers buttons open in a new tab', () => {
   assert.equal((html.match(/<h1>/g) || []).length, 1);
-  assert.match(html, /<h1>Employer Directory<\/h1>/);
+  assert.match(html, /<h1>Hill AFB Contractors and Employers<\/h1>/);
+  assert.match(html, /<title>Hill AFB Contractors and Employers · Work At Hill<\/title>/);
   assert.match(html, /<input id="dq" name="q" type="search"/);
   assert.match(html, /data-type="" aria-pressed="true">All<\/button>/);
   for (const t of new Set(hill.map((e) => e.type))) assert.match(html, new RegExp(`data-type="${t}" aria-pressed="false"`));
