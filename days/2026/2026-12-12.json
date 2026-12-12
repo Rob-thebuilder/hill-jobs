@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "date": "2026-12-12",
- "builtAt": "2026-12-12T19:00:25.037Z",
+ "builtAt": "2026-12-12T19:07:31.646Z",
  "historyStarted": "2026-12-01",
  "totals": {
-  "openings": 762,
+  "openings": 761,
   "new": 138,
   "employersWithOpenings": 26,
   "withPay": 69,
@@ -56,7 +56,7 @@
   "bae-systems": {
    "careers": "read",
    "status": "read",
-   "openings": 36,
+   "openings": 35,
    "new": 7
   },
   "boeing": {
@@ -220,7 +220,7 @@
    "new": 2
   },
   "engineering": {
-   "openings": 462,
+   "openings": 461,
    "new": 71
   },
   "environmental": {
@@ -278,7 +278,7 @@
    "new": 0
   },
   "icbm-sentinel": {
-   "openings": 270,
+   "openings": 269,
    "new": 39
   },
   "networks-data-centers": {
@@ -356,21 +356,20 @@
  {"employer":"bae-systems","title":"Senior Flight Test Engineer/Analyst","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132313BR/Senior-Flight-Test-Engineer-Analyst"},
  {"employer":"bae-systems","title":"Sentinel Future Capabilities Requirements Senior Systems Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131936BR/Sentinel-Future-Capabilities-Requirements-Senior-Systems-Engineer"},
  {"employer":"bae-systems","title":"Domain System Administrator","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133348BR/Domain-System-Administrator"},
- {"employer":"bae-systems","title":"Sentinel ICBM Launch Execution Engineeer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132323BR/Sentinel-ICBM-Launch-Execution-Engineeer"},
  {"employer":"bae-systems","title":"IT Enterprise Architect","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/129569BR/IT-Enterprise-Architect"},
- {"employer":"bae-systems","title":"Senior ICBM GN&C Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132128BR/Senior-ICBM-GN-C-Engineer"},
+ {"employer":"bae-systems","title":"Sentinel ICBM Launch Execution Engineeer","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132323BR/Sentinel-ICBM-Launch-Execution-Engineeer"},
  {"employer":"bae-systems","title":"Software Project Manager Lead","posted":"2026-12-07","firstSeen":"2026-12-07","url":"https://jobs.baesystems.com/global/en/job/133725BR/Software-Project-Manager-Lead","new":true},
  {"employer":"bae-systems","title":"Senior Financial Analyst","posted":"2026-12-09","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130679BR/Senior-Financial-Analyst","new":true},
- {"employer":"bae-systems","title":"Mk21A Systems Engineer","posted":"2026-12-09","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130940BR/Mk21A-Systems-Engineer","new":true},
- {"employer":"bae-systems","title":"Flight Test Engineering Analyst/Manager","posted":"2026-12-09","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131019BR/Flight-Test-Engineering-Analyst-Manager","new":true},
  {"employer":"bae-systems","title":"Systems Software Engineer","posted":"2026-12-09","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130225BR/Systems-Software-Engineer","new":true},
+ {"employer":"bae-systems","title":"Flight Test Engineering Analyst/Manager","posted":"2026-12-09","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/131019BR/Flight-Test-Engineering-Analyst-Manager","new":true},
+ {"employer":"bae-systems","title":"Mk21A Systems Engineer","posted":"2026-12-09","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130940BR/Mk21A-Systems-Engineer","new":true},
  {"employer":"bae-systems","title":"JWICS Customer Support (ISSO)","posted":"2026-12-09","firstSeen":"2026-12-09","url":"https://jobs.baesystems.com/global/en/job/131488BR/JWICS-Customer-Support-ISSO","new":true},
- {"employer":"bae-systems","title":"Nuclear Environments Section Manager","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133178BR/Nuclear-Environments-Section-Manager"},
- {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician"},
- {"employer":"bae-systems","title":"Fuze MOD Project Technical Manager","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132529BR/Fuze-MOD-Project-Technical-Manager"},
  {"employer":"bae-systems","title":"Post Boost Branch Program Manager","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133205BR/Post-Boost-Branch-Program-Manager"},
+ {"employer":"bae-systems","title":"Nuclear Environments Section Manager","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133178BR/Nuclear-Environments-Section-Manager"},
+ {"employer":"bae-systems","title":"Fuze MOD Project Technical Manager","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132529BR/Fuze-MOD-Project-Technical-Manager"},
  {"employer":"bae-systems","title":"Supervisory Acquisition Program Manager","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132463BR/Supervisory-Acquisition-Program-Manager"},
  {"employer":"bae-systems","title":"Future Payload Capabilities Lead Test PM","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/132466BR/Future-Payload-Capabilities-Lead-Test-PM"},
+ {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician"},
  {"employer":"bae-systems","title":"ICBM Futures - Program Manager","posted":"2026-12-03","firstSeen":"2026-12-03","url":"https://jobs.baesystems.com/global/en/job/131987BR/ICBM-Futures-Program-Manager"},
  {"employer":"bae-systems","title":"System Safety Manager","posted":"2026-12-09","firstSeen":"2026-12-01","url":"https://jobs.baesystems.com/global/en/job/130583BR/System-Safety-Manager","new":true},
  {"employer":"boeing","title":"Associate Electrical System Design Engineer","firstSeen":"2026-12-09","url":"https://jobs.boeing.com/job/layton/associate-electrical-system-design-engineer/185/104397560176","new":true},
@@ -482,16 +481,16 @@
  {"employer":"lockheed-martin","title":"Cyber Systems Security Engineering Stf - E4","posted":"2026-12-08","firstSeen":"2026-12-09","url":"https://lockheedmartin.eightfold.ai/careers/job/996477969547","new":true},
  {"employer":"lockheed-martin","title":"Quality Assurance Inspector - Level 4","posted":"2026-12-07","firstSeen":"2026-12-07","url":"https://lockheedmartin.eightfold.ai/careers/job/996478307602","new":true},
  {"employer":"lockheed-martin","title":"Field Sales Support Systems Engineer Sr - E3","posted":"2026-12-09","firstSeen":"2026-12-09","url":"https://lockheedmartin.eightfold.ai/careers/job/996478284859","new":true},
- {"employer":"lockheed-martin","title":"Software Engineer - Level 2","posted":"2026-10-08","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477030954"},
  {"employer":"lockheed-martin","title":"F-22 Depot IMIS Administrator Lead","posted":"2026-11-23","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477969052"},
  {"employer":"lockheed-martin","title":"Systems Engineer Stf - E4","posted":"2026-11-25","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996478035762"},
- {"employer":"lockheed-martin","title":"Software Engineer Staff - Level 4","posted":"2026-10-08","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477046804"},
  {"employer":"lockheed-martin","title":"Project Engineering Asc Mgr - L4","posted":"2026-12-01","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477108478"},
  {"employer":"lockheed-martin","title":"Research Scientist Sr - E3","posted":"2026-11-12","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477906028"},
  {"employer":"lockheed-martin","title":"Structures Technician, F-35 - Level 4","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://lockheedmartin.eightfold.ai/careers/job/996478259098"},
  {"employer":"lockheed-martin","title":"Systems Engineer, Staff","posted":"2026-11-17","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476391297"},
  {"employer":"lockheed-martin","title":"Hardware Engineer Sr - E3","posted":"2026-11-18","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477990886"},
  {"employer":"lockheed-martin","title":"Stress Analyst - Clearance Required","posted":"2026-11-13","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477912566"},
+ {"employer":"lockheed-martin","title":"Software Engineer Staff - Level 4","posted":"2026-10-08","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477046804"},
+ {"employer":"lockheed-martin","title":"Software Engineer - Level 2","posted":"2026-10-08","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996477030954"},
  {"employer":"lockheed-martin","title":"ERP Business Analyst Sr Stf - E5","posted":"2026-08-20","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476350861"},
  {"employer":"mitre","title":"Cryptography and Nuclear Codes Engineer, Lead","posted":"2026-10-29","firstSeen":"2026-12-01","url":"https://careers.mitre.org/us/en/job/R117892/Cryptography-and-Nuclear-Codes-Engineer-Lead"},
  {"employer":"northrop-grumman","title":"Principal Field Engineer (Hill AFB)","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://jobs.northropgrumman.com/careers/job/1340075690251"},
