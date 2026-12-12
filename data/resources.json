@@ -227,10 +227,10 @@
       "name": "Weber County Library",
       "cost": "free",
       "kind": "library",
-      "description": "LearningExpress Library, free with a library card, helps you find a job or change careers. Cards are free to Weber and Davis county residents.",
-      "services": ["Job-search help", "Career change", "Practice tests"],
+      "description": "LearningExpress helps you find a job or change careers. Computers and scanners to send documents, and Data Axle to find local employers. Free test proctoring.",
+      "services": ["Job-search help", "Practice tests", "Computers and scanning", "Print from your phone", "Test proctoring", "Local business directory"],
       "who": "Weber and Davis county residents (free card)",
-      "city": "Weber County",
+      "city": "Ogden, Roy and Huntsville",
       "url": "https://www.weberpl.lib.ut.us/research-learn/online-research-and-learning-resources",
       "verified": "2026-12",
       "sourceUrl": "https://weberpl.lib.ut.us/use-your-library/get-a-library-card"
