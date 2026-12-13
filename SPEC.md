@@ -305,6 +305,12 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 - **Same money rule as Building at Hill:** the build rejects dollar figures; no contract numbers or contract winners.
 - **Where stories come from:** the weekly Construction watch issue lists candidates; a person writes each one into `news.json`.
 
+
+## 4d-4. Job fairs (`/job-fairs/`)
+- **What it is:** the Events tab as its own page, titled "Hill AFB Job Fairs and Hiring Events", so searches for Hill job fairs have a page to land on (the Dec 13, 2026 keyword check found "hill afb job fair" is the one broad search a small site can win: Facebook and Instagram posts rank there).
+- **Content:** the same upcoming events and yearly events as the tab (`renderEventsPanel` without its intro), the newsletter signup card, and a short "Before you go" list linking the hiring guide, the contractors list, openings and the recruiter form. With no dated events it still lists the yearly events.
+- **Search data:** a BreadcrumbList and a schema.org `Event` for each dated event (online events get a `VirtualLocation`; others a `Place` in Utah; start times carry the Mountain Time offset).
+- **Linked from:** every page's footer ("Job fairs"), the home Events tab intro ("To share this list…"), the Start here and job-type "upcoming job fairs" links, and site search results for events. In the sitemap and IndexNow.
 ## 4e. About / For recruiters (`/about/`)
 - **What it is:** a short page, written in a casual first-person voice, with four sections:
   - **Who's behind this:** Rob Smith, 10+ years in the aviation maintenance world, who built the site to put the Hill job search and its resources in one place. No current employer is named.
