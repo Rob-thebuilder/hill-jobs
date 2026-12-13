@@ -965,3 +965,9 @@ mark.rc-n { background: var(--rc-bad-bg); color: var(--rc-bad); text-decoration:
 .sponsor .sponsor-cta a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .sponsor .sponsor-by, .sponsor .sponsor-fine { color: var(--muted); font-size: .85rem; }
 .sponsor .sponsor-fine a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Job fairs page (/job-fairs/): the Events tab as its own page. */
+.job-fairs #events { margin-top: 1.5rem; }
+.fairs-tips { margin-top: 2.5rem; }
+.fairs-tips ul { margin: .5rem 0 0; padding-left: 1.2rem; max-width: 70ch; }
+.fairs-tips li { margin-bottom: .5rem; }

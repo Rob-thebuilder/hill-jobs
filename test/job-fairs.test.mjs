@@ -1,0 +1,65 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { renderJobFairsPage, eventsJsonLd, renderEventsPanel, mountainOffset } from '../scripts/build.mjs';
+
+const read = (f) => readFile(new URL(`../${f}`, import.meta.url), 'utf8');
+const site = JSON.parse(await read('data/site.json'));
+const eventsFile = JSON.parse(await read('data/events.json'));
+const template = await read('templates/job-fairs.html');
+const upcoming = [
+  { id: 'online-fair', title: 'Statewide Virtual Job Fair', type: 'job-fair', start: '2027-01-07T10:00', city: 'Online (statewide)', host: 'Utah Department of Workforce Services', url: 'https://example.gov/virtual' },
+  { id: 'davis-fair', title: 'Davis Tech Career Fair', type: 'job-fair', start: '2027-02-10T09:00', venue: 'Davis Tech', city: 'Kaysville, UT', host: 'Davis Technical College', url: 'https://example.edu/fair' },
+  { id: 'resume-ws', title: 'Federal resume workshop', type: 'workshop', start: '2027-01-20T18:00', city: 'Online', host: 'DWS', url: 'https://example.gov/ws' },
+];
+
+test('job fairs page: titled for Hill AFB job fair searches, one h1, canonical, events and yearly events', () => {
+  const html = renderJobFairsPage(site, template, upcoming, eventsFile.annual, 'Event calendars last checked Dec 13, 2026.');
+  assert.match(html, /<title>Hill AFB Job Fairs and Hiring Events · Work At Hill<\/title>/);
+  assert.equal((html.match(/<h1>/g) || []).length, 1);
+  assert.match(html, /<h1>Hill AFB Job Fairs and Hiring Events<\/h1>/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/workathill\.com\/job-fairs\/">/);
+  for (const e of upcoming) assert.ok(html.includes(`id="ev-${e.id}"`), e.id);
+  for (const a of eventsFile.annual) assert.ok(html.includes(`id="an-${a.id}"`), a.id);
+  assert.ok(!html.includes('id="events-heading"'), 'the page heading replaces the tab intro');
+  assert.match(html, /<a href="\.\/">Job fairs<\/a>/, 'footer marks this page');
+  assert.ok(!html.includes('{{'));
+});
+
+test('job fairs page: with no dated events it still lists the yearly events (not a thin page)', () => {
+  const html = renderJobFairsPage(site, template, [], eventsFile.annual, '');
+  assert.match(html, /No dated events are posted right now/);
+  assert.ok(eventsFile.annual.length >= 5);
+  assert.match(html, /<script type="application\/ld\+json">\[\]<\/script>/);
+});
+
+test('Event data: valid JSON, online events get a VirtualLocation, others a Utah place', () => {
+  const ld = JSON.parse(eventsJsonLd(upcoming));
+  assert.equal(ld.length, 3);
+  for (const e of ld) {
+    assert.equal(e['@type'], 'Event');
+    assert.match(e.startDate, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00-0[67]:00$/);
+    assert.ok(e.name && e.url && e.organizer.name);
+  }
+  assert.equal(ld[0].location['@type'], 'VirtualLocation');
+  assert.equal(ld[0].eventAttendanceMode, 'https://schema.org/OnlineEventAttendanceMode');
+  assert.deepEqual(ld[1].location, { '@type': 'Place', name: 'Davis Tech', address: { '@type': 'PostalAddress', addressLocality: 'Kaysville', addressRegion: 'UT', addressCountry: 'US' } });
+  assert.ok(!eventsJsonLd([{ ...upcoming[1], title: '</script><b>' }]).includes('</script>'), 'escaped');
+});
+
+test('the home Events tab links to the page, and every footer links to it', async () => {
+  assert.match(renderEventsPanel([], eventsFile.annual, ''), /<a href="job-fairs\/">workathill\.com\/job-fairs<\/a>/);
+  for (const f of ['base.html', 'guide.html', 'employers.html', 'employer.html', 'news.html', 'openings.html', '404.html']) {
+    const t = await read(`templates/${f}`);
+    assert.match(t.slice(t.indexOf('<footer')), /job-fairs\/">Job fairs<\/a>/, f);
+  }
+});
+
+test('Mountain Time offset: standard time in winter, daylight time from the 2nd Sunday of March to the 1st Sunday of November', () => {
+  assert.equal(mountainOffset('2027-01-07T10:00'), '-07:00');
+  assert.equal(mountainOffset('2027-03-13T10:00'), '-07:00'); // day before DST (Mar 14, 2027)
+  assert.equal(mountainOffset('2027-03-14T10:00'), '-06:00');
+  assert.equal(mountainOffset('2027-07-04T10:00'), '-06:00');
+  assert.equal(mountainOffset('2027-11-06T10:00'), '-06:00');
+  assert.equal(mountainOffset('2027-11-07T10:00'), '-07:00'); // DST ends Nov 7, 2027
+});

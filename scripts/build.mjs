@@ -441,7 +441,7 @@ ${shown.map(titleItem).join('\n')}
     e.categories.includes('trades-maintenance')
       ? `      <li>Need a certificate first? <a href="${prefix}get-trained/#trades">Trade schools and apprenticeships near Hill</a>.</li>`
       : '',
-    `      <li><a href="${prefix}?tab=events#events">Upcoming job fairs and hiring events</a>, where recruiters often meet applicants in person.</li>`,
+    `      <li><a href="${prefix}job-fairs/">Upcoming job fairs and hiring events</a>, where recruiters often meet applicants in person.</li>`,
   ].filter(Boolean).join('\n') + '\n';
 
   const types = jobTypesFor(e, jobTypes);
@@ -635,7 +635,7 @@ ${what}${open}
     `<li>Federal or contractor? <a href="${prefix}how-hiring-works/#federal-or-contractor">The difference, and how each one hires</a>.</li>`,
     t.trades ? `<li>Need a certificate or apprenticeship first? <a href="${prefix}get-trained/#trades">Trade schools and apprenticeships near Hill</a>.</li>` : '',
     TRAINING_TIPS[t.id] ? `<li>${esc(TRAINING_TIPS[t.id][1])} <a href="${prefix}get-trained/#${TRAINING_TIPS[t.id][0]}">${esc(TRAINING_TIPS[t.id][2])}</a>.</li>` : '',
-    `<li><a href="${prefix}?tab=resume#resume-help">Free resume help near Hill</a>, and <a href="${prefix}?tab=events#events">upcoming job fairs</a>.</li>`,
+    `<li><a href="${prefix}?tab=resume#resume-help">Free resume help near Hill</a>, and <a href="${prefix}job-fairs/">upcoming job fairs</a>.</li>`,
   ].filter(Boolean).join('\n      ');
 
   const byId = new Map(jobTypes.types.map((x) => [x.id, x]));
@@ -1590,7 +1590,7 @@ export function renderGuide(site, template) {
 export function sitemapPaths(bases, employers = [], jobTypes = null, startIds = [], missions = null, extra = []) {
   const jobs = jobTypes?.types?.length ? ['/jobs/', ...jobTypes.types.map(jobTypePath)] : [];
   const progs = missions?.missions?.length ? ['/programs/', ...missions.missions.map(missionPath)] : [];
-  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/news/', '/how-hiring-works/', ...extra, '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
+  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/news/', '/job-fairs/', '/how-hiring-works/', ...extra, '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
 }
 
 /** sitemap.xml for the indexable pages; lastmod is the build date (YYYY-MM-DD). */
@@ -2149,15 +2149,16 @@ const MORE_CALENDARS = [
   ['Ogden-Weber Tech events', 'https://www.otech.edu/events/'],
 ];
 
-export function renderEventsPanel(list, annual, checkedLabel) {
+export function renderEventsPanel(list, annual, checkedLabel, { intro = true } = {}) {
   const upcomingHtml = list.length
     ? `<ul class="event-list">\n${list.map(renderEvent).join('\n')}\n</ul>`
     : `<p class="empty-note">No dated events are posted right now. The yearly events below are the ones to watch for.</p>`;
-  return `<div class="panel-intro">
+  const introHtml = intro ? `<div class="panel-intro">
 <h2 id="events-heading">Job Fairs, Workshops and Meet-and-Greets</h2>
-<p>Events at Hill AFB and in Northern Utah. Dates and details come from each host; check the event page before you go.</p>
+<p>Events at Hill AFB and in Northern Utah. Dates and details come from each host; check the event page before you go. To share this list, use <a href="job-fairs/">workathill.com/job-fairs</a>.</p>
 </div>
-<h3 class="group-title">Coming up <span class="group-n">${list.length}</span></h3>
+` : '';
+  return `${introHtml}<h3 class="group-title">Coming up <span class="group-n">${list.length}</span></h3>
 ${upcomingHtml}
 <h3 class="group-title">Yearly events to watch for</h3>
 <ul class="annual-grid">
@@ -2168,6 +2169,63 @@ ${annual.map(renderAnnual).join('\n')}
 ${MORE_CALENDARS.map(([label, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}${NEW_TAB}</a></li>`).join('\n')}
 </ul>
 <p class="fine-print">${esc(checkedLabel)}</p>`;
+}
+
+/** "-07:00" or "-06:00": Mountain Time's offset on a local date (daylight time from the 2nd Sunday of March to the 1st Sunday of November). */
+export function mountainOffset(isoDate) {
+  const [y, m, d] = isoDate.slice(0, 10).split('-').map(Number);
+  const nthSunday = (month, n) => { const first = new Date(Date.UTC(y, month - 1, 1)).getUTCDay(); return 1 + ((7 - first) % 7) + 7 * (n - 1); };
+  const day = m * 100 + d;
+  return day >= 300 + nthSunday(3, 2) && day < 1100 + nthSunday(11, 1) ? '-06:00' : '-07:00';
+}
+
+/** schema.org Event data for the dated events, so search engines can show them as events. Online events get a VirtualLocation. */
+export function eventsJsonLd(list) {
+  const items = list.map((e) => {
+    const online = /online|virtual/i.test(`${e.city || ''} ${e.venue || ''}`);
+    const place = online
+      ? { '@type': 'VirtualLocation', url: e.url }
+      : { '@type': 'Place', name: e.venue || e.city, address: { '@type': 'PostalAddress', addressLocality: (e.city || '').replace(/,\s*(UT|Utah)$/i, ''), addressRegion: 'UT', addressCountry: 'US' } };
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: e.title,
+      startDate: e.start.length === 16 ? `${e.start}:00${mountainOffset(e.start)}` : e.start,
+      eventAttendanceMode: `https://schema.org/${online ? 'Online' : 'Offline'}EventAttendanceMode`,
+      eventStatus: 'https://schema.org/EventScheduled',
+      location: place,
+      organizer: { '@type': 'Organization', name: e.host },
+      url: e.url,
+    };
+  });
+  return JSON.stringify(items).replace(/</g, '\\u003c');
+}
+
+/** /job-fairs/: the Events tab as its own page, so "Hill AFB job fair" searches have a page to land on. */
+export function renderJobFairsPage(site, template, list, annual, checkedLabel, employerCount = 0) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const canonical = `${root}/job-fairs/`;
+  const breadcrumbs = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.siteName, item: `${root}/` },
+      { '@type': 'ListItem', position: 2, name: 'Job fairs', item: canonical },
+    ],
+  }).replace(/</g, '\\u003c');
+  const fairs = list.filter((e) => e.type === 'job-fair').length;
+  return fill(template, {
+    analytics: renderAnalytics(site),
+    siteName: esc(site.siteName),
+    canonical: esc(canonical),
+    ogImage: esc(`${root}/assets/og.png`),
+    breadcrumbs,
+    eventsLd: eventsJsonLd(list),
+    upcomingCount: String(list.length),
+    fairCount: String(fairs),
+    signup: renderSignupCard(site, 'job-fairs', '../', employerCount),
+    events: renderEventsPanel(list, annual, checkedLabel, { intro: false }),
+  });
 }
 
 export function renderNextUp(list) {
@@ -2326,12 +2384,12 @@ export function pageEntries(sitePages, extras = {}, training = []) {
     out.push({ id: `p-${p.id}`, kind: 'Program', title: p.name, context: PROGRAM_KINDS[p.kind] || '', url: p.url, keywords: [PROGRAM_KINDS[p.kind]].filter(Boolean), text: p.who });
   }
   for (const a of extras.annual || []) {
-    out.push({ id: `an-${a.id}`, kind: 'Event', title: a.title, context: a.host, path: `?tab=events#an-${encodeURIComponent(a.id)}`, keywords: [EVENT_TYPES[a.type]].filter(Boolean), text: a.timing });
+    out.push({ id: `an-${a.id}`, kind: 'Event', title: a.title, context: a.host, path: `job-fairs/#an-${encodeURIComponent(a.id)}`, keywords: [EVENT_TYPES[a.type]].filter(Boolean), text: a.timing });
   }
   for (const e of extras.events || []) {
     out.push({
       id: `ev-${e.id}`, kind: 'Event', title: e.title, context: [eventWhen(e).split(' · ')[0], e.city].filter(Boolean).join(' · '),
-      path: `?tab=events#ev-${encodeURIComponent(e.id)}`, keywords: [EVENT_TYPES[e.type]].filter(Boolean), text: e.host,
+      path: `job-fairs/#ev-${encodeURIComponent(e.id)}`, keywords: [EVENT_TYPES[e.type]].filter(Boolean), text: e.host,
     });
   }
   return out;
@@ -2760,6 +2818,11 @@ async function main() {
   await mkdir(path.join(DIST, 'news'), { recursive: true });
   await writeFile(path.join(DIST, 'news', 'index.html'), withSecurityMeta(renderNewsPage(site, newsTemplate, newsFile, data.employers.filter((e) => e.base === 'hill').length)));
   await writeFile(path.join(DIST, 'news', 'feed.xml'), renderNewsFeed(site, newsFile));
+
+  // Job fairs: the Events tab as its own page (dated events carry schema.org Event data).
+  const jobFairsTemplate = await readFile(path.join(ROOT, 'templates/job-fairs.html'), 'utf8');
+  await mkdir(path.join(DIST, 'job-fairs'), { recursive: true });
+  await writeFile(path.join(DIST, 'job-fairs', 'index.html'), withSecurityMeta(renderJobFairsPage(site, jobFairsTemplate, extras.events || [], extras.annual || [], extras.eventsChecked || '', data.employers.filter((e) => e.base === 'hill').length)));
 
   // About / For recruiters: who runs the site, how listings work, and the listing request form.
   const aboutTemplate = await readFile(path.join(ROOT, 'templates/about.html'), 'utf8');
