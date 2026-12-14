@@ -32,7 +32,8 @@
         "Manufacturing engineer",
         "Composite bonder technician",
         "Aircraft structures mechanic",
-        "Engineering intern"
+        "Engineering intern",
+        "Field engineer"
       ],
       "worksite": { "onBase": true, "offBase": ["Roy", "Clearfield", "Ogden"] },
       "jobsUrl": "https://jobs.northropgrumman.com/careers?location=Roy%2C%20UT",
@@ -60,7 +61,10 @@
         "Field service engineer",
         "Research scientist (supportable low observables)",
         "Logistics analyst",
-        "IT systems administrator"
+        "IT systems administrator",
+        "Quality assurance inspector (F-35)",
+        "Cyber security analyst",
+        "Electronics engineer"
       ],
       "worksite": { "onBase": true },
       "aliases": ["LM", "LMCO"],
@@ -88,7 +92,9 @@
         "Propulsion systems engineer",
         "Test engineer",
         "Software engineer",
-        "Early career engineer"
+        "Early career engineer",
+        "Electrical/battery engineer",
+        "Customer support service specialist"
       ],
       "worksite": { "offBase": ["Ogden", "Layton"] },
       "jobsUrl": "https://jobs.boeing.com/search-jobs/Utah",
@@ -817,7 +823,8 @@
         "Aircraft maintenance and logistics analyst (F-35 depot)",
         "ICBM physical security systems engineer",
         "Electrical engineer",
-        "Air vehicle component execution & induction manager"
+        "Air vehicle component execution & induction manager",
+        "ICBM requirements and integration manager"
       ],
       "worksite": { "onBase": true },
       "jobsUrl": "https://bah.wd1.myworkdayjobs.com/en-US/BAH_Jobs?q=Hill%20AFB",
@@ -911,7 +918,8 @@
         "Senior guidance, navigation and control engineer",
         "Software acquisition engineer",
         "Senior engineer, solid propulsion",
-        "Booster senior aerospace/mechanical engineer"
+        "Booster senior aerospace/mechanical engineer",
+        "Sentinel ICBM project leader"
       ],
       "worksite": { "falconHill": true },
       "jobsUrl": "https://aero.wd5.myworkdayjobs.com/en-US/External?q=Hill%20AFB",
@@ -1152,7 +1160,8 @@
         "Senior logistics manager",
         "Senior network services engineer",
         "Senior test manager",
-        "Senior acquisition intel specialist"
+        "Senior acquisition intel specialist",
+        "Test engineer"
       ],
       "jobsUrl": "https://careers.astrion.us/jobs?keywords=Hill%20AFB",
       "secondaryUrl": null,

@@ -2,6 +2,56 @@
 
 Researched 2026-11-09 by four research agents plus a careers-link check.
 
+## Round 13 (2026-12-14): weekly scan
+
+Sources: the employer-leads check ran this morning and closed issue #26 with "nothing new and nothing left to review", so there was no leads list this week (Defense contract data runs about 90 days late). Instead: 14 rechecks from Rounds 7–12, DoD contract announcements for Dec 7–11 (read from forth.news copies), Hill news, and ClearanceJobs' Hill AFB list (read Dec 14). Same rule as Rounds 7–12: a real Hill workforce, the company's own careers board showing a Hill-area opening today, and 3+ kinds of Hill roles.
+
+**Pages that couldn't be opened this week:** this run was unattended again. Most careers boards (MTSI's talent site, Davidson's ApplicantPro, Peerless, Tactical Air Support's isolvedhire, EMCOR's and DecisionPoint's iCIMS searches) either never loaded or came back only as undated stored copies, which don't prove an opening today. The rows below marked "couldn't confirm" are worth checking in a browser.
+
+### Added (0)
+No company met all three parts of the rule today.
+
+### Role additions (existing employers)
+| Employer | Roles added | Evidence |
+|---|---|---|
+| Boeing | Electrical/battery engineer; customer support service specialist | Boeing's own board: [Electrical/Battery Engineer](https://jobs.boeing.com/job/hill-air-force-base/electrical-battery-engineer-associate-mid-level-or-lead/185/101280474368), Hill AFB and Layton, onsite, posted Dec 8, applications until Dec 22 (Minuteman guidance battery, GuSSC). Customer support service specialist: ClearanceJobs' Hill AFB list, Dec 14 ("posted 5 days ago"). |
+| Lockheed Martin | Quality assurance inspector (F-35); cyber security analyst; electronics engineer | [QA Inspector, F-35 - Level 4](https://clearancejobs.com/jobs/8224858/quality-assurance-inspector-f-35-level-4), Hill AFB, supporting the OO-ALC depot; [Cyber Security Analyst Senior](https://www.lockheedmartinjobs.com/job/hill-air-force-base/cyber-security-analyst-senior-level-3/694/94463156544) on Lockheed's own board (Hill AFB, posted Apr 2026); Electronics Engineer III on ClearanceJobs' Hill AFB list, Dec 14. |
+| Booz Allen Hamilton | ICBM requirements and integration manager | ClearanceJobs' Hill AFB list, Dec 14 ("posted 1 week ago"). |
+| Northrop Grumman | Field engineer | "Principal Field Engineer (Hill AFB)", ClearanceJobs' Hill AFB list, Dec 14. |
+| The Aerospace Corporation | Sentinel ICBM project leader | "Sr. Sentinel ICBM Project Leader", ClearanceJobs' Hill AFB list, Dec 14 ("posted 2 days ago"). |
+| Astrion | Test engineer | "Principal Test Engineer", ClearanceJobs' Hill AFB list, Dec 14. |
+
+### Researched, not added
+| Employer | Why not yet |
+|---|---|
+| Modern Technology Solutions (MTSI) | System Architecture Engineer, Ogden, supporting ICBM programs at Hill (ClearanceJobs, "1 month ago"). Its own boards came back only as stored 2024 copies (ISSM, DevSecOps engineer/architect, full stack software lead, MLS cloud architect, all Ogden/Hill for Sentinel). Couldn't confirm an opening today. Strong fit; check talent.mtsi-va.com in a browser. |
+| Davidson Technologies | Own ApplicantPro board couldn't be opened. Roy, UT Sentinel software and systems engineer postings still on aggregators. Couldn't confirm. |
+| Peerless Technologies | F-22 Program Office postings in Ogden on ClearanceJobs and career.com (journeyman avionics engineer, senior A&A manager, senior program manager, safety manager). Its own careers page couldn't be opened. Couldn't confirm. |
+| PeopleTec | Own iCIMS pages (systems engineer, junior systems engineer, junior cyber security specialist for "our Hill Air Force Base team in Ogden") came back as undated stored copies again. Two kinds of roles. |
+| PE Systems | Only older ClearanceJobs and career.com postings found this week (material management SME, acquisition logistician, security manager). Own board not reached. |
+| ManTech | Own Avature board page for the Hill F-16 IAIS ILS Manager (posted 2025-03-04) came back as a stored copy. No new Hill postings found. |
+| Woodbury Technologies | No careers board or Hill posting found again. |
+| Tactical Air Support | ClearanceJobs profile shows one aircraft mechanic post (Mar 2026, no site named); its isolvedhire board couldn't be opened. No Hill posting found. |
+| Integrits | Electronic Maintenance Technician II at Hill still only on aggregators (ZipRecruiter, Teal, Tallo). Own BrightMove board not reached. |
+| EMCOR Government Services | DISA Ogden postings (HVAC technician, journeyman electrician, lead HVAC, O&M manager, general maintenance worker, landscape technician, deputy PM/QC/safety manager) are all aggregator copies from 2022–2025. Its own iCIMS board shows DISA Oklahoma City, not Ogden. Strong trades fit if the DISA Ogden work is still EMCOR's. |
+| HQE Systems | No Hill posting found. |
+| CW Resources | Janitor/custodian at "DISA Hill AFB" still on recruiter.com (undated, no apply link). Own board not reached. |
+| Hurricane Consulting (HCI) | General maintenance worker and mobile equipment servicer at Hill still on aggregators (May 2026). Own board not found. |
+| DecisionPoint | Technical Lead and Program Manager at Hill AFB on ClearanceJobs ("6 days ago"). Its iCIMS search pages didn't show the job list. Couldn't confirm a third role. |
+| Optimum Governmental Solutions | Re-Entry Systems Engineer, Hill AFB, on-site (ClearanceJobs, "3 weeks ago"). Still one or two roles. |
+| Versar Global Solutions | New name on ClearanceJobs' Hill AFB list (Energy Resiliency PM), but the posting itself is a Space Force role at the Pentagon. Not Hill work. |
+| SYSTOLIC | One promoted Senior DevOps Software Engineer listing on ClearanceJobs' Hill AFB list. One posting. |
+
+### Skipped (by the usual rules)
+| Employer | Why |
+|---|---|
+| M. A. Mortenson | Design-build of the T-7A depot maintenance hangar at Hill (construction; tracked on the Building at Hill page). |
+| BAE Systems (Greenlawn, NY) | Dec 11 DoD award for F-16 IFF hardware, contracted from Hill but performed in New York. BAE is already listed. |
+
+### Notes
+- DoD contract announcements Dec 7–11: no work performed at Hill or in Davis/Weber County.
+- No new federal organizations posting Hill AFB jobs turned up on USAJOBS this week.
+
 ## Round 12 (2026-12-12): ClearanceJobs town-by-town sweep, checked in a real browser
 
 Sources: every ClearanceJobs posting listed in Hill AFB (122), Clearfield (124), Layton (30), Ogden (110) and Roy (443, all but 2 Northrop Grumman) on 2026-12-12, read in the built-in browser on Rob's Mac, so careers boards that wouldn't open in unattended runs could be checked this time. The employer-leads check (`find-employers.mjs`) was also rerun: 0 new contract leads since Dec 7 (Defense contract data runs about 90 days late), and Hiring Our Heroes wouldn't load from the workspace. Same rule as Rounds 7–11: a real Hill workforce, the company's own careers board showing a Hill-area opening today, and 3+ kinds of roles.
