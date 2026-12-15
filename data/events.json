@@ -70,6 +70,16 @@
       "host": "Davis Technical College",
       "url": "https://davistech.edu/calendar/career-fair/",
       "sourceUrl": "https://davistech.edu/calendar/career-fair/"
+    },
+    {
+      "id": "hill-veterans-job-fair-2027-09",
+      "title": "Hill AFB Area Veterans Job Fair",
+      "type": "job-fair",
+      "start": "2027-09-09",
+      "city": "Hill AFB area, UT",
+      "host": "DAV and RecruitMilitary",
+      "url": "https://www.dav.org/events-calendar/hill-afb-job-fair-september-9-2027/",
+      "sourceUrl": "https://www.dav.org/events-calendar/hill-afb-job-fair-september-9-2027/"
     }
   ],
   "annual": [
