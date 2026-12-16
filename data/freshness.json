@@ -69,6 +69,13 @@
   ],
   "reminders": [
     {
+      "id": "employer-page-details",
+      "what": "Employer pages with hand-checked details (the `page` block in data/employers.json)",
+      "next": "2027-06-15",
+      "everyMonths": 6,
+      "how": "Open each source in data/EMPLOYER-PAGES-REVIEW.md, replace tips that quote an old posting with a current one, and set `page.checked`."
+    },
+    {
       "id": "ooalc-recruiting-email",
       "what": "OO-ALC's Direct Hire resume email (OO-ALC.Staff.Recruiting@us.af.mil) is still on Hill's Employment page",
       "next": "2027-03-07",
