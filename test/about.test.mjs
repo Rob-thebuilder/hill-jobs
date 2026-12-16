@@ -22,7 +22,7 @@ test('About page: casual intro, how listings work, recruiter form and a copyable
   assert.ok(!html.includes('{{'), 'no unfilled placeholders');
   assert.match(html, /<h1>About Work At Hill<\/h1>/);
   assert.match(html, /Rob Smith/);
-  assert.match(html, /aviation maintenance world for 10\+ years/);
+  assert.match(html, /aviation maintenance world for over 15 years/);
   assert.match(html, /Free for job seekers, always\.<\/strong> Every employer is listed free, sorted A–Z, and nobody can pay to rank higher in the directory\. If the site carries sponsors, they're clearly labeled and kept separate from the listings\./);
   assert.match(html, new RegExp(`Each of the ${hill.length} employers`));
   assert.match(html, /<div class="form-panel" id="update">\s*<form class="contact" id="update-form"/);
