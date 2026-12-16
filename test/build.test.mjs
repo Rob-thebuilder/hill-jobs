@@ -208,7 +208,7 @@ test('build with a working API: counts on the USAJOBS cards, sent with the right
 
 // ---------- roles in the schema ----------
 
-test('schema requires 3–35 unique roles per employer', async () => {
+test('schema requires 1–35 unique roles per employer', async () => {
   const { validateData } = await import('../scripts/build.mjs');
   const schema = JSON.parse(await read('data/employers.schema.json'));
   const ok = structuredClone(data);

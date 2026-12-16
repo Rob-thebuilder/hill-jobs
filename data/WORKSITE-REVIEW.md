@@ -6,7 +6,7 @@
 - **Falcon Hill** has buildings inside and outside the base fence ([Falcon Hill overview](https://woodburycorp.com/?p=2056)), so it's its own value and never counts as off base. Employer pages say to ask whether base access is needed.
 - **The pill says "Has an off-base office", not "No gate access needed".** Contractors with an office in town may still send people onto the base.
 
-## Recorded (49)
+## Recorded (51)
 
 | Employer | Worksite | Evidence | Confidence |
 |---|---|---|---|
@@ -59,13 +59,17 @@
 | NexOne | on base; office: Clearfield | Aircraft equipment, AI and IT program staff | high: two postings list Hill AFB, and its Clearfield office has one |
 | Dark Wolf Solutions | on base | Cloud, cybersecurity and help desk staff | high: two open postings say "on Hill Air Force Base" |
 | M.C. Dean | on base | Electrical and mechanical technicians at DISA's data center | medium-high: federal contract records put the DISA Ogden maintenance work at ZIP 84056 (Hill AFB); the postings say only "Ogden" |
+| Peerless Technologies | on base | Avionics, software and program staff for the F-22 program office | high: both open postings say "located at Hill Air Force Base" |
+| The JAAW Group | on base | Cloud and cybersecurity staff | high: the cloud engineer posting says "Hill Air Force Base, Utah (Onsite)" |
 
-## Open: please fill in (26)
+## Open: please fill in (28)
 
 These descriptions say only "at Hill AFB" (or similar). For each one: **on base**, **Falcon Hill**, and/or an **off-base office city**? Leave it blank if you don't know.
 
 | Employer | Description |
 |---|---|
+| Davidson Technologies | Software and systems engineers in Roy for the Air Force's Sentinel missile launch control systems (postings say "onsite in Roy"; whose building isn't stated) |
+| Modern Technology Solutions (MTSI) | Engineers who support missile testing for the Nuclear Weapons Center at Hill AFB |
 | Air Force Civilian Career Training (PALACE Acquire, PCIP, interns) (`af-civilian-career-training`) | Paid Air Force intern and trainee programs (PALACE Acquire, Copper Cap, PCIP) with positions at Hill |
 | CACI (`caci`) | Automated test equipment sustainment and modernization for the 309th Electronics Maintenance Group at Hill |
 | STS Systems Defense (`sts-systems-defense`) | Engineering support for the F-16 program office at Hill AFB and F-35 paint booth construction there |

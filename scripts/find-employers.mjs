@@ -329,7 +329,7 @@ export function renderReport(c, { date, failed = {}, state = {}, sweep = false }
   return [
     `Employer leads for ${date}: companies with Hill-area activity that aren't on the site yet.`,
     '',
-    'Review each one the usual way (data/CANDIDATES.md): a real Hill presence, its own careers page with a current Hill-area opening, and 3+ kinds of roles. Construction, supply-only and staffing-for-a-client firms are skipped. Nothing here is added automatically. Logging a company in CANDIDATES.md takes it off this list.',
+    'Review each one the usual way (data/CANDIDATES.md): a real Hill presence, and at least one Hill-area job open today on its own careers page (not one that depends on a contract it has yet to win). Construction, supply-only and staffing-for-a-client firms are skipped. Nothing here is added automatically. Logging a company in CANDIDATES.md takes it off this list.',
     '',
     `## New this week (${c.new.length})`,
     table(c.new),
@@ -357,7 +357,7 @@ function renderSweep(c, { date, failures, table }) {
   return [
     `Annual employer sweep for ${date}: every company with Hill-area activity in about the last 3 years that isn't on the site.`,
     '',
-    'Review each one the usual way (data/CANDIDATES.md): a real Hill presence, its own careers page with a current Hill-area opening, and 3+ kinds of roles. Construction, supply-only and staffing-for-a-client firms are skipped. Nothing here is added automatically. This issue is a one-time list; the weekly employer-leads check is unchanged.',
+    'Review each one the usual way (data/CANDIDATES.md): a real Hill presence, and at least one Hill-area job open today on its own careers page (not one that depends on a contract it has yet to win). Construction, supply-only and staffing-for-a-client firms are skipped. Nothing here is added automatically. This issue is a one-time list; the weekly employer-leads check is unchanged.',
     '',
     `## Never reviewed (${never.length})`,
     table(never),

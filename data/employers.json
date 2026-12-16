@@ -2004,6 +2004,99 @@
       "secondaryUrl": "https://www.clearancejobs.com/jobs/mc-dean-1/ogden-ut",
       "verified": "2026-12",
       "sourceUrl": "https://careers.mcdean.com/jobs/32964"
+    },
+    {
+      "id": "peerless-technologies",
+      "base": "hill",
+      "name": "Peerless Technologies",
+      "type": "services",
+      "description": "Avionics, software and program staff for the F-22 program office's sustainment branch at Hill AFB",
+      "categories": [
+        "engineering",
+        "software-it",
+        "admin-business"
+      ],
+      "roles": [
+        "Avionics engineer (F-22)",
+        "Senior software engineer (F-22)",
+        "Senior safety manager (F-22)",
+        "Acquisition program manager (F-22)"
+      ],
+      "worksite": { "onBase": true },
+      "aliases": [
+        "Peerless"
+      ],
+      "jobsUrl": "https://epeerless.com/careers/?postalCode=84015&distance=25mi",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://epeerless.com/careers/?distance=25mi&jobId=b1d286c4-1c49-a3b1-e39b-cb2b2975a6ba"
+    },
+    {
+      "id": "davidson-technologies",
+      "base": "hill",
+      "name": "Davidson Technologies",
+      "type": "services",
+      "description": "Software and systems engineers in Roy for the Air Force's Sentinel missile launch control systems",
+      "categories": [
+        "engineering",
+        "software-it"
+      ],
+      "roles": [
+        "Software systems engineer (MBSE)",
+        "Technical expert (software architect)"
+      ],
+      "aliases": [
+        "Davidson",
+        "Davidson Tech"
+      ],
+      "jobsUrl": "https://davidsontech.applicantpro.com/jobs/",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://davidsontech.applicantpro.com/jobs/4262339"
+    },
+    {
+      "id": "jaaw-group",
+      "base": "hill",
+      "name": "The JAAW Group",
+      "type": "services",
+      "description": "Utah veteran-owned company with cloud and cybersecurity staff on site at Hill AFB",
+      "categories": [
+        "software-it"
+      ],
+      "roles": [
+        "Cloud engineer",
+        "Information system security officer (ISSO)"
+      ],
+      "worksite": { "onBase": true },
+      "aliases": [
+        "JAAW",
+        "JAAW Group"
+      ],
+      "jobsUrl": "https://thejaawgroup.bamboohr.com/careers",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://thejaawgroup.bamboohr.com/careers/182"
+    },
+    {
+      "id": "mtsi",
+      "base": "hill",
+      "name": "Modern Technology Solutions (MTSI)",
+      "type": "services",
+      "description": "Engineers who support testing of intercontinental ballistic missiles for the Nuclear Weapons Center at Hill AFB",
+      "categories": [
+        "engineering"
+      ],
+      "roles": [
+        "System architecture engineer",
+        "Senior test operations engineer"
+      ],
+      "aliases": [
+        "MTSI"
+      ],
+      "jobsUrl": "https://talent.mtsi-va.com/careers?location=Ogden%2C%20UT%2C%20United%20States&domain=mtsi-va.com",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://talent.mtsi-va.com/careers?location=Ogden%2C%20UT%2C%20United%20States&domain=mtsi-va.com"
     }
   ]
 }

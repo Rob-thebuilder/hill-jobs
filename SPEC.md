@@ -90,7 +90,7 @@ The primary link is a **USAJOBS search pre-filtered to the agency and the Hill A
   ]
 }
 ```
-- `roles` (required, 3–35 unique job titles in sentence case, each 2–60 characters) lists the common jobs and trades the employer hires for **at Hill**, e.g. "Aircraft painter", "IT specialist (network/infosec)". It's used by search and isn't listed on the card.
+- `roles` (required, 1–35 unique job titles in sentence case, each 2–60 characters) lists the common jobs and trades the employer hires for **at Hill**, e.g. "Aircraft painter", "IT specialist (network/infosec)". It's used by search and isn't listed on the card.
 - `aliases` (optional, up to 8 short names people type, e.g. "LM", "LMCO" for Lockheed Martin) match in search like the name, but are never shown.
   - Each role needs evidence: USAJOBS postings at Hill (current or historic) for federal employers, or Hill-area job postings for contractors.
   - `data/ROLES-REVIEW.md` records the source and confidence of each role. Uncertain ones are flagged there for you to verify before launch.
