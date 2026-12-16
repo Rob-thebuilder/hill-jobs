@@ -10,9 +10,10 @@ Evidence for the `page` blocks in `data/employers.json` (extra content on six em
 
 | Employer | What the page says | Source |
 |---|---|---|
-| Amentum | Receiving job, December 2026: diploma or equivalent, 6 to 12 months' experience or training, driver's license, able to get a Secret clearance, lifting over 50 lb, ladders, may close three days after posting | Republished copy on zapply.jobs of Amentum requisition R0178140. Amentum's own page confirmed the title, Ogden and the duties, but cut off before the requirements. Older Amentum postings for Ogden ask for the same things ([transportation](https://www.tealhq.com/job/warehouse-specialist-transportation_7ea1ae1e8acb5cfb94f0838b03fa46113198f)) |
 | HGL | Field technician, November 2026: 2 to 3 years fixing mechanical systems, HAZWOPER preferred, driving record check, drug test, physical, 50 lb, outdoors, some weekends | Republished copy on freehire.me of HGL's ADP posting. An [older Hill posting](https://www.thejobnetwork.com/job/9542230c-d439-4bdb-b7e6-5ef5c5c5b463/environmental-field-technician-ii) describes the same work |
 | HGL | "Another contractor on cleanup work at Hill": APTIM | [APTIM posting at Hill](https://easterseals.dejobs.org/hill-afb-ut/environmental-technician/F272E395685247F6A363015B8A8D5775/job) |
+
+**Amentum job requirements: left off (Rob, 2026-12-16).** They vary too much by position, so the page sends people to the posting.
 
 ## High confidence
 
@@ -24,6 +25,7 @@ Evidence for the `page` blocks in `data/employers.json` (extra content on six em
 | DLA | Six postings gone 4 to 9 days after posting | Our `hiring-history` record, December 1 to 15, 2026. Small sample |
 | DLA | Transportation assistant requirements, shifts, 100-application limit | [895365900](https://www.usajobs.gov/job/895365900) |
 | DLA | Analyst and IT postings list about eight sites, one job across them | [896495600](https://www.usajobs.gov/job/896495600), [896159500](https://www.usajobs.gov/job/896159500) |
+| Amentum | Hill warehouse jobs are listed under Ogden; receiving, storing, packing and shipping | Amentum's own posting R0178140 (duties and location) |
 | DISA | Ogden Data Center, cyber operations center, hosting and computing group, Global Service Desk | [hill.af.mil](https://www.hill.af.mil/News/Article-Display/Article/3441081/disa-completes-orion-cyber-operations-center-hill-advances-command-and-control/) |
 | DISA | 24/7 watch floor paired with Scott AFB; 66 civilians, 23 military, about 100 contractors at the start | [disa.mil, 2018](https://disa.mil/NewsandEvents/2018/DOD-Info-Net-survivability-operations-watch) |
 | DISA | Analysts watch network traffic for attacks | [disa.mil, February 20, 2025](https://disa.mil/NewsandEvents/2025/0220-DISA-Global-Field-Command-provides-defense) |
