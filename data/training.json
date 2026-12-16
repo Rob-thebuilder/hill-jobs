@@ -546,21 +546,6 @@
       "sourceUrl": "https://www.weber.edu/cs"
     },
     {
-      "id": "usu-engineering",
-      "section": "degrees",
-      "name": "Engineering and computer science",
-      "provider": "Utah State University",
-      "city": "Logan",
-      "length": null,
-      "cost": null,
-      "credential": "Bachelor's in mechanical (aerospace emphasis option), electrical or computer engineering, or computer science",
-      "note": "USU's College of Engineering offers 6 ABET-accredited undergraduate degrees.",
-      "search": "engineer",
-      "url": "https://engineering.usu.edu/explore-degrees/undergraduate/",
-      "verified": "2026-12",
-      "sourceUrl": "https://catalog.usu.edu/colleges/coe"
-    },
-    {
       "id": "dws-training-funds",
       "section": "funding",
       "name": "Help paying for training",

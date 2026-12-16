@@ -21,7 +21,7 @@ test('Get Trained has an engineering and computer science degrees section, after
 test('the two OPM degree rules come first, then the schools A–Z', () => {
   const ids = [...section.matchAll(/id="t-([a-z0-9-]+)"/g)].map((m) => m[1]);
   assert.deepEqual(ids.slice(0, 2).sort(), ['opm-computer-science-degree', 'opm-engineer-degree']);
-  assert.deepEqual(ids.slice(2), ['usu-engineering', 'weber-computer-science', 'weber-engineering']);
+  assert.deepEqual(ids.slice(2), ['weber-computer-science', 'weber-engineering']);
 });
 
 test('the OPM cards state the actual degree rules and link to opm.gov', () => {
