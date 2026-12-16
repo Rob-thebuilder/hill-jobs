@@ -2,6 +2,46 @@
 
 Researched 2026-11-09 by four research agents plus a careers-link check.
 
+## Round 14 (2026-12-16): own boards read in a real browser
+
+Sources: web and job-board searches for Hill AFB, Ogden, Clearfield, Layton and Roy; USAspending orders performed at Hill; and rechecks of the open leads from Rounds 7-13, with careers boards read in the built-in browser on Rob's Mac. Same rule as Rounds 7-13: a real Hill workforce, the company's own careers board showing a Hill-area opening today, and 3+ kinds of Hill roles.
+
+### Added (3)
+| Employer | Hill openings today | Evidence |
+|---|---|---|
+| NexOne | Aircraft Equipment Specialist (Hill AFB), Contract Program Manager (Hill AFB, posted Dec 14), AI Specialist (Clearfield). | Own ApplicantPro board, found this round (an earlier round had "no careers board found"): [4180290](https://nexone.applicantpro.com/jobs/4180290), [4305507](https://nexone.applicantpro.com/jobs/4305507), [4282310](https://nexone.applicantpro.com/jobs/4282310). Office in Clearfield. The board is one our daily job reader supports. |
+| Dark Wolf Solutions | Six Ogden jobs: Cloud Systems Engineer, Cloud Operations Support Specialist (Tier 2), Tier 1 Help Desk Technician, DevSecOps Engineer, Security Control Assessor Representative, Penetration Tester (Ogden or Salt Lake City). A seventh, Test Planner and Manager, lists Ogden among four cities. | Own [Greenhouse board](https://job-boards.greenhouse.io/darkwolfsolutions). The [assessor](https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8034445003) and [penetration tester](https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8196083003) postings name Hill Air Force Base. Was "one posting" before. |
+| M.C. Dean | Five Ogden jobs: Electrical Critical Facility Technician 2, 3 and 4; Mechanical Critical Facility Technician 2 and 3. | [Own board](https://careers.mcdean.com/jobs?keywords=Ogden). USAspending order 47QFRA25F0003, infrastructure maintenance for DISA in Ogden, is performed at ZIP 84056 (Hill AFB) and runs into 2027. **Closest call of the three:** two kinds of jobs are open today; the third (facilities engineering manager) is from an undated ClearanceJobs posting. |
+
+### Close: recheck next time
+| Employer | What we found |
+|---|---|
+| The JAAW Group | New name; Utah veteran-owned small business. Own [BambooHR board](https://thejaawgroup.bamboohr.com/careers) shows two on-site Hill jobs: Cloud Engineer and Information System Security Officer. Cyber analyst, security engineer, network engineer and associate program manager postings were on aggregators Aug-Nov. One more open kind qualifies it. No Hill contract found in USAspending. |
+| Modern Technology Solutions (MTSI) | Own board: still two (System Architecture Engineer, Senior Test Operations Engineer). |
+| Davidson Technologies | Own board: still two, both in Roy (Software Systems Engineer (MBSE), Technical Expert (Architect)). |
+| Flatter | New name. Five or so Hill IT postings (service desk, network engineer, configuration manager, IT project manager, client support), all "in support of a proposal". Add only if it wins the work. |
+| Peerless Technologies | Careers page loads but shows no job list, even in a browser. F-22 avionics engineer in Ogden still on aggregators. |
+
+### Researched, not added
+| Employer | Why |
+|---|---|
+| EMCOR Government Services | Lead closed: its DISA Ogden maintenance order ended in July 2025, and M.C. Dean has the follow-on. |
+| RedTrace Technologies | One Hill job on its own board. |
+| R2C | Own board shows no jobs. |
+| Tactical Air Support | Own board: eight jobs, none in Utah. |
+| IVA'AL | Hill family advocacy posting no longer active. |
+| PeopleTec | Own iCIMS search showed no job list. |
+| Constellation Technologies, Information Technology Strategies | One posting each. |
+| BTAS | Old postings only. |
+| Environmental Abatement | Layton abatement contractor; no website or careers board found. |
+| Shipcom, Govini | Products and software, not a Hill workforce. |
+
+### Skipped (by the usual rules)
+Staffing firms: SNI, TEKsystems, Insight Global, Zachary Piper.
+
+### Not rechecked this round
+Amatriot, D2DInc, LMR, STi, Filius, CALIBRE.
+
 ## Round 13 (2026-12-14): weekly scan
 
 Sources: the employer-leads check ran this morning and closed issue #26 with "nothing new and nothing left to review", so there was no leads list this week (Defense contract data runs about 90 days late). Instead: 14 rechecks from Rounds 7–12, DoD contract announcements for Dec 7–11 (read from forth.news copies), Hill news, and ClearanceJobs' Hill AFB list (read Dec 14). Same rule as Rounds 7–12: a real Hill workforce, the company's own careers board showing a Hill-area opening today, and 3+ kinds of Hill roles.
