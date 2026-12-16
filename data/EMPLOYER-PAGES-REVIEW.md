@@ -10,10 +10,10 @@ Evidence for the `page` blocks in `data/employers.json` (extra content on six em
 
 | Employer | What the page says | Source |
 |---|---|---|
-| HGL | Field technician, November 2026: 2 to 3 years fixing mechanical systems, HAZWOPER preferred, driving record check, drug test, physical, 50 lb, outdoors, some weekends | Republished copy on freehire.me of HGL's ADP posting. An [older Hill posting](https://www.thejobnetwork.com/job/9542230c-d439-4bdb-b7e6-5ef5c5c5b463/environmental-field-technician-ii) describes the same work |
+| HGL | A normal day: checking equipment, fixing mechanical parts, sampling, field logs | Republished copy on freehire.me of HGL's ADP posting (November 2026). An [older Hill posting](https://www.thejobnetwork.com/job/9542230c-d439-4bdb-b7e6-5ef5c5c5b463/environmental-field-technician-ii) describes the same work |
 | HGL | "Another contractor on cleanup work at Hill": APTIM | [APTIM posting at Hill](https://easterseals.dejobs.org/hill-afb-ut/environmental-technician/F272E395685247F6A363015B8A8D5775/job) |
 
-**Amentum job requirements: left off (Rob, 2026-12-16).** They vary too much by position, so the page sends people to the posting.
+**Amentum and HGL job requirements: left off (Rob, 2026-12-16).** They vary too much by position, so those pages send people to the posting.
 
 ## High confidence
 
