@@ -1926,6 +1926,84 @@
       "secondaryUrl": "https://www.clearancejobs.com/jobs/dcs-corporation/utah",
       "verified": "2026-12",
       "sourceUrl": "https://phh.tbe.taleo.net/phh04/ats/careers/requisition.jsp?org=DCSCORP2&cws=37&rid=8667"
+    },
+    {
+      "id": "nexone",
+      "base": "hill",
+      "name": "NexOne",
+      "type": "services",
+      "description": "Aircraft equipment, AI and IT program staff for Air Force offices at Hill AFB, with an office in Clearfield",
+      "categories": [
+        "engineering",
+        "software-it",
+        "admin-business"
+      ],
+      "roles": [
+        "Aircraft equipment specialist",
+        "AI specialist",
+        "Contract program manager"
+      ],
+      "worksite": { "onBase": true, "offBase": ["Clearfield"] },
+      "aliases": [
+        "NexOne Inc",
+        "Nex-One"
+      ],
+      "jobsUrl": "https://nexone.applicantpro.com/jobs/",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://nexone.applicantpro.com/jobs/4180290"
+    },
+    {
+      "id": "dark-wolf-solutions",
+      "base": "hill",
+      "name": "Dark Wolf Solutions",
+      "type": "services",
+      "description": "Cloud, cybersecurity and help desk staff for Air Force programs at Hill AFB, including the Sentinel missile office",
+      "categories": [
+        "software-it"
+      ],
+      "roles": [
+        "Cloud systems engineer",
+        "Cloud operations support specialist",
+        "Help desk technician",
+        "DevSecOps engineer",
+        "Security control assessor representative (SCAR)",
+        "Penetration tester",
+        "Test planner and manager",
+        "Senior systems test engineer (cloud)"
+      ],
+      "worksite": { "onBase": true },
+      "aliases": [
+        "Dark Wolf"
+      ],
+      "jobsUrl": "https://job-boards.greenhouse.io/darkwolfsolutions",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8034445003"
+    },
+    {
+      "id": "mc-dean",
+      "base": "hill",
+      "name": "M.C. Dean",
+      "type": "services",
+      "description": "Electrical and mechanical technicians who keep the power and cooling running at DISA's data center on Hill AFB",
+      "categories": [
+        "trades-maintenance"
+      ],
+      "roles": [
+        "Electrical critical facility technician",
+        "Mechanical (HVAC) critical facility technician",
+        "Facilities engineering manager"
+      ],
+      "worksite": { "onBase": true },
+      "aliases": [
+        "MC Dean",
+        "M. C. Dean"
+      ],
+      "jobsUrl": "https://careers.mcdean.com/jobs?keywords=Ogden",
+      "secondaryUrl": "https://www.clearancejobs.com/jobs/mc-dean-1/ogden-ut",
+      "verified": "2026-12",
+      "sourceUrl": "https://careers.mcdean.com/jobs/32964"
     }
   ]
 }
