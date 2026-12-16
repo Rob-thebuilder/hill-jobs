@@ -114,7 +114,11 @@ hill.af.mil pages were read in a browser on 2026-12-06 (the site refuses automat
 | Preference does not apply under Direct Hire Authority | https://www.opm.gov/policy-data-oversight/hiring-information/direct-hire-authority/ | "Veterans preference does not apply when selecting individuals under DHA." |
 | Military spouse noncompetitive authority: who's eligible | https://www.opm.gov/fedshirevets/hiring-officials/strategic-recruitment-and-hiring/military-spouses-family-members/ | "non-competitively appoint a military spouse who meets certain criteria"; spouses of active-duty members, of members with a 100% disability from active-duty service, and of members killed on active duty |
 | Contractors: VEVRAA nondiscrimination and affirmative action for protected veterans | https://www.dol.gov/agencies/ofccp/vevraa | "prohibits federal contractors and subcontractors from discriminating in employment against protected veterans"; "requires employers take affirmative action to recruit, hire, promote, and retain these individuals" |
-| ✗ DoD Military Spouse Preference program | No readable official description found (the DCPAS military spouse page doesn't describe it) | **Cut** from the page. |
+| Military Spouse Preference: PCS move, married before orders, best qualified, when it ends | https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/140025/140025v315.pdf (DoDI 1400.25 V315, Change 1, 2019) | Read 2026-12-16. Replaces the earlier "cut" note |
+| NAF jobs: veterans' preference laws don't apply | https://www.dcpas.osd.mil/sites/default/files/2021-04/Employment_Preferences_specific_to_NAF.pdf | "Veterans Preference hiring laws do not apply to NAF employment." |
+| Derived preference for family members | https://www.opm.gov/fedshirevets/veteran-job-seekers/veteran-family-members | Read 2026-12-16 |
+| Guard and Reserve training time: counts only for disabled veterans | https://www.opm.gov/policy-data-oversight/veterans-employment-initiative/vet-guide/ | Read 2026-12-16 |
+| SkillBridge steps (TAP counseling, selected by an employer, AFVEC, approval), leave, one program, colonels | https://static.e-publishing.af.mil/production/1/af_a1/publication/afi36-2671/afi36-2671.pdf (4.1.3, 4.5.9.4, 5.2, 6.1, Table 1) | Read 2026-12-16 |
 
 ### 5a. VA Veteran Readiness and Employment (added 2026-12-05)
 Section heading changed to "Veterans and military spouses" (the #preferences anchor is unchanged). Pages read 2026-12-05.

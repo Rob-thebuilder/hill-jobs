@@ -77,6 +77,9 @@ test('veterans section: SkillBridge limits by rank, how preference is applied, a
   assert.match(prefs, /Category rating:<\/strong> no points are added/);
   assert.match(prefs, /5 or 10 points are added to a passing score/);
   assert.match(prefs, /first 180 days after you retire/);
+  assert.ok(prefs.indexOf('get selected') < prefs.indexOf('Apply online through the Air Force'), 'an employer picks you before you apply');
+  assert.match(prefs, /don't apply to nonappropriated fund jobs/);
+  assert.match(prefs, /Military Spouse Preference/);
   assert.match(prefs, /veterans' preference doesn't apply to those hires/);
   const paths = await readFile(new URL('../data/paths.json', import.meta.url), 'utf8');
   assert.match(paths, /dod-skillbridge", "note": "[^"]*depends on your rank/);
