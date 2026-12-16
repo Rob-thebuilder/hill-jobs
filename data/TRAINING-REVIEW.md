@@ -45,7 +45,7 @@ Costs and lengths are copied from the official page as published. Tech colleges 
 | Listing | URL | Evidence |
 |---|---|---|
 | SLCC Aviation Maintenance Technician | https://www.slcc.edu/satts/programs/aviation-maintenance.aspx | "Our AMT program is FAA approved"; AAS; at the SLC airport. Length and cost not stated on the page. |
-| USU Aviation Technology: Maintenance Management | https://qanr.usu.edu/avte/maintenance-management | Follows FAA Part 147, prepares students to test for A&P; Post-9/11 GI Bill at 100% "can cover 100% of the cost" |
+| USU Aviation Technology: Maintenance Management | https://qanr.usu.edu/avte/maintenance-management | Follows FAA Part 147, prepares students to test for A&P; Post-9/11 GI Bill at 100% "can cover 100% of the cost". **Logan exception (Rob, Dec 16, 2026):** the site leaves Logan out, but this card stays because it is one of Utah's only two A&P schools; the card's note says so. Source for "only two": SLCC's own program page, "Our program is one of only two Aviation Maintenance schools in the State of Utah" (https://www.slcc.edu/satts/programs/aviation-maintenance.aspx). ⚑ Drop "only two" from the note if UTI Salt Lake City's A&P program gets FAA approval (see the UTI row). |
 | SUU Aircraft Maintenance Technician | https://www.suu.edu/aviation/maintenance/ | ~18 months, five semesters; associate degree; eligible for A&P |
 | UTI Salt Lake City | https://www.uti.edu/aviation | "Program coming to UTI Salt Lake City pending FAA approval": https://www.uti.edu/programs/aviation/airframe-powerplant/career-outlook ⚑ Re-check each quarter; drop the "pending" note once approved. |
 
