@@ -159,7 +159,7 @@
             "pattern": "^https://[^\\s]+$"
           },
           "page": {
-            "description": "Extra, hand-checked content for this employer's own page. title/description: what search engines show. more: what the work is, under 'What they do at Hill'. tips: first bullets under 'Before you apply'; anything from a posting says which month it was seen. related: other Hill employers on the same work. checked: the month every fact was confirmed. Evidence in data/EMPLOYER-PAGES-REVIEW.md.",
+            "description": "Extra, hand-checked content for this employer's own page. title/description: what search engines show. more: what the work is, under 'What they do at Hill'. tips: first bullets under 'Before you apply'; never list job requirements, which vary by position; send people to the posting. related: other Hill employers on the same work. checked: the month every fact was confirmed. Evidence in data/EMPLOYER-PAGES-REVIEW.md.",
             "type": "object",
             "additionalProperties": false,
             "required": ["title", "description", "more", "tips", "checked"],

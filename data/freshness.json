@@ -73,7 +73,7 @@
       "what": "Employer pages with hand-checked details (the `page` block in data/employers.json)",
       "next": "2027-06-15",
       "everyMonths": 6,
-      "how": "Open each source in data/EMPLOYER-PAGES-REVIEW.md, replace tips that quote an old posting with a current one, and set `page.checked`."
+      "how": "Open each source in data/EMPLOYER-PAGES-REVIEW.md, fix anything that changed, and set `page.checked`."
     },
     {
       "id": "ooalc-recruiting-email",
