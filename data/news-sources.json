@@ -12,6 +12,5 @@
     { "name": "Utah Governor's Office of Economic Opportunity", "url": "https://business.utah.gov/feed/", "checked": "2026-12" },
     { "name": "Ogden City news", "url": "https://bids.ogdencity.com/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml", "checked": "2026-12" },
     { "name": "Layton City economic development", "url": "https://lcecon.laytoncityutah.gov/feed/", "checked": "2026-12" }
-    { "name": "Davis Journal", "url": "https://davisjournal.net/feed/", "checked": null }
   ]
 }
