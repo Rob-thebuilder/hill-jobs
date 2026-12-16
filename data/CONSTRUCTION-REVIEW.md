@@ -39,7 +39,7 @@ Both link to the organization's own announcement, so the source is first-party. 
 
 | Item | What the page says | Source checked |
 |---|---|---|
-| Williams International is adding 300+ jobs in Ogden (news, dated 2025-03-12) | 300+ high-wage aerospace jobs added to 900+ local employees, "over the coming years"; in Ogden since 1978 | [Ogden City press release, Mar 12, 2025](https://www.ogdencity.gov/DocumentCenter/View/32956) (Ogden City Communications). The investment and incentive amounts are left off. |
+| Williams International is adding 300+ jobs in Ogden (news, dated 2025-03-12) | 300+ high-wage aerospace jobs added to 900+ local employees, "over the coming years"; in Ogden since 1978 | [Ogden City news release, Mar 12, 2025](https://bids.ogdencity.com/CivicAlerts.asp?AID=880) (the earlier PDF copy, ogdencity.gov/DocumentCenter/View/32956, returned 404 on 2026-12-14) (Ogden City Communications). The investment and incentive amounts are left off. |
 | Layton's East Gate business park next to Hill keeps growing (news, dated 2025-06-28) | 55 acres at 3675 N Fairfield Road; 168,000 sq ft finished Jan 2025; two buildings of nearly 500,000 sq ft under construction; about 1 million sq ft through 2028; Northrop Grumman the known tenant; "capacity to support several thousand jobs" | [NUEA post, June 28, 2025](https://nuea.org/2025/06/28/jl-ventures-advances-major-east-gate-development-adjacent-to-hill-air-force-base/). Project cost left off. **Rob confirmed (Dec 12):** same location as the Northrop Grumman East Gate 3 campus, so the item links to that card and the summary says so. |
 
 ## Timelines added 2026-12-15
