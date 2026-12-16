@@ -56,6 +56,12 @@ export function subscribeLink(site, placement) {
   return u.toString();
 }
 
+/** site.json "hiringReport.status": "off" (not built), "preview" (built, unlinked, noindex) or "live". */
+export function hiringReportStatus(site) {
+  const s = site?.hiringReport?.status;
+  return s === 'preview' || s === 'live' ? s : 'off';
+}
+
 // ---------- dates ----------
 
 const ymdToUtc = (ymd) => Date.parse(`${ymd}T00:00:00Z`);
@@ -113,6 +119,8 @@ export function validatePlan(plan, employers, training, projects = null) {
       if (!Array.isArray(issue.building) || issue.building.length < 1 || issue.building.length > 2) errors.push(`${at}: building must be a list of 1 or 2 construction.json ids`);
       else if (projects) for (const id of issue.building) if (!projects.some((p) => p.id === id)) errors.push(`${at}: building "${id}" is not a construction.json id`);
     }
+    // Optional: the month ("2026-12") whose Hill hiring report this issue sums up.
+    if (issue.hiringReport !== undefined && !/^\d{4}-(0[1-9]|1[0-2])$/.test(issue.hiringReport)) errors.push(`${at}: hiringReport must be YYYY-MM`);
     // Optional: 1–4 "New on Work At Hill" items (what changed on the site that week), each { text, label, url }.
     if (issue.siteNews !== undefined) {
       if (!Array.isArray(issue.siteNews) || issue.siteNews.length < 1 || issue.siteNews.length > 4) errors.push(`${at}: siteNews must be a list of 1 to 4 items`);
@@ -180,12 +188,27 @@ function trainingFacts(t) {
   return [t.provider + (t.city ? `, ${t.city}` : ''), t.length, t.cost, t.credential].filter(Boolean).map(esc).join(' · ');
 }
 
+const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** The hiring report in a few lines: the counts, who posted the most, and the link. */
+function renderReportSection(r, employers, root) {
+  const name = (id) => employers.find((e) => e.id === id)?.name;
+  const month = FULL_MONTHS[Number(r.month.slice(5)) - 1];
+  const top = r.employers.filter((x) => x.new > 0 && name(x.id)).slice(0, 5);
+  return [
+    `<h2>Hill hiring report: ${month}</h2>`,
+    `<p>We counted ${r.new} new openings near Hill from ${shortDate(r.from)} to ${shortDate(r.to)}, and ${r.open} were open on the last day. The employers that posted the most:</p>`,
+    `<ul>${top.map((x) => `<li>${link(`${root}/employers/${x.id}/`, name(x.id))}: ${x.new} new</li>`).join('')}</ul>`,
+    `<p>${link(`${root}/hiring-report/`, 'See the full report')}</p>`,
+  ];
+}
+
 /**
  * Builds the Tuesday email. `issue` is this week's entry from the plan (or null: then only the
  * automatic sections are filled). `employers` and `training` are the site's data lists.
  * Returns { subject, preview, body, newCount, eventCount, warnings }.
  */
-export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, employers = [], training = [], projects = [], sponsor = null, site, today, sendDate }) {
+export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, employers = [], training = [], projects = [], reports = [], sponsor = null, site, today, sendDate }) {
   const fresh = newTitles(current, previous);
   const horizon = new Date(ymdToUtc(today) + 31 * 864e5).toISOString().slice(0, 10);
   const events = (current.events || []).filter((e) => e.start.slice(0, 10) >= today && e.start.slice(0, 10) <= horizon);
@@ -207,6 +230,16 @@ export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, 
   if (Array.isArray(issue?.siteNews) && issue.siteNews.length) {
     parts.push(`<h2>New on Work At Hill</h2>`);
     parts.push(`<ul>${issue.siteNews.map((n) => `<li>${esc(n.text)} ${link(n.url, n.label)}</li>`).join('')}</ul>`);
+  }
+
+  // 1c. Hill hiring report: only a finished month, and only once the page it links to is live.
+  if (issue?.hiringReport) {
+    const r = reports.find((x) => x.month === issue.hiringReport);
+    const why = !r ? 'has not been counted yet (scripts/hiring-report.mjs)'
+      : !r.complete ? `only covers ${shortDate(r.from)} to ${shortDate(r.to)}; count it again now that the month is over`
+      : hiringReportStatus(site) !== 'live' ? 'page is not live yet (data/site.json hiringReport.status)' : null;
+    if (why) warnings.push(`Left out the hiring report: the ${issue.hiringReport} report ${why}.`);
+    else parts.push(...renderReportSection(r, employers, root));
   }
 
   // 2. New openings
@@ -267,7 +300,7 @@ export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, 
     : `<p>No dated events in the next month. <a href="${root}/?tab=events">See the yearly job fairs to watch for</a>.</p>`);
 
   // Footer: beehiiv adds the unsubscribe link and the postal address from its publication settings.
-  parts.push(`<hr>\n<p>Work At Hill is free for job seekers. Every employer is listed free, A–Z, and nobody pays to rank higher. Know someone looking for work at Hill? Forward this email.</p>`);
+  parts.push(`<hr>\n<p>Work At Hill is free for job seekers. Every employer is listed free, A–Z, and nobody pays to rank higher. Know someone looking for work at Hill? Forward this email.</p>\n<p><strong>Got hired?</strong> Stay on the list and pass along the jobs you hear about. If you work at Hill and would answer a question from a job seeker, reply and tell us what kind of work you do.</p>`);
   parts.push(`<p>Work At Hill is an independent directory and is not affiliated with or endorsed by the U.S. Air Force, the Department of Defense, or any listed employer. <a href="${root}/privacy/">Privacy</a></p>`);
 
   const [, m, d] = sendDate.split('-').map(Number);

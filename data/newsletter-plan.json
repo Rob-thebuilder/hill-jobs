@@ -1,5 +1,5 @@
 {
-  "_note": "The Tuesday email plan. The Monday weekly-email workflow finds the issue whose sendDate is the next day, fills in the employer spotlight (employers.json), the tip (below) and the training item (training.json), adds the new jobs and events, and opens a 'Newsletter draft' GitHub issue to paste into beehiiv. Employer spotlights go A–Z. The build checks every id and date. To add weeks, append to 'issues'; to add tips, add to 'tips'. Optional per issue: \"building\": [1 or 2 construction.json ids] to feature on Building at Hill; left out, the email features one project in turn. Optional: \"siteNews\": 1 to 4 { text, label, url } items for a \"New on Work At Hill\" section under the lead.",
+  "_note": "The Tuesday email plan. The Monday weekly-email workflow finds the issue whose sendDate is the next day, fills in the employer spotlight (employers.json), the tip (below) and the training item (training.json), adds the new jobs and events, and opens a 'Newsletter draft' GitHub issue to paste into beehiiv. Employer spotlights go A–Z. The build checks every id and date. To add weeks, append to 'issues'; to add tips, add to 'tips'. Optional per issue: \"building\": [1 or 2 construction.json ids] to feature on Building at Hill; left out, the email features one project in turn. Optional: \"siteNews\": 1 to 4 { text, label, url } items for a \"New on Work At Hill\" section under the lead. Optional: \"hiringReport\": \"YYYY-MM\" sums up that month's Hill hiring report (left out, with a warning, until the month is fully counted and the page is live).",
   "tips": {
     "usajobs-saved-search": {
       "title": "Let USAJOBS do the searching",
@@ -299,7 +299,8 @@
       "lead": "January is usually one of the busiest hiring months around Hill. Utah's statewide virtual job fair is this month (register on your jobs.utah.gov dashboard), Weber State's career and internship fair is Wednesday, Jan. 20 in Ogden, and Hill has held a civilian hiring event in Layton in recent Januarys; we'll share the date if one is announced. If working at Hill is a goal this year, this week's tip is the easiest first step.",
       "spotlight": "af-civilian-career-training",
       "tip": "usajobs-saved-search",
-      "training": "davis-composites"
+      "training": "davis-composites",
+      "hiringReport": "2026-12"
     },
     {
       "sendDate": "2027-01-12",

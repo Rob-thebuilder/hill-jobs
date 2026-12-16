@@ -1,0 +1,257 @@
+{
+ "_note": "Monthly Hill hiring report (/hiring-report/). Written by scripts/hiring-report.mjs from the daily hiring record (hiring-history branch); don't edit the numbers by hand. Newest month first. Shown only as site.json \"hiringReport.status\" allows. How each number is counted: SPEC.md 4d-5.",
+ "reports": [
+  {
+   "month": "2026-12",
+   "from": "2026-12-04",
+   "to": "2026-12-15",
+   "days": 12,
+   "complete": false,
+   "tracked": 30,
+   "open": 774,
+   "new": 167,
+   "redated": 41,
+   "longOpen": {
+    "count": 124,
+    "of": 751
+   },
+   "employers": [
+    {
+     "id": "northrop-grumman",
+     "new": 105,
+     "open": 555
+    },
+    {
+     "id": "draper",
+     "new": 12,
+     "open": 18
+    },
+    {
+     "id": "air-force-civilian-hill",
+     "new": 9,
+     "open": 24
+    },
+    {
+     "id": "dla-hill",
+     "new": 8,
+     "open": 5
+    },
+    {
+     "id": "boeing",
+     "new": 5,
+     "open": 6
+    },
+    {
+     "id": "lockheed-martin",
+     "new": 4,
+     "open": 18
+    },
+    {
+     "id": "disa",
+     "new": 4,
+     "open": 5
+    },
+    {
+     "id": "bae-systems",
+     "new": 3,
+     "open": 31
+    },
+    {
+     "id": "kihomac",
+     "new": 2,
+     "open": 20
+    },
+    {
+     "id": "leidos",
+     "new": 2,
+     "open": 10
+    },
+    {
+     "id": "es3",
+     "new": 2,
+     "open": 6
+    },
+    {
+     "id": "canvas",
+     "new": 2,
+     "open": 4
+    },
+    {
+     "id": "75th-medical-group",
+     "new": 2,
+     "open": 3
+    },
+    {
+     "id": "usace",
+     "new": 2,
+     "open": 3
+    },
+    {
+     "id": "booz-allen",
+     "new": 1,
+     "open": 12
+    },
+    {
+     "id": "kbr",
+     "new": 1,
+     "open": 7
+    },
+    {
+     "id": "419th-fighter-wing",
+     "new": 1,
+     "open": 5
+    },
+    {
+     "id": "credence",
+     "new": 1,
+     "open": 3
+    },
+    {
+     "id": "parc-hill",
+     "new": 1,
+     "open": 3
+    },
+    {
+     "id": "af-civilian-career-training",
+     "new": 0,
+     "open": 17
+    },
+    {
+     "id": "el-blake",
+     "new": 0,
+     "open": 7
+    },
+    {
+     "id": "deca-hill-commissary",
+     "new": 0,
+     "open": 4
+    },
+    {
+     "id": "aerospace-corp",
+     "new": 0,
+     "open": 3
+    },
+    {
+     "id": "caci",
+     "new": 0,
+     "open": 3
+    },
+    {
+     "id": "mitre",
+     "new": 0,
+     "open": 1
+    },
+    {
+     "id": "torch-technologies",
+     "new": 0,
+     "open": 1
+    }
+   ],
+   "types": [
+    {
+     "id": "engineering",
+     "new": 79,
+     "open": 468
+    },
+    {
+     "id": "it-cybersecurity",
+     "new": 13,
+     "open": 34
+    },
+    {
+     "id": "business-finance",
+     "new": 8,
+     "open": 15
+    },
+    {
+     "id": "software",
+     "new": 4,
+     "open": 27
+    },
+    {
+     "id": "logistics-supply",
+     "new": 4,
+     "open": 7
+    },
+    {
+     "id": "sheet-metal-machinist",
+     "new": 3,
+     "open": 20
+    },
+    {
+     "id": "avionics-electronics",
+     "new": 3,
+     "open": 3
+    },
+    {
+     "id": "custodial-facilities",
+     "new": 2,
+     "open": 12
+    },
+    {
+     "id": "internships-entry",
+     "new": 2,
+     "open": 7
+    },
+    {
+     "id": "aircraft-mechanic",
+     "new": 1,
+     "open": 12
+    },
+    {
+     "id": "ndi-quality",
+     "new": 1,
+     "open": 3
+    },
+    {
+     "id": "science",
+     "new": 0,
+     "open": 6
+    },
+    {
+     "id": "admin-hr",
+     "new": 0,
+     "open": 5
+    },
+    {
+     "id": "retail-food",
+     "new": 0,
+     "open": 4
+    },
+    {
+     "id": "environmental",
+     "new": 0,
+     "open": 2
+    },
+    {
+     "id": "healthcare",
+     "new": 0,
+     "open": 1
+    }
+   ],
+   "again": [
+    {
+     "employer": "booz-allen",
+     "title": "Network Engineer",
+     "dates": 3
+    },
+    {
+     "employer": "leidos",
+     "title": "Program Analyst",
+     "dates": 3
+    },
+    {
+     "employer": "northrop-grumman",
+     "title": "Aircraft Inspector 2/3",
+     "dates": 3
+    },
+    {
+     "employer": "northrop-grumman",
+     "title": "Sentinel - Systems Safety Engineer - 17902*",
+     "dates": 3
+    }
+   ],
+   "compare": null
+  }
+ ]
+}

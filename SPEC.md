@@ -218,6 +218,8 @@ Every current opening the build can read, on one page, so the site works like a 
 - **Order:** newest first (posted date, else first-seen date), undated last, then employer A–Z, then title. Nobody can pay to rank.
 - **Page:** a filter box (every word must start a word in the title or employer), a job-type menu (types with openings, with counts), "New this week", All/Federal/Contractors, and `?employer=<id>` (from employer pages). Filters go in the URL (`?q=&type=&new=1&kind=&employer=`). Without JavaScript every opening shows and the filters are hidden.
 - **Elsewhere:** employer pages and job-type pages link live titles to their postings, with New and pay; job-type pages show the pay posted on matching openings ("Pay posted on 3 of these openings: …") and "See all N →" to `/openings/?type=<id>`; employer pages with more than 20 openings link to `/openings/?employer=<id>`. The home hero has "Latest openings (N)", every footer links Openings, and site search finds it.
+- **Send to a friend:** `assets/share.js` adds a button to every opening (and shows one on each employer page). It opens the phone's share menu, or copies a link, or falls back to email. A shared opening links to `/openings/?q=<title>&employer=<id>`, so a friend who opens it after the job closes still lands on the other openings. GA4 gets a `share` event with the method and employer, never the recipient.
+- **"Got hired? Help the next person":** a short block under the list, and on Career moves, offering the Tuesday email and the About form's "I work at Hill and can help a job seeker" choice (the start of the warm-intro volunteer list).
 - **Analytics:** title clicks send `view_jobs` with `link_type: posting` (or `jobs` for the board fallback) and `page_type: openings` on this page.
 - **Clearance in title:** a title that says Secret, Top Secret, TS/SCI, SCI, clearance or polygraph (`mentionsClearance()` in `scripts/lib/jobs.mjs`) gets a "Clearance in title" tag and a filter pill (`?clearance=1`). Only the title is checked, and the pages say so: many cleared jobs mention the clearance only inside the posting.
 
@@ -289,9 +291,11 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 - **What it is:** new buildings and construction programs at and near Hill that point to future jobs: the F-35/T-7A East Campus, Sentinel buildings, Falcon Hill offices. One card per project, newest news first.
 - **Where:** its own page, built from `templates/building.html` and `data/construction.json`, with no JavaScript. Linked from the hero ("New construction at Hill: future jobs →"), every page's footer, Start here (`page:building`) and the site search.
 - **Each card:** a status badge (Planned, In design, Under construction, Up and running), where (On base, Falcon Hill, Next to the base), place, when it opens, what is being built, **"Jobs it means"** in plain words, links to the employers and program pages already on the site, the date of the latest news and a "Source" link (new tab).
-- **Fields:** `id`, `name`, `where`, `city`, `status`, `what`, `jobs`, `opens`, `employers` (employer ids, up to 4), `program` (a missions.json id or `null`), `url` and `sourceLabel` (the source shown), `updated` (YYYY-MM-DD of the latest news), `verified` (YYYY-MM) and `sourceUrl` (internal). A top-level `checked` (YYYY-MM) is shown as "last checked". Evidence for every fact is in `data/CONSTRUCTION-REVIEW.md`.
+- **Fields:** `id`, `name`, `where`, `city`, `status`, `what`, `jobs`, `opens`, `employers` (employer ids, up to 4), `program` (a missions.json id or `null`), `url` and `sourceLabel` (the source shown), `updated` (YYYY-MM-DD of the latest news), `verified` (YYYY-MM), `sourceUrl` (internal), `timeline` (1–6 steps of `{ date, text }`, oldest first, none later than `updated`) and `next` (the next thing to watch for, or `null`). A top-level `checked` (YYYY-MM) is shown as "last checked". Evidence for every fact is in `data/CONSTRUCTION-REVIEW.md`.
 - **No contract values:** the build rejects `$`, "USD", "million" and "billion" in any project text ("million square feet" is allowed), and the page never names a contract number or the company that won a construction contract. A company building its own office (Northrop Grumman, Draper) is an employer, so it's named. Builders and dollar figures may go in the newsletter, typed into beehiiv by hand.
 - **Kept current:** the weekly Construction watch issue (section 8) lists news and new construction contracts to review; cards are edited by hand. The weekly link check covers every source link.
+
+- **So far / Next:** each card lists what has happened on the project and what comes next, so people who follow the base (workers, neighbors, local businesses) have a reason to come back. When there's news, add a step, update `next` and set `updated`.
 
 ## 4d-3. News (`/news/`)
 - **What it is:** short news items about hiring and growth at and around Hill (construction, base programs, hiring, site news), newest first, each saying what it means for jobs. Written in our own words, with a link to the original announcement.
@@ -305,6 +309,18 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 - **Same money rule as Building at Hill:** the build rejects dollar figures; no contract numbers or contract winners.
 - **Where stories come from:** the weekly Construction watch issue lists candidates; a person writes each one into `news.json`.
 
+
+## 4d-5. Hill hiring report (`/hiring-report/`)
+- **What it is:** once a month, who posted new openings around Hill and in what kind of work. It's for people who follow Hill hiring without job hunting (workers, recruiters, schools, reporters) as well as job seekers.
+- **Switch:** `data/site.json` → `hiringReport.status`: `preview` (built, noindex, marked "Test version", linked from nowhere), `live` (sitemap, site search, linked from News and Openings, allowed in the Tuesday email) or `off`.
+- **Data:** `node scripts/hiring-report.mjs <hiring-history checkout> --month YYYY-MM` counts the month from the daily record (§6b) into `data/hiring-report.json`. Running it again replaces that month. Rules are in `scripts/lib/hiring-report.mjs`:
+  - **New** = first seen during the month, and posted no more than 7 days before that. Counted across the whole month, never as one day minus another, because some careers sites half-answer on some days (Draper went 18 → 8 → 16 → 9 → 18 in December 2026).
+  - The same title at the same employer counts once. An employer added mid-month doesn't bring its whole list in as new.
+  - An opening that was already listed and gets another posting date is counted apart ("A new date isn't always a new job").
+  - Job types are recounted from the titles with today's rules. The record's own `groups.csv` totals jump when those rules change.
+  - Months are compared only when both have 25+ recorded days, and an employer is named only if it was read on 60% of the days in both and changed by at least 5 openings and 25%. First possible comparison: January 2027 against December 2026.
+- **Wording:** a posting isn't a hire, and fewer postings doesn't say why. The page says both.
+- **In the Tuesday email:** an issue in `newsletter-plan.json` with `"hiringReport": "YYYY-MM"` gets a short summary. It's left out, with a warning, until that month is complete and the page is live.
 
 ## 4d-4. Job fairs (`/job-fairs/`)
 - **What it is:** the Events tab as its own page, titled "Hill AFB Job Fairs and Hiring Events", so searches for Hill job fairs have a page to land on (the Dec 13, 2026 keyword check found "hill afb job fair" is the one broad search a small site can win: Facebook and Instagram posts rank there).
@@ -452,7 +468,7 @@ A permanent day-by-day record of every opening the build reads, for trends ("air
 - **The form:** "Add or fix a listing" on the About page (§4e), sent through the same Web3Forms inbox as Let's Connect (§7b), so requests arrive at rob@workathill.com. No Google account or second service is needed. Fields:
   - What's this about? (`request`, required): Add my company / Fix a listing / Remove a listing / List my resume service / Add an event / Link to or partner with the site / Something else
   - Company or organization (`company`, optional)
-  - Your name, Work email, Details (required)
+  - Your name, Your email, Details (required)
   - The email subject reads "Listing request from workathill.com". The form uses the same spam guard and `/thanks/` redirect as Let's Connect.
 - **Links into it (same tab):**
   - Each card's "Suggest a change" goes to `about/?topic=fix&company=<name>#update`.
@@ -470,6 +486,7 @@ Job seekers can sign up for one email a week, sent Tuesdays at 6:00 a.m. Mountai
   - `subscribeUrl`: the beehiiv subscribe page, e.g. `https://workathill.beehiiv.com/subscribe` (https only, on `beehiiv.com` or the site's own domain). Until it's set, the signup is left off the page, no draft issues are opened, and the build prints a warning.
   - `postalAddress` (optional): also shown under Contact on the privacy page.
 - **Signup:** **"Get the Tuesday email"** sits in the footer on every tab: a "Sign up free" button that opens the beehiiv subscribe page in a new tab, tagged `utm_source=workathill.com&utm_medium=website&utm_campaign=footer` so beehiiv shows where each signup came from. No beehiiv script or iframe runs on the site, so the Content-Security-Policy is unchanged. GA4 records a `newsletter_signup_click` event (with `placement`) from the button's `data-signup` attribute.
+  - News, Building at Hill and the Hiring report use a second wording, **"Follow what's happening at Hill"**, for people who aren't job hunting. Each line must be something every issue really has.
   - Not offered: per-search email alerts. beehiiv's Free plan can't build per-subscriber sections; revisit on a paid plan.
 - **Privacy page** (`/privacy/`, from `templates/privacy.html`, filled by `renderPrivacy`):
   - A "Last updated" date (`PRIVACY_UPDATED` in `scripts/build.mjs`; change it whenever the wording changes).
