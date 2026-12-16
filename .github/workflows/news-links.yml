@@ -1,0 +1,36 @@
+name: News links
+
+# Before a news post goes live: every link that a pull request adds or changes in data/news.json
+# must open. A broken link fails the check; a site that refuses automated checks gets a warning
+# to open it in a browser. scripts/find-news.mjs --verify.
+on:
+  pull_request:
+    paths:
+      - 'data/news.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      # Run by hand (workflow_dispatch), it checks every news link.
+      - name: Get the news file from the base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_REF" ] && git fetch --quiet --depth=1 origin "$BASE_REF"; then
+            git show "FETCH_HEAD:data/news.json" > base-news.json || echo '{"items":[]}' > base-news.json
+          else
+            echo '{"items":[]}' > base-news.json
+          fi
+      - name: Check new and changed news links
+        run: node scripts/find-news.mjs --verify data/news.json --base base-news.json

@@ -739,6 +739,7 @@ export function renderOpeningRow({ e, job, types, isNew: fresh, date, cleared },
     `<a href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a>`,
     esc(kind === 'federal' ? 'Federal civilian' : 'Contractor'),
     job.posted ? `Posted <time datetime="${esc(job.posted)}">${shortDate(job.posted)}</time>` : date ? `First listed <time datetime="${esc(date)}">${shortDate(date)}</time>` : '',
+    job.closes ? `<span class="op-closes">Closes <time datetime="${esc(job.closes)}">${shortDate(job.closes)}</time></span>` : '',
   ].filter(Boolean).join(' · ');
   const tags = [
     fresh ? '<span class="op-new">New</span>' : '',
@@ -752,7 +753,23 @@ export function renderOpeningRow({ e, job, types, isNew: fresh, date, cleared },
 </li>`;
 }
 
-export function renderOpenings(jobsById, employers, jobTypes, base, site, template, today, historyStarted = null) {
+/** "Openings from Lockheed Martin are from Dec 14, the last time its site could be read." or ''. */
+export function reusedNote(rows, checked, today) {
+  if (!checked) return '';
+  const old = new Map();
+  for (const r of rows) {
+    const on = checked[r.e.id];
+    if (on && on < today) old.set(r.e.id, { name: r.e.name, on });
+  }
+  if (!old.size) return '';
+  const list = [...old.values()].sort((a, b) => a.name.localeCompare(b.name));
+  const earliest = list.reduce((m, x) => (x.on < m ? x.on : m), list[0].on);
+  const names = list.length <= 3 ? list.map((x) => x.name).join(list.length === 2 ? ' and ' : ', ') : `${list.length} employers`;
+  const one = list.length === 1;
+  return ` Openings from ${esc(names)} are from ${list.every((x) => x.on === earliest) ? '' : 'as early as '}<time datetime="${esc(earliest)}">${dateLabel(earliest)}</time>, the last time ${one ? 'its site' : 'their sites'} could be read.`;
+}
+
+export function renderOpenings(jobsById, employers, jobTypes, base, site, template, today, historyStarted = null, checked = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
   const rows = openingRows(jobsById, employers, jobTypes, today, historyStarted);
@@ -767,7 +784,7 @@ export function renderOpenings(jobsById, employers, jobTypes, base, site, templa
     .join('\n');
   const n = rows.length;
   const tagline = n
-    ? `${n} opening${n === 1 ? '' : 's'} from ${countText(employerCount)}, checked <time datetime="${esc(today)}">${dateLabel(today)}</time>.${newCount ? ` ${newCount} new this week.` : ''}`
+    ? `${n} opening${n === 1 ? '' : 's'} from ${countText(employerCount)}, checked <time datetime="${esc(today)}">${dateLabel(today)}</time>.${newCount ? ` ${newCount} new this week.` : ''}${reusedNote(rows, checked, today)}`
     : 'Openings couldn’t be read today. Every employer’s careers site is in the <a class="hero-link" href="../employers/">list of Hill contractors and employers</a>.';
   const list = n
     ? `    <ul class="op-list" id="olist">\n${rows.map((r) => renderOpeningRow(r)).join('\n')}\n    </ul>`
@@ -2789,7 +2806,7 @@ async function main() {
   }
 
   // Every opening as a job record (link, posted date, pay), plus when each was first seen.
-  const jobsById = jobsByEmployer(data.employers, jobCounts, careers);
+  const jobsById = jobsByEmployer(data.employers, jobCounts, careers, today);
   let historyStarted = null;
   if (historyPath) {
     let prev = null;
@@ -2921,7 +2938,7 @@ async function main() {
   // Openings: every current posting, newest first, with links straight to each posting.
   const openingsTemplate = await readFile(path.join(ROOT, 'templates/openings.html'), 'utf8');
   await mkdir(path.join(DIST, 'openings'), { recursive: true });
-  await writeFile(path.join(DIST, 'openings', 'index.html'), withSecurityMeta(renderOpenings(jobsById, data.employers, jobTypes, data.bases.hill, site, openingsTemplate, today, historyStarted)));
+  await writeFile(path.join(DIST, 'openings', 'index.html'), withSecurityMeta(renderOpenings(jobsById, data.employers, jobTypes, data.bases.hill, site, openingsTemplate, today, historyStarted, careers?.checked)));
   const allJobs = Object.values(jobsById).flat();
   const clearedTemplate = await readFile(path.join(ROOT, 'templates/cleared.html'), 'utf8');
   await mkdir(path.join(DIST, 'cleared'), { recursive: true });

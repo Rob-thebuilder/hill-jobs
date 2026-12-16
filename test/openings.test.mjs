@@ -54,6 +54,16 @@ test('the Openings page links each title to its posting, escapes text, and falls
   assert.match(html, /<a href="\.\/">Openings<\/a>/);
 });
 
+test('openings shown from an earlier read say so, with that date; closing dates show', () => {
+  const withClose = { ...jobs, 'air-force-civilian-hill': [{ ...jobs['air-force-civilian-hill'][0], closes: '2026-12-04' }, jobs['air-force-civilian-hill'][1]] };
+  const html = renderOpenings(withClose, data.employers, jobTypes, hill, site, template, TODAY, '2026-11-01', { 'lockheed-martin': '2026-11-28', 'air-force-civilian-hill': TODAY });
+  assert.match(html, /checked <time datetime="2026-11-30">Nov 30, 2026<\/time>\. 2 new this week\. Openings from Lockheed Martin are from <time datetime="2026-11-28">Nov 28, 2026<\/time>, the last time its site could be read\./);
+  assert.match(html, /Closes <time datetime="2026-12-04">Dec 4<\/time>/);
+  const fresh = renderOpenings(jobs, data.employers, jobTypes, hill, site, template, TODAY, '2026-11-01', { 'lockheed-martin': TODAY });
+  assert.ok(!fresh.includes('the last time'), 'no note when every site was read today');
+  assert.ok(!fresh.includes('Closes'), 'no close date, no label');
+});
+
 test('with no openings, the page still builds and points to the Employer Directory', () => {
   const html = renderOpenings({}, data.employers, jobTypes, hill, site, template, TODAY);
   assert.match(html, /Openings couldn’t be read today/);

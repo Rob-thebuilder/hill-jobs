@@ -134,6 +134,59 @@ jobs:
             commit --quiet -m "Hiring record: $(node -p 'require("../record/snapshot.json").date')"
           git push --quiet origin hiring-history
 
+  # Tells Rob when a main-branch rebuild (the daily one, or after a merge) fails, doesn't go live, or
+  # reads the job sources badly (USAJOBS not read, several careers sites failing, no openings).
+  # Opens one "site-problem" issue, comments on it after each rebuild that still has a problem,
+  # and closes it after the next healthy one. scripts/build-health.mjs decides.
+  alert:
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - id: snap
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: hiring-record
+          path: record
+      - name: Check the rebuild
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/build-health.mjs record/snapshot.json --build "$BUILD_RESULT" --deploy "$DEPLOY_RESULT" --run "$RUN_URL" --report health.md --status status.txt
+      - name: Open, update or close the site-problem issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          read -r status < status.txt
+          open=$(gh issue list --label site-problem --state open --limit 1 --json number --jq '.[0].number // ""')
+          if [ "$status" = "problem" ]; then
+            gh label create site-problem --color d73a4a --description "The site rebuild failed or couldn't read its job sources" 2>/dev/null || true
+            if [ -n "$open" ]; then
+              gh issue comment "$open" --body-file health.md
+            else
+              gh issue create --title "Site rebuild problem: $(date -u +%F)" --label site-problem --body-file health.md
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "The $(date -u +%F) rebuild was healthy, so this is closed."
+          else
+            echo "Healthy rebuild, nothing to report"
+          fi
+      - name: Summary
+        if: always()
+        run: test -f health.md && cat health.md >> "$GITHUB_STEP_SUMMARY" || true
+
   # After the site is live (so the key file is reachable), tell Bing and the other IndexNow
   # engines what changed. A push to main may change any page; the daily rebuild only refreshes
   # job counts and events on the home page. Never fails the run.
