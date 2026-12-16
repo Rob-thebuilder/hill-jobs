@@ -101,3 +101,33 @@ test('aliases ("LM", "LMCO") find the employer in search but never appear on the
   const lm = hill.find((e) => e.id === 'lockheed-martin');
   assert.ok(!page(lm).includes('LMCO'));
 });
+
+
+test('hand-checked page details show on that page only, escaped, with the month checked', async () => {
+  const schema = JSON.parse(await read('data/employers.schema.json'));
+  const { validateData } = await import('../scripts/build.mjs');
+  const detailed = hill.filter((e) => e.page);
+  assert.deepEqual(detailed.map((e) => e.id).sort(), ['75th-medical-group', 'amentum', 'disa', 'dla-hill', 'es3', 'hgl']);
+  for (const e of detailed) {
+    const html = page(e);
+    const plain = html.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    for (const t of [...e.page.more, ...e.page.tips, e.page.description]) assert.ok(plain.includes(t), `${e.id}: ${t.slice(0, 40)}`);
+    assert.ok(plain.includes(`<title>${e.page.title} · `), e.id);
+    for (const id of e.page.related?.ids || []) assert.ok(html.includes(`href="../${id}/"`), `${e.id} → ${id}`);
+    assert.match(html, /Details checked/);
+  }
+  const without = hill.find((e) => !e.page);
+  assert.ok(!page(without).includes('Details checked'));
+  const evil = { ...detailed[0], page: { ...detailed[0].page, more: ['<b>x</b>'], tips: ['<i>y</i>'] } };
+  assert.ok(!page(evil).includes('<b>x</b>') && !page(evil).includes('<i>y</i>'));
+
+  const bad = (change) => validateData({ ...data, employers: data.employers.map((e) => (e.id === 'disa' ? { ...e, page: { ...e.page, ...change } } : e)) }, schema).join('\n');
+  assert.equal(bad({}), '');
+  assert.match(bad({ tips: ['The posting said it pays $30 an hour to start.'] }), /dollar figure/);
+  assert.match(bad({ related: { text: 'Also hiring here:', ids: ['nobody'] } }), /unknown employer "nobody"/);
+});
+
+test('no employer page tells people a federal resume should be long', () => {
+  for (const e of hill) assert.ok(!/long, detailed resume/.test(page(e)), e.id);
+  assert.match(page(hill.find((e) => e.type === 'federal')), /longer than two pages/);
+});

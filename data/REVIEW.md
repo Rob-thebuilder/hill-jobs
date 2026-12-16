@@ -210,7 +210,7 @@ Your review template still had placeholders for these items, so they're unchange
 - ⚑ Now in the new 'Base services' category.
 - Your call: ☐ keep ☐ fix ☐ drop
 
-#### Defense Logistics Agency (DLA Distribution Hill & DLA Aviation) — confidence: **high**
+#### Defense Logistics Agency (DLA Distribution Hill & DLA Weapons Support) — confidence: **high**
 
 - Warehousing and distribution of parts for F-35, F-22, F-16, A-10 and C-130 depot work at Hill
 - Categories: logistics-supply, trades-maintenance, software-it, admin-business
