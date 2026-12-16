@@ -21,7 +21,8 @@ import { fetchEvents, upcoming, EVENT_TYPES } from './lib/events.mjs';
 import { jobsByEmployer, applyHistory, isNew, payLabel, payRange, mentionsClearance } from './lib/jobs.mjs';
 import { mountainDate, apiParamsFromJobsUrl } from './lib/usajobs.mjs';
 import { makeSnapshot } from './lib/snapshot.mjs';
-import { newsletterReady, subscribeLink, validSubscribeUrl, validatePlan } from './lib/newsletter.mjs';
+import { newsletterReady, subscribeLink, validSubscribeUrl, validatePlan, hiringReportStatus } from './lib/newsletter.mjs';
+import { validateHiringReport, LONG_OPEN_DAYS } from './lib/hiring-report.mjs';
 import { advertiseStatus, validateAdvertise, validateSponsors, pickSponsor, renderSponsorSlot } from './lib/sponsors.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -508,6 +509,7 @@ ${sim.map((o) => `      <li><a href="../${esc(o.id)}/">${esc(o.name)}</a> <span 
     tips,
     similar,
     suggest,
+    share: `  <p class="share-row"><button type="button" class="btn-share" data-share-page="${esc(e.id)}" data-share-text="${esc(`Hill AFB jobs at ${e.name}`)}" hidden>Send this page to a friend</button></p>\n`,
   });
 }
 
@@ -781,8 +783,9 @@ export function renderOpenings(jobsById, employers, jobTypes, base, site, templa
     newCount: String(newCount),
     clearCount: String(clearCount),
     count: `${n} opening${n === 1 ? '' : 's'}`,
-    note,
+    note: hiringReportStatus(site) === 'live' ? `${note} <a href="../hiring-report/">See who's posting the most this month</a>.` : note,
     list,
+    gotHired: renderGotHired(site),
   });
 }
 
@@ -1206,23 +1209,39 @@ export function renderSignupFooter(site, prefix = './') {
 }
 
 /**
- * The signup card at the top of the News and Building at Hill pages: what's in the email, then one
- * big button. '' until the newsletter is set up. `employerCount` makes the first line concrete.
+ * The signup card at the top of the News, Building at Hill, Hiring report and Job fairs pages: what's
+ * in the email, then one big button. '' until the newsletter is set up. `employerCount` makes the jobs
+ * line concrete. `follow` words it for people who aren't job hunting: they came to see what's changing
+ * at Hill, so that leads and the job list comes second. Every line must be something each email has.
  */
-export function renderSignupCard(site, placement, prefix = '../', employerCount = 0) {
+export function renderSignupCard(site, placement, prefix = '../', employerCount = 0, { follow = false } = {}) {
   if (!newsletterReady(site)) return '';
   const openings = employerCount ? `New job openings from ${employerCount} employers near Hill` : 'New job openings near Hill';
+  const title = follow ? "Follow what's happening at Hill" : 'Get Hill jobs and news every Tuesday';
+  const lines = follow
+    ? ['One building project each week: what it is and when it opens', `${openings}, for you or someone you know`, 'Job fairs and hiring events coming up']
+    : [openings, "What's being built at Hill, and the jobs it brings", 'Job fairs and hiring events coming up'];
   return `  <section class="signup-card" aria-labelledby="signup-card-title">
-    <div class="signup-card-head"><img class="signup-card-logo" src="${prefix}assets/favicon.svg" alt="" width="52" height="52"><h2 id="signup-card-title">Get Hill jobs and news every Tuesday</h2></div>
+    <div class="signup-card-head"><img class="signup-card-logo" src="${prefix}assets/favicon.svg" alt="" width="52" height="52"><h2 id="signup-card-title">${title}</h2></div>
     <ul class="signup-card-list">
-      <li>${esc(openings)}</li>
-      <li>What's being built at Hill, and the jobs it brings</li>
-      <li>Job fairs and hiring events coming up</li>
+${lines.map((l) => `      <li>${l}</li>`).join('\n')}
     </ul>
     <p class="signup-card-row"><a class="btn-signup" href="${esc(subscribeLink(site, placement))}" target="_blank" rel="noopener" data-signup="${esc(placement)}">Sign up free <span aria-hidden="true">→</span><span class="sr-only"> (opens in new tab)</span></a></p>
-    <p class="signup-fine">One email a week. Free, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
+    <p class="signup-fine">One email a week${follow ? ', on Tuesdays' : ''}. Free, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
   </section>
 `;
+}
+
+/**
+ * "Got hired?" block (Openings and Career moves): keep the email coming, and offer to answer a job
+ * seeker's question. Offers arrive through the About page's form as "I work at Hill and can help a job seeker".
+ */
+export function renderGotHired(site, prefix = '../') {
+  const help = contactReady(site) ? listingLink(site, prefix, 'insider') : null;
+  if (!help && !newsletterReady(site)) return '';
+  return `<aside class="got-hired" aria-labelledby="got-hired-title">
+    <h2 id="got-hired-title">Got hired? Help the next person</h2>
+${newsletterReady(site) ? `    <p>Keep getting the Tuesday email, and forward it when you see a job that fits someone you know. <a href="${esc(subscribeLink(site, 'got-hired'))}" target="_blank" rel="noopener" data-signup="got-hired">Sign up free${NEW_TAB}</a>.</p>\n` : ''}${help ? `    <p>Already work at Hill? If you'd answer a question from someone trying to get in, <a href="${esc(help.href)}">tell me what kind of work you do</a>. Use a personal email, and share only what's public.</p>\n` : ''}  </aside>`;
 }
 
 /** Full state names for the label at the top of a base's page ("Hill AFB, Utah"). */
@@ -1370,6 +1389,7 @@ export const LISTING_TOPICS = [
   ['resume', 'List my resume service'],
   ['event', 'Add an event'],
   ['partner', 'Link to or partner with the site'],
+  ['insider', 'I work at Hill and can help a job seeker'],
   ['other', 'Something else'],
 ];
 
@@ -1385,7 +1405,7 @@ export function renderUpdateForm(site) {
   const options = topics.map(([v, label]) => `<option value="${esc(label)}" data-topic="${v}">${esc(label)}</option>`).join('');
   return `<form class="contact" id="update-form" action="${WEB3FORMS_ACTION}" method="post" aria-labelledby="update-title">
       <h2 class="signup-title" id="update-title">Add or fix a listing</h2>
-      <p class="signup-lead">Tell me what to add or change. I check every request by hand, usually within a few days.</p>
+      <p class="signup-lead">Tell me what to add or change, or how you can help. I check every request by hand, usually within a few days.</p>
       <input type="hidden" name="access_key" value="${esc(site.contact.web3formsKey)}">
       <input type="hidden" name="subject" value="Listing request from ${esc(new URL(root).host)}">
       <input type="hidden" name="from_name" value="${esc(site.siteName)}">
@@ -1397,7 +1417,7 @@ export function renderUpdateForm(site) {
       </div>
       <div class="contact-row">
         <p class="field"><label for="update-name">Your name</label><input id="update-name" name="name" required autocomplete="name" maxlength="100"></p>
-        <p class="field"><label for="update-email">Work email</label><input id="update-email" type="email" name="email" required autocomplete="email" inputmode="email" maxlength="200"></p>
+        <p class="field"><label for="update-email">Your email</label><input id="update-email" type="email" name="email" required autocomplete="email" inputmode="email" maxlength="200"></p>
       </div>
       <p class="field"><label for="update-message">Details</label><textarea id="update-message" name="message" required rows="5" maxlength="4000" placeholder="For example: the right careers link, what your team does at Hill, or the event date and link."></textarea></p>
       <button type="submit" class="btn-signup">Send request</button>
@@ -1445,7 +1465,7 @@ const PRIVACY_CONTACT = `
 `;
 
 // Change this whenever the privacy page's wording changes.
-export const PRIVACY_UPDATED = 'December 5, 2026';
+export const PRIVACY_UPDATED = 'December 15, 2026';
 
 const CONNECT_LINK = `the <a href="../#contact-form">Let's Connect form</a> on the home page`;
 
@@ -1501,6 +1521,7 @@ export function renderCareerMoves(site, template) {
     siteName: esc(site.siteName),
     canonical: esc(`${root}/career-moves/`),
     ogImage: esc(`${root}/assets/og.png`),
+    gotHired: renderGotHired(site),
   });
 }
 
@@ -1525,6 +1546,7 @@ export function optionalPaths(site) {
   return [
     ...(resumeCheckStatus(site) === 'live' ? ['/resume-check/'] : []),
     ...(advertiseStatus(site) === 'live' ? ['/advertise/'] : []),
+    ...(hiringReportStatus(site) === 'live' ? ['/hiring-report/'] : []),
   ];
 }
 
@@ -1815,7 +1837,7 @@ ${keys.map((k) => `          <li><a href="#${k}">${esc(TRAINING_SECTIONS[k][0])}
 /** Project status, in the order a project moves through: { slug: label }. */
 export const CONSTRUCTION_STATUS = { planned: 'Planned', design: 'In design', construction: 'Under construction', open: 'Up and running' };
 export const CONSTRUCTION_WHERE = { 'on-base': 'On base', 'falcon-hill': 'Falcon Hill, on base', nearby: 'Next to the base' };
-const CONSTRUCTION_KEYS = ['id', 'name', 'where', 'city', 'status', 'what', 'jobs', 'opens', 'employers', 'program', 'url', 'sourceLabel', 'updated', 'verified', 'sourceUrl'];
+const CONSTRUCTION_KEYS = ['id', 'name', 'where', 'city', 'status', 'what', 'jobs', 'opens', 'employers', 'program', 'url', 'sourceLabel', 'updated', 'verified', 'sourceUrl', 'timeline', 'next'];
 // The site never shows contract values (SPEC 4b-10, 4d-2): no dollar figures in any project text.
 const MONEY = /\$|\bUSD\b|\b(?:million|billion)s?\b(?!\s+(?:square|sq\b))/i; // "1 million square feet" is fine
 const isYmd = (s) => /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s || '');
@@ -1846,6 +1868,20 @@ export function validateConstruction(file, employers = [], missions = null) {
     if (!isHttps(p?.url) || !isHttps(p?.sourceUrl)) errors.push(`${at}: url and sourceUrl must be https`);
     if (!isYmd(p?.updated)) errors.push(`${at}: updated must be YYYY-MM-DD`);
     if (!isYearMonth(p?.verified)) errors.push(`${at}: verified must be YYYY-MM`);
+    // timeline: what has happened so far, oldest first; next: what to watch for (or null).
+    const steps = p?.timeline;
+    if (!Array.isArray(steps) || !steps.length || steps.length > 6) errors.push(`${at}: timeline must be a list of 1 to 6 steps`);
+    else {
+      for (const [i, s] of steps.entries()) {
+        if (!isYmd(s?.date) && !isYearMonth(s?.date)) errors.push(`${at}: timeline ${i + 1} date must be YYYY-MM-DD or YYYY-MM`);
+        if (!isText(s?.text, 120)) errors.push(`${at}: timeline ${i + 1} text is required (120 characters max)`);
+        else if (MONEY.test(s.text)) errors.push(`${at}: timeline ${i + 1} has a dollar figure; contract values never go on the site`);
+        if (i && String(s?.date) < String(steps[i - 1]?.date)) errors.push(`${at}: timeline must be oldest first`);
+      }
+      if (String(steps.at(-1)?.date) > String(p?.updated)) errors.push(`${at}: the newest timeline step is later than "updated"`);
+    }
+    if (p?.next !== null && !isText(p?.next, 120)) errors.push(`${at}: next must be text (120 characters max) or null`);
+    else if (p?.next && MONEY.test(p.next)) errors.push(`${at}: "next" has a dollar figure; contract values never go on the site`);
   }
   return errors;
 }
@@ -1866,6 +1902,8 @@ function renderProjectCard(p, employers, missions, prefix) {
 <h3 id="h-${esc(id)}">${esc(p.name)}</h3>
 <dl class="res-facts"><div><dt>Where</dt><dd>${esc(p.city)}</dd></div><div><dt>When</dt><dd>${esc(p.opens)}</dd></div></dl>
 <p class="desc">${esc(p.what)}</p>
+<h4 class="build-steps-title">So far</h4>
+<ol class="build-steps">${p.timeline.map((s) => `<li><time datetime="${esc(s.date)}">${s.date.length === 7 ? verifiedLabel(s.date) : dateLabel(s.date)}</time> ${esc(s.text)}</li>`).join('')}${p.next ? `<li class="build-next"><strong>Next:</strong> ${esc(p.next)}</li>` : ''}</ol>
 <p class="build-jobs"><strong>Jobs it means:</strong> ${esc(p.jobs)}</p>
 <div class="card-actions">${links.join('\n')}</div>
 <p class="meta"><span>Latest news <time datetime="${esc(p.updated)}">${dateLabel(p.updated)}</time></span><a href="${esc(p.url)}" target="_blank" rel="noopener">Source: ${esc(p.sourceLabel)}<span class="sr-only"> for ${esc(p.name)}</span>${NEW_TAB}</a></p>
@@ -1880,7 +1918,7 @@ export function renderBuilding(site, template, file, employers = [], missions = 
     .map((s) => [s, projects.filter((p) => p.status === s).length])
     .filter(([, n]) => n);
   const summary = counts.map(([s, n]) => `${n} ${CONSTRUCTION_STATUS[s].toLowerCase()}`).join(', ');
-  const signup = renderSignupCard(site, 'building', '../', employers.filter((e) => e.base === 'hill').length);
+  const signup = renderSignupCard(site, 'building', '../', employers.filter((e) => e.base === 'hill').length, { follow: true });
   const canonical = `${root}/building/`;
   const breadcrumbs = JSON.stringify({
     '@context': 'https://schema.org',
@@ -1904,11 +1942,118 @@ export function renderBuilding(site, template, file, employers = [], missions = 
   });
 }
 
+// ---------- Hill hiring report (/hiring-report/) ----------
+
+const LONG_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const monthName = (ym) => `${LONG_MONTHS[Number(ym.slice(5)) - 1]} ${ym.slice(0, 4)}`;
+const REPORT_ROWS = 10;
+const num = (n) => Number(n).toLocaleString('en-US');
+const plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`;
+
+export function validateHiringReportStatus(site) {
+  if (site?.hiringReport === undefined) return [];
+  const v = site.hiringReport?.status;
+  return ['off', 'preview', 'live'].includes(v) ? [] : [`hiringReport.status must be "off", "preview" or "live" (got ${JSON.stringify(v)})`];
+}
+
+/**
+ * The monthly report, newest month in full and earlier months as one line each. site.json
+ * "hiringReport.status": "preview" builds it noindex, marked as a test and linked from nowhere;
+ * "live" adds the links, sitemap and site search. Every number comes from data/hiring-report.json.
+ */
+export function renderHiringReport(site, template, file, employers = [], jobTypes = null) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const preview = hiringReportStatus(site) !== 'live';
+  const [r, ...older] = file.reports;
+  const byId = new Map(employers.map((e) => [e.id, e]));
+  const typeById = new Map((jobTypes?.types || []).map((t) => [t.id, t]));
+  const hill = employers.filter((e) => e.base === 'hill').length;
+  const name = monthName(r.month);
+  const span = `${dateLabel(r.from)} to ${dateLabel(r.to)}`;
+
+  const top = [...r.employers].sort((a, b) => b.open - a.open)[0];
+  const rest = r.employers.filter((x) => x !== top && x.open > 0).length;
+  // One employer with a big share hides what everyone else is doing, so say both halves.
+  const share = top && byId.has(top.id) && top.open >= r.open * 0.4
+    ? `<p>${esc(byId.get(top.id).name)} had ${num(top.open)} of the ${num(r.open)} openings on ${dateLabel(r.to)}. The other ${num(rest)} employers with openings had ${num(r.open - top.open)} between them.</p>`
+    : '';
+  const tiles = [
+    [num(r.new), 'new openings'],
+    [num(r.open), `open on ${dateLabel(r.to)}`],
+    [num(r.employers.filter((x) => x.new > 0).length), 'employers posted something new'],
+    [num(r.longOpen.count), `posted more than ${LONG_OPEN_DAYS} days ago and still open`],
+  ].map(([n, label]) => `<li><strong>${n}</strong> <span>${label}</span></li>`).join('\n');
+
+  const rows = (list, cell) => list.slice(0, REPORT_ROWS).map((x) => `      <tr><th scope="row">${cell(x)}</th><td>${num(x.new)}</td><td>${num(x.open)}</td></tr>`).join('\n');
+  const table = (caption, head, body) => `    <table class="rep-table">
+      <caption>${caption}</caption>
+      <thead><tr><th scope="col">${head}</th><th scope="col">New</th><th scope="col">Open now</th></tr></thead>
+      <tbody>
+${body}
+      </tbody>
+    </table>`;
+  const emps = r.employers.filter((x) => x.new > 0 && byId.has(x.id));
+  const types = r.types.filter((x) => x.new > 0 && typeById.has(x.id));
+  const cap = `${esc(name)}, counted ${span}. "Open now" is ${dateLabel(r.to)}.`;
+  const more = emps.length > REPORT_ROWS ? `    <p class="note">${num(emps.length - REPORT_ROWS)} more posted ${emps[REPORT_ROWS].new === 1 ? 'one new opening each' : `${emps[REPORT_ROWS].new} or fewer`}. <a href="../openings/?new=1">See this week's new openings</a>.</p>\n` : '';
+
+  const again = r.again.filter((x) => byId.has(x.employer));
+  const againList = again.length >= 3
+    ? `    <p>These carried three or more posting dates during the month:</p>\n    <ul>${again.map((x) => `<li>${esc(x.title)}, ${esc(byId.get(x.employer).name)}</li>`).join('')}</ul>\n`
+    : '';
+
+  const c = r.compare;
+  const changeList = (list) => `<ul>${list.filter((x) => byId.has(x.id)).map((x) => `<li><a href="../employers/${esc(x.id)}/">${esc(byId.get(x.id).name)}</a>: ${num(x.now)} new, from ${num(x.before)}</li>`).join('')}</ul>`;
+  const change = c
+    ? `    <p>The ${plural(c.employers, 'employer')} we could read steadily in both months posted ${num(c.now)} new openings, ${c.now === c.before ? `the same as in ${monthName(c.month)}` : `${c.now > c.before ? 'up' : 'down'} from ${num(c.before)} in ${monthName(c.month)}`}.</p>
+${c.up.length ? `    <h3>Posting more</h3>\n    ${changeList(c.up)}\n` : ''}${c.down.length ? `    <h3>Posting less</h3>\n    ${changeList(c.down)}\n    <p class="note">Fewer postings can mean the jobs were filled, a contract ended or the timing was off. It doesn't tell you why.</p>\n` : ''}${!c.up.length && !c.down.length ? '    <p>No single employer changed much.</p>\n' : ''}`
+    : `    <p>There's nothing to compare yet. The daily count started on December 4, 2026, and two full months are needed to show who's posting more or less.</p>\n`;
+
+  const history = older.length
+    ? `  <section aria-labelledby="h-months">
+    <h2 id="h-months">Earlier months</h2>
+    <table class="rep-table">
+      <caption>New openings counted during each month, and openings on its last counted day.</caption>
+      <thead><tr><th scope="col">Month</th><th scope="col">New</th><th scope="col">Open at the end</th></tr></thead>
+      <tbody>
+${older.map((o) => `      <tr><th scope="row">${monthName(o.month)}</th><td>${num(o.new)}</td><td>${num(o.open)}</td></tr>`).join('\n')}
+      </tbody>
+    </table>
+  </section>\n`
+    : '';
+
+  const canonical = `${root}/hiring-report/`;
+  return fill(template, {
+    analytics: preview ? '' : renderAnalytics(site),
+    robots: preview ? '<meta name="robots" content="noindex">\n' : '',
+    previewNote: preview ? '  <p class="rep-preview"><strong>Test version.</strong> This page isn\'t linked from the site or shown to search engines yet.</p>\n' : '',
+    siteName: esc(site.siteName),
+    canonical: esc(canonical),
+    ogImage: esc(`${root}/assets/og.png`),
+    month: esc(name),
+    soFar: r.complete ? '' : ' so far',
+    tagline: `New openings around Hill AFB, counted every day. ${r.complete ? `${esc(name)}, all month.` : `${span}.`}`,
+    tiles,
+    share,
+    employersTable: table(cap, 'Employer', rows(emps, (x) => `<a href="../employers/${esc(x.id)}/">${esc(byId.get(x.id).name)}</a>`)),
+    more,
+    typesTable: table(`${cap} A job can count under more than one kind.`, 'Kind of work', rows(types, (x) => `<a href="../jobs/${esc(x.id)}/">${esc(typeById.get(x.id).name)}</a>`)),
+    redated: num(r.redated),
+    againList,
+    change,
+    history,
+    tracked: num(r.tracked),
+    total: num(hill),
+    days: plural(r.days, 'day'),
+    signup: renderSignupCard(site, 'hiring-report', '../', hill, { follow: true }),
+  });
+}
+
 // ---------- News (/news/, the home page preview and /news/feed.xml) ----------
 
 export const NEWS_CATEGORIES = { construction: 'Construction', base: 'Base news', hiring: 'Hiring', site: 'Site news' };
 const NEWS_KEYS = ['id', 'date', 'category', 'headline', 'summary', 'jobs', 'related', 'url', 'sourceLabel', 'sourceUrl'];
-const NEWS_PAGES = new Set(['building/', 'get-trained/', 'openings/', 'cleared/', 'how-hiring-works/', 'career-moves/', 'employers/', 'programs/', 'jobs/']);
+const NEWS_PAGES = new Set(['building/', 'get-trained/', 'openings/', 'cleared/', 'how-hiring-works/', 'career-moves/', 'employers/', 'programs/', 'jobs/', 'hiring-report/']);
 
 /** A megaphone: the News button and the preview heading. Decorative (the text says "News"). */
 export const MEGAPHONE = '<svg class="megaphone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 10v4a1 1 0 0 0 1 1h2l1.2 4.2a1 1 0 0 0 1 .8h1.3a1 1 0 0 0 1-1.2L10.6 15H11l7.4 3.7A1 1 0 0 0 20 17.8V6.2a1 1 0 0 0-1.6-.9L11 9H4a1 1 0 0 0-1 1Zm19 2a3 3 0 0 0-1-2.2v4.4A3 3 0 0 0 22 12Z"/></svg>';
@@ -1975,7 +2120,7 @@ export function renderNewsPage(site, template, file, employerCount = 0) {
   const root = site.siteUrl.replace(/\/$/, '');
   const items = newsOrder(file.items);
   const canonical = `${root}/news/`;
-  const signup = renderSignupCard(site, 'news', '../', employerCount);
+  const signup = renderSignupCard(site, 'news', '../', employerCount, { follow: true });
   const breadcrumbs = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -1995,6 +2140,7 @@ export function renderNewsPage(site, template, file, employerCount = 0) {
     count: String(items.length),
     signup,
     items: items.map((n) => renderNewsItem(n, '../')).join('\n'),
+    reportLink: hiringReportStatus(site) === 'live' ? ' Who\'s posting jobs, month by month, is in the <a href="../hiring-report/">Hill hiring report</a>.' : '',
   });
 }
 
@@ -2352,6 +2498,12 @@ export function pageEntries(sitePages, extras = {}, training = []) {
       keywords: ['resume checker', 'resume check', 'resume scanner', 'resume score', 'ats', 'applicant tracking system', 'keywords', 'resume keywords', 'screening', 'knockout questions', 'federal resume', 'usajobs resume', 'specialized experience'],
     });
   }
+  if (extras.hiringReportLive) {
+    out.push({
+      id: 's-hiring-report', kind: 'News', title: 'Hill hiring report: who is posting jobs this month', path: 'hiring-report/',
+      keywords: ['hiring report', 'hiring trends', 'job market', 'statistics', 'stats', 'how many jobs', "who's hiring", 'most jobs', 'report', 'trends'],
+    });
+  }
   // Job-type pages: found by their name and by every employer role they list ("machinist", "isso").
   for (const t of extras.jobTypes?.types || []) {
     const roles = [...new Set(jobTypeEmployers(t, extras.employers || []).flatMap((r) => r.roles))];
@@ -2500,6 +2652,7 @@ async function main() {
   const missions = await readJson('data/missions.json');
   const constructionFile = await readJson('data/construction.json');
   const newsFile = await readJson('data/news.json');
+  const hiringReportFile = await readJson('data/hiring-report.json');
   const nearbyFile = await readJson('data/nearby.json');
   const sponsorsFile = await readJson('data/sponsors.json');
   const startCtx = {
@@ -2530,6 +2683,8 @@ async function main() {
     ...validateIndexNow(site).map((e) => `site.json: ${e}`),
     ...validateResumeCheck(site).map((e) => `site.json: ${e}`),
     ...validateAdvertise(site).map((e) => `site.json: ${e}`),
+    ...validateHiringReportStatus(site).map((e) => `site.json: ${e}`),
+    ...validateHiringReport(hiringReportFile).map((e) => `hiring-report.json: ${e}`),
     ...validateSponsors(sponsorsFile, data.employers, trainingFile.training).map((e) => `sponsors.json: ${e}`),
     ...validatePaths(pathsFile, startCtx).map((e) => `paths.json: ${e}`),
     ...validateMissions(missions, data.employers).map((e) => `missions.json: ${e}`),
@@ -2671,6 +2826,7 @@ async function main() {
   const eventList = upcoming([...curated, ...pulled], today);
   const extras = { news: newsFile.items, resources: resourcesFile.resources, events: eventList, annual: eventsFile.annual, eventsChecked, programs: programsFile.programs, openingsCount, paths: pathsFile.paths };
   extras.resumeCheckLive = resumeCheckStatus(site) === 'live';
+  extras.hiringReportLive = hiringReportStatus(site) === 'live';
   // Today's site sponsor (approved, in its dates), or none. It never touches listings or their order.
   const siteSponsor = pickSponsor(sponsorsFile, 'site', today);
   extras.sponsor = siteSponsor;
@@ -2818,6 +2974,14 @@ async function main() {
   await mkdir(path.join(DIST, 'news'), { recursive: true });
   await writeFile(path.join(DIST, 'news', 'index.html'), withSecurityMeta(renderNewsPage(site, newsTemplate, newsFile, data.employers.filter((e) => e.base === 'hill').length)));
   await writeFile(path.join(DIST, 'news', 'feed.xml'), renderNewsFeed(site, newsFile));
+
+  // Hill hiring report: monthly counts from the daily hiring record (scripts/hiring-report.mjs writes the data).
+  if (hiringReportStatus(site) !== 'off' && hiringReportFile.reports.length) {
+    const reportTemplate = await readFile(path.join(ROOT, 'templates/hiring-report.html'), 'utf8');
+    await mkdir(path.join(DIST, 'hiring-report'), { recursive: true });
+    await writeFile(path.join(DIST, 'hiring-report', 'index.html'), withSecurityMeta(renderHiringReport(site, reportTemplate, hiringReportFile, data.employers, jobTypes)));
+    console.log(`✓ wrote /hiring-report/ (${hiringReportStatus(site)}, ${hiringReportFile.reports[0].month})`);
+  }
 
   // Job fairs: the Events tab as its own page (dated events carry schema.org Event data).
   const jobFairsTemplate = await readFile(path.join(ROOT, 'templates/job-fairs.html'), 'utf8');

@@ -971,3 +971,35 @@ mark.rc-n { background: var(--rc-bad-bg); color: var(--rc-bad); text-decoration:
 .fairs-tips { margin-top: 2.5rem; }
 .fairs-tips ul { margin: .5rem 0 0; padding-left: 1.2rem; max-width: 70ch; }
 .fairs-tips li { margin-bottom: .5rem; }
+
+/* ---------- Building at Hill: what has happened on each project, and what's next ---------- */
+.build-steps-title { margin: .8rem 0 0; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.build-steps { list-style: none; margin: .35rem 0 0; padding: 0 0 0 .9rem; border-left: 2px solid var(--line); display: grid; gap: .35rem; font-size: .95rem; }
+.build-steps time { font-weight: 800; margin-right: .25rem; }
+
+/* ---------- "Send to a friend" (assets/share.js) and "Got hired?" ---------- */
+.btn-share {
+  min-height: 44px; margin-top: .35rem; padding: .35rem .95rem; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--chip-border); background: transparent; color: var(--text); font: 700 .9rem/1.2 var(--font);
+}
+.btn-share[hidden] { display: none; }
+.btn-share:hover { border-color: var(--link); color: var(--link); }
+.share-row { margin-top: 1.5rem; }
+.got-hired { margin-top: 2rem; max-width: 760px; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.got-hired h2 { margin: 0; font-size: 1.2rem; line-height: 1.25; font-weight: 900; }
+.got-hired p { margin: .5rem 0 0; }
+.got-hired a { font-weight: 700; }
+
+/* ---------- Hill hiring report (/hiring-report/) ---------- */
+.rep-preview { margin-top: 1rem; padding: .6rem .9rem; border: 1.5px dashed var(--chip-border); border-radius: 10px; }
+.report .rep-tiles { list-style: none; margin: 1.25rem 0 1rem; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 800px) { .report .rep-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.report .rep-tiles li { margin: 0; padding: .8rem .9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.rep-tiles strong { display: block; font-size: 1.9rem; line-height: 1.1; font-weight: 900; font-variant-numeric: tabular-nums; }
+.rep-tiles span { color: var(--muted); font-size: .9rem; line-height: 1.3; }
+.rep-table { width: 100%; max-width: 640px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rep-table caption { padding-bottom: .5rem; text-align: left; color: var(--muted); font-size: .9rem; }
+.rep-table th, .rep-table td { padding: .25rem .5rem; border-bottom: 1px solid var(--line); text-align: right; }
+.rep-table th:first-child { padding-left: 0; text-align: left; overflow-wrap: anywhere; }
+.rep-table thead th { font-size: .8rem; font-weight: 800; color: var(--muted); vertical-align: bottom; }
+.rep-table tbody a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }

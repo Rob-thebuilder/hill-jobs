@@ -19,7 +19,8 @@ const html = renderBuilding(site, template, file, employers, missions);
 const entry = (over = {}) => ({
   id: 'x', name: 'New hangar', where: 'on-base', city: 'Hill AFB', status: 'construction', what: 'A hangar.', jobs: 'Mechanics.',
   opens: '2029', employers: ['air-force-civilian-hill'], program: 'f-35', url: 'https://x.example/news', sourceLabel: 'Hill AFB news',
-  updated: '2026-11-10', verified: '2026-12', sourceUrl: 'https://x.example/evidence', ...over,
+  updated: '2026-11-10', verified: '2026-12', sourceUrl: 'https://x.example/evidence',
+  timeline: [{ date: '2026-05', text: 'Ground broken.' }, { date: '2026-11-10', text: 'Walls going up.' }], next: 'Opening in 2029.', ...over,
 });
 
 test('construction.json is valid, and every employer and program link resolves', () => {
@@ -42,6 +43,26 @@ test('bad projects are caught, including any dollar figure', () => {
   }
   assert.deepEqual(validateConstruction({ checked: '2026-12', projects: [entry({ what: 'About 1 million square feet of hangars.', program: null, employers: [] })] }, employers, missions), []);
   assert.match(validateConstruction({}).join(), /non-empty list/);
+});
+
+test('project timelines: oldest first, no later than the latest news, and no dollar figures', () => {
+  const check = (over) => validateConstruction({ checked: '2026-12', projects: [entry(over)] }, employers, missions).join('\n');
+  assert.equal(check({}), '');
+  assert.equal(check({ next: null }), '');
+  assert.match(check({ timeline: [] }), /timeline must be a list of 1 to 6 steps/);
+  assert.match(check({ timeline: [{ date: '2026-11-10', text: 'B' }, { date: '2026-05-18', text: 'A' }] }), /oldest first/);
+  assert.match(check({ timeline: [{ date: '2026-12-01', text: 'A' }] }), /later than "updated"/);
+  assert.match(check({ timeline: [{ date: 'May 2026', text: 'A' }] }), /date must be/);
+  assert.match(check({ timeline: [{ date: '2026-05', text: 'A $9 million start' }] }), /dollar figure/);
+  assert.match(check({ next: 'A $9 million wing' }), /"next" has a dollar figure/);
+});
+
+test('each card shows what has happened so far and what is next', () => {
+  for (const p of file.projects) {
+    const card = html.slice(html.indexOf(`id="b-${p.id}"`), html.indexOf('</article>', html.indexOf(`id="b-${p.id}"`)));
+    for (const s of p.timeline) assert.ok(card.includes(`<time datetime="${s.date}">`), `${p.id} ${s.date}`);
+    assert.equal(card.includes('<strong>Next:</strong>'), p.next !== null, p.id);
+  }
 });
 
 test('the page: one h1, no leftover placeholders, every project once, newest news first', () => {

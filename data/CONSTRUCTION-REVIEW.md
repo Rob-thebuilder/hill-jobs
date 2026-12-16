@@ -41,3 +41,12 @@ Both link to the organization's own announcement, so the source is first-party. 
 |---|---|---|
 | Williams International is adding 300+ jobs in Ogden (news, dated 2025-03-12) | 300+ high-wage aerospace jobs added to 900+ local employees, "over the coming years"; in Ogden since 1978 | [Ogden City press release, Mar 12, 2025](https://www.ogdencity.gov/DocumentCenter/View/32956) (Ogden City Communications). The investment and incentive amounts are left off. |
 | Layton's East Gate business park next to Hill keeps growing (news, dated 2025-06-28) | 55 acres at 3675 N Fairfield Road; 168,000 sq ft finished Jan 2025; two buildings of nearly 500,000 sq ft under construction; about 1 million sq ft through 2028; Northrop Grumman the known tenant; "capacity to support several thousand jobs" | [NUEA post, June 28, 2025](https://nuea.org/2025/06/28/jl-ventures-advances-major-east-gate-development-adjacent-to-hill-air-force-base/). Project cost left off. **Rob confirmed (Dec 12):** same location as the Northrop Grumman East Gate 3 campus, so the item links to that card and the summary says so. |
+
+## Timelines added 2026-12-15
+
+Each card now shows "So far" and "Next". Every step reuses a fact already in the tables above; nothing new was researched. To check when you review:
+
+- **T-7A hangar and egress shop:** "Design under way" (Nov 10, 2026) comes from the same USACE Nov 10 statement as the East Campus card, so `updated` moved to 2026-11-10 for both.
+- **"Builder chosen"** is as far as the page goes. No company name, contract number or value.
+- **Draper:** "We found no announcement as of December 15, 2026." Recheck in January, then change the text or the date.
+- **Northrop Legacy Building:** the Davis Journal's "construction from Aug 2026" is left out, because no source confirms that it started on time.

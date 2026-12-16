@@ -154,7 +154,7 @@ test('a planned issue has all six sections in order, filled from the data files'
     { title: 'Far Future Fair', start: '2027-03-01T10:00', city: 'Layton, UT', url: 'https://cal.example/2' },
     { title: 'Last Week', start: '2026-12-30T10:00', city: 'Ogden, UT', url: 'https://cal.example/3' },
   ];
-  const e = build({ current: snapshot({ kihomac: ['Sheet Metal Technician', 'Aerospace Coater'] }, events), previous: snapshot({ kihomac: [] }) });
+  const e = build({ issue: { ...issue1, hiringReport: undefined }, current: snapshot({ kihomac: ['Sheet Metal Technician', 'Aerospace Coater'] }, events), previous: snapshot({ kihomac: [] }) });
   const heads = [...e.body.matchAll(/<h2>([^<]*)<\/h2>/g)].map((m) => m[1]);
   assert.deepEqual(heads, [
     'Happy New Year: January hiring season is here',
@@ -179,7 +179,8 @@ test('a planned issue has all six sections in order, filled from the data files'
 test('every planned issue renders without warnings or template code', () => {
   for (const issue of plan.issues) {
     const e = build({ issue, sendDate: issue.sendDate, projects });
-    assert.deepEqual(e.warnings, [], issue.sendDate);
+    // With no finished hiring report to quote, an issue that plans one says so and leaves it out.
+    assert.equal(e.warnings.length, issue.hiringReport ? 1 : 0, `${issue.sendDate}: ${e.warnings.join()}`);
     assert.ok(!/\{\{|\{%/.test(e.body), issue.sendDate);
   }
 });

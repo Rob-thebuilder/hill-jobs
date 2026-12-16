@@ -37,6 +37,7 @@ const [site, plan, employersFile, trainingFile, constructionFile, current] = awa
   readJson(path.join(ROOT, 'data/construction.json')),
   readJson(currentPath),
 ]);
+const { reports } = await readJson(path.join(ROOT, 'data/hiring-report.json'));
 const sponsorsFile = await readJson(path.join(ROOT, 'data/sponsors.json'));
 const previousPath = arg('--previous');
 const previous = previousPath && existsSync(previousPath) ? await readJson(previousPath) : null;
@@ -63,7 +64,7 @@ if (sponsorErrors.length) {
 const sponsor = pickSponsor(sponsorsFile, 'newsletter', sendDate);
 const email = renderWeeklyEmail({
   current, previous, issue, tips: plan.tips,
-  employers: employersFile.employers, training: trainingFile.training, projects: constructionFile.projects,
+  employers: employersFile.employers, training: trainingFile.training, projects: constructionFile.projects, reports,
   sponsor, site, today, sendDate,
 });
 

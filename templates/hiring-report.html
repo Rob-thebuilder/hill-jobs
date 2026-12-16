@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{analytics}}<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{robots}}<title>Hill AFB Hiring Report, {{month}} · {{siteName}}</title>
+<meta name="description" content="Who's posting jobs around Hill AFB, Utah: new openings by employer and kind of work in {{month}}, counted daily from USAJOBS and employers' own careers sites.">
+<link rel="canonical" href="{{canonical}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{{siteName}}">
+<meta property="og:title" content="Hill hiring report: {{month}}">
+<meta property="og:description" content="Who's posting jobs around Hill AFB, by employer and kind of work.">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{ogImage}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero hero-small">
+  <div class="wrap hero-inner">
+    <p class="eyebrow"><a class="back-home" href="../">← {{siteName}}</a></p>
+    <h1>Hill hiring report: {{month}}{{soFar}}</h1>
+    <p class="tagline">{{tagline}}</p>
+  </div>
+</header>
+
+<main id="main" class="wrap prose report">
+{{previewNote}}  <ul class="rep-tiles">
+{{tiles}}
+  </ul>
+  {{share}}
+
+  <section aria-labelledby="h-employers">
+    <h2 id="h-employers">Who posted the most new openings</h2>
+{{employersTable}}
+{{more}}  </section>
+
+  <section aria-labelledby="h-types">
+    <h2 id="h-types">What kind of work</h2>
+{{typesTable}}
+  </section>
+
+  <section aria-labelledby="h-change">
+    <h2 id="h-change">What changed from the month before</h2>
+{{change}}  </section>
+
+  <section aria-labelledby="h-redated">
+    <h2 id="h-redated">A new date isn't always a new job</h2>
+    <p>{{redated}} openings that were already listed picked up another posting date. They aren't counted as new here. If you applied to one before, check the posting to see whether you need to apply again.</p>
+{{againList}}  </section>
+
+{{history}}{{signup}}
+  <section aria-labelledby="h-count">
+    <h2 id="h-count">How we count</h2>
+    <ul>
+      <li>Once a day the site reads USAJOBS and employers' own careers sites for openings at and near Hill. This report covers {{days}} of counts.</li>
+      <li>It covers the {{tracked}} employers whose job lists can be read automatically, out of the {{total}} <a href="../employers/">on the site</a>. The others may be hiring too.</li>
+      <li>An opening is new when it first appears on the list and was posted within the week before. Postings with the same title at the same employer count once, so the real number of jobs is higher.</li>
+      <li>A posting isn't a hire. One posting can fill several jobs, or none.</li>
+    </ul>
+    <p>Reporters, schools and recruiters are welcome to use these numbers with a link to this page.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">Work At Hill is an independent directory and is not affiliated with or endorsed by the U.S. Air Force, the Department of Defense, or any listed employer.</p>
+    <p class="fine"><a href="../">Home</a> · <a href="../employers/">Employers</a> · <a href="../jobs/">Jobs by type</a> · <a href="../openings/">Openings</a> · <a href="../job-fairs/">Job fairs</a> · <a href="../how-hiring-works/">How hiring at Hill works</a> · <a href="../get-trained/">Get Trained</a> · <a href="../building/">Building at Hill</a> · <a href="../news/">News</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · <a href="https://www.instagram.com/workathill/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in new tab)</span></a></p>
+  </div>
+</footer>
+</body>
+</html>

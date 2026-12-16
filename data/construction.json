@@ -1,5 +1,5 @@
 {
-  "_note": "Building at Hill page (/building/): new buildings and construction programs at and near Hill AFB that point to future jobs. Each project says what is going up, where, its status, when it opens and which jobs it means. Never put dollar figures, contract numbers or the names of companies that won construction contracts here (the build rejects $, million and billion). Naming a company that is building its own office is fine, because it is an employer. 'url' is the public source shown on the card; 'sourceUrl' is internal evidence; 'updated' is the date of the latest news (newest first on the page). 'employers' are employers.json ids and 'program' is a missions.json id; both become links. 'status' is planned, design, construction or open; 'where' is on-base, falcon-hill or nearby. Evidence for every fact is in data/CONSTRUCTION-REVIEW.md. The weekly Construction watch issue lists news to review; nothing here changes automatically.",
+  "_note": "Building at Hill page (/building/): new buildings and construction programs at and near Hill AFB that point to future jobs. Each project says what is going up, where, its status, when it opens and which jobs it means. Never put dollar figures, contract numbers or the names of companies that won construction contracts here (the build rejects $, million and billion). Naming a company that is building its own office is fine, because it is an employer. 'url' is the public source shown on the card; 'sourceUrl' is internal evidence; 'updated' is the date of the latest news (newest first on the page). 'employers' are employers.json ids and 'program' is a missions.json id; both become links. 'status' is planned, design, construction or open; 'where' is on-base, falcon-hill or nearby. 'timeline' is what has happened so far, oldest first, 1 to 6 steps of { date (YYYY-MM-DD or YYYY-MM), text }; 'next' is the next thing to watch for, or null. When there's news, add a step, update 'next' and set 'updated'. Evidence for every fact is in data/CONSTRUCTION-REVIEW.md. The weekly Construction watch issue lists news to review; nothing here changes automatically.",
   "checked": "2026-12",
   "projects": [
     {
@@ -17,7 +17,12 @@
       "sourceLabel": "Hill AFB news",
       "updated": "2026-11-10",
       "verified": "2026-12",
-      "sourceUrl": "https://www.davisjournal.com/2026/05/19/572014/massive-expansion-at-hill-afb-launches-mission-critical-modernization"
+      "sourceUrl": "https://www.davisjournal.com/2026/05/19/572014/massive-expansion-at-hill-afb-launches-mission-critical-modernization",
+      "timeline": [
+        {"date": "2026-05-18", "text": "Ground broken on the utilities phase."},
+        {"date": "2026-11-10", "text": "Fire suppression, sewer and communications lines mostly done, the Army Corps of Engineers says."}
+      ],
+      "next": "Finish the airfield paving, lighting, water, electrical and roads."
     },
     {
       "id": "t7a-depot-hangar",
@@ -32,9 +37,14 @@
       "program": "depot",
       "url": "https://www.hill.af.mil/News/Article-Display/Article/4494968/hill-afb-groundbreaking-building-the-foundation-for-the-t-7a-and-f-35-east-camp/",
       "sourceLabel": "Hill AFB news",
-      "updated": "2026-09-29",
+      "updated": "2026-11-10",
       "verified": "2026-12",
-      "sourceUrl": "https://www.globalsecurity.org/military/library/news/2026/09/dod-contracts_4614270.htm"
+      "sourceUrl": "https://www.globalsecurity.org/military/library/news/2026/09/dod-contracts_4614270.htm",
+      "timeline": [
+        {"date": "2026-09-29", "text": "Builder chosen to design and build the hangar."},
+        {"date": "2026-11-10", "text": "Design under way."}
+      ],
+      "next": "Construction, due to finish in August 2029."
     },
     {
       "id": "t7a-egress-shop",
@@ -49,9 +59,14 @@
       "program": "depot",
       "url": "https://www.hill.af.mil/News/Article-Display/Article/4494968/hill-afb-groundbreaking-building-the-foundation-for-the-t-7a-and-f-35-east-camp/",
       "sourceLabel": "Hill AFB news",
-      "updated": "2026-06-15",
+      "updated": "2026-11-10",
       "verified": "2026-12",
-      "sourceUrl": "https://govcontractfinder.com/contracts/t-7a-egress-f-35-east-campus-hill-afb-ut-w9123825ra009"
+      "sourceUrl": "https://govcontractfinder.com/contracts/t-7a-egress-f-35-east-campus-hill-afb-ut-w9123825ra009",
+      "timeline": [
+        {"date": "2026-06-15", "text": "Builder chosen."},
+        {"date": "2026-11-10", "text": "Design under way."}
+      ],
+      "next": "Construction, once the design is finished."
     },
     {
       "id": "f35-hangar-composite",
@@ -68,7 +83,11 @@
       "sourceLabel": "Hill AFB news",
       "updated": "2026-11-10",
       "verified": "2026-12",
-      "sourceUrl": "https://www.defconlevel.com/alert/2026-11-10-u-s-army-corps-of-engineers-sacramento-district-usace-sacramento-district-advances-new-aircraft-maintenance-campus-at-hill-air-force-base"
+      "sourceUrl": "https://www.defconlevel.com/alert/2026-11-10-u-s-army-corps-of-engineers-sacramento-district-usace-sacramento-district-advances-new-aircraft-maintenance-campus-at-hill-air-force-base",
+      "timeline": [
+        {"date": "2026-11-10", "text": "The Army Corps of Engineers says one builder will design and build the hangar and the shop together."}
+      ],
+      "next": "Builder chosen by September 2027."
     },
     {
       "id": "northrop-legacy-building",
@@ -85,7 +104,11 @@
       "sourceLabel": "Northrop Grumman announcement",
       "updated": "2026-07-14",
       "verified": "2026-12",
-      "sourceUrl": "https://www.davisjournal.com/2026/07/21/578037/northrop-grumman-campus-expanding"
+      "sourceUrl": "https://www.davisjournal.com/2026/07/21/578037/northrop-grumman-campus-expanding",
+      "timeline": [
+        {"date": "2026-07-14", "text": "Ground broken in Roy."}
+      ],
+      "next": "Move-in, planned for early 2028."
     },
     {
       "id": "draper-falcon-hill",
@@ -102,7 +125,11 @@
       "sourceLabel": "Draper announcement",
       "updated": "2025-04-22",
       "verified": "2026-12",
-      "sourceUrl": "https://www.ffkr.com/?p=19677"
+      "sourceUrl": "https://www.ffkr.com/?p=19677",
+      "timeline": [
+        {"date": "2025-04-22", "text": "Ground broken at Falcon Hill."}
+      ],
+      "next": "Opening day. We found no announcement as of December 15, 2026."
     },
     {
       "id": "jtf-castle",
@@ -119,7 +146,11 @@
       "sourceLabel": "U.S. Army news",
       "updated": "2026-07-16",
       "verified": "2026-12",
-      "sourceUrl": "https://www.edwards.af.mil/News/AFMC-News/Article/4584594/joint-task-force-castle-activated-at-hill-afb/"
+      "sourceUrl": "https://www.edwards.af.mil/News/AFMC-News/Article/4584594/joint-task-force-castle-activated-at-hill-afb/",
+      "timeline": [
+        {"date": "2026-07-16", "text": "Activated at the Hill Aerospace Museum."}
+      ],
+      "next": null
     },
     {
       "id": "northrop-east-gate-3",
@@ -136,7 +167,11 @@
       "sourceLabel": "Northrop Grumman",
       "updated": "2026-09-09",
       "verified": "2026-12",
-      "sourceUrl": "https://aiaa.org/2026/09/22/northrop-grumman-adds-utah-manufacturing-capacity-for-b-21-raider/"
+      "sourceUrl": "https://aiaa.org/2026/09/22/northrop-grumman-adds-utah-manufacturing-capacity-for-b-21-raider/",
+      "timeline": [
+        {"date": "2026-09-09", "text": "Grand opening in Layton."}
+      ],
+      "next": null
     },
     {
       "id": "kihomac-layton-expansion",
@@ -153,7 +188,11 @@
       "sourceLabel": "State announcement (Utah Business)",
       "updated": "2026-09-11",
       "verified": "2026-12",
-      "sourceUrl": "https://www.areadevelopment.com/newsitems/9-13-2026/kihomac-davis-county-utah.shtml"
+      "sourceUrl": "https://www.areadevelopment.com/newsitems/9-13-2026/kihomac-davis-county-utah.shtml",
+      "timeline": [
+        {"date": "2026-09-11", "text": "Expansion announced, with 177 new jobs expected."}
+      ],
+      "next": "An opening date. None has been announced."
     }
   ]
 }

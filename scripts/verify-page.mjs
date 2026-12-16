@@ -3,6 +3,7 @@
 // Usage: node scripts/build.mjs && node scripts/verify-page.mjs
 //   CHROME=/path/to/chrome to override the browser location.
 import http from 'node:http';
+import { existsSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -632,7 +633,7 @@ try {
       check(`building page: no sideways scroll at ${w}px, one h1, a status on every card`, r.sw <= w && r.iw === w && r.h1 === 1 && r.cards >= 3 && r.badges === r.cards, JSON.stringify(r));
       await p.close();
     }
-    const buildSels = "const sels = ['h1', '.eyebrow a', '.tagline', '.building h2', '.building h3', '.building p', '.building li', '.building a', '.building dt', '.building dd', '.building strong', '.kind', '.badge', '.site-footer p', '.site-footer a'];";
+    const buildSels = "const sels = ['h1', '.eyebrow a', '.tagline', '.building h2', '.building h3', '.building h4', '.building time', '.building p', '.building li', '.building a', '.building dt', '.building dd', '.building strong', '.kind', '.badge', '.site-footer p', '.site-footer a'];";
     const BUILD_CONTRAST = CONTRAST.replace(/const sels = \[[^\]]*\];/, buildSels);
     for (const scheme of ['light', 'dark']) {
       const p = await openPage(B, { width: 390, scheme });
@@ -656,6 +657,51 @@ try {
       check('the hero "New construction" link opens the Building at Hill page', path === '/building/', path);
       await p.close();
     }
+  }
+
+  // 11b-3a. The Hill hiring report (built in "preview" and "live").
+  if (existsSync(path.join(DIST, 'hiring-report', 'index.html'))) {
+    const R = `${ORIGIN}/hiring-report/`;
+    for (const w of [320, 390, 768]) {
+      const p = await openPage(R, { width: w });
+      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, rows: document.querySelectorAll('.rep-table tbody tr').length, small: [...document.querySelectorAll('.back-home, .rep-table a, .signup-card a, .site-footer a')].map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
+      check(`hiring report: no sideways scroll at ${w}px, one h1, rows in the tables, 44 px links`, r.sw <= w && r.h1 === 1 && r.rows >= 5 && r.small.length === 0, JSON.stringify(r).slice(0, 300));
+      await p.close();
+    }
+    const REP_CONTRAST = CONTRAST.replace(/const sels = \[[^\]]*\];/, "const sels = ['h1', '.tagline', '.report h2', '.report p', '.report li', '.report a', '.report caption', '.report th', '.report td', '.rep-tiles strong', '.rep-tiles span', '.site-footer p', '.site-footer a'];");
+    for (const scheme of ['light', 'dark']) {
+      const p = await openPage(R, { width: 390, scheme });
+      const res = await p.evaluate(REP_CONTRAST);
+      const bad = res.filter((x) => !x.ok);
+      check(`hiring report contrast WCAG AA, ${scheme} theme`, bad.length === 0 && res.length > 40, bad.length ? [...new Map(bad.map((b) => [b.sel, b])).values()].map((b) => `${b.sel} ${b.ratio}:1`).join('; ') : `${res.length} elements`);
+      await p.close();
+    }
+  }
+
+  // 11b-3b. "Send to a friend": the employer page button shares that page; each opening shares itself.
+  {
+    const FAKE = "window.__sent = []; Object.defineProperty(navigator, 'share', { configurable: true, value: async (d) => { window.__sent.push(d); } });";
+    const p = await openPage(`${ORIGIN}/employers/${hill[0].id}/`, { width: 390 });
+    await p.evaluate(FAKE);
+    await p.evaluate(click('.btn-share'));
+    await sleep(100);
+    const r = await p.evaluate(`({ sent: window.__sent, h: Math.round(document.querySelector('.btn-share').getBoundingClientRect().height) })`);
+    check('employer page: "Send this page to a friend" shares that page (44 px)', r.h >= 44 && r.sent.length === 1 && r.sent[0].url.endsWith(`/employers/${hill[0].id}/`), JSON.stringify(r));
+    await p.close();
+    const o = await openPage(`${ORIGIN}/openings/`, { width: 390 });
+    const n = await o.evaluate(`({ rows: document.querySelectorAll('#olist > li').length, btns: document.querySelectorAll('#olist .btn-share').length })`);
+    check('openings: every opening has a "Send to a friend" button', n.rows === n.btns, JSON.stringify(n));
+    if (n.rows) {
+      await o.evaluate(FAKE);
+      await o.evaluate(click('#olist .btn-share'));
+      await sleep(100);
+      const sent = await o.evaluate(`({ d: window.__sent[0], title: document.querySelector('#olist .op-title').firstChild.textContent.trim() })`);
+      const f = await openPage(sent.d.url.replace(/^https?:\/\/[^/]+/, ORIGIN), { width: 390 });
+      const got = await f.evaluate(`[...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).map(li => li.querySelector('.op-title').firstChild.textContent.trim())`);
+      check('openings: the link a friend gets shows that opening', got.includes(sent.title) && got.length < n.rows, JSON.stringify({ url: sent.d.url, got: got.slice(0, 4) }));
+      await f.close();
+    }
+    await o.close();
   }
 
   // 11b-5. The clear (X) button at the right end of each search box.
@@ -1124,7 +1170,7 @@ try {
   }
 
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
-  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'news/', 'job-fairs/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/', ...(hasChecker ? ['resume-check/'] : [])]) {
+  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'news/', ...(existsSync(path.join(DIST, 'hiring-report', 'index.html')) ? ['hiring-report/'] : []), 'job-fairs/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/', ...(hasChecker ? ['resume-check/'] : [])]) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
     await sleep(300);
     await p.close();
