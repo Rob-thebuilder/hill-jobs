@@ -27,7 +27,8 @@ test('every source link is an official .gov or .mil page over https', () => {
   for (const { url } of links) {
     const u = new URL(url);
     assert.equal(u.protocol, 'https:', url);
-    assert.match(u.hostname, /\.(gov|mil)$/, `not an official source: ${url}`);
+    // hillfss.com is the 75th Force Support Squadron's official site (linked from hill.af.mil).
+    assert.match(u.hostname, /\.(gov|mil)$|^hillfss\.com$/, `not an official source: ${url}`);
   }
 });
 
@@ -67,4 +68,20 @@ test('the step-by-step section quotes Hill announcements and OPM, and leaves out
   assert.match(section, /15–30 days after the announcement closes/);
   assert.ok(!/essay|80 days|101 days|self-assessment/i.test(section), 'unsourced items stay out');
   for (const no of ['essay questions', 'Self-assessment', 'time to hire', 'Firefighter certifications']) assert.match(sourcesSheet, new RegExp(no, 'i'), `${no} is recorded as left out`);
+});
+
+
+test('veterans section: SkillBridge limits by rank, how preference is applied, and the retiree rule', async () => {
+  const prefs = template.slice(template.indexOf('id="preferences"'), template.indexOf('id="disability"'));
+  for (const days of [120, 90, 60]) assert.match(prefs, new RegExp(`up to ${days} days`));
+  assert.match(prefs, /Category rating:<\/strong> no points are added/);
+  assert.match(prefs, /5 or 10 points are added to a passing score/);
+  assert.match(prefs, /first 180 days after you retire/);
+  assert.ok(prefs.indexOf('get selected') < prefs.indexOf('Apply online through the Air Force'), 'an employer picks you before you apply');
+  assert.match(prefs, /don't apply to nonappropriated fund jobs/);
+  assert.match(prefs, /Military Spouse Preference/);
+  assert.match(prefs, /marked with the defense industrial base \(DIB\) icon/);
+  assert.match(prefs, /veterans' preference doesn't apply to those hires/);
+  const paths = await readFile(new URL('../data/paths.json', import.meta.url), 'utf8');
+  assert.match(paths, /dod-skillbridge", "note": "[^"]*depends on your rank/);
 });

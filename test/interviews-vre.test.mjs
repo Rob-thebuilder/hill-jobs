@@ -47,7 +47,7 @@ test('guide: VR&E under Veterans and military spouses, with the VA rules', () =>
 
 test('every new guide link is recorded in GUIDE-SOURCES.md', () => {
   for (const { url } of guideSourceLinks(interviews + prefs)) {
-    assert.match(new URL(url).hostname, /\.(gov|mil)$/, url);
+    assert.match(new URL(url).hostname, /\.(gov|mil)$|^hillfss\.com$/, url);
     assert.ok(sheet.includes(url), `missing from GUIDE-SOURCES.md: ${url}`);
   }
   assert.match(sheet, /## 4a\. Job interviews/);

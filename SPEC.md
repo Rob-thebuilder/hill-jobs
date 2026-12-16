@@ -270,7 +270,7 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
   - how pay works: GS ("Rest of U.S." locality), WG (Utah wage area 139), NH pay bands, and Service Contract Act pay for contractors
   - security clearances, including what "required" and "able to obtain" mean in postings
   - getting on base for an interview (REAL ID, plus a link to Hill's own visitor page)
-  - veteran and military spouse preferences (including that veterans' preference doesn't apply under Direct Hire Authority, and VEVRAA for contractors)
+  - SkillBridge (limits by rank, defense company exception), veterans' preference (category rating vs points, documents, Direct Hire), VRA/30%/VEOA, the 180-day rule for military retirees, military spouse hiring, and VEVRAA for contractors
 - **Where:** its own page, built from `templates/guide.html` with no JavaScript. Linked from the hero ("New to Hill hiring? How it works →"), the footer and the Resume help tab.
 - **Official sources only:**
   - Every fact links to a .gov or .mil page, and a test fails if any source link is on another domain.
