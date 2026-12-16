@@ -77,6 +77,7 @@ Still open:
 
 ### 75th Force Support Squadron (AF1M, NAF pay plans NA/NF/CY)
 - **Roles, all high:** child and youth program assistant (×13), recreation assistant (×15), guest services representative (×8), cook (×13), food service worker, custodial worker (×5), laborer (×5), automotive mechanic (×2), mobile equipment servicer (×4), office automation clerk (×4), human resources assistant (×6), accounting technician (×5), cashier, library technician.
+- Dec 16, 2026: the "View jobs" USAJOBS search was missing pay plan CY (Child and Youth Program), which Hill's Child Development Center and Youth Center assistant jobs use (e.g. usajobs.gov/job/861470500, "CY 1 - 2", Hill AFB, UT; usajobs.gov/job/793620100). CY added, so child care openings now count. Description now names youth centers and recreation (hillfss.com lists child care, youth programs, fitness, golf, bowling, lodging and outdoor recreation).
 - ⚑ Caveat: these are Air Force NAF postings at Hill, assumed to be the 75th FSS. NAF jobs at Hill are almost always FSS, but the postings don't name the squadron.
 
 ### Air Force Civilian Career Training (AF1Y): 57 Hill postings

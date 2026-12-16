@@ -276,7 +276,7 @@
       "base": "hill",
       "name": "75th Force Support Squadron (Air Force Services)",
       "type": "federal",
-      "description": "Nonappropriated-fund jobs at Hill: child development centers, fitness, golf, bowling, lodging, dining",
+      "description": "Nonappropriated-fund jobs at Hill: child and youth centers, fitness, golf, bowling, lodging, recreation, dining",
       "categories": [
         "admin-business",
         "internships-entry",
@@ -299,9 +299,9 @@
         "Library technician"
       ],
       "worksite": { "onBase": true },
-      "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=AF1M&pp=NA&pp=NF&pp=NL&pp=NS",
+      "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=AF1M&pp=NA&pp=NF&pp=NL&pp=NS&pp=CY",
       "secondaryUrl": "https://hillfss.com/careers/",
-      "verified": "2026-11",
+      "verified": "2026-12",
       "sourceUrl": "https://hillfss.com/careers/"
     },
     {

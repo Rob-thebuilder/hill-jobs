@@ -22,7 +22,7 @@ const emp = (id, jobsUrl) => ({ id, jobsUrl });
 test('every current USAJOBS jobsUrl maps to API params', () => {
   const expected = {
     'air-force-civilian-hill': { LocationName: 'Hill AFB, Utah', Organization: 'AF1M' },
-    '75th-force-support-squadron': { LocationName: 'Hill AFB, Utah', Organization: 'AF1M', JobGradeCode: 'NA;NF;NL;NS' },
+    '75th-force-support-squadron': { LocationName: 'Hill AFB, Utah', Organization: 'AF1M', JobGradeCode: 'NA;NF;NL;NS;CY' },
     'af-civilian-career-training': { LocationName: 'Hill AFB, Utah', Organization: 'AF1Y' },
     'dla-hill': { LocationName: 'Hill AFB, Utah', Organization: 'DD07' },
     'deca-hill-commissary': { LocationName: 'Hill AFB, Utah', Organization: 'DD34' },
@@ -92,7 +92,7 @@ test('success: one request per eligible entry with exactly the documented header
     assert.equal(s.url.searchParams.get('LocationName'), 'Hill AFB, Utah');
   }
   const fss = seen.find((s) => s.url.searchParams.get('JobGradeCode'));
-  assert.equal(fss.url.searchParams.get('JobGradeCode'), 'NA;NF;NL;NS');
+  assert.equal(fss.url.searchParams.get('JobGradeCode'), 'NA;NF;NL;NS;CY');
   assert.ok(!('aafes-hill-exchange' in r.counts));
 });
 
