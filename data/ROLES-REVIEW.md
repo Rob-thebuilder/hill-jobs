@@ -128,6 +128,7 @@ Sources are job postings at Hill or nearby. Many are aggregator copies, and some
 | | Aircraft structural repair technician | medium |
 | | Machinist, structures engineer, logistics specialist, quality inspector | ⚑ inferred from the company's Layton work |
 | **ES3** | Aircraft wing shop technician, sheet metal mechanic (aircraft), F-16 structural repair specialist, aerospace engineer (MRO), aircraft technical support manager | high: Clearfield postings ([wing shop](https://www.career.com/job/es3/aircraft-wing-shop-technician/j202510030810493305667), [structural repair SME](https://career.com/job/es3/subject-matter-expert-f-16-structural-repair/j202502171141406814125), [sheet metal](https://ability.usnlx.com/clearfield-ut/aircraft-sheetmetal-mechanic/797ECDB9FE744C0EBCE12D14186DC72C/job)) |
+| | Machine shop technician, materials coordinator, project engineer, network, systems and cybersecurity administrator | high: open on [ES3's own jobs page](https://www.es3inc.com/employment/opportunities/) in December 2026 |
 | **Systems Implementers** | Java web developer, systems analyst, configuration manager | high: Clearfield/Hill postings ([Java developer](https://tealhq.com/job/java-web-developer_6fed0ba8-725c-43b6-a29b-833a3a87fe96), [analyst/config manager](https://www.tealhq.com/job/jr-analyst-configuration-manager_7ea1a44fd2deb67329ba0a6653a5283308824)) |
 | | Software developer | medium |
 | | Database developer (Oracle) | ⚑ from the tech stack in a posting |
@@ -195,3 +196,11 @@ These results are from the build on 2026-11-08, with live titles. `node --test` 
 | L3Harris | 0 | Its Utah jobs are all in Salt Lake City, which is outside "Northern Utah" |
 | SAIC, RTX | not read | The sites refuse automated requests |
 | Amentum, STS, Exchange | not read | No usable location filter or public feed (see `data/job-sources.json`) |
+
+## Added December 2026 (employer pages)
+
+| Employer | Roles | Evidence |
+|---|---|---|
+| **DISA** | IT cybersecurity specialist (data management), IT cybersecurity specialist (systems analysis), IT specialist (network), IT project manager, management analyst | high: DISA titles listing Ogden/Hill in USAJOBS or our own daily record ([data management](https://www.usajobs.gov/job/896577900), [network](https://www.usajobs.gov/job/896563700)) |
+| **DLA** | Transportation assistant | high: [USAJOBS 895365900](https://www.usajobs.gov/job/895365900), DLA Distribution Ogden |
+| **75th Medical Group** | Industrial hygienist, social worker (mental health) | high: [895193500](https://www.usajobs.gov/job/895193500), [895226100](https://www.usajobs.gov/job/895226100) |

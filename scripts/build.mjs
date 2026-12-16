@@ -105,6 +105,10 @@ export function validateData(data, schema) {
     if (seen.has(e.id)) named.push(`employer "${e.id}": duplicate id`);
     seen.add(e.id);
     if (data.bases && !(e.base in data.bases)) named.push(`employer "${e.id}": unknown base "${e.base}"`);
+    if (e.page) {
+      for (const id of e.page.related?.ids || []) if (id === e.id || !data.employers.some((o) => o.id === id)) named.push(`employer "${e.id}": page.related has an unknown employer "${id}"`);
+      if (MONEY.test(JSON.stringify(e.page))) named.push(`employer "${e.id}": page has a dollar figure; pay and contract values never go there`);
+    }
   }
 
   const emp = schema.properties.employers.items.properties;
@@ -435,9 +439,10 @@ ${shown.map(titleItem).join('\n')}
     : '';
 
   const tips = [
+    ...(e.page?.tips || []).map((t) => `      <li>${esc(t)}</li>`),
     `      <li><a href="${prefix}how-hiring-works/">How hiring at Hill works</a>: base access, clearances and what to expect after you apply.</li>`,
     e.type === 'federal'
-      ? `      <li>Federal jobs use a long, detailed resume. <a href="${prefix}?tab=resume#resume-help">Free federal resume help near Hill</a>.</li>`
+      ? `      <li>Federal resumes can't be longer than two pages. <a href="${prefix}?tab=resume#resume-help">Free federal resume help near Hill</a>.</li>`
       : `      <li>Many contractor sites screen resumes by keyword. Match the wording in the posting. <a href="${prefix}?tab=resume#resume-help">Free resume help near Hill</a>.</li>`,
     e.categories.includes('trades-maintenance')
       ? `      <li>Need a certificate first? <a href="${prefix}get-trained/#trades">Trade schools and apprenticeships near Hill</a>.</li>`
@@ -482,13 +487,19 @@ ${sim.map((o) => `      <li><a href="../${esc(o.id)}/">${esc(o.name)}</a> <span 
   }).replace(/</g, '\\u003c');
 
   const about = /[.!?]$/.test(e.description) ? e.description : `${e.description}.`;
+  // Hand-checked detail for this page only (data/EMPLOYER-PAGES-REVIEW.md has the evidence).
+  const relatedTo = (e.page?.related?.ids || []).map((id) => allEmployers.find((o) => o.id === id)).filter(Boolean);
+  const more = e.page
+    ? `${e.page.more.map((t) => `    <p>${esc(t)}</p>`).join('\n')}\n${relatedTo.length ? `    <p>${esc(e.page.related.text)} ${relatedTo.map((o) => `<a href="../${esc(o.id)}/">${esc(o.name)}</a>`).join(' · ')}</p>\n` : ''}`
+    : '';
+  const moreChecked = e.page ? `    <p class="note">Details checked ${verifiedLabel(e.page.checked)}. Each posting is different, so go by the one you're applying to.</p>\n` : '';
   return fill(template, {
     where: e.worksite ? `    <p class="where-page"><strong>Where they work:</strong> ${esc(worksiteText(e.worksite))}.${e.worksite.falconHill ? ' Falcon Hill has buildings both inside and outside the base fence, so ask whether you’ll need base access.' : ''}</p>\n` : '',
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
-    title: esc(`${e.name} jobs at ${base.name}, ${base.state} · ${site.siteName}`),
-    ogTitle: esc(`${e.name} jobs at ${label}`),
-    description: esc(clip(`${e.name} at ${base.name}: ${about} See kinds of work, recent openings and where to apply.`, 160)),
+    title: esc(`${e.page?.title || `${e.name} jobs at ${base.name}, ${base.state}`} · ${site.siteName}`),
+    ogTitle: esc(e.page?.title || `${e.name} jobs at ${label}`),
+    description: esc(e.page?.description || clip(`${e.name} at ${base.name}: ${about} See kinds of work, recent openings and where to apply.`, 160)),
     canonical: esc(canonical),
     ogImage: esc(`${root}/assets/og.png`),
     breadcrumbs,
@@ -502,6 +513,8 @@ ${sim.map((o) => `      <li><a href="../${esc(o.id)}/">${esc(o.name)}</a> <span 
     secondary,
     verified: verifiedLabel(e.verified),
     about: esc(about),
+    more,
+    moreChecked,
     roles,
     categories,
     jobTypeLinks,
