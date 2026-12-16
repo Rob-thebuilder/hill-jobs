@@ -69,6 +69,13 @@
   ],
   "reminders": [
     {
+      "id": "skillbridge-and-retiree-rules",
+      "what": "SkillBridge rank limits and the 180-day military retiree rule in the hiring guide (#preferences)",
+      "next": "2027-01-15",
+      "everyMonths": 6,
+      "how": "Recheck AFI 36-2671 and the SkillBridge defense company notice, and whether the FY2027 NDAA changed 5 U.S.C. 3326 or its depot exception. Sources: GUIDE-SOURCES.md section 5. Update templates/guide.html, data/paths.json and the skillbridge tip in data/newsletter-plan.json."
+    },
+    {
       "id": "employer-page-details",
       "what": "Employer pages with hand-checked details (the `page` block in data/employers.json)",
       "next": "2027-06-15",

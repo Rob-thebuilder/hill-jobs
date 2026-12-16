@@ -72,8 +72,8 @@
       ]
     },
     "veterans-preference": {
-      "title": "Veterans: claim your preference points",
-      "body": "Veterans' preference adds 5 or 10 points to qualified veterans' scores on most new federal hires. The 10-point level covers a service-connected disability or a Purple Heart. Veterans rated 30% or more disabled can be hired without competing. Upload your proof of service with every application, or the points may not count. One catch: preference doesn't apply to Direct Hire jobs.",
+      "title": "Veterans: how preference really works",
+      "body": "How preference helps depends on the announcement. Some add 5 or 10 points to your score. Others use category rating, which adds no points but lists veterans with preference first in their group. The 10-point level covers a service-connected disability or a Purple Heart. Agencies can also choose to hire veterans rated 30% or more without competition. Upload your proof of service every time. One catch: preference doesn't apply to Direct Hire jobs.",
       "links": [
         {
           "label": "Veteran and military spouse preferences",
@@ -143,7 +143,7 @@
     },
     "skillbridge": {
       "title": "SkillBridge: start before you separate",
-      "body": "DoD SkillBridge lets service members work for a civilian employer during their last 180 days of service. You keep your military pay while you train. Search the SkillBridge locations list for Utah. Hill members attend a SkillBridge briefing at the base education office first, and your command has to approve it, so start early.",
+      "body": "DoD SkillBridge lets service members work with a civilian employer during their last 180 days of service, on military pay. How long you get depends on your rank: 60 to 120 days in the Air Force. Requests with defense companies can be an exception. Hill members need counseling at the base Education Center before they apply, and the commander has to approve it, so start early. Airmen can apply up to a year before they separate.",
       "links": [
         {
           "label": "More ways to find Hill jobs",
@@ -376,8 +376,8 @@
     },
     {
       "sendDate": "2027-03-16",
-      "headline": "Veterans' preference: how the points work",
-      "lead": "Veterans' preference can add points to your score on federal applications, but it doesn't apply to every job. This week covers how the points work, the routes that let disabled veterans skip the competition, and the one kind of hiring where preference doesn't count.",
+      "headline": "Veterans' preference: how it really works",
+      "lead": "Veterans' preference can help on federal applications, but it doesn't work the same way on every job. This week covers how it's applied, the routes that let disabled veterans skip the competition, and the one kind of hiring where preference doesn't count.",
       "spotlight": "axient",
       "tip": "veterans-preference",
       "training": "slcc-aviation-maintenance"

@@ -7,8 +7,8 @@
       "title": "Leaving the military, or a veteran",
       "intro": "Where to start if you're getting out of the service or already have, and want a job at or near Hill.",
       "items": [
-        { "ref": "program:dod-skillbridge", "note": "In your last 180 days of service: an internship with a civilian employer while still on active duty." },
-        { "ref": "guide:preferences", "note": "Veterans' preference, the VRA and 30% disability paths, and when preference doesn't apply." },
+        { "ref": "program:dod-skillbridge", "note": "Work with a civilian employer before you separate, on military pay. How long depends on your rank." },
+        { "ref": "guide:preferences", "note": "SkillBridge limits by rank, how veterans' preference works, and the rule for new military retirees." },
         { "ref": "resource:va-vre", "note": "VA help with training, school and finding work for veterans with a VA disability rating of 10% or more." },
         { "ref": "resource:hill-mfrc" },
         { "ref": "resource:dws-veterans" },
