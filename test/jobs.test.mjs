@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { safeUrl, parseDate, workdayPosted, makePay, payLabel, payRange, usajobsJob, applyHistory, isNew, jobsByEmployer, uniqueByTitle } from '../scripts/lib/jobs.mjs';
+import { safeUrl, parseDate, workdayPosted, makePay, payLabel, payRange, usajobsJob, applyHistory, isNew, jobsByEmployer, uniqueByTitle, isClosed } from '../scripts/lib/jobs.mjs';
 import { cleanTitle } from '../scripts/lib/usajobs.mjs';
 
 test('links: https only, optionally on the same host; ports and credentials removed or refused', () => {
@@ -57,6 +57,24 @@ test('USAJOBS jobs win for federal cards; contractors use their careers site; on
   const out = jobsByEmployer(employers, { jobs: { af: [{ title: 'A' }, { title: 'A' }] } }, { jobs: { lm: [{ title: 'B', url: 'https://x/1' }] } });
   assert.deepEqual(out, { af: [{ title: 'A' }], lm: [{ title: 'B', url: 'https://x/1' }] });
   assert.deepEqual(uniqueByTitle([{ title: 'X', url: 'https://a/' }, { title: 'X' }, null]), [{ title: 'X', url: 'https://a/' }]);
+});
+
+test('a USAJOBS close date is kept, and a posting past its close date never shows', () => {
+  const item = { MatchedObjectDescriptor: {
+    PositionTitle: 'SHEET METAL MECHANIC (AIRCRAFT)',
+    PositionURI: 'https://www.usajobs.gov/job/896535700',
+    PublicationStartDate: '2026-12-15T00:00:00.0000',
+    ApplicationCloseDate: '2026-12-21T23:59:59.9970',
+  } };
+  const job = usajobsJob(item, cleanTitle);
+  assert.equal(job.closes, '2026-12-21');
+  assert.equal(isClosed(job, '2026-12-21'), false, 'still open on its closing day');
+  assert.equal(isClosed(job, '2026-12-22'), true);
+  assert.equal(isClosed({ title: 'No date' }, '2030-01-01'), false, 'no close date: shown while the source lists it');
+  const employers = [{ id: 'af' }];
+  const jobs = { af: [{ title: 'Old', closes: '2026-12-10' }, { title: 'Open', closes: '2026-12-21' }, { title: 'Open', closes: '2026-12-01' }] };
+  assert.deepEqual(jobsByEmployer(employers, { jobs }, null, '2026-12-16'), { af: [{ title: 'Open', closes: '2026-12-21' }] }, 'closed ones drop before duplicates are merged');
+  assert.deepEqual(jobsByEmployer(employers, { jobs: { af: [{ title: 'Old', closes: '2026-12-10' }] } }, null, '2026-12-16'), {}, 'an employer with only closed postings has none');
 });
 
 test('history: first run marks nothing new; titles that appear later are new for 7 days; old entries expire', () => {

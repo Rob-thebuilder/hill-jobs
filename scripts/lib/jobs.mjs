@@ -134,14 +134,20 @@ export function usajobsJob(item, cleanTitle) {
     title,
     url,
     posted: parseDate(d?.PublicationStartDate),
+    closes: parseDate(d?.ApplicationCloseDate),
     pay: rem ? makePay(rem.MinimumRange, rem.MaximumRange, rem.RateIntervalCode) : null,
   });
+}
+
+/** The posting's close date (USAJOBS gives one) is before today (YYYY-MM-DD, Mountain). */
+export function isClosed(job, today) {
+  return !!job?.closes && job.closes < today;
 }
 
 /** Drops empty fields so the JSON stays small. */
 export function tidy(job) {
   const out = { title: job.title };
-  for (const k of ['url', 'posted', 'pay', 'firstSeen']) if (job[k]) out[k] = job[k];
+  for (const k of ['url', 'posted', 'closes', 'pay', 'firstSeen']) if (job[k]) out[k] = job[k];
   return out;
 }
 
@@ -156,11 +162,13 @@ export function uniqueByTitle(jobs) {
  * Every employer's current jobs: USAJOBS for federal cards when it has any, else the careers site,
  * the same rule the pages already use for titles. Returns { id: [job, …] }.
  */
-export function jobsByEmployer(employers, jobCounts, careers) {
+export function jobsByEmployer(employers, jobCounts, careers, today = null) {
   const out = {};
   for (const e of employers) {
     const usa = jobCounts?.jobs?.[e.id];
-    const list = usa?.length ? usa : careers?.jobs?.[e.id] || [];
+    const raw = usa?.length ? usa : careers?.jobs?.[e.id] || [];
+    // A posting whose close date has passed never shows, even if a source still lists it.
+    const list = today ? raw.filter((j) => !isClosed(j, today)) : raw;
     if (list.length) out[e.id] = uniqueByTitle(list);
   }
   return out;

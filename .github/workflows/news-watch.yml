@@ -1,0 +1,46 @@
+name: Daily news watch
+
+on:
+  schedule:
+    - cron: '25 14 * * *' # daily 14:25 UTC (7:25–8:25 am Mountain), after the morning rebuild
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      # The last news-watch issue (open or closed) carries a hidden list of what was already
+      # reported, so each story, broken link or passed date is "new" only once.
+      - name: Get the last report's list
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh issue list --label news-watch --state all --limit 1 --json body --jq '.[0].body // ""' > last-issue.md || true
+      - name: Find new stories and check news links
+        run: node scripts/find-news.mjs --report watch.md --count count.txt --prev last-issue.md
+      # A new issue only when something is new; earlier issues stay open until they're worked.
+      - name: Open the news-watch issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          read -r total < count.txt
+          if [ "$total" -gt 0 ]; then
+            gh label create news-watch --color 0e8a16 --description "New Hill news to review for /news/, and news links to fix" 2>/dev/null || true
+            gh issue create --title "News watch: $(date -u +%F)" --label news-watch --body-file watch.md
+          else
+            echo "Nothing new today"
+          fi
+      - name: Summary
+        if: always()
+        run: test -f watch.md && cat watch.md >> "$GITHUB_STEP_SUMMARY" || true
