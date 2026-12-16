@@ -6,12 +6,13 @@ Researched 2026-11-09 by four research agents plus a careers-link check.
 
 Sources: web and job-board searches for Hill AFB, Ogden, Clearfield, Layton and Roy; USAspending orders performed at Hill; and rechecks of the open leads from Rounds 7-13, with careers boards read in the built-in browser on Rob's Mac. Same rule as Rounds 7-13: a real Hill workforce, the company's own careers board showing a Hill-area opening today, and 3+ kinds of Hill roles.
 
-### Added (3)
+### Added (4)
 | Employer | Hill openings today | Evidence |
 |---|---|---|
 | NexOne | Aircraft Equipment Specialist (Hill AFB), Contract Program Manager (Hill AFB, posted Dec 14), AI Specialist (Clearfield). | Own ApplicantPro board, found this round (an earlier round had "no careers board found"): [4180290](https://nexone.applicantpro.com/jobs/4180290), [4305507](https://nexone.applicantpro.com/jobs/4305507), [4282310](https://nexone.applicantpro.com/jobs/4282310). Office in Clearfield. The board is one our daily job reader supports. |
 | Dark Wolf Solutions | Six Ogden jobs: Cloud Systems Engineer, Cloud Operations Support Specialist (Tier 2), Tier 1 Help Desk Technician, DevSecOps Engineer, Security Control Assessor Representative, Penetration Tester (Ogden or Salt Lake City). A seventh, Test Planner and Manager, lists Ogden among four cities. | Own [Greenhouse board](https://job-boards.greenhouse.io/darkwolfsolutions). The [assessor](https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8034445003) and [penetration tester](https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8196083003) postings name Hill Air Force Base. Was "one posting" before. |
 | M.C. Dean | Five Ogden jobs: Electrical Critical Facility Technician 2, 3 and 4; Mechanical Critical Facility Technician 2 and 3. | [Own board](https://careers.mcdean.com/jobs?keywords=Ogden). USAspending order 47QFRA25F0003, infrastructure maintenance for DISA in Ogden, is performed at ZIP 84056 (Hill AFB) and runs into 2027. **Closest call of the three:** two kinds of jobs are open today; the third (facilities engineering manager) is from an undated ClearanceJobs posting. |
+| Peerless Technologies | Senior Software Engineer (F-22) and Journeyman Avionics Engineer (F-22), both at Hill AFB. Added later the same day after Rob opened its careers page. | [Own board near 84015](https://epeerless.com/careers/?postalCode=84015&distance=25mi): [software](https://epeerless.com/careers/?distance=25mi&jobId=b1d286c4-1c49-a3b1-e39b-cb2b2975a6ba), [avionics](https://epeerless.com/careers/?distance=25mi&jobId=bfcce47f-1431-0c93-1a37-093cf200a30a). **The job list appears only after you scroll or move the mouse**, which is why earlier rounds saw an empty page. Like M.C. Dean, two kinds are open today; safety manager and acquisition program manager are from aggregator copies. |
 
 ### Close: recheck next time
 | Employer | What we found |
@@ -20,7 +21,6 @@ Sources: web and job-board searches for Hill AFB, Ogden, Clearfield, Layton and 
 | Modern Technology Solutions (MTSI) | Own board: still two (System Architecture Engineer, Senior Test Operations Engineer). |
 | Davidson Technologies | Own board: still two, both in Roy (Software Systems Engineer (MBSE), Technical Expert (Architect)). |
 | Flatter | New name. Five or so Hill IT postings (service desk, network engineer, configuration manager, IT project manager, client support), all "in support of a proposal". Add only if it wins the work. |
-| Peerless Technologies | Careers page loads but shows no job list, even in a browser. F-22 avionics engineer in Ogden still on aggregators. |
 
 ### Researched, not added
 | Employer | Why |

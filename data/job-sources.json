@@ -45,6 +45,7 @@
     "accenture-federal": "Salesforce careers portal (its old Greenhouse board redirects there); no adapter.",
     "c3el": "Greenhouse board; no adapter yet.",
     "dark-wolf-solutions": "Greenhouse board; no adapter yet.",
+    "peerless-technologies": "ClearCompany job list that loads by script, only after the visitor scrolls or moves the mouse; no adapter.",
     "mc-dean": "Custom careers site that only renders in a browser; no adapter.",
     "odyssey-systems": "iCIMS board; no adapter.",
     "astrion": "Careers portal search loads by script; no adapter.",
