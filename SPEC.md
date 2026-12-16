@@ -143,6 +143,7 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
 
 ### Events (`data/events.json`, `data/event-sources.json`)
 - **Covers:** job fairs, resume workshops and meet-and-greets at Hill AFB or in Northern Utah (the same `data/locations.json` rule as §6). Types: Job fair, Workshop, Meet & greet.
+  - Online events are statewide ones, plus nationwide virtual fairs for people with security clearances (approved 2026-12-15), labeled "Online (nationwide)".
 - **Where events come from:**
   - **Curated events** in `data/events.json`, with `start` as `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM` Mountain Time.
   - **Calendars read at every build:** public calendars using The Events Calendar REST API (Ogden-Weber Tech, Utah Veterans and Military Affairs, Air Force Civilian Service). An event is kept only if its title or category is job-related (`keywords`) and it's nearby, or its title names Hill AFB.

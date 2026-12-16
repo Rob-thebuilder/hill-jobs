@@ -2,6 +2,17 @@
   "_note": "Curated events (job fairs, resume workshops, meet-and-greets) near Hill AFB. Dates are Mountain Time. Past events drop off the page automatically at the next build. Events read from public calendars (event-sources.json) are added at build time. 'annual' lists recurring events whose next date isn't posted yet.",
   "events": [
     {
+      "id": "cleared-virtual-fair-2027-01",
+      "title": "Virtual Career Fair for Cleared Professionals: All Clearance Levels",
+      "type": "job-fair",
+      "start": "2027-01-06T10:00",
+      "end": "2027-01-06T13:00",
+      "city": "Online (nationwide)",
+      "host": "ClearanceJobs",
+      "url": "https://about.clearancejobs.com/candidates/career-events/nationwide-1-6",
+      "sourceUrl": "https://about.clearancejobs.com/candidates/career-events/nationwide-1-6"
+    },
+    {
       "id": "utah-virtual-job-fair-2027-01",
       "title": "Utah Statewide Virtual Job Fair",
       "type": "job-fair",
@@ -10,6 +21,18 @@
       "host": "Utah Department of Workforce Services",
       "url": "https://calendar.time.ly/m8f731qv/stream;event=78530265;instance=20270107100000?lang=en-US",
       "sourceUrl": "https://calendar.time.ly/m8f731qv/stream;event=78530265;instance=20270107100000?lang=en-US"
+    },
+    {
+      "id": "employment-essentials-logan-2027-01",
+      "title": "Employment Essentials Workshop (free)",
+      "type": "workshop",
+      "start": "2027-01-13T08:30",
+      "end": "2027-01-13T12:00",
+      "venue": "Bridgerland Technical College, 1301 N 600 W, Room 824",
+      "city": "Logan, UT",
+      "host": "Utah Department of Workforce Services",
+      "url": "https://calendar.time.ly/m8f731qv/event/78533619/20270113083000",
+      "sourceUrl": "https://calendar.time.ly/m8f731qv/event/78533619/20270113083000"
     },
     {
       "id": "weber-spring-fair-2027-01",
@@ -48,6 +71,18 @@
       "sourceUrl": "https://www.usu.edu/career-design-center/students/career-fair"
     },
     {
+      "id": "employment-essentials-logan-2027-02",
+      "title": "Employment Essentials Workshop (free)",
+      "type": "workshop",
+      "start": "2027-02-10T08:30",
+      "end": "2027-02-10T12:00",
+      "venue": "Bridgerland Technical College, 1301 N 600 W, Room 824",
+      "city": "Logan, UT",
+      "host": "Utah Department of Workforce Services",
+      "url": "https://calendar.time.ly/m8f731qv/event/78533619/20270210083000",
+      "sourceUrl": "https://calendar.time.ly/m8f731qv/event/78533619/20270210083000"
+    },
+    {
       "id": "weber-summer-job-fair-2027-02",
       "title": "Weber State Summer Job Fair",
       "type": "job-fair",
@@ -60,6 +95,29 @@
       "sourceUrl": "https://www.weber.edu/careerservices/events/"
     },
     {
+      "id": "cleared-virtual-fair-2027-02",
+      "title": "Virtual Career Fair for Cleared Professionals: Cybersecurity",
+      "type": "job-fair",
+      "start": "2027-02-24T10:00",
+      "end": "2027-02-24T13:00",
+      "city": "Online (nationwide)",
+      "host": "ClearanceJobs",
+      "url": "https://about.clearancejobs.com/candidates/career-events/cyber-2-24",
+      "sourceUrl": "https://about.clearancejobs.com/candidates/career-events/cyber-2-24"
+    },
+    {
+      "id": "employment-essentials-logan-2027-03",
+      "title": "Employment Essentials Workshop (free)",
+      "type": "workshop",
+      "start": "2027-03-10T08:30",
+      "end": "2027-03-10T12:00",
+      "venue": "Bridgerland Technical College, 1301 N 600 W, Room 824",
+      "city": "Logan, UT",
+      "host": "Utah Department of Workforce Services",
+      "url": "https://calendar.time.ly/m8f731qv/event/78533619/20270414083000",
+      "sourceUrl": "https://calendar.time.ly/m8f731qv/event/78533619/20270414083000"
+    },
+    {
       "id": "davis-tech-career-fair-2027-03",
       "title": "Davis Tech Career Fair",
       "type": "job-fair",
@@ -70,6 +128,64 @@
       "host": "Davis Technical College",
       "url": "https://davistech.edu/calendar/career-fair/",
       "sourceUrl": "https://davistech.edu/calendar/career-fair/"
+    },
+    {
+      "id": "cleared-virtual-fair-2027-03",
+      "title": "Virtual Career Fair for Cleared Professionals: Mid-Level and Advanced",
+      "type": "job-fair",
+      "start": "2027-03-31T09:00",
+      "end": "2027-03-31T12:00",
+      "city": "Online (nationwide)",
+      "host": "ClearanceJobs",
+      "url": "https://about.clearancejobs.com/candidates/career-events/mid-level-advanced-3-31",
+      "sourceUrl": "https://about.clearancejobs.com/candidates/career-events/mid-level-advanced-3-31"
+    },
+    {
+      "id": "cleared-virtual-fair-2027-04",
+      "title": "Virtual Career Fair for Cleared Professionals: Engineering",
+      "type": "job-fair",
+      "start": "2027-04-07T09:00",
+      "end": "2027-04-07T12:00",
+      "city": "Online (nationwide)",
+      "host": "ClearanceJobs",
+      "url": "https://about.clearancejobs.com/candidates/career-events/engineering-4-7",
+      "sourceUrl": "https://about.clearancejobs.com/candidates/career-events/engineering-4-7"
+    },
+    {
+      "id": "employment-essentials-logan-2027-04",
+      "title": "Employment Essentials Workshop (free)",
+      "type": "workshop",
+      "start": "2027-04-14T08:30",
+      "end": "2027-04-14T12:00",
+      "venue": "Bridgerland Technical College, 1301 N 600 W, Room 824",
+      "city": "Logan, UT",
+      "host": "Utah Department of Workforce Services",
+      "url": "https://calendar.time.ly/m8f731qv/event/78533619/20270414083000",
+      "sourceUrl": "https://calendar.time.ly/m8f731qv/event/78533619/20270414083000"
+    },
+    {
+      "id": "employment-essentials-logan-2027-05",
+      "title": "Employment Essentials Workshop (free)",
+      "type": "workshop",
+      "start": "2027-05-12T08:30",
+      "end": "2027-05-12T12:00",
+      "venue": "Bridgerland Technical College, 1301 N 600 W, Room 824",
+      "city": "Logan, UT",
+      "host": "Utah Department of Workforce Services",
+      "url": "https://calendar.time.ly/m8f731qv/event/78533619/20270414083000",
+      "sourceUrl": "https://calendar.time.ly/m8f731qv/event/78533619/20270414083000"
+    },
+    {
+      "id": "employment-essentials-logan-2027-06",
+      "title": "Employment Essentials Workshop (free)",
+      "type": "workshop",
+      "start": "2027-06-09T08:30",
+      "end": "2027-06-09T12:00",
+      "venue": "Bridgerland Technical College, 1301 N 600 W, Room 824",
+      "city": "Logan, UT",
+      "host": "Utah Department of Workforce Services",
+      "url": "https://calendar.time.ly/m8f731qv/event/78533619/20270414083000",
+      "sourceUrl": "https://calendar.time.ly/m8f731qv/event/78533619/20270414083000"
     },
     {
       "id": "hill-veterans-job-fair-2027-09",
