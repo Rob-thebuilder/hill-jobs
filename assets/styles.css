@@ -1004,3 +1004,33 @@ mark.rc-n { background: var(--rc-bad-bg); color: var(--rc-bad); text-decoration:
 .rep-table th:first-child { padding-left: 0; text-align: left; overflow-wrap: anywhere; }
 .rep-table thead th { font-size: .8rem; font-weight: 800; color: var(--muted); vertical-align: bottom; }
 .rep-table tbody a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
+/* ---------- Saved jobs and searches (assets/saved.js, /saved/) ---------- */
+.btn-save, .btn-save-search {
+  min-height: 44px; padding: .35rem .95rem; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--chip-border); background: transparent; color: var(--text); font: 700 .9rem/1.2 var(--font);
+}
+.btn-save { margin-top: .35rem; }
+.op > .btn-share { margin-right: .4rem; }
+.btn-save::before, .btn-save-search::before { content: "☆ " / ""; }
+.btn-save[aria-pressed="true"]::before, .btn-save-search[aria-pressed="true"]::before { content: "★ " / ""; color: var(--amber); }
+.btn-save[aria-pressed="true"], .btn-save-search[aria-pressed="true"] { border-color: var(--amber); }
+.btn-save:hover, .btn-save-search:hover { border-color: var(--link); color: var(--link); }
+.btn-save-search[hidden] { display: none; }
+.results-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+.op-seen-new { padding: .15rem .55rem; border-radius: 999px; border: 1.5px solid var(--amber); font-weight: 800; }
+.saved-link { margin: 0; font-weight: 700; }
+.saved-link[hidden], .saved [hidden] { display: none; }
+.saved-link a { display: inline-flex; align-items: center; min-height: 44px; }
+.saved section { margin-top: 1.5rem; }
+.saved h2 { margin: 0 0 .6rem; }
+.saved-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.saved-item { padding: .8rem 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.saved-title { margin: 0; font-weight: 800; font-size: 1.05rem; line-height: 1.3; overflow-wrap: anywhere; }
+.saved-job { display: inline-flex; align-items: center; min-height: 44px; }
+.saved-meta { margin: .25rem 0 0; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+.saved-new { color: var(--text); }
+.saved-gone { margin: .35rem 0 0; font-size: .9rem; font-style: italic; }
+.saved-actions { margin: .35rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+.saved-open { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
+.js .saved-nojs { display: none; }

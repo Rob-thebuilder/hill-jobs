@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+{{analytics}}<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your saved jobs and searches · {{siteName}}</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>document.documentElement.className = 'js';</script>
+<script src="../assets/match.js" defer></script>
+<script src="../assets/saved.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero hero-small">
+  <div class="wrap hero-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">{{siteName}}</a></li><li><a href="../openings/">Openings</a></li><li><span aria-current="page">Saved</span></li></ol></nav>
+    <h1>Your saved jobs and searches</h1>
+    <p class="tagline">Kept on this device only. Nothing is sent to Work At Hill.</p>
+  </div>
+</header>
+
+<main id="main" class="wrap saved" tabindex="-1">
+  <div id="saved-app">
+    <p class="note saved-nojs">Saving needs JavaScript, which is turned off in this browser. Every opening is still on the <a href="../openings/">Openings page</a>.</p>
+    <p class="note" data-state="nostore" hidden>This browser won't let the site save anything, which often happens in a private window. In a regular window, the Save buttons on the <a href="../openings/">Openings page</a> will work.</p>
+    <div data-state="ready" hidden>
+      <section aria-labelledby="h-searches">
+        <h2 id="h-searches">Saved searches<span id="saved-searches-count"></span></h2>
+        <p class="note" data-state="offline" hidden>Today's openings couldn't be loaded, so the counts are missing. The links still work.</p>
+        <ul class="saved-list" id="saved-searches"></ul>
+        <p class="note" data-state="nosearches" hidden>None yet. On the <a href="../openings/">Openings page</a>, pick a job type, an employer, a pay level or a skill like “NDI” or “Secret”, then press <strong>Save this search</strong>. Each time you come back, this page shows how many openings are new since your last look.</p>
+      </section>
+      <section aria-labelledby="h-jobs">
+        <h2 id="h-jobs">Saved jobs<span id="saved-jobs-count"></span></h2>
+        <ul class="saved-list" id="saved-jobs"></ul>
+        <button type="button" class="reset" id="saved-clear-gone" hidden></button>
+        <p class="note" data-state="nojobs" hidden>None yet. Press <strong>Save</strong> on any opening to keep it here while you decide.</p>
+      </section>
+      <p class="note saved-device">Saved items live in this browser. They won't show on another phone or computer, and clearing your browser's site data deletes them. <a href="../privacy/">Privacy</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">Work At Hill is an independent directory and is not affiliated with or endorsed by the U.S. Air Force, the Department of Defense, or any listed employer.</p>
+    <p class="fine"><a href="../">Home</a> · <a href="../employers/">Employers</a> · <a href="../jobs/">Jobs by type</a> · <a href="../openings/">Openings</a> · <a href="../job-fairs/">Job fairs</a> · <a href="../how-hiring-works/">How hiring at Hill works</a> · <a href="../get-trained/">Get Trained</a> · <a href="../building/">Building at Hill</a> · <a href="../news/">News</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · <a href="https://www.instagram.com/workathill/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in new tab)</span></a></p>
+  </div>
+</footer>
+</body>
+</html>

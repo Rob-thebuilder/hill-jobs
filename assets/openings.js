@@ -1,5 +1,6 @@
 // Openings page: filter box, job-type and pay menus, "New this week", "Clearance in title", Federal/Contractors and ?employer=.
-// Without this file every opening still shows, newest first.
+// Without this file every opening still shows, newest first. The rules themselves are in match.js;
+// saved.js listens for "workathill:filters" to offer "Save this search".
 (() => {
   const $ = (sel) => document.querySelector(sel);
   const list = $('#olist');
@@ -16,12 +17,12 @@
   const resetBtn = $('#oreset');
   const empBox = $('#oemployer');
   const empName = $('#oemployer-name');
-  if (!list || !input || !typeSel || !countEl) return;
+  const M = window.WorkAtHillMatch;
+  if (!list || !input || !typeSel || !countEl || !M) return;
 
-  const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const rows = [...list.children].map((li) => ({
     li,
-    words: ` ${li.dataset.text} `,
+    text: li.dataset.text || '',
     types: li.dataset.types ? li.dataset.types.split(' ') : [],
     kind: li.dataset.kind,
     employer: li.dataset.employer,
@@ -34,52 +35,22 @@
   const PAYS = new Set(paySel ? [...paySel.options].map((o) => o.value).filter(Boolean) : []);
   const EMPLOYERS = new Map(rows.map((r) => [r.employer, r.employerName]));
 
-  const fromUrl = () => {
-    const p = new URLSearchParams(location.search);
-    const kind = p.get('kind');
-    return {
-      q: p.get('q') || '',
-      type: TYPES.has(p.get('type')) ? p.get('type') : '',
-      pay: PAYS.has(p.get('pay')) ? p.get('pay') : '',
-      fresh: p.get('new') === '1',
-      cleared: p.get('clearance') === '1',
-      kind: kind === 'federal' || kind === 'contractor' ? kind : '',
-      employer: EMPLOYERS.has(p.get('employer')) ? p.get('employer') : '',
-    };
-  };
-  let state = fromUrl();
+  const known = { types: TYPES, pays: PAYS, employers: new Set(EMPLOYERS.keys()) };
+  let state = M.parse(location.search, known);
 
   const toUrl = () => {
-    const p = new URLSearchParams();
-    if (state.q.trim()) p.set('q', state.q.trim());
-    if (state.type) p.set('type', state.type);
-    if (state.pay) p.set('pay', state.pay);
-    if (state.fresh) p.set('new', '1');
-    if (state.cleared) p.set('clearance', '1');
-    if (state.kind) p.set('kind', state.kind);
-    if (state.employer) p.set('employer', state.employer);
-    const qs = p.toString();
+    const qs = M.toQuery(state);
     return location.pathname + (qs ? `?${qs}` : '');
   };
 
-  // Every word must match the start of a word in the title or employer name ("mech" finds "mechanic").
-  const matchesText = (r, words) => words.every((w) => r.words.includes(` ${w}`));
-
   const render = () => {
-    const words = norm(state.q).split(' ').filter(Boolean);
     let shown = 0;
     let unlisted = 0; // match the other filters, but list no pay
     for (const r of rows) {
-      const ok = (!words.length || matchesText(r, words))
-        && (!state.type || r.types.includes(state.type))
-        && (!state.fresh || r.fresh)
-        && (!state.cleared || r.cleared)
-        && (!state.kind || r.kind === state.kind)
-        && (!state.employer || r.employer === state.employer);
-      const paid = !state.pay || r.pay >= Number(state.pay);
-      if (ok && state.pay && !r.pay) unlisted++;
-      r.li.hidden = !(ok && paid);
-      if (ok && paid) shown++;
+      const fit = M.check(r, state);
+      if (fit === 'nopay') unlisted++;
+      r.li.hidden = fit !== 'yes';
+      if (fit === 'yes') shown++;
     }
     countEl.textContent = `${shown} opening${shown === 1 ? '' : 's'}`;
     list.hidden = shown === 0;
@@ -102,6 +73,7 @@
     }
     const url = toUrl();
     if (url !== location.pathname + location.search) history.replaceState(null, '', url);
+    document.dispatchEvent(new CustomEvent('workathill:filters', { detail: { state: { ...state } } }));
   };
 
   let t = 0;
@@ -124,7 +96,7 @@
   for (const c of kindChips) c.addEventListener('click', () => { state.kind = c.dataset.kind; render(); });
   $('#oemployer-clear')?.addEventListener('click', () => { state.employer = ''; render(); });
   const clearAll = () => {
-    state = { q: '', type: '', pay: '', fresh: false, cleared: false, kind: '', employer: '' };
+    state = M.empty();
     input.value = '';
     render();
   };
@@ -133,6 +105,8 @@
 
   input.value = state.q;
   render();
+  // saved.js loads after this file; it asks for the current filters once it's ready.
+  document.addEventListener('workathill:filters-wanted', render);
 })();
 
 // The X at the right end of a search box: empty the box, update the results, keep typing.

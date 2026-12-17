@@ -1061,7 +1061,7 @@ try {
     const O = `${ORIGIN}/openings/`;
     for (const [w, h] of [[320, 640], [390, 844]]) {
       const p = await openPage(O, { width: w, height: h });
-      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, small: [...document.querySelectorAll('.op-title, .chip, #otype, #opay, .crumbs a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
+      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, small: [...document.querySelectorAll('.op-title, .chip, .btn-save, #otype, #opay, .crumbs a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
       check(`openings: no sideways scroll at ${w} px, and links, pills and menu are 44 px tap targets`, r.sw <= w && r.small.length === 0, JSON.stringify(r).slice(0, 300));
       await p.close();
     }
@@ -1179,8 +1179,68 @@ try {
     }
   }
 
+  // 11j. Saved jobs and searches: kept in this browser only, and the Saved page reads them back.
+  {
+    const O = `${ORIGIN}/openings/`;
+    const KEY = 'workathill.saved.v1';
+    const p = await openPage(O, { width: 390 });
+    const total = await p.evaluate(`document.querySelectorAll('#olist > li').length`);
+    if (total) {
+      const r = await p.evaluate(`(() => {
+        const rows = [...document.querySelectorAll('#olist > li')];
+        const b = rows[0].querySelector('.btn-save');
+        b.click();
+        const d = JSON.parse(localStorage.getItem('${KEY}'));
+        return { buttons: rows.filter(li => li.querySelector('.btn-save')).length, ids: new Set(rows.map(li => li.dataset.id)).size, pressed: b.getAttribute('aria-pressed'), name: b.textContent,
+          saved: d.jobs.length, sameId: d.jobs[0].id === rows[0].dataset.id, link: document.querySelector('[data-saved-link]').hidden ? '' : document.querySelector('[data-saved-link]').textContent,
+          searchBtn: document.querySelector('#osave').hidden };
+      })()`);
+      check('saved: every opening has a Save button with its own id, and saving one stores it and shows the Saved link', r.buttons === total && r.ids === total && r.pressed === 'true' && r.saved === 1 && r.sameId && r.link.includes('(1)') && /^Saved: /.test(r.name) && r.searchBtn, JSON.stringify(r));
+      const type = await p.evaluate(`document.querySelector('#otype option[value]:not([value=""])').value`);
+      await p.evaluate(`(() => { const s = document.querySelector('#otype'); s.value = ${JSON.stringify(type)}; s.dispatchEvent(new Event('change')); document.querySelector('#osave').click(); })()`);
+      const s = await p.evaluate(`(() => { const d = JSON.parse(localStorage.getItem('${KEY}')); const b = document.querySelector('#osave');
+        return { n: d.searches.length, query: d.searches[0]?.query, label: d.searches[0]?.label, seen: d.searches[0]?.seen.length, shown: [...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).length, pressed: b.getAttribute('aria-pressed'), text: b.textContent }; })()`);
+      check('saved: "Save this search" stores the filters, a label and every opening it shows as seen', s.n === 1 && s.query === `type=${type}` && s.label && !/\(\d+\)/.test(s.label) && s.seen === s.shown && s.pressed === 'true' && s.text === 'Search saved', JSON.stringify(s));
+      // Pretend two of those openings appeared since the last look.
+      await p.evaluate(`(() => { const d = JSON.parse(localStorage.getItem('${KEY}')); d.searches[0].seen = d.searches[0].seen.slice(2); localStorage.setItem('${KEY}', JSON.stringify(d)); })()`);
+      await p.close();
+      const sv = await openPage(`${ORIGIN}/saved/`, { width: 390 });
+      await sleep(400);
+      const v = await sv.evaluate(`({ searches: [...document.querySelectorAll('#saved-searches > li')].map(li => li.textContent), jobs: document.querySelectorAll('#saved-jobs > li').length,
+        link: document.querySelector('.saved-open')?.getAttribute('href'), offline: !document.querySelector('[data-state="offline"]').hidden })`);
+      check('saved page: lists the saved search with today\'s count and what\'s new, and the saved job', v.searches.length === 1 && v.searches[0].includes(`${s.shown} opening`) && v.searches[0].includes('2 new since your last look') && v.jobs === 1 && v.link.endsWith(`openings/?type=${type}`) && !v.offline, JSON.stringify(v));
+      await sv.close();
+      const back = await openPage(`${O}?type=${type}`, { width: 390 });
+      const m = await back.evaluate(`({ tagged: document.querySelectorAll('#olist .op-seen-new').length, seen: JSON.parse(localStorage.getItem('${KEY}')).searches[0].seen.length })`);
+      check('saved: opening a saved search tags the 2 new openings, then remembers them as seen', m.tagged === 2 && m.seen === s.shown, JSON.stringify(m));
+      await back.close();
+      for (const [w, h] of [[320, 640], [390, 844]]) {
+        const q = await openPage(`${ORIGIN}/saved/`, { width: w, height: h });
+        await sleep(400);
+        const r2 = await q.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelector('h1').textContent, small: [...document.querySelectorAll('#saved-app button, .saved-open, .saved-job, .crumbs a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44), noindex: !!document.querySelector('meta[name="robots"][content="noindex"]') })`);
+        check(`saved page: fits ${w} px with 44 px buttons, and stays out of search engines`, r2.sw <= w && r2.h1 === 'Your saved jobs and searches' && r2.small.length === 0 && r2.noindex, JSON.stringify(r2).slice(0, 300));
+        await q.close();
+      }
+      const rm = await openPage(`${ORIGIN}/saved/`, { width: 390 });
+      await sleep(400);
+      await rm.evaluate(`[...document.querySelectorAll('.saved-remove')].forEach(b => b.click())`);
+      await rm.evaluate(`document.querySelector('.saved-remove')?.click()`);
+      const e = await rm.evaluate(`({ d: JSON.parse(localStorage.getItem('${KEY}')), noJobs: !document.querySelector('[data-state="nojobs"]').hidden, noSearches: !document.querySelector('[data-state="nosearches"]').hidden })`);
+      check('saved page: Remove deletes each item and the page says how to save new ones', e.d.jobs.length === 0 && e.d.searches.length === 0 && e.noJobs && e.noSearches, JSON.stringify(e));
+      await rm.evaluate(`localStorage.removeItem('${KEY}')`);
+      await rm.close();
+    } else {
+      check('saved: with no openings in the build, the Saved page still loads', true);
+      await p.close();
+    }
+    const nj = await openPage(`${ORIGIN}/saved/`, { width: 390, js: false });
+    const r3 = await nj.evaluate(`({ note: document.querySelector('.saved-nojs').getClientRects().length > 0, ready: document.querySelector('[data-state="ready"]').getClientRects().length > 0 })`);
+    check('saved page without JavaScript: says saving needs it and points to Openings', r3.note && !r3.ready, JSON.stringify(r3));
+    await nj.close();
+  }
+
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
-  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'news/', ...(existsSync(path.join(DIST, 'hiring-report', 'index.html')) ? ['hiring-report/'] : []), 'job-fairs/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/', ...(hasChecker ? ['resume-check/'] : [])]) {
+  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'saved/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'news/', ...(existsSync(path.join(DIST, 'hiring-report', 'index.html')) ? ['hiring-report/'] : []), 'job-fairs/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/', ...(hasChecker ? ['resume-check/'] : [])]) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
     await sleep(300);
     await p.close();

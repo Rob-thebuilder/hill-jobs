@@ -19,8 +19,10 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/styles.css">
 <script>document.documentElement.className = 'js';</script>
+<script src="../assets/match.js" defer></script>
 <script src="../assets/openings.js" defer></script>
 <script src="../assets/share.js" defer></script>
+<script src="../assets/saved.js" defer></script>
 <script type="application/ld+json">{{breadcrumbs}}</script>
 </head>
 <body>
@@ -58,13 +60,17 @@
       <button type="button" class="chip" data-kind="federal" aria-pressed="false">Federal</button>
       <button type="button" class="chip" data-kind="contractor" aria-pressed="false">Contractors</button>
     </div>
+    <p class="saved-link" data-saved-link hidden><a href="../saved/">Your saved jobs and searches (<span data-saved-count>0</span>)</a></p>
     <p class="op-employer" id="oemployer" hidden><span id="oemployer-name"></span> <button type="button" class="reset" id="oemployer-clear">Show all employers</button></p>
   </nav>
 
   <div class="wrap results">
     <div class="results-bar">
       <p id="ocount" class="count" role="status" aria-live="polite" aria-atomic="true">{{count}}</p>
-      <button type="button" class="reset" id="oreset" hidden>Clear filters</button>
+      <span class="results-actions">
+        <button type="button" class="btn-save-search" id="osave" aria-pressed="false" hidden>Save this search</button>
+        <button type="button" class="reset" id="oreset" hidden>Clear filters</button>
+      </span>
     </div>
     <p class="note op-note" id="opaynote" hidden>{{payNote}} <span id="opayhidden"></span></p>
     <p class="note op-note">{{note}}</p>
