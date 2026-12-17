@@ -56,6 +56,19 @@ export function upcoming(events, today) {
   return out;
 }
 
+/** The group a title says is hosting ("... hosted by Warrior Revival"), if it's one of the known `hosts`. */
+export function titleHost(title, hosts = []) {
+  const t = plain(title);
+  return hosts.find((h) => t.includes(`hosted by ${h.name.toLowerCase()}`)) || null;
+}
+
+const plain = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+
+/** Who an event is for, when its host says so and the calendar doesn't (`audiences`: one title on one date). */
+export function statedAudience(title, start, audiences = []) {
+  return audiences.find((a) => plain(a.title) === plain(title) && a.date === String(start).slice(0, 10)) || null;
+}
+
 // ---------- calendar readers ----------
 
 const adapters = {
@@ -107,6 +120,8 @@ export async function fetchEvents(config, places, { fetchImpl = globalThis.fetch
         if (!keywords.test(e.title) && !e.categories.some((c) => keywords.test(c))) continue;
         const near = isNearby(e.city, places) || isNearby(e.venue, places) || /\bhill (afb|air force base)\b/i.test(e.title);
         if (!near) continue;
+        const organizer = titleHost(e.title, config.hosts);
+        const audience = statedAudience(e.title, e.start, config.audiences);
         events.push({
           id: `${src.id}-${e.start.slice(0, 10)}-${e.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}`,
           title: e.title,
@@ -117,6 +132,9 @@ export async function fetchEvents(config, places, { fetchImpl = globalThis.fetch
           city: e.city,
           venue: e.venue,
           host: src.name,
+          hostUrl: `${src.base}/`,
+          ...(organizer && { organizer: { name: organizer.name, url: organizer.url } }),
+          ...(audience && { audience: audience.audience, audienceBy: audience.statedBy }),
           url: e.url,
           source: src.id,
         });

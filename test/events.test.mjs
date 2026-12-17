@@ -37,7 +37,7 @@ test('bad resource and event entries are caught', () => {
     annual: [{ id: 'x', title: 'Dup', type: 'job-fair', timing: 'Yearly', host: 'H', url: 'https://a.example', sourceUrl: 'https://a.example' }],
   };
   const e = validateEvents(badEvents, { keywords: '(', sources: [] }).join('\n');
-  for (const want of [/type must be/, /start must be/, /duplicate id/, /not a valid pattern/]) assert.match(e, want);
+  for (const want of [/type must be/, /start must be/, /duplicate id/, /hostUrl .* is required/, /not a valid pattern/]) assert.match(e, want);
 });
 
 // ---------- classification, de-duplication, upcoming ----------
@@ -102,7 +102,7 @@ const tribe = (...events) => json({ events, total: events.length });
 const tEvent = (title, start, venue = null, extra = {}) => ({ title, start_date: start, end_date: start, all_day: false, url: 'https://cal.example/e/1', venue: venue || [], categories: [], ...extra });
 
 test('calendar events are kept only if job-related and nearby', async () => {
-  const cfg = { keywords: eventSources.keywords, sources: [{ id: 'vets', name: 'Utah Veterans', type: 'tribe', base: 'https://cal.example' }] };
+  const cfg = { keywords: eventSources.keywords, hosts: eventSources.hosts, sources: [{ id: 'vets', name: 'Utah Veterans', type: 'tribe', base: 'https://cal.example' }] };
   const fetchImpl = fakeFetch(() => tribe(
     tEvent('Military Networking hosted by Warrior Revival', '2026-11-29 10:00:00', { venue: 'BBQ', city: 'Ogden', state: 'UT' }),
     tEvent('Veterans Day Concert', '2026-11-11 19:00:00', { city: 'Ogden', state: 'UT' }),
@@ -115,6 +115,9 @@ test('calendar events are kept only if job-related and nearby', async () => {
   assert.equal(r.events[0].type, 'meet-greet');
   assert.equal(r.events[0].start, '2026-11-29T10:00');
   assert.equal(r.events[0].city, 'Ogden, UT');
+  assert.equal(r.events[0].hostUrl, 'https://cal.example/');
+  assert.deepEqual(r.events[0].organizer, { name: 'Warrior Revival', url: 'https://www.warrior-revival.org/' });
+  assert.ok(!r.events[1].organizer, 'otherwise the calendar is the organizer');
   assert.ok(fetchImpl.calls.every((c) => c.ua === EVENTS_USER_AGENT));
   assert.match(fetchImpl.calls[1].url, /start_date=2026-11-08/);
 });
@@ -196,6 +199,24 @@ test('the "Upcoming events" strip shows at most 3 and links to the Events tab', 
   assert.equal((html.match(/<li>/g) || []).length, 3);
   assert.match(html, /href="#events" data-tab-link="events"/);
   assert.match(strip(renderNextUp([])), /No dated events right now/);
+});
+
+test('who an event is for: shown when the host states it, on that date only', async () => {
+  assert.deepEqual(validateEvents(eventsFile, { ...eventSources, audiences: [{ title: 'X' }] }).length, 1);
+  const cfg = { ...eventSources, sources: [{ id: 'vets', name: 'Utah Veterans', type: 'tribe', base: 'https://cal.example' }] };
+  const venue = { venue: 'BBQ', city: 'Ogden', state: 'UT' };
+  const fetchImpl = fakeFetch(() => tribe(
+    tEvent('Military Networking\u00a0hosted\u00a0by Warrior Revival', '2026-12-27 10:00:00', venue),
+    tEvent('Military Networking hosted by Warrior Revival', '2027-01-31 10:00:00', venue),
+  ));
+  const { events } = await fetchEvents(cfg, places, { fetchImpl, today: '2026-12-17', log: quiet });
+  assert.deepEqual(events.map((e) => e.audience), ['Veteran only', undefined]);
+  const list = upcoming(events, '2026-12-17');
+  assert.match(renderEventsPanel(list, [], ''), /<p class="ev-audience"><strong>Veteran only<\/strong>, per Warrior Revival<\/p>/);
+  const strip3 = renderNextUp(list);
+  assert.match(strip3, /Ogden · Meet &amp; greet · Veteran only/);
+  assert.match(strip3, /<span class="nu-title">Veteran only: Military Networking/);
+  assert.ok(!renderEventsPanel(upcoming(events, '2026-12-28'), [], '').includes('Veteran only'), 'later dates are not labeled until the host says so');
 });
 
 test('the page has three tabs and three panels, with counts', async () => {

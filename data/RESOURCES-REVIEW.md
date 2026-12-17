@@ -122,3 +122,7 @@ Found in the Dec 7 job-search leads sweep (Reddit couldn't be read, so city, cou
 - Statewide Virtual Job Fair: stays **Jan 7, 2027** per the Dec 6 fix above. The calendar entry's own address and image ("Jan 2027") still point to Jan 7.
 - Ogden Community Job Fair: compasscareerfairs.com says 2026-and-later events are still being planned and lists support@compasscareerfairs.com and 801-710-3700 for questions. No 2027 date.
 - Hill AFB / OO-ALC hiring event: the Air Force Civilian Service events list (checked Dec 7) has 10 events and none in Utah.
+
+**Event hosts and audience, 2026-12-17:**
+- Every dated event now has `hostUrl` (the host's own home page). Opened and confirmed: Workforce Services, Weber State Career Services, USU Career Design Center, Davis Tech, Warrior Revival.
+- **Military Networking, Dec 27 (Ogden): "Veteran only"**, from [Warrior Revival's events page](https://www.warrior-revival.org/events), which tags it "Veteran Only" without defining the term. Utah Veterans and Military Affairs describes the monthly series as including active-duty members and local businesses, so ask Warrior Revival if it matters. Only Dec 27 is labeled; later dates aren't on the host's page yet.
