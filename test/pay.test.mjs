@@ -25,6 +25,7 @@ test('reads the range each employer states, in its own wording', () => {
     ['KIHOMAC /hour', 'The projected salary range for this position is $20 - $25/hour. This is not a guarantee', hour(20, 25)],
     ['KIHOMAC /hr, stray space', 'The projected salary range for this position is $25-$ 30/hr. This is not', hour(25, 30)],
     ['KIHOMAC one dollar sign', 'Salary:&nbsp; $90,000 - 115,000 Salary rates for this position are competitive', year(90000, 115000)],
+    ['Northrop Grumman hourly, no unit', '#campusjobs</p><p></p>Primary Level Salary Range: $18.50 - $33.50<p></p>The above', hour(18.5, 33.5)],
     ['thousands', 'Pay range: $86K – $120K', year(86000, 120000)],
   ];
   for (const [who, html, want] of cases) assert.deepEqual(pay(html), want, who);
@@ -34,6 +35,12 @@ test('two job levels become one span that says so', () => {
   const p = pay('Primary Level Salary Range: $44,400.00 - $74,000.00<p></p>Secondary Level Salary Range: $52,700.00 - $87,900.00<p></p>The above');
   assert.deepEqual(p, year(44400, 87900, { levels: 2 }));
   assert.equal(payLabel(p), '$44,400–$87,900 a year, across 2 levels');
+});
+
+test('a benefit named in the sentence before the pay doesn\'t hide it', () => {
+  const ng = '<p>This role may offer a competitive relocation assistance package. </p>Primary Level Salary Range: $65,800.00 - $98,800.00<p></p>Secondary Level Salary Range: $79,300.00 - $118,900.00<p></p>The above salary';
+  assert.deepEqual(pay(ng), year(65800, 118900, { levels: 2 }));
+  assert.deepEqual(pay('Eligible for a bonus. The salary range is $88,189 to $149,922.'), year(88189, 149922));
 });
 
 test('a posting with a range for each city uses the local one, and never another state\'s', () => {
@@ -125,7 +132,7 @@ test('a site that says "too many requests", or keeps failing, is left alone unti
   const busy = fakeSite(() => 429);
   const jobs = ['1', '2', '3', '4', '5'].map((id) => job(id, '2026-12-10'));
   const r = await run(jobs, busy);
-  assert.equal(busy.asked.length, 2, 'one polite retry, then stop');
+  assert.equal(busy.asked.length, 2, 'one long pause and one more try, then stop');
   assert.equal(r.stats.waiting, 5);
   assert.deepEqual(r.cache.postings, {}, 'a failed read is never remembered as "no pay"');
   const down = fakeSite(() => 500);

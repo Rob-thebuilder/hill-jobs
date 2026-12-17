@@ -60,13 +60,15 @@ function placeOf(s, places) {
   return OTHER_STATE.test(s) ? 'elsewhere' : '';
 }
 
-function unitOf(before, after, min) {
+function unitOf(before, after, min, range) {
   const next = after.slice(0, 32);
   if (/^[\s.,)]*(?:usd\s*)?(?:\(?\s*)(?:(?:per|an|a)\s+|\/\s?)(?:hour|hr)\b|^[^.$\n]{0,12}\bhourly\b/i.test(next)) return 'hour';
   if (/^[\s.,)]*(?:usd\s*)?(?:\(?\s*)(?:(?:per|a)\s+|\/\s?)(?:year|yr|annum)\b|^[^.$\n]{0,12}\b(?:annual\w*|yearly)\b/i.test(next)) return 'year';
   if (/^[\s.,)]*(?:(?:per|a)\s+|\/\s?)(?:month|week|day|mile|shift)\b|^[^.$\n]{0,12}\b(?:monthly|weekly|daily|biweekly)\b/i.test(next)) return null;
   if (/\bhourly\b|\bper hour\b/i.test(before)) return 'hour';
-  return min >= 10000 ? 'year' : null; // a five-digit amount labelled as pay is yearly; a small one needs its unit stated
+  if (min >= 10000) return 'year'; // a five-digit amount labelled as pay is yearly
+  // "$18.50 - $33.50": cents on both ends of a two-digit range can only be hourly. "$25 - $30" could mean thousands.
+  return min < 100 && (range.match(/\.\d\d\b/g) || []).length === 2 ? 'hour' : null;
 }
 
 /**
@@ -84,16 +86,17 @@ export function payFromText(html, places = null) {
     const near = before.slice(-110);
     const after = text.slice(end, end + 130).split('$')[0];
     const labelled = LABEL.test(near) || m.index - prevEnd < 150; // a second range right after a labelled one
-    if (!labelled || NOT_PAY.test(near.slice(-60)) || NOT_PAY.test(after.slice(0, 25))) continue;
+    // Only words in the same sentence count: "…relocation assistance package." often comes just before the pay.
+    const sentence = before.split(/\n|[.!?]\s(?=[A-Z])/).pop();
+    if (!labelled || NOT_PAY.test(sentence.slice(-60)) || NOT_PAY.test(after.split('\n')[0].slice(0, 25))) continue;
     const num = (n, k) => Number(n.replace(/,/g, '')) * (k ? 1000 : 1);
     const max = num(m[3], m[4]);
     const min = num(m[1], m[2] || (m[4] && num(m[1]) < 1000 ? 'k' : '')); // "$86-120K"
-    const pay = makePay(min, max, unitOf(near, after, min));
+    const pay = makePay(min, max, unitOf(near, after, min, m[0]));
     if (!pay || pay.max > pay.min * 5) continue;
     prevEnd = end;
     // The place, if the range has one: in its own sentence ("…in Colorado and California is $…"),
     // or right after it ("$… This range is for the Clearfield, UT area only.").
-    const sentence = before.split(/\n|[.!?]\s(?=[A-Z])/).pop();
     const where = placeOf(after.split('\n')[0].split(/(?<=[a-z)]{2}\.)\s/).slice(0, 2).join(' '), places) || placeOf(sentence, places);
     found.push({ ...pay, where, level: LEVEL.test(before.slice(-70)) });
   }
@@ -138,12 +141,13 @@ export const PAY_VERSION = 1;
 const REREAD_DAYS = { pay: 30, none: 14 }; // postings rarely change; one without pay is looked at sooner
 const KEEP_DAYS = 45;
 const MAX_FAILS = 3; // in a row on one site: leave it alone until the next build
+const BUSY_WAIT_MS = 60_000; // after the first "too many requests" from a site; the second one stops it
 
 /**
  * Adds posted pay to contractor openings that don't have it, from each posting's own page.
  * Changes jobsById in place. Each posting is read once and remembered in `cache`, new ones first, so a
  * build only reads what it hasn't seen; whatever doesn't fit in the time budget waits for the next build.
- * Sites are read side by side, one request at a time each (1 s apart; Workday 2.5 s).
+ * Sites are read side by side, one request at a time each, 2.5 s apart (faster got "too many requests").
  * Never throws. Returns { cache, stats: { read, withPay, remembered, waiting, stopped: { site: reason } } }.
  */
 export async function addPostedPay(jobsById, config, places, { cache = null, today, fetchImpl = globalThis.fetch, timeoutMs = 15_000, budgetMs = 5 * 60_000, polite = {}, log = console } = {}) {
@@ -172,8 +176,8 @@ export async function addPostedPay(jobsById, config, places, { cache = null, tod
     }
   }
   const get = makeClient(fetchImpl, timeoutMs, USER_AGENT, {
-    minGapMs: (group) => (group === 'myworkdayjobs.com' ? 2500 : 1000),
-    retries: 1,
+    minGapMs: 2500,
+    retries: 0, // waited out below instead
     budgetMs,
     log: (m) => log.warn(`Posted pay: ${m}`),
     ...polite,
@@ -181,6 +185,7 @@ export async function addPostedPay(jobsById, config, places, { cache = null, tod
   await Promise.all([...queues].map(async ([site, queue]) => {
     queue.sort((a, b) => a.seen - b.seen || (b.job.posted || '').localeCompare(a.job.posted || ''));
     let fails = 0;
+    let waited = false;
     while (queue.length) {
       const { job, req } = queue[0];
       try {
@@ -196,6 +201,12 @@ export async function addPostedPay(jobsById, config, places, { cache = null, tod
         queue.shift();
       } catch (err) {
         if (get.timeLeft() <= 0) break; // out of time, not a problem with the site
+        if (err?.message === 'HTTP 429' && !waited && get.timeLeft() > BUSY_WAIT_MS * 1.5) {
+          waited = true;
+          get.forgetBusy();
+          await get.pause(BUSY_WAIT_MS);
+          continue;
+        }
         fails++;
         const stop = err?.message === 'HTTP 429' || /^Robots/.test(err?.name || '') || fails >= MAX_FAILS;
         if (stop) {
