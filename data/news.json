@@ -2,6 +2,18 @@
   "_note": "News page (/news/), the 'Latest news' preview on the home page and the RSS feed (/news/feed.xml). Short news items about hiring and growth at and around Hill AFB, written in our own words (never copied from the source). Newest first by 'date'. 'category' is construction, base, hiring or site. 'jobs' (optional) says what the news means for job seekers. 'related' (optional) is a page on this site: building/#b-<construction id>, employers/<id>/, programs/<id>/, jobs/<id>/ or a main page like get-trained/. 'url' and 'sourceLabel' are the public source shown; both may be null only for 'site' news. 'sourceUrl' is internal evidence. Same rule as the rest of the site: no dollar figures, contract numbers or contract winners (the build rejects $, million and billion). Candidate stories come in the weekly Construction watch issue.",
   "items": [
     {
+      "id": "sentinel-cleared-next-phase",
+      "date": "2026-12-16",
+      "category": "base",
+      "headline": "Sentinel missile program cleared for its next phase, on a later schedule",
+      "summary": "The Air Force approved Sentinel, the missile that will replace Minuteman III, to return to full development after a restructure of about two years. First use is now expected in the early to mid 2030s instead of 2029. Construction work will be open to competition, and a joint Army and Air Force task force at Hill links the two services on it.",
+      "jobs": "No new job numbers yet. Sentinel jobs here are engineering, software, test and security in Roy, plus federal engineering, contracting and project management on base.",
+      "related": "programs/icbm-sentinel/",
+      "url": "https://www.airandspaceforces.com/sentinel-icbm-cost-up-air-force-program-restructure/",
+      "sourceLabel": "Air & Space Forces Magazine",
+      "sourceUrl": "https://www.miragenews.com/air-force-completes-sentinel-restructure-begins-1796080/"
+    },
+    {
       "id": "building-at-hill-launch",
       "date": "2026-12-04",
       "category": "site",
