@@ -7,7 +7,20 @@ import path from 'node:path';
 
 export const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-export async function launchChrome() {
+const NO_START = 'Chrome did not start';
+
+/** Starts Chrome. GitHub's runners sometimes leave it hanging at startup, so that one case gets a second try. */
+export async function launchChrome({ timeout = 20_000 } = {}) {
+  try {
+    return await startChrome(timeout);
+  } catch (err) {
+    if (!err.message.startsWith(NO_START)) throw err;
+    console.error(`${err.message}; trying once more`);
+    return startChrome(timeout);
+  }
+}
+
+async function startChrome(timeout) {
   const profile = await mkdtemp(path.join(tmpdir(), 'wah-chrome-'));
   const proc = spawn(CHROME, [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
@@ -28,7 +41,7 @@ export async function launchChrome() {
   try {
     const wsUrl = await new Promise((resolve, reject) => {
       let buf = '';
-      const t = setTimeout(() => reject(new Error('Chrome did not start (no DevTools URL in 20 s)')), 20_000);
+      const t = setTimeout(() => reject(new Error(`${NO_START} (no DevTools URL in ${timeout / 1000} s)`)), timeout);
       proc.stderr.on('data', (d) => {
         buf += d;
         const m = buf.match(/DevTools listening on (ws:\/\/\S+)/);

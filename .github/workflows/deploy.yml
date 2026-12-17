@@ -6,7 +6,12 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: '15 13 * * *' # daily, ~6–7 am Mountain: refreshes the USAJOBS open-job counts
+    # Three refreshes a day of the job openings and counts. GitHub starts scheduled runs hours late and
+    # skips some (Dec 2026: 1.5 to 21 hours late), so one late or missed run shouldn't leave old listings up.
+    # The hiring record keeps one file per day, so extra runs only update that day's count.
+    - cron: '17 10 * * *' # 3:17 am Mountain (4:17 in summer)
+    - cron: '17 12 * * *' # 5:17 am Mountain (6:17 in summer)
+    - cron: '17 19 * * *' # 12:17 pm Mountain (1:17 in summer)
 
 permissions:
   contents: read
@@ -134,7 +139,7 @@ jobs:
             commit --quiet -m "Hiring record: $(node -p 'require("../record/snapshot.json").date')"
           git push --quiet origin hiring-history
 
-  # Tells Rob when a main-branch rebuild (the daily one, or after a merge) fails, doesn't go live, or
+  # Tells Rob when a main-branch rebuild (a scheduled one, or after a merge) fails, doesn't go live, or
   # reads the job sources badly (USAJOBS not read, several careers sites failing, no openings).
   # Opens one "site-problem" issue, comments on it after each rebuild that still has a problem,
   # and closes it after the next healthy one. scripts/build-health.mjs decides.
@@ -188,8 +193,8 @@ jobs:
         run: test -f health.md && cat health.md >> "$GITHUB_STEP_SUMMARY" || true
 
   # After the site is live (so the key file is reachable), tell Bing and the other IndexNow
-  # engines what changed. A push to main may change any page; the daily rebuild only refreshes
-  # job counts and events on the home page. Never fails the run.
+  # engines what changed. A push to main may change any page; a scheduled or hand-started rebuild
+  # only refreshes job openings, counts and events, so it reports just the home page. Never fails the run.
   indexnow:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: deploy
@@ -202,4 +207,4 @@ jobs:
         with:
           node-version: 22
       - name: Notify IndexNow (Bing and others)
-        run: node scripts/indexnow.mjs --scope ${{ github.event_name == 'schedule' && 'home' || 'all' }}
+        run: node scripts/indexnow.mjs --scope ${{ github.event_name == 'push' && 'all' || 'home' }}

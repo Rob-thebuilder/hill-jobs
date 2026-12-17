@@ -55,3 +55,9 @@ test('deploy workflow: the alert job runs after main-branch rebuilds and opens o
   assert.match(job, /gh issue close/);
   assert.ok(!/contents: write/.test(job), 'the alert job never writes to the repo');
 });
+
+test('the site refreshes several times a day, since GitHub starts scheduled runs late or skips them', async () => {
+  const yml = await read('.github/workflows/deploy.yml');
+  const daily = [...yml.matchAll(/^\s+- cron: '\d+ \d+ \* \* \*'/gm)];
+  assert.ok(daily.length >= 3, `expected 3+ daily refreshes, found ${daily.length}`);
+});

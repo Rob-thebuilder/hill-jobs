@@ -63,6 +63,6 @@ test('the deploy workflow notifies IndexNow only after a successful deploy from 
   const job = yml.slice(yml.indexOf('  indexnow:'));
   assert.match(job, /needs: deploy/);
   assert.match(job, /if: github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main'/);
-  assert.match(job, /node scripts\/indexnow\.mjs --scope \$\{\{ github\.event_name == 'schedule' && 'home' \|\| 'all' \}\}/);
+  assert.match(job, /node scripts\/indexnow\.mjs --scope \$\{\{ github\.event_name == 'push' && 'all' \|\| 'home' \}\}/);
   assert.ok(!/secrets\./.test(job), 'no secrets needed');
 });
