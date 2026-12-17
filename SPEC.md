@@ -213,6 +213,7 @@ Every current opening the build can read, on one page, so the site works like a 
 
 - **Source:** the same build-time reads as the live titles: USAJOBS for federal cards, each contractor's careers site for the rest (§6). Each opening is a job record (`scripts/lib/jobs.mjs`): title, plus where the source gives them a **link** to the posting, its **posted date** and its **pay range**.
   - Links must be https and on the source's own host (USAJOBS links on www.usajobs.gov); anything else is dropped and the row links to the employer's job board instead ("Search their job board").
+  - **Money rule (Rob, Dec 17, 2026):** no contract values and no pay tables anywhere on the site. The only dollar figures allowed are pay ranges as listed in an employer's own posting, on that opening.
   - Pay is shown only as posted, never estimated. Hourly pay must be $5–$300 and yearly $10,000–$500,000, or it's left off.
   - **Where pay comes from:** USAJOBS and ApplicantPro give it as data. Boeing, KIHOMAC and Credence state it in text we already read. Everyone else on Eightfold, Workday, Phenom, ApplicantPro or ES3 states it, if at all, inside each posting, so `scripts/lib/pay.mjs` reads those one by one.
   - **What counts (`payFromText`):** a dollar range labelled as salary, pay, compensation or wage. With no unit stated, $10,000 and up is yearly, and a range like "$18.50 - $33.50" (cents on both ends) is hourly; anything else needs its unit. Bonuses, budgets, per diem and the like don't count, nor does a range whose top is over 5 times its low end.
