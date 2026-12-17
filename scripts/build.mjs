@@ -2300,7 +2300,7 @@ function renderEvent(e) {
 <h3 id="${esc(id)}">${esc(e.title)}</h3>
 <p class="ev-when"><time datetime="${esc(e.start)}">${eventWhen(e)}</time>${repeats}</p>
 ${where ? `<p class="ev-where">${esc(where)}</p>` : ''}
-<p class="ev-host">Listed by ${esc(e.host)}</p>
+${e.audience ? `<p class="ev-audience"><strong>${esc(e.audience)}</strong>, per ${esc(e.audienceBy)}</p>\n` : ''}<p class="ev-host">Listed by ${esc(e.host)}</p>
 <a class="ev-link" href="${esc(e.url)}" target="_blank" rel="noopener">Event details <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(e.title)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
@@ -2355,7 +2355,10 @@ export function mountainOffset(isoDate) {
   return day >= 300 + nthSunday(3, 2) && day < 1100 + nthSunday(11, 1) ? '-06:00' : '-07:00';
 }
 
-/** schema.org Event data for the dated events, so search engines can show them as events. Online events get a VirtualLocation. */
+/** An event time for schema.org: with Mountain Time's offset, or the date alone when there's no time. */
+const ldTime = (t, allDay) => (t.length === 16 && !allDay ? `${t}:00${mountainOffset(t)}` : t.slice(0, 10));
+
+/** schema.org Event data for the dated events, so search engines can read them as events. Online events get a VirtualLocation. */
 export function eventsJsonLd(list) {
   const items = list.map((e) => {
     const online = /online|virtual/i.test(`${e.city || ''} ${e.venue || ''}`);
@@ -2366,11 +2369,12 @@ export function eventsJsonLd(list) {
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: e.title,
-      startDate: e.start.length === 16 ? `${e.start}:00${mountainOffset(e.start)}` : e.start,
+      startDate: ldTime(e.start, e.allDay),
+      ...(e.end && e.end > e.start && { endDate: ldTime(e.end, e.allDay) }),
       eventAttendanceMode: `https://schema.org/${online ? 'Online' : 'Offline'}EventAttendanceMode`,
       eventStatus: 'https://schema.org/EventScheduled',
       location: place,
-      organizer: { '@type': 'Organization', name: e.host },
+      organizer: { '@type': 'Organization', name: e.organizer?.name || e.host, url: e.organizer?.url || e.hostUrl },
       url: e.url,
     };
   });
@@ -2408,14 +2412,14 @@ export function renderNextUp(list) {
   const items = list.slice(0, 3).map((e) => {
     const [, m, d] = e.start.slice(0, 10).split('-').map(Number);
     const where = (e.city || '').replace(/,\s*(UT|Utah)$/i, '');
-    return `<li><a href="${esc(e.url)}" target="_blank" rel="noopener"><span class="nu-date">${MONTHS[m - 1]} ${d}</span><span class="nu-title">${esc(e.title)}</span><span class="nu-where">${esc([where, EVENT_TYPES[e.type] || 'Event'].filter(Boolean).join(' · '))}</span>${NEW_TAB}</a></li>`;
+    return `<li><a href="${esc(e.url)}" target="_blank" rel="noopener"><span class="nu-date">${MONTHS[m - 1]} ${d}</span><span class="nu-title">${esc(e.title)}</span><span class="nu-where">${esc([where, EVENT_TYPES[e.type] || 'Event', e.audience].filter(Boolean).join(' · '))}</span>${NEW_TAB}</a></li>`;
   });
   // Phones show only the next event on one line (.nu-compact); wider screens show up to 3 cards.
   const next = list[0];
   const compact = next
     ? (() => {
       const [, m, d] = next.start.slice(0, 10).split('-').map(Number);
-      return `<p class="nu-compact"><a href="${esc(next.url)}" target="_blank" rel="noopener"><span class="nu-date">Next: ${MONTHS[m - 1]} ${d}</span> <span class="nu-title">${esc(next.title)}</span>${NEW_TAB}</a></p>`;
+      return `<p class="nu-compact"><a href="${esc(next.url)}" target="_blank" rel="noopener"><span class="nu-date">Next: ${MONTHS[m - 1]} ${d}</span> <span class="nu-title">${next.audience ? `${esc(next.audience)}: ` : ''}${esc(next.title)}</span>${NEW_TAB}</a></p>`;
     })()
     : '';
   const body = items.length
@@ -2470,6 +2474,13 @@ export function validateEvents(file, sourcesFile) {
     if (e?.end != null && !/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(e.end)) errors.push(`${at}: bad end`);
     if (!isText(e?.city, 60) || !isText(e?.host, 80)) errors.push(`${at}: city and host are required`);
     if (!isHttps(e?.url) || !isHttps(e?.sourceUrl)) errors.push(`${at}: url and sourceUrl must be https`);
+    if (!isHttps(e?.hostUrl)) errors.push(`${at}: hostUrl (the host's own home page) is required and must be https`);
+  }
+  for (const h of sourcesFile?.hosts || []) {
+    if (!isText(h?.name, 80) || !isHttps(h?.url)) errors.push(`event-sources.json: host "${h?.name}" needs a name and an https url`);
+  }
+  for (const a of sourcesFile?.audiences || []) {
+    if (!isText(a?.title, 120) || !/^\d{4}-\d{2}-\d{2}$/.test(a?.date || '') || !isText(a?.audience, 40) || !isText(a?.statedBy, 80) || !isHttps(a?.sourceUrl)) errors.push(`event-sources.json: audience for "${a?.title}" needs title, date, audience, statedBy and an https sourceUrl`);
   }
   for (const a of file.annual) {
     const at = `annual "${a?.id}"`;
@@ -2571,7 +2582,7 @@ export function pageEntries(sitePages, extras = {}, training = []) {
   for (const e of extras.events || []) {
     out.push({
       id: `ev-${e.id}`, kind: 'Event', title: e.title, context: [eventWhen(e).split(' · ')[0], e.city].filter(Boolean).join(' · '),
-      path: `job-fairs/#ev-${encodeURIComponent(e.id)}`, keywords: [EVENT_TYPES[e.type]].filter(Boolean), text: e.host,
+      path: `job-fairs/#ev-${encodeURIComponent(e.id)}`, keywords: [EVENT_TYPES[e.type]].filter(Boolean), text: [e.host, e.audience].filter(Boolean).join('. '),
     });
   }
   return out;
@@ -3043,7 +3054,7 @@ async function main() {
       employers: data.employers
         .filter((e) => e.base === 'hill')
         .map((e) => ({ id: e.id, name: e.name, jobsUrl: e.jobsUrl, titles: jobCounts?.titles?.[e.id] || careerTitles?.[e.id] || [] })),
-      events: eventList.map(({ title, start, city, type, url }) => ({ title, start, city, type, url })),
+      events: eventList.map(({ title, start, city, type, url, audience }) => ({ title, start, city, type, url, audience })),
     };
     await writeFile(path.resolve(snapshotOut), JSON.stringify(snapshot, null, 1));
     console.log(`✓ wrote snapshot ${snapshotOut}`);

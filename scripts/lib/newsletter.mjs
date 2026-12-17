@@ -296,7 +296,7 @@ export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, 
   // 7. Upcoming events
   parts.push(`<h2>Upcoming events</h2>`);
   parts.push(events.length
-    ? `<ul>${events.map((e) => `<li><strong>${shortDate(e.start)}</strong>: ${link(e.url, e.title)}${e.city ? ` · ${esc(e.city.replace(/,\s*(UT|Utah)$/i, ''))}` : ''}</li>`).join('')}</ul>`
+    ? `<ul>${events.map((e) => `<li><strong>${shortDate(e.start)}</strong>: ${link(e.url, e.title)}${e.city ? ` · ${esc(e.city.replace(/,\s*(UT|Utah)$/i, ''))}` : ''}${e.audience ? ` · <strong>${esc(e.audience)}</strong>` : ''}</li>`).join('')}</ul>`
     : `<p>No dated events in the next month. <a href="${root}/?tab=events">See the yearly job fairs to watch for</a>.</p>`);
 
   // Footer: beehiiv adds the unsubscribe link and the postal address from its publication settings.

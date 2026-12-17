@@ -8,9 +8,9 @@ const site = JSON.parse(await read('data/site.json'));
 const eventsFile = JSON.parse(await read('data/events.json'));
 const template = await read('templates/job-fairs.html');
 const upcoming = [
-  { id: 'online-fair', title: 'Statewide Virtual Job Fair', type: 'job-fair', start: '2027-01-07T10:00', city: 'Online (statewide)', host: 'Utah Department of Workforce Services', url: 'https://example.gov/virtual' },
-  { id: 'davis-fair', title: 'Davis Tech Career Fair', type: 'job-fair', start: '2027-02-10T09:00', venue: 'Davis Tech', city: 'Kaysville, UT', host: 'Davis Technical College', url: 'https://example.edu/fair' },
-  { id: 'resume-ws', title: 'Federal resume workshop', type: 'workshop', start: '2027-01-20T18:00', city: 'Online', host: 'DWS', url: 'https://example.gov/ws' },
+  { id: 'online-fair', title: 'Statewide Virtual Job Fair', type: 'job-fair', start: '2027-01-07T10:00', city: 'Online (statewide)', host: 'Utah Department of Workforce Services', hostUrl: 'https://example.gov/', url: 'https://example.gov/virtual' },
+  { id: 'davis-fair', title: 'Davis Tech Career Fair', type: 'job-fair', start: '2027-02-10T09:00', end: '2027-02-10T12:00', venue: 'Davis Tech', city: 'Kaysville, UT', host: 'Davis Technical College', hostUrl: 'https://example.edu/', url: 'https://example.edu/fair' },
+  { id: 'resume-ws', title: 'Federal resume workshop', type: 'workshop', start: '2027-01-20T18:00', city: 'Online', host: 'DWS', hostUrl: 'https://example.gov/', url: 'https://example.gov/ws' },
 ];
 
 test('job fairs page: titled for Hill AFB job fair searches, one h1, canonical, events and yearly events', () => {
@@ -39,12 +39,28 @@ test('Event data: valid JSON, online events get a VirtualLocation, others a Utah
   for (const e of ld) {
     assert.equal(e['@type'], 'Event');
     assert.match(e.startDate, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00-0[67]:00$/);
-    assert.ok(e.name && e.url && e.organizer.name);
+    assert.ok(e.name && e.url && e.organizer.name && e.organizer.url);
   }
   assert.equal(ld[0].location['@type'], 'VirtualLocation');
   assert.equal(ld[0].eventAttendanceMode, 'https://schema.org/OnlineEventAttendanceMode');
   assert.deepEqual(ld[1].location, { '@type': 'Place', name: 'Davis Tech', address: { '@type': 'PostalAddress', addressLocality: 'Kaysville', addressRegion: 'UT', addressCountry: 'US' } });
   assert.ok(!eventsJsonLd([{ ...upcoming[1], title: '</script><b>' }]).includes('</script>'), 'escaped');
+});
+
+test('Event data: organizer link, end time, and the real host when an event is on someone else\'s calendar', () => {
+  const [, fair] = JSON.parse(eventsJsonLd(upcoming));
+  assert.deepEqual(fair.organizer, { '@type': 'Organization', name: 'Davis Technical College', url: 'https://example.edu/' });
+  assert.equal(fair.endDate, '2027-02-10T12:00:00-07:00');
+  const [none, hosted, allDay] = JSON.parse(eventsJsonLd([
+    { ...upcoming[1], end: upcoming[1].start },
+    { ...upcoming[1], organizer: { name: 'Warrior Revival', url: 'https://example.org/' } },
+    { ...upcoming[1], start: '2027-02-10T00:00', end: '2027-02-10T23:59', allDay: true },
+  ]));
+  assert.ok(!('endDate' in none), 'no end time is claimed when the calendar gives none');
+  assert.equal(hosted.organizer.name, 'Warrior Revival');
+  assert.equal(hosted.organizer.url, 'https://example.org/');
+  assert.equal(allDay.startDate, '2027-02-10');
+  for (const e of JSON.parse(eventsJsonLd(eventsFile.events))) assert.match(e.organizer.url || '', /^https:\/\//, e.name);
 });
 
 test('the home Events tab links to the page, and every footer links to it', async () => {

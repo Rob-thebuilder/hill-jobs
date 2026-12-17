@@ -1,13 +1,15 @@
 {
-  "_note": "Curated events (job fairs, resume workshops, meet-and-greets) near Hill AFB. Dates are Mountain Time. Past events drop off the page automatically at the next build. Events read from public calendars (event-sources.json) are added at build time. 'annual' lists recurring events whose next date isn't posted yet.",
+  "_note": "Curated events (job fairs, resume workshops, meet-and-greets) near Hill AFB. Dates are Mountain Time. Past events drop off the page automatically at the next build. Events read from public calendars (event-sources.json) are added at build time. Every dated event needs 'hostUrl', the host's own home page (not the event page): search engines read it as the organizer's link. 'annual' lists recurring events whose next date isn't posted yet.",
   "events": [
     {
       "id": "utah-virtual-job-fair-2027-01",
       "title": "Utah Statewide Virtual Job Fair",
       "type": "job-fair",
       "start": "2027-01-07T10:00",
+      "end": "2027-01-07T13:00",
       "city": "Online (statewide)",
       "host": "Utah Department of Workforce Services",
+      "hostUrl": "https://jobs.utah.gov/",
       "url": "https://calendar.time.ly/m8f731qv/stream;event=78530265;instance=20270107100000?lang=en-US",
       "sourceUrl": "https://calendar.time.ly/m8f731qv/stream;event=78530265;instance=20270107100000?lang=en-US"
     },
@@ -20,6 +22,7 @@
       "venue": "Shepherd Union Ballrooms, Weber State",
       "city": "Ogden, UT",
       "host": "Weber State University Career Services",
+      "hostUrl": "https://www.weber.edu/careerservices/",
       "url": "https://www.weber.edu/careerservices/events/",
       "sourceUrl": "https://www.weber.edu/careerservices/events/"
     },
@@ -32,6 +35,7 @@
       "venue": "Ballroom, Utah State University",
       "city": "Logan, UT",
       "host": "Utah State University Career Design Center",
+      "hostUrl": "https://www.usu.edu/career-design-center/",
       "url": "https://www.usu.edu/career-design-center/students/career-fair",
       "sourceUrl": "https://www.usu.edu/career-design-center/students/career-fair"
     },
@@ -44,6 +48,7 @@
       "venue": "Shepherd Union Atrium, Weber State",
       "city": "Ogden, UT",
       "host": "Weber State University Career Services",
+      "hostUrl": "https://www.weber.edu/careerservices/",
       "url": "https://www.weber.edu/careerservices/events/",
       "sourceUrl": "https://www.weber.edu/careerservices/events/"
     },
@@ -56,6 +61,7 @@
       "venue": "Davis Tech Main Building, 550 E 300 S",
       "city": "Kaysville, UT",
       "host": "Davis Technical College",
+      "hostUrl": "https://www.davistech.edu/",
       "url": "https://davistech.edu/calendar/career-fair/",
       "sourceUrl": "https://davistech.edu/calendar/career-fair/"
     },
@@ -66,6 +72,7 @@
       "start": "2027-09-09",
       "city": "Hill AFB area, UT",
       "host": "DAV and RecruitMilitary",
+      "hostUrl": "https://www.dav.org/",
       "url": "https://www.dav.org/events-calendar/hill-afb-job-fair-september-9-2027/",
       "sourceUrl": "https://www.dav.org/events-calendar/hill-afb-job-fair-september-9-2027/"
     }

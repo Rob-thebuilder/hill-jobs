@@ -453,6 +453,7 @@ button { font: inherit; }
 .ev-body { min-width: 0; flex: 1; }
 .ev-when { margin-top: .35rem; font-weight: 700; }
 .ev-repeats { font-weight: 600; color: var(--muted); }
+.ev-audience { margin-top: .15rem; }
 .ev-where, .ev-host, .annual-timing { margin-top: .15rem; color: var(--muted); }
 .annual-timing { color: var(--text); margin-top: .4rem; }
 .ev-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; font-weight: 700; }
