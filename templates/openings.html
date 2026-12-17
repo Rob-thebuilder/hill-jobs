@@ -50,6 +50,7 @@
 {{typeOptions}}
       </select>
     </div>
+{{payRow}}
     <div class="chip-row" role="group" aria-label="Show">
       <button type="button" class="chip" id="onew" aria-pressed="false">New this week <span class="chip-n">{{newCount}}</span></button>
       <button type="button" class="chip" id="oclearance" aria-pressed="false">Clearance in title <span class="chip-n">{{clearCount}}</span></button>
@@ -65,6 +66,7 @@
       <p id="ocount" class="count" role="status" aria-live="polite" aria-atomic="true">{{count}}</p>
       <button type="button" class="reset" id="oreset" hidden>Clear filters</button>
     </div>
+    <p class="note op-note" id="opaynote" hidden>{{payNote}} <span id="opayhidden"></span></p>
     <p class="note op-note">{{note}}</p>
     <div id="oempty" class="empty" hidden>
       <p class="empty-title">No openings match.</p>

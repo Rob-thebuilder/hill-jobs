@@ -4,6 +4,7 @@
 // employer's titles; it never throws.
 import { cleanTitle, mountainDate } from './usajobs.mjs';
 import { safeUrl, parseDate, workdayPosted, makePay, tidy, uniqueByTitle } from './jobs.mjs';
+import { payFromText, payFromPage } from './pay.mjs';
 
 export const USER_AGENT = 'WorkAtHill-JobTitles/1.0 (+https://workathill.com)';
 const MAX_PAGES = 60; // safety cap per source (Northrop Grumman alone has 300+ jobs in Clearfield)
@@ -191,6 +192,7 @@ export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
 // ---------- adapters: each returns [{ title, locations: [..], url?, posted?, pay? }] ----------
 // url is the posting on the employer's own site (same host as the source, checked by safeUrl);
 // posted and pay are only kept when the site gives them (field names checked in a browser 2026-11-30).
+// Where the list doesn't carry pay, pay.mjs reads it from each posting afterwards.
 
 export const decode = (s) =>
   String(s)
@@ -253,10 +255,12 @@ const adapters = {
       const postings = data?.jobPostings || [];
       for (const p of postings) {
         let locations = [p.locationsText];
+        let pay = null;
         if (/^\d+ Locations$/i.test(p.locationsText || '') && p.externalPath) {
           try {
             const d = await get(`${base}${p.externalPath}`, { json: true });
             locations = [d?.jobPostingInfo?.location, ...(d?.jobPostingInfo?.additionalLocations || [])];
+            pay = payFromText(d?.jobPostingInfo?.jobDescription, places);
           } catch {
             locations = [];
           }
@@ -266,6 +270,7 @@ const adapters = {
           locations,
           url: p.externalPath ? safeUrl(`/${src.site}${p.externalPath}`, `https://${src.host}/`, `https://${src.host}/`) : null,
           posted: workdayPosted(p.postedOn, today),
+          pay,
         });
       }
       if (postings.length < 20 || (page + 1) * 20 >= (data?.total ?? 0)) break;
@@ -294,14 +299,15 @@ const adapters = {
     return out;
   },
 
-  // Workable (KIHOMAC): one public list of all jobs.
-  async workable(src, get) {
-    const data = await get(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(src.account)}`, { json: true });
+  // Workable (KIHOMAC): one public list of all jobs, descriptions included (that's where pay is).
+  async workable(src, get, places) {
+    const data = await get(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(src.account)}?details=true`, { json: true });
     return (data?.jobs || []).map((j) => ({
       title: j.title,
       locations: [[j.city, j.state].filter(Boolean).join(', '), ...(j.locations || []).map((l) => [l.city, l.region].filter(Boolean).join(', '))],
       url: safeUrl(j.url || j.shortlink, 'https://apply.workable.com/', 'https://apply.workable.com/'),
       posted: parseDate(j.published_on),
+      pay: payFromText(j.description, places),
     }));
   },
 
@@ -337,7 +343,7 @@ const adapters = {
         const title = decode((page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
         const loc = decode((page.match(/class="[^"]*job-location[^"]*"[^>]*>([\s\S]*?)<\//) || [])[1] || '');
         const fromLd = [...page.matchAll(/"addressLocality"\s*:\s*"([^"]+)"[\s\S]{0,200}?"addressRegion"\s*:\s*"([^"]+)"/g)].map((m) => `${m[1]}, ${m[2]}`);
-        if (title) out.push({ title, locations: [loc, ...fromLd], url: safeUrl(url, src.sitemap, src.sitemap) });
+        if (title) out.push({ title, locations: [loc, ...fromLd], url: safeUrl(url, src.sitemap, src.sitemap), pay: payFromPage(page, places) });
       } catch {
         // skip this one job page
       }

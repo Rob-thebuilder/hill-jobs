@@ -18,7 +18,8 @@ import { createRequire } from 'node:module';
 import { fetchUsajobs } from './lib/usajobs.mjs';
 import { fetchCareers, useLastGood } from './lib/careers.mjs';
 import { fetchEvents, upcoming, EVENT_TYPES } from './lib/events.mjs';
-import { jobsByEmployer, applyHistory, isNew, payLabel, payRange, mentionsClearance } from './lib/jobs.mjs';
+import { jobsByEmployer, applyHistory, isNew, payLabel, payRange, payTop, typicalPay, HOURS_A_YEAR, mentionsClearance } from './lib/jobs.mjs';
+import { addPostedPay } from './lib/pay.mjs';
 import { mountainDate, apiParamsFromJobsUrl } from './lib/usajobs.mjs';
 import { makeSnapshot } from './lib/snapshot.mjs';
 import { newsletterReady, subscribeLink, validSubscribeUrl, validatePlan, hiringReportStatus } from './lib/newsletter.mjs';
@@ -597,6 +598,13 @@ const PAY_TIPS = {
   mixed: 'Federal jobs here may be on the GS or WG scale, and some are nonappropriated-fund (NAF) jobs; contractors set their own pay.',
 };
 
+/** " In the middle: $62,000–$98,000 a year (the median low and high ends)." or '' with fewer than 5 ranges. */
+function typicalText(jobs) {
+  const typ = typicalPay(jobs);
+  const parts = ['hour', 'year'].filter((u) => typ[u]).map((u) => payLabel({ min: typ[u].min, max: typ[u].max, per: u }));
+  return parts.length ? ` In the middle: ${parts.map(esc).join(', or ')} (the median low and high ends).` : '';
+}
+
 /** One job type's page: who hires for it at Hill, the matching roles, and live matching openings. */
 export function renderJobType(t, jobTypes, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobs = null, sponsor = null) {
   const root = site.siteUrl.replace(/\/$/, '');
@@ -633,12 +641,12 @@ ${what}${open}
 </article></li>`;
   });
 
-  // Pay actually posted on these openings (federal postings always carry it; some contractors do).
+  // Pay actually posted on these openings (federal postings always carry it; most big contractors do).
   const pr = payRange(matched);
   const payParts = ['hour', 'year'].filter((u) => pr[u]).map((u) => payLabel({ min: pr[u].min, max: pr[u].max, per: u }));
   const payN = (pr.hour?.n || 0) + (pr.year?.n || 0);
   const payLine = payParts.length
-    ? `    <p class="jt-pay">Pay posted on ${payN} of these openings: <strong>${payParts.map(esc).join('</strong> or <strong>')}</strong>. Check each posting for its own range.</p>\n`
+    ? `    <p class="jt-pay">Pay posted on ${payN} of these openings: <strong>${payParts.map(esc).join('</strong> or <strong>')}</strong>. Check each posting for its own range.${typicalText(matched)}</p>\n`
     : '';
   const seeAll = jobs && openTotal ? ` <a href="../../openings/?type=${encodeURIComponent(t.id)}">See all ${openTotal} →</a>` : '';
   const openLine = openTotal
@@ -728,6 +736,9 @@ export function openingRows(jobsById, employers, jobTypes, today, historyStarted
   return rows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.e.name.localeCompare(b.e.name) || a.job.title.localeCompare(b.job.title));
 }
 
+/** Yearly amounts in the Openings page's pay menu. */
+const PAY_STEPS = [40000, 60000, 80000, 100000, 125000, 150000];
+
 /** Lowercase words of a row, for the page's filter box. */
 const filterText = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
@@ -747,7 +758,7 @@ export function renderOpeningRow({ e, job, types, isNew: fresh, date, cleared },
     job.pay ? `<span class="op-pay">${esc(payLabel(job.pay))}</span>` : '',
     job.url ? '' : '<span class="op-board">Search their job board</span>',
   ].filter(Boolean).join(' ');
-  return `<li class="op" data-types="${esc(types.join(' '))}" data-kind="${kind}" data-employer="${esc(e.id)}"${fresh ? ' data-new="1"' : ''}${cleared ? ' data-clearance="1"' : ''} data-text="${esc(filterText(`${job.title} ${e.name}`))}">
+  return `<li class="op" data-types="${esc(types.join(' '))}" data-kind="${kind}" data-employer="${esc(e.id)}"${fresh ? ' data-new="1"' : ''}${cleared ? ' data-clearance="1"' : ''}${job.pay ? ` data-pay="${payTop(job.pay)}"` : ''} data-text="${esc(filterText(`${job.title} ${e.name}`))}">
 <a class="op-title" href="${esc(href)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="${job.url ? 'posting' : 'jobs'}">${esc(job.title)}<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 <p class="op-meta">${meta}</p>${tags ? `\n<p class="op-tags">${tags}</p>` : ''}
 </li>`;
@@ -783,6 +794,22 @@ export function renderOpenings(jobsById, employers, jobTypes, base, site, templa
     .map((t) => `        <option value="${esc(t.id)}">${esc(t.name)} (${typeCounts.get(t.id)})</option>`)
     .join('\n');
   const n = rows.length;
+  // Pay menu: how many openings list pay, then how many have a range that reaches each amount.
+  const tops = rows.map((r) => payTop(r.job.pay)).filter(Boolean);
+  const payOptions = tops.length
+    ? ['        <option value="">Any pay, listed or not</option>', `        <option value="1">Pay listed (${tops.length})</option>`]
+      .concat(PAY_STEPS.map((amount) => [amount, tops.filter((t) => t >= amount).length]).filter(([, k]) => k)
+        .map(([amount, k]) => `        <option value="${amount}">Reaches $${amount.toLocaleString('en-US')} (${k})</option>`))
+      .join('\n')
+    : '';
+  const payRow = payOptions
+    ? `    <div class="op-filter-row">
+      <label class="op-select-label" for="opay">Pay a year</label>
+      <select id="opay" name="pay" class="op-select" aria-describedby="opaynote">
+${payOptions}
+      </select>
+    </div>`
+    : '';
   const tagline = n
     ? `${n} opening${n === 1 ? '' : 's'} from ${countText(employerCount)}, checked <time datetime="${esc(today)}">${dateLabel(today)}</time>.${newCount ? ` ${newCount} new this week.` : ''}${reusedNote(rows, checked, today)}`
     : 'Openings couldn’t be read today. Every employer’s careers site is in the <a class="hero-link" href="../employers/">list of Hill contractors and employers</a>.';
@@ -810,6 +837,8 @@ export function renderOpenings(jobsById, employers, jobTypes, base, site, templa
     breadcrumbs,
     tagline,
     typeOptions,
+    payRow,
+    payNote: `Pay is what the employer’s own posting lists, never an estimate. An opening matches when the top of its range reaches the amount; hourly pay counts as ${HOURS_A_YEAR.toLocaleString('en-US')} hours a year.`,
     newCount: String(newCount),
     clearCount: String(clearCount),
     count: `${n} opening${n === 1 ? '' : 's'}`,
@@ -2837,6 +2866,27 @@ async function main() {
     console.log(`✓ title history: ${Object.keys(next.seen).length} titles (${hadHistory ? `since ${next.started}` : 'new history started today'})`);
   }
   const openingsCount = Object.values(jobsById).reduce((n, j) => n + j.length, 0);
+
+  // Pay from contractors' own postings, for openings whose job list doesn't carry it. Needs --history's
+  // folder, because each posting is read once and remembered there. Never stops the build.
+  if (historyPath && careers && !argv.includes('--no-pay')) {
+    const payPath = path.join(path.dirname(historyPath), 'posting-pay.json');
+    let payCache = null;
+    try {
+      payCache = JSON.parse(await readFile(payPath, 'utf8'));
+    } catch {
+      payCache = null; // first run, or an unreadable file: read the postings again
+    }
+    try {
+      const { cache, stats } = await addPostedPay(jobsById, jobSources, places, { cache: payCache, today });
+      await writeFile(payPath, JSON.stringify(cache));
+      console.log(`✓ posted pay: read ${stats.read} postings (${stats.withPay} list pay), ${stats.remembered} already known, ${stats.waiting} waiting for the next build`);
+    } catch (err) {
+      console.warn(`WARN: posted pay failed (${err?.name || 'error'}), building with the pay the job lists give`);
+    }
+    const tally = Object.entries(jobsById).map(([id, list]) => [id, list.filter((j) => j.pay).length, list.length]).sort((a, b) => b[2] - a[2]);
+    console.log(`  openings with pay: ${tally.map(([id, k, of]) => `${id} ${k}/${of}`).join(', ')}`);
+  }
 
   // --hiring-record FILE: today's openings for the permanent hiring record (scripts/record-history.mjs
   // adds it to the hiring-history branch). Job types and programs are counted the same way their pages count them.
