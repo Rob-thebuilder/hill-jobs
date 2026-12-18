@@ -74,13 +74,13 @@ test('the page: one h1, newest first, a badge and date on each story, sources in
 test('home page: a News button with a megaphone, and a "Latest news" preview of the 3 newest', async () => {
   const base = renderBase('hill', data.bases.hill, data.employers, site, await readText('templates/base.html'), null, null, null, { news: file.items });
   assert.match(base, /<a class="news-btn" href="\.\/news\/"><svg class="megaphone" aria-hidden="true"[^]*?<\/svg>News<\/a>/);
-  const preview = base.slice(base.indexOf('<aside class="next-up news-up wrap"'), base.indexOf('</aside>', base.indexOf('news-up')));
-  assert.match(preview, /<h2 id="news-up-heading"><svg class="megaphone"[^]*?<\/svg>Latest news<\/h2>/);
+  const preview = base.slice(base.indexOf('<details class="next-up news-up peek wrap"'), base.indexOf('</details>', base.indexOf('news-up')));
+  assert.match(preview, /<summary class="peek-bar"><h2 class="peek-label" id="news-up-heading"><svg class="megaphone"[^]*?<\/svg>Latest news<\/h2>/);
   assert.match(preview, /<a class="next-up-all" href="\.\/news\/">All news/);
   const top = newsOrder(file.items).slice(0, 3);
   for (const n of top) assert.ok(preview.includes(`href="./news/#n-${n.id}"`), n.id);
   assert.equal((preview.match(/<li>/g) || []).length, Math.min(3, file.items.length));
-  assert.match(preview, new RegExp(`<p class="nu-compact"><a href="\\./news/#n-${top[0].id}">`), 'one line on phones');
+  assert.ok(preview.includes(`<span class="peek-text">`) && preview.includes(top[0].headline.replace(/&/g, '&amp;').slice(0, 20)), 'closed, one line with the newest headline');
   assert.equal(renderNewsPreview([]), '', 'no news, no strip');
 });
 

@@ -90,18 +90,20 @@
   {{nextUp}}
   {{newsPreview}}
   <nav class="filters wrap" aria-label="Filter employers">
-    <div class="chip-group">
-      <h2 class="chip-label" id="type-label">Employer type</h2>
-      <div class="chip-row" role="group" aria-labelledby="type-label">{{typeChips}}</div>
-    </div>
-    <div class="chip-group">
-      <h2 class="chip-label" id="cat-label">Job category <span class="hint">(pick any)</span></h2>
-      <div class="chip-row" role="group" aria-labelledby="cat-label">{{catChips}}</div>
-    </div>
-    <div class="chip-group">
-      <h2 class="chip-label" id="where-label">Where</h2>
-      <div class="chip-row" role="group" aria-labelledby="where-label">{{whereChip}}</div>
-    </div>
+    <details class="menu filter-menu" id="type-menu">
+      <summary class="fm-btn"><span class="fm-label">Employer type:</span> <span class="fm-value" id="type-value">All</span>{{chevron}}</summary>
+      <div class="menu-panel">
+        <div class="fm-list" role="group" aria-label="Employer type">{{typeChips}}</div>
+      </div>
+    </details>
+    <details class="menu filter-menu" id="cat-menu">
+      <summary class="fm-btn"><span class="fm-label">Job category:</span> <span class="fm-value" id="cat-value">Any</span>{{chevron}}</summary>
+      <div class="menu-panel">
+        <p class="menu-head">Pick any</p>
+        <div class="fm-list" role="group" aria-label="Job category">{{catChips}}</div>
+      </div>
+    </details>
+    {{whereChip}}
   </nav>
 
   <section id="results" class="wrap results" aria-labelledby="results-heading" tabindex="-1">
