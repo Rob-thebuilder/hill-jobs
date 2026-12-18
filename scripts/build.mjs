@@ -154,6 +154,19 @@ function verifiedLabel(ym) {
   return `${MONTHS[Number(m) - 1]} ${y}`;
 }
 
+/** One "Checked …" line for a whole section instead of one per card: "Checked Nov 2026" or "Checked Nov–Dec 2026". */
+export function checkedLine(list) {
+  const months = [...new Set(list.map((x) => x.verified).filter(Boolean))].sort();
+  if (!months.length) return '';
+  const [a, b] = [months[0], months.at(-1)];
+  const [ay, am] = a.split('-');
+  const [by, bm] = b.split('-');
+  const range = a === b ? verifiedLabel(a)
+    : ay === by ? `${MONTHS[Number(am) - 1]}–${MONTHS[Number(bm) - 1]} ${by}`
+      : `${verifiedLabel(a)} – ${verifiedLabel(b)}`;
+  return `<p class="section-checked">Checked ${range}</p>`;
+}
+
 function dateLabel(ymd) {
   const [y, m, d] = ymd.split('-').map(Number);
   return `${MONTHS[m - 1]} ${d}, ${y}`;
@@ -322,7 +335,7 @@ export function renderNearby(list) {
   if (!list?.length) return '';
   const items = [...list]
     .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true }))
-    .map((n) => `        <li class="nearby-item"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.name)}${NEW_TAB}</a> <span class="nearby-city">${esc(n.city)}</span><br><span class="nearby-what">${esc(n.what)}</span> <span class="nearby-checked">Checked ${verifiedLabel(n.verified)}</span></li>`)
+    .map((n) => `        <li class="nearby-item"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.name)}${NEW_TAB}</a> <span class="nearby-city">${esc(n.city)}</span><br><span class="nearby-what">${esc(n.what)}</span></li>`)
     .join('\n');
   return `    <section class="dir-nearby" id="nearby" aria-labelledby="g-nearby">
       <h2 class="group-title" id="g-nearby">Aerospace employers near Hill (off base) <span class="group-n">${list.length}</span></h2>
@@ -330,6 +343,7 @@ export function renderNearby(list) {
       <ul class="nearby-list">
 ${items}
       </ul>
+      ${checkedLine(list)}
     </section>`;
 }
 
@@ -1807,8 +1821,9 @@ export function renderMoreWays(programs) {
     <p class="more-ways-lead">Programs and job boards that cover many employers at once.</p>
 ${groups.map(([kind, list]) => `    <h3 class="group-title">${esc(PROGRAM_KINDS[kind])} <span class="group-n">${list.length}</span></h3>
     <ul class="ways-list">
-${list.map((p) => `      <li><a class="way-name" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}${NEW_TAB}</a><p class="way-who">${esc(p.who)}</p><p class="way-checked">Checked ${verifiedLabel(p.verified)}</p></li>`).join('\n')}
+${list.map((p) => `      <li><a class="way-name" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}${NEW_TAB}</a><p class="way-who">${esc(p.who)}</p></li>`).join('\n')}
     </ul>`).join('\n')}
+    ${checkedLine(programs)}
     </div>
   </details>`;
   return {
@@ -1890,7 +1905,6 @@ function renderTrainingCard(t, prefix, level = 3) {
 <dl class="res-facts"><div><dt>Where</dt><dd>${esc(t.city)}</dd></div>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}${jobs}</dl>
 ${t.note ? `<p class="desc">${esc(t.note)}</p>\n` : ''}<div class="card-actions"><a class="btn-outline" href="${esc(t.url)}" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(t.name)}, ${esc(t.provider)}</span>${NEW_TAB}</a>
 </div>
-<p class="meta"><span>Checked ${verifiedLabel(t.verified)}</span></p>
 </article></li>`;
 }
 
@@ -1911,6 +1925,7 @@ ${pad}  <p class="note">${esc(intro)}</p>
 ${pad}  <ul class="res-grid">
 ${list.map((t) => renderTrainingCard(t, prefix, h + 1)).join('\n')}
 ${pad}  </ul>
+${pad}  ${checkedLine(list)}
 ${pad}</section>`;
   };
   const groups = Object.entries(TRAINING_GROUPS).map(([id, [heading, intro, keys]]) => `  <section id="${id}" class="train-path" aria-labelledby="h-${id}">
@@ -2328,7 +2343,6 @@ function renderResource(r) {
 <ul class="tags" aria-label="Services">${r.services.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <dl class="res-facts"><div><dt>For</dt><dd>${esc(r.who)}</dd></div><div><dt>Where</dt><dd>${esc(r.city)}</dd></div></dl>
 <div class="card-actions"><a class="btn-outline" href="${esc(r.url)}" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(r.name)}</span>${NEW_TAB}</a></div>
-<p class="meta"><span>Checked ${verifiedLabel(r.verified)}</span></p>
 </article></li>`;
 }
 
@@ -2338,7 +2352,7 @@ export function renderResourcesPanel(resources, prefix = './', checkerLive = fal
   const paid = resources.filter((r) => r.cost === 'paid');
   const byName = (a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true });
   return `<div class="panel-intro">
-<h2 id="resume-heading">Resume Resources Near Hill</h2>
+<h2 id="resume-heading">Resume help near Hill</h2>
 <p>Free resume help at the base, job centers, colleges and public libraries, then online builders and paid local pros.</p>
 <p>Applying for a federal job for the first time? Read <a href="${prefix}how-hiring-works/">how hiring at Hill works</a>: pay, clearances, getting on base and hiring preferences.</p>
 ${checkerLive ? `<p class="rc-callout">Will your resume get past the screening software? <a href="${prefix}resume-check/">Check it against a job posting</a>: missing keywords, likely knockouts and USAJOBS format problems. It runs in your browser, and nothing is uploaded.</p>\n` : ''}</div>
@@ -2346,16 +2360,19 @@ ${checkerLive ? `<p class="rc-callout">Will your resume get past the screening s
 <ul class="res-grid">
 ${free.sort(byName).map(renderResource).join('\n')}
 </ul>
-${builders.length ? `<h3 class="group-title" id="resume-builders">Build Your Resume Online <span class="group-n">${builders.length}</span></h3>
+${checkedLine(free)}
+${builders.length ? `<h3 class="group-title" id="resume-builders">Build your resume online <span class="group-n">${builders.length}</span></h3>
 <p class="note">Free tools that walk you through writing a resume. Federal jobs only accept resumes up to two pages, and the USAJOBS builder enforces that.</p>
 <ul class="res-grid">
 ${builders.sort(byName).map(renderResource).join('\n')}
 </ul>
-` : ''}<h3 class="group-title">Resume Professionals <span class="group-n">${paid.length}</span></h3>
+${checkedLine(builders)}
+` : ''}<h3 class="group-title">Resume professionals <span class="group-n">${paid.length}</span></h3>
 <p class="note">Listed for convenience: Work At Hill doesn't endorse them, and nobody pays to be listed. Ask for samples (especially federal resumes) and check reviews before you buy.</p>
 <ul class="res-grid">
 ${paid.sort(byName).map(renderResource).join('\n')}
-</ul>`;
+</ul>
+${checkedLine(paid)}`;
 }
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -2659,7 +2676,7 @@ export function pageEntries(sitePages, extras = {}, training = []) {
     out.push({
       id: `r-${r.id}`, kind: 'Resume help', title: r.name, context: `${RESOURCE_KINDS[r.kind] || ''} · ${r.city}`, path: `?tab=resume#r-${r.id}`,
       keywords: [...r.services, RESOURCE_KINDS[r.kind]].filter(Boolean), text: `${r.description} ${r.who}`,
-      last: r.cost === 'paid', // paid resume writers follow free help, as on the Resume Resources tab
+      last: r.cost === 'paid', // paid resume writers follow free help, as on the Resume help tab
     });
   }
   for (const p of extras.programs || []) {

@@ -73,14 +73,14 @@
     },
     {
       "id": "resume-help",
-      "title": "Resume Resources Near Hill",
+      "title": "Resume help near Hill",
       "kind": "Resume help",
       "path": "?tab=resume",
       "keywords": ["resume", "cv", "federal resume", "resume help", "resume review", "resume writer", "cover letter", "interview", "interview practice", "linkedin", "career center", "job center", "career counseling"]
     },
     {
       "id": "resume-builders",
-      "title": "Build Your Resume Online",
+      "title": "Build your resume online",
       "kind": "Resume help",
       "path": "?tab=resume#resume-builders",
       "keywords": ["resume builder", "build a resume", "resume template", "resume maker", "resume generator", "write a resume", "usajobs resume", "two page resume", "2 page resume", "federal resume"]

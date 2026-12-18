@@ -174,10 +174,10 @@ test('resume help: free listings first, then online builders, then paid with the
   const freeN = resources.resources.filter((r) => r.cost === 'free' && r.kind !== 'builder').length;
   const builderN = resources.resources.filter((r) => r.kind === 'builder').length;
   const freeAt = text.indexOf(`Resources ${freeN}`);
-  const buildersAt = text.indexOf(`Build Your Resume Online ${builderN}`);
+  const buildersAt = text.indexOf(`Build your resume online ${builderN}`);
   assert.ok(freeAt > -1 && buildersAt > -1, 'both group headings show their counts');
   assert.ok(freeAt < buildersAt);
-  assert.ok(buildersAt < text.indexOf('Resume Professionals'));
+  assert.ok(buildersAt < text.indexOf('Resume professionals'));
   assert.match(html, /<h3 class="group-title" id="resume-builders">/);
   assert.match(text, /only accept resumes up to two pages/);
   for (const r of resources.resources) assert.ok(html.includes(r.name.replace(/&/g, '&amp;')), r.name);
@@ -228,8 +228,8 @@ test('the page has three tabs and three panels, with counts', async () => {
     resources: resources.resources, events: list, annual: eventsFile.annual, eventsChecked: 'x',
   });
   for (const id of ['employers', 'resume-help', 'events']) assert.match(html, new RegExp(`<section id="${id}" class="panel`));
-  assert.match(html, new RegExp(`data-tab="resume">Resume Resources <span class="tab-n">${resources.resources.length}</span>`));
-  assert.match(html, /<h2 id="resume-heading">Resume Resources Near Hill<\/h2>/);
+  assert.match(html, new RegExp(`data-tab="resume">Resume help <span class="tab-n">${resources.resources.length}</span>`));
+  assert.match(html, /<h2 id="resume-heading">Resume help near Hill<\/h2>/);
   assert.match(html, /data-tab="events">Events <span class="tab-n">1<\/span>/);
   assert.equal((html.match(/<h1>/g) || []).length, 1);
   assert.match(html, /<p class="eyebrow">Hill AFB, Utah<\/p>/);

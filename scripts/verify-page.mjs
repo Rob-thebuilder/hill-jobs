@@ -864,7 +864,7 @@ try {
       await p.evaluate(click('.guide-link[href$="employers/"]'));
       await loaded;
       const path = await p.evaluate('location.pathname');
-      check('the hero "Contractors and Employers" link opens the directory', path === '/employers/', path);
+      check('the hero "Employers" link opens the directory', path === '/employers/', path);
       await p.close();
     }
   }
