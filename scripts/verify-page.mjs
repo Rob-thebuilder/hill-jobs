@@ -1037,8 +1037,9 @@ try {
   {
     const startIds = JSON.parse(await readFile(path.join(ROOT, 'data/paths.json'), 'utf8')).paths.filter((p) => !p.href).map((p) => p.id);
     const home = await openPage(H, { width: 390 });
+    await home.evaluate(`document.querySelector('#start-menu').open = true`);
     const row = await home.evaluate(`[...document.querySelectorAll('.start-chip')].map(a => { const b = a.getBoundingClientRect(); return { href: a.getAttribute('href'), h: Math.round(b.height) }; })`);
-    check('home: "Start here" row links every situation with 44 px pills', row.length === startIds.length + 2 && row.every((x) => x.h >= 44) && row.some((x) => x.href.endsWith('cleared/')), JSON.stringify(row));
+    check('home: "Start here" menu links every situation with 44 px items', row.length === startIds.length + 2 && row.every((x) => x.h >= 44) && row.some((x) => x.href.endsWith('cleared/')), JSON.stringify(row));
     await home.close();
     for (const id of startIds) {
       const p = await openPage(`${ORIGIN}/start/${id}/`, { width: 320, height: 640 });

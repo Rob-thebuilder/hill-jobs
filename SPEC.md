@@ -250,7 +250,7 @@ For people who already hold a clearance and want a better job.
 
 ## 4b-8. Start here (`/start/<id>/`)
 
-- **Home row:** "Start here:" pills under the hero links: Separating or a veteran, No degree want a trade, Student or new grad, Have a clearance (straight to `/cleared/`), Military spouse. On phones the row swipes sideways.
+- **Home button:** under the search box, an amber "Start here" button opens a dropdown of the situations: Separating or a veteran, No degree want a trade, Student or new grad, Have a clearance (straight to `/cleared/`), Already work at Hill, Military spouse, Have a disability. Next to it, a "Browse" dropdown holds the other hero links (Latest openings, Contractors and Employers, jobs by type, jobs by program, how hiring works, Get trained, Engineering/IT, new construction), then the News button. The dropdowns are `<details>`, so they work without JavaScript; app.js keeps one open at a time and closes them on Escape or an outside click.
 - **Data:** `data/paths.json`. Each item is a `ref` to something already on the site (`guide:`, `program:`, `resource:`, `training:`, `training-section:`, `jobtype:`, `openings:<type>`, `employer:`, `page:`), with an optional one-line `note`; without one, the item's own description is used. The build fails if a ref doesn't resolve, so pages can't point at removed data.
 - **Each page:** breadcrumbs, the situation's intro, the numbered items (outside links open in a new tab), and links to the other situations and the guide. In the sitemap and site search (kind "Start here").
 
@@ -310,7 +310,7 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 ## 4d-3. News (`/news/`)
 - **What it is:** short news items about hiring and growth at and around Hill (construction, base programs, hiring, site news), newest first, each saying what it means for jobs. Written in our own words, with a link to the original announcement.
 - **Where:** its own page (`templates/news.html`, `data/news.json`, no JavaScript), plus:
-  - a **News button** with a megaphone icon in the home page hero (an amber-outlined pill, first in the row of links);
+  - a **News button** with a megaphone icon in the home page hero (an amber-outlined pill, after the Start here and Browse dropdowns);
   - a **"Latest news" preview** on the home page under Upcoming events: the 3 newest as cards on wider screens, the newest on one line on phones, and "All news →". It hides while a search is active, like the events strip;
   - an **RSS feed** at `/news/feed.xml` (linked from the page head and the page);
   - every page's footer, Start here (`page:news`) and the site search.
