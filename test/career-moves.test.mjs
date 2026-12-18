@@ -10,11 +10,11 @@ const template = await read('templates/career-moves.html');
 const html = renderCareerMoves(site, template);
 const sheet = await read('data/GUIDE-SOURCES.md');
 
-test('career moves: one h1, four sections, and an "On this page" list that links to them', () => {
+test('career moves: one h1, four sections, each a bar that opens', () => {
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   for (const id of ['federal-employees', 'contractor-to-federal', 'federal-to-contractor', 'contract-changes']) {
     assert.match(html, new RegExp(`<section id="${id}"`), id);
-    assert.match(html, new RegExp(`<a href="#${id}">`), id);
+    assert.match(html, new RegExp(`<section id="${id}" aria-labelledby="[^"]+">\\s*<details class="guide-sec">`), `bar for ${id}`);
   }
   assert.ok(!/\{\{\w+\}\}/.test(html));
   assert.match(html, /<link rel="canonical" href="https:\/\/workathill\.com\/career-moves\/">/);

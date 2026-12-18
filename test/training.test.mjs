@@ -49,7 +49,7 @@ test('bad training entries are caught', () => {
   assert.match(validateTraining({}).join(), /must be a list/);
 });
 
-test('the page has one h1, every section in order, and a table of contents that links to each', () => {
+test('the page has one h1, every section in order, each training section a bar that opens', () => {
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   assert.ok(!/\{\{\w+\}\}/.test(html), 'no leftover placeholders');
   const ids = [...Object.keys(TRAINING_SECTIONS), 'more-paths'];
@@ -58,7 +58,7 @@ test('the page has one h1, every section in order, and a table of contents that 
     const at = html.indexOf(`<section id="${id}"`);
     assert.ok(at > last, `section ${id} missing or out of order`);
     last = at;
-    assert.match(html, new RegExp(`<a href="#${id}">`), `toc link to ${id}`);
+    if (id !== 'more-paths') assert.match(html, new RegExp(`<section id="${id}" aria-labelledby="h-${id}">\\s*<details class="guide-sec train-sec">`), `bar for ${id}`);
   }
   assert.match(html, /<link rel="canonical" href="https:\/\/workathill\.com\/get-trained\/">/);
   assert.match(strip(html), /last checked Nov 2026/);

@@ -533,8 +533,8 @@ button { font: inherit; }
 .res-facts dt { font-weight: 800; }
 .res-facts dd { margin: 0; color: var(--muted); }
 .btn-outline {
-  display: flex; align-items: center; justify-content: center; gap: .4rem;
-  min-height: 48px; padding: .5rem 1rem; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem; align-self: flex-start;
+  min-height: 44px; padding: .45rem 1.1rem; border-radius: 10px;
   border: 2px solid var(--text); color: var(--text);
   font-weight: 800; text-decoration: none;
 }
@@ -681,6 +681,10 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .guide-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 56px; padding: .5rem .9rem; cursor: pointer; list-style: none; }
 .guide-bar::-webkit-details-marker { display: none; }
 .guide .guide-bar h2 { margin: 0; font-size: clamp(1.05rem, 4.2vw, 1.25rem); }
+/* Get Trained: the same bars, one per section, with the section's count. */
+.training .guide-bar .group-title { margin: 0; font-size: clamp(1.05rem, 4.2vw, 1.25rem); }
+.train-sec { margin-top: .6rem; }
+.training .guide-body .res-grid { margin-top: .5rem; }
 .guide-bar .chev { flex: none; color: var(--muted); transition: transform .15s ease; }
 .guide-sec[open] > .guide-bar .chev { transform: rotate(180deg); }
 .guide-sec[open] > .guide-bar { border-bottom: 1px solid var(--line); }

@@ -1921,13 +1921,18 @@ export function renderTraining(site, template, file) {
     const [heading, intro] = TRAINING_SECTIONS[key];
     const list = file.training.filter((t) => t.section === key).sort(byProvider);
     const pad = ' '.repeat(indent);
+    // Each section is a closed bar with its name and count; tap to open its cards.
     return `${pad}<section id="${key}" aria-labelledby="h-${key}">
-${pad}  <h${h} id="h-${key}" class="group-title">${esc(heading)} <span class="group-n">${list.length}</span></h${h}>
+${pad}  <details class="guide-sec train-sec">
+${pad}    <summary class="guide-bar"><h${h} id="h-${key}" class="group-title">${esc(heading)} <span class="group-n">${list.length}</span></h${h}>${CHEVRON}</summary>
+${pad}    <div class="guide-body">
 ${pad}  <p class="note">${esc(intro)}</p>
 ${pad}  <ul class="res-grid">
 ${list.map((t) => renderTrainingCard(t, prefix, h + 1)).join('\n')}
 ${pad}  </ul>
 ${pad}  ${checkedLine(list)}
+${pad}    </div>
+${pad}  </details>
 ${pad}</section>`;
   };
   const groups = Object.entries(TRAINING_GROUPS).map(([id, [heading, intro, keys]]) => `  <section id="${id}" class="train-path" aria-labelledby="h-${id}">
@@ -1937,20 +1942,6 @@ ${keys.map((k) => section(k, 3, 4)).join('\n')}
   </section>`);
   const shared = Object.keys(TRAINING_SECTIONS).filter((k) => !grouped.has(k)).map((k) => section(k, 2, 2));
   const sections = [...groups, ...shared].join('\n');
-  const count = (keys) => file.training.filter((t) => keys.includes(t.section)).length;
-  const toc = Object.entries(TRAINING_GROUPS)
-    .map(([id, [heading, intro, keys]]) => `      <li class="path-card">
-        <a class="path-link" href="#${id}">${esc(heading)} <span aria-hidden="true">→</span></a>
-        <p>${esc(intro.split('. ')[0].replace(/\.$/, ''))}. ${count(keys)} programs and resources.</p>
-        <ul>
-${keys.map((k) => `          <li><a href="#${k}">${esc(TRAINING_SECTIONS[k][0])}</a></li>`).join('\n')}
-        </ul>
-      </li>`)
-    .join('\n');
-  const alsoLinks = Object.keys(TRAINING_SECTIONS).filter((k) => !grouped.has(k) && k !== 'high-school')
-    .map((k) => `<a href="#${k}">${esc(TRAINING_SECTIONS[k][0])}</a>`)
-    .concat('<a href="#more-paths">More paths into Hill</a>')
-    .join(' · ');
   return fill(template, {
     siteName: esc(site.siteName),
     analytics: renderAnalytics(site),
@@ -1958,8 +1949,6 @@ ${keys.map((k) => `          <li><a href="#${k}">${esc(TRAINING_SECTIONS[k][0])}
     ogImage: esc(`${root}/assets/og.png`),
     count: String(file.training.length),
     checked: verifiedLabel(file.checked),
-    toc,
-    alsoLinks,
     sections,
   });
 }

@@ -605,6 +605,15 @@ try {
     await p.close();
   }
 
+  // 11a-3. Get Trained and Career moves: every section starts as a closed bar, and a link to one opens it.
+  for (const [path, hash] of [['get-trained/', 'apprenticeships'], ['career-moves/', 'contract-changes']]) {
+    const p = await openPage(`${ORIGIN}/${path}#${hash}`, { width: 390 });
+    await sleep(300);
+    const r = await p.evaluate(`(() => { const bars = [...document.querySelectorAll('main section > details.guide-sec')]; return { bars: bars.length, open: bars.filter(d => d.open).map(d => d.parentElement.id), top: Math.round(document.getElementById('${hash}').getBoundingClientRect().top), sw: document.documentElement.scrollWidth }; })()`);
+    check(`${path}: sections are closed bars, and #${hash} opens just that one`, r.bars >= 4 && r.open.join() === hash && r.top >= -2 && r.top < 200 && r.sw <= 390, JSON.stringify(r));
+    await p.close();
+  }
+
   // 11b. The "How hiring at Hill works" guide page.
   {
     const G = `${ORIGIN}/how-hiring-works/`;
