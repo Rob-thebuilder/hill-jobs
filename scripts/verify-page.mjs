@@ -1130,7 +1130,7 @@ try {
       await c.close();
     }
     const home = await openPage(H, { width: 390 });
-    check('home hero links to the Openings page', await home.evaluate(`!!document.querySelector('.hero a.guide-link[href$="openings/"]')`));
+    check('home hero links to the Openings page', await home.evaluate(`!!document.querySelector('.hero a.openings-btn[href$="openings/"]')`));
     await home.close();
   }
 

@@ -757,6 +757,8 @@ a.btn-signup:hover { filter: brightness(1.05); }
   cursor: pointer; list-style: none; user-select: none; white-space: nowrap;
 }
 .menu-btn::-webkit-details-marker { display: none; }
+.openings-btn { padding: .35rem 1rem; text-decoration: none; }
+.openings-btn:hover { color: #fff; }
 .menu-btn:hover, .menu[open] > .menu-btn { border-color: var(--amber); }
 .menu-btn-primary { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
 .menu-btn-primary:hover, .menu[open] > .menu-btn-primary { background: var(--amber-hover); border-color: var(--amber-hover); }
@@ -781,6 +783,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
   .hero-actions { gap: .4rem; }
   .menu { position: static; }
   .menu-btn { padding: .35rem .6rem .35rem .8rem; gap: .25rem; }
+  .openings-btn { padding: .35rem .8rem; }
   .hero-actions .news-btn { padding: .35rem .75rem; gap: .3rem; }
   .menu-panel { left: 0; right: 0; width: auto; min-width: 0; max-width: none; }
 }

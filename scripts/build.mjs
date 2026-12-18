@@ -2660,7 +2660,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     startRow: renderStartRow(extras.paths || [], prefix),
     newsLink: `<a class="news-btn" href="${prefix}news/">${MEGAPHONE}News</a>`,
     newsPreview: renderNewsPreview(extras.news || [], prefix),
-    openingsLink: `<a class="guide-link" href="${prefix}openings/">${extras.openingsCount ? `Latest openings (${extras.openingsCount})` : 'Latest openings'}</a>`,
+    openingsLink: `<a class="menu-btn openings-btn" href="${prefix}openings/">${extras.openingsCount ? `Latest openings (${extras.openingsCount})` : 'Latest openings'}</a>`,
     chevron: CHEVRON,
     resourcesPanel: renderResourcesPanel(extras.resources || [], prefix, extras.resumeCheckLive),
     moreWays: moreWays.section,
