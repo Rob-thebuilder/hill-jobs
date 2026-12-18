@@ -43,10 +43,12 @@
 
 <main id="main" tabindex="-1">
   <nav class="filters wrap" aria-label="Filter employers">
-    <div class="chip-group">
-      <h2 class="chip-label" id="dtype-label">Employer type</h2>
-      <div class="chip-row" role="group" aria-labelledby="dtype-label">{{typeChips}}</div>
-    </div>
+    <details class="menu filter-menu" id="dtype-menu">
+      <summary class="fm-btn"><span class="fm-label">Employer type:</span> <span class="fm-value" id="dtype-value">All</span>{{chevron}}</summary>
+      <div class="menu-panel">
+        <div class="fm-list" role="group" aria-label="Employer type">{{typeChips}}</div>
+      </div>
+    </details>
   </nav>
   <div class="wrap results">
     <div class="results-bar">

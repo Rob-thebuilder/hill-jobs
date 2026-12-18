@@ -52,13 +52,18 @@
 {{typeOptions}}
       </select>
     </div>
+    <div class="op-filter-row">
+      <label class="op-select-label" for="okind">Employer</label>
+      <select id="okind" name="kind" class="op-select">
+        <option value="">All employers</option>
+        <option value="federal">Federal civilian</option>
+        <option value="contractor">Contractors</option>
+      </select>
+    </div>
 {{payRow}}
     <div class="chip-row" role="group" aria-label="Show">
       <button type="button" class="chip" id="onew" aria-pressed="false">New this week <span class="chip-n">{{newCount}}</span></button>
       <button type="button" class="chip" id="oclearance" aria-pressed="false">Clearance in title <span class="chip-n">{{clearCount}}</span></button>
-      <button type="button" class="chip" data-kind="" aria-pressed="true">All employers</button>
-      <button type="button" class="chip" data-kind="federal" aria-pressed="false">Federal</button>
-      <button type="button" class="chip" data-kind="contractor" aria-pressed="false">Contractors</button>
     </div>
     <p class="saved-link" data-saved-link hidden><a href="../saved/">Your saved jobs and searches (<span data-saved-count>0</span>)</a></p>
     <p class="op-employer" id="oemployer" hidden><span id="oemployer-name"></span> <button type="button" class="reset" id="oemployer-clear">Show all employers</button></p>

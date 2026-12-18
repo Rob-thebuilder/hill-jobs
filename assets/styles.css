@@ -676,6 +676,9 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .train-card .res-facts div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .4rem; }
 .train-card .desc { font-size: .95rem; }
 .train-jobs { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.train-jobs-row dd { margin: -.65rem 0; }
+.more-cal-peek { margin-top: 1.5rem; }
+.more-cal-peek .peek-body { padding-top: .4rem; }
 .paths-list { margin: 0; padding-left: 1.25rem; max-width: 70ch; }
 .paths-list li { margin-top: .5rem; }
 .paths-list a { font-weight: 600; }
@@ -791,7 +794,15 @@ a.btn-signup:hover { filter: brightness(1.05); }
 
 /* ---------- Openings page (/openings/) ---------- */
 .op-search { margin-top: 1rem; }
-.op-filters { padding-top: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+.op-filters { padding-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; }
+/* The three menus (job type, employer, pay) share one row where they fit; everything else gets its own line. */
+.op-filters > :not(.op-filter-row) { flex-basis: 100%; }
+@media (max-width: 639px) {
+  .op-filters { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem .6rem; }
+  .op-filters > .op-filter-row { display: contents; }
+  .op-filters > :not(.op-filter-row) { grid-column: 1 / -1; }
+  .op-filters .op-select { width: 100%; }
+}
 .op-filter-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .op-select-label { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .op-select {
@@ -1131,6 +1142,19 @@ mark.rc-n { background: var(--rc-bad-bg); color: var(--rc-bad); text-decoration:
 }
 .btn-save { margin-top: .35rem; }
 .op > .btn-share { margin-right: .4rem; }
+/* Each opening: Share and Save sit together as small, quiet buttons (785 rows of them). */
+.op > .btn-share-sm, .op > .btn-save {
+  display: inline-flex; align-items: center; gap: .3rem; margin-top: .25rem; padding: .3rem .6rem; vertical-align: middle;
+  border-color: transparent; color: var(--muted); font-size: .85rem;
+}
+.op > .btn-share-sm { margin-left: -.6rem; }
+.op > .btn-share-sm::before {
+  content: ""; width: 1em; height: 1em; background: currentColor; flex: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.op > .btn-share-sm:hover, .op > .btn-save:hover { border-color: var(--chip-border); color: var(--text); }
+.op > .btn-save[aria-pressed="true"] { border-color: transparent; color: var(--text); }
 .btn-save::before, .btn-save-search::before { content: "☆ " / ""; }
 .btn-save[aria-pressed="true"]::before, .btn-save-search[aria-pressed="true"]::before { content: "★ " / ""; color: var(--amber); }
 .btn-save[aria-pressed="true"], .btn-save-search[aria-pressed="true"] { border-color: var(--amber); }

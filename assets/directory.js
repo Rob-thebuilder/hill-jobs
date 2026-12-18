@@ -1,4 +1,4 @@
-// Employer Directory page: search box and type pills. Without this file every employer still shows.
+// Employer Directory page: search box and the Employer type dropdown. Without this file every employer still shows.
 (() => {
   const Search = window.WorkAtHillSearch;
   const input = document.getElementById('dq');
@@ -6,6 +6,8 @@
   const emptyEl = document.getElementById('dempty');
   const chips = [...document.querySelectorAll('.chip[data-type]')];
   const groups = [...document.querySelectorAll('.dir-group')];
+  const typeMenu = document.getElementById('dtype-menu');
+  const typeValue = document.getElementById('dtype-value');
   if (!Search || !input || !groups.length) return;
 
   let index;
@@ -105,6 +107,10 @@
     countEl.textContent = `${shown} employer${shown === 1 ? '' : 's'}${corrected && shown ? ` · showing results for “${corrected}”` : ''}`;
     emptyEl.hidden = shown !== 0;
     for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.type === state.type));
+    // The dropdown button says what's picked and turns amber while a type is on.
+    const picked = chips.find((c) => c.dataset.type === state.type);
+    if (typeValue) typeValue.textContent = picked && state.type ? picked.textContent : 'All';
+    typeMenu?.classList.toggle('is-set', !!state.type);
   };
 
   const saveUrl = () => {
@@ -118,7 +124,7 @@
   input.addEventListener('input', () => { state.q = input.value; render(); saveUrl(); });
   input.form.addEventListener('submit', (e) => { e.preventDefault(); input.blur(); });
   for (const c of chips) {
-    c.addEventListener('click', () => { state.type = c.dataset.type; render(); saveUrl(); });
+    c.addEventListener('click', () => { state.type = c.dataset.type; if (typeMenu) typeMenu.open = false; render(); saveUrl(); });
   }
   input.value = state.q;
   render();

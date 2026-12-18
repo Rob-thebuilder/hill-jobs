@@ -79,7 +79,7 @@ test('every entry is shown once, with a safe new-tab link and no internal source
 
 test('"Hill jobs" links open the homepage search for that term', () => {
   const card = renderTraining(site, template, { checked: '2026-11', training: Object.keys(TRAINING_SECTIONS).map((s, i) => entry({ id: `e${i}`, section: s, search: i ? null : 'aircraft mechanic' })) });
-  assert.match(card, /<a class="train-jobs" href="\.\.\/\?q=aircraft%20mechanic">Hill jobs for “aircraft mechanic”/);
+  assert.match(card, /<dt>Hill jobs<\/dt><dd><a class="train-jobs" href="\.\.\/\?q=aircraft%20mechanic">Search “aircraft mechanic”/);
   assert.equal((card.match(/class="train-jobs"/g) || []).length, 1, 'only entries with a search get the link');
 });
 

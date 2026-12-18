@@ -1,4 +1,4 @@
-// Openings page: filter box, job-type and pay menus, "New this week", "Clearance in title", Federal/Contractors and ?employer=.
+// Openings page: filter box, job-type, employer and pay menus, "New this week", "Clearance in title" and ?employer=.
 // Without this file every opening still shows, newest first. The rules themselves are in match.js;
 // saved.js listens for "workathill:filters" to offer "Save this search".
 (() => {
@@ -11,7 +11,7 @@
   const payHidden = $('#opayhidden');
   const newBtn = $('#onew');
   const clearBtn = $('#oclearance');
-  const kindChips = [...document.querySelectorAll('.chip[data-kind]')];
+  const kindSel = $('#okind');
   const countEl = $('#ocount');
   const emptyEl = $('#oempty');
   const resetBtn = $('#oreset');
@@ -66,7 +66,7 @@
     if (input.value !== state.q && document.activeElement !== input) input.value = state.q;
     newBtn?.setAttribute('aria-pressed', String(state.fresh));
     clearBtn?.setAttribute('aria-pressed', String(state.cleared));
-    for (const c of kindChips) c.setAttribute('aria-pressed', String(c.dataset.kind === state.kind));
+    if (kindSel && kindSel.value !== state.kind) kindSel.value = state.kind;
     if (empBox) {
       empBox.hidden = !state.employer;
       if (state.employer) empName.textContent = `Showing ${EMPLOYERS.get(state.employer)} only.`;
@@ -93,7 +93,7 @@
   paySel?.addEventListener('change', () => { state.pay = paySel.value; render(); });
   newBtn?.addEventListener('click', () => { state.fresh = !state.fresh; render(); });
   clearBtn?.addEventListener('click', () => { state.cleared = !state.cleared; render(); });
-  for (const c of kindChips) c.addEventListener('click', () => { state.kind = c.dataset.kind; render(); });
+  kindSel?.addEventListener('change', () => { state.kind = kindSel.value; render(); });
   $('#oemployer-clear')?.addEventListener('click', () => { state.employer = ''; render(); });
   const clearAll = () => {
     state = M.empty();
