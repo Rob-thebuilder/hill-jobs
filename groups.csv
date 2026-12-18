@@ -298,7 +298,7 @@ date,kind,id,openings,new
 2026-12-18,job-type,environmental,2,0
 2026-12-18,job-type,healthcare,1,0
 2026-12-18,job-type,internships-entry,6,0
-2026-12-18,job-type,it-cybersecurity,33,10
+2026-12-18,job-type,it-cybersecurity,34,10
 2026-12-18,job-type,logistics-supply,7,0
 2026-12-18,job-type,ndi-quality,3,0
 2026-12-18,job-type,retail-food,4,0
@@ -309,4 +309,4 @@ date,kind,id,openings,new
 2026-12-18,program,f-16,3,1
 2026-12-18,program,f-35,2,1
 2026-12-18,program,icbm-sentinel,278,28
-2026-12-18,program,networks-data-centers,4,3
+2026-12-18,program,networks-data-centers,5,3
