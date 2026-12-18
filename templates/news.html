@@ -32,15 +32,16 @@
 </header>
 
 <main id="main" class="wrap training news">
-{{signup}}
   <section id="stories" aria-labelledby="h-stories">
     <h2 id="h-stories" class="group-title">Latest stories <span class="group-n">{{count}}</span></h2>
-    <p class="note">Short summaries with a link to each original announcement. Every building going up is on <a href="../building/">Building at Hill</a>.{{reportLink}}</p>
+    <p class="note">New buildings are on <a href="../building/">Building at Hill</a>.{{reportLink}}</p>
     <ol class="news-list">
 {{items}}
     </ol>
   </section>
   <p class="news-feed"><a href="feed.xml">Follow in a news reader (RSS)</a></p>
+{{signup}}
+  <p class="train-checked">Each story is a short summary that links to the original announcement.</p>
 </main>
 
 <footer class="site-footer">

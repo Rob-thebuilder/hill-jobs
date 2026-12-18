@@ -114,7 +114,7 @@ test('signup card: what the email has, one big button tagged for the page, and n
   assert.match(card, /New job openings from 70 employers near Hill, for you or someone you know/);
   assert.match(card, /class="btn-signup" href="https:\/\/workathill\.beehiiv\.com\/subscribe\?utm_source=workathill\.com&amp;utm_medium=website&amp;utm_campaign=news" target="_blank" rel="noopener" data-signup="news">Sign up free/);
   assert.match(card, /One email a week, on Tuesdays\. Free, and every email has an unsubscribe link\. <a href="\.\.\/privacy\/">Privacy<\/a>/);
-  assert.ok(page.indexOf('signup-card') < page.indexOf('id="stories"'), 'the card comes before the stories');
+  assert.ok(page.indexOf('signup-card') > page.indexOf('id="stories"'), 'the card comes after the stories, so the news is first');
   const off = renderNewsPage({ ...site, newsletter: { subscribeUrl: null } }, await readText('templates/news.html'), file, 70);
   assert.ok(!off.includes('signup-card'));
   assert.ok(!/\{\{\w+\}\}/.test(off));
