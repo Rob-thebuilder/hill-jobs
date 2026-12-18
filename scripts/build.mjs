@@ -2023,8 +2023,8 @@ function renderProjectCard(p, employers, missions, prefix) {
 <h3 id="h-${esc(id)}">${esc(p.name)}</h3>
 <dl class="res-facts"><div><dt>Where</dt><dd>${esc(p.city)}</dd></div><div><dt>When</dt><dd>${esc(p.opens)}</dd></div></dl>
 <p class="desc">${esc(p.what)}</p>
-<h4 class="build-steps-title">So far</h4>
-<ol class="build-steps">${p.timeline.map((s) => `<li><time datetime="${esc(s.date)}">${s.date.length === 7 ? verifiedLabel(s.date) : dateLabel(s.date)}</time> ${esc(s.text)}</li>`).join('')}${p.next ? `<li class="build-next"><strong>Next:</strong> ${esc(p.next)}</li>` : ''}</ol>
+<details class="build-sofar"><summary class="build-sofar-btn"><h4 class="build-steps-title">So far</h4>${CHEVRON}</summary>
+<ol class="build-steps">${p.timeline.map((s) => `<li><time datetime="${esc(s.date)}">${s.date.length === 7 ? verifiedLabel(s.date) : dateLabel(s.date)}</time> ${esc(s.text)}</li>`).join('')}${p.next ? `<li class="build-next"><strong>Next:</strong> ${esc(p.next)}</li>` : ''}</ol></details>
 <p class="build-jobs"><strong>Jobs it means:</strong> ${esc(p.jobs)}</p>
 <div class="card-actions">${links.join('\n')}</div>
 <p class="meta"><span>Latest news <time datetime="${esc(p.updated)}">${dateLabel(p.updated)}</time></span><a href="${esc(p.url)}" target="_blank" rel="noopener">Source: ${esc(p.sourceLabel)}<span class="sr-only"> for ${esc(p.name)}</span>${NEW_TAB}</a></p>
@@ -2224,6 +2224,14 @@ export const newsOrder = (items) => [...items].sort((a, b) => b.date.localeCompa
 
 const NEWS_RELATED = (r) => (r.startsWith('building/') ? 'Read more on Building at Hill' : 'Read more on Work At Hill');
 
+/** A story's first sentence, with the rest folded behind "Read the rest" (nothing to fold if it's one sentence). */
+export function newsSummary(text) {
+  const m = String(text).match(/(?<![A-Z])(?<!\b[A-Z][a-z])[.!?]["”]?\s+(?=[A-Z])/);
+  const first = m ? text.slice(0, m.index + m[0].trimEnd().length) : text;
+  const rest = m ? text.slice(m.index + m[0].length) : '';
+  return `<p class="news-summary">${esc(first)}</p>${rest ? `\n<details class="news-rest"><summary class="news-rest-btn">Read the rest${CHEVRON}</summary><p class="news-summary">${esc(rest)}</p></details>` : ''}`;
+}
+
 function renderNewsItem(n, prefix) {
   const id = `n-${n.id}`;
   const links = [
@@ -2232,7 +2240,7 @@ function renderNewsItem(n, prefix) {
   return `<li><article class="news-item" id="${esc(id)}" aria-labelledby="h-${esc(id)}">
 <div class="card-top"><span class="badge badge-news-${esc(n.category)}">${esc(NEWS_CATEGORIES[n.category])}</span><time class="news-date" datetime="${esc(n.date)}">${dateLabel(n.date)}</time></div>
 <h3 id="h-${esc(id)}">${esc(n.headline)}</h3>
-<p class="news-summary">${esc(n.summary)}</p>
+${newsSummary(n.summary)}
 ${n.jobs ? `<p class="build-jobs"><strong>What it means for jobs:</strong> ${esc(n.jobs)}</p>\n` : ''}${links.length ? `<div class="news-links">${links.join('')}</div>\n` : ''}${n.url ? `<p class="meta"><span>Source</span><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.sourceLabel)}<span class="sr-only"> for ${esc(n.headline)}</span>${NEW_TAB}</a></p>\n` : ''}</article></li>`;
 }
 

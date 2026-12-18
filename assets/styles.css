@@ -1145,6 +1145,17 @@ mark.rc-n { background: var(--rc-bad-bg); color: var(--rc-bad); text-decoration:
 .fairs-tips li { margin-bottom: .5rem; }
 
 /* ---------- Building at Hill: what has happened on each project, and what's next ---------- */
+.build-sofar { margin-top: .8rem; }
+.build-sofar-btn { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; cursor: pointer; list-style: none; color: var(--muted); }
+.build-sofar-btn::-webkit-details-marker { display: none; }
+.build-sofar-btn:hover { color: var(--text); }
+.build-sofar-btn .build-steps-title { margin: 0; }
+.build-sofar .chev, .news-rest .chev { transition: transform .15s ease; }
+.build-sofar[open] .chev, .news-rest[open] .chev { transform: rotate(180deg); }
+.news-rest-btn { display: inline-flex; align-items: center; gap: .25rem; min-height: 44px; cursor: pointer; list-style: none; font-weight: 700; color: var(--link); }
+.news-rest-btn::-webkit-details-marker { display: none; }
+.news-rest .news-summary { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .build-sofar .chev, .news-rest .chev { transition: none; } }
 .build-steps-title { margin: .8rem 0 0; font-size: .9rem; font-weight: 700; color: var(--muted); }
 .build-steps { list-style: none; margin: .35rem 0 0; padding: 0 0 0 .9rem; border-left: 2px solid var(--line); display: grid; gap: .35rem; font-size: .95rem; }
 .build-steps time { font-weight: 800; margin-right: .25rem; }

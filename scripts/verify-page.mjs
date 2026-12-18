@@ -614,6 +614,20 @@ try {
     await p.close();
   }
 
+  // 11a-4. News stories show their first sentence with the rest a tap away; Building cards fold "So far".
+  {
+    const n = await openPage(`${ORIGIN}/news/`, { width: 390 });
+    const r = await n.evaluate(`(() => { const items = [...document.querySelectorAll('.news-item')]; const btns = [...document.querySelectorAll('.news-rest-btn')]; return { items: items.length, firstShown: items.every(i => i.querySelector('.news-summary').checkVisibility()), rest: btns.length, closed: document.querySelectorAll('.news-rest[open]').length === 0, small: btns.filter(b => b.getBoundingClientRect().height < 44).length }; })()`);
+    await n.evaluate(`document.querySelector('.news-rest-btn')?.click()`);
+    const opened = await n.evaluate(`!!document.querySelector('.news-rest[open] .news-summary')?.checkVisibility()`);
+    check('news: each story shows its first sentence, and "Read the rest" (44 px) opens the rest', r.items > 0 && r.firstShown && r.closed && r.small === 0 && (r.rest === 0 || opened), JSON.stringify({ ...r, opened }));
+    await n.close();
+    const b = await openPage(`${ORIGIN}/building/`, { width: 390 });
+    const q = await b.evaluate(`({ cards: document.querySelectorAll('.build-card').length, folds: document.querySelectorAll('.build-card details.build-sofar:not([open])').length, sw: document.documentElement.scrollWidth })`);
+    check('building: every card folds its "So far" timeline', q.cards > 0 && q.folds === q.cards && q.sw <= 390, JSON.stringify(q));
+    await b.close();
+  }
+
   // 11b. The "How hiring at Hill works" guide page.
   {
     const G = `${ORIGIN}/how-hiring-works/`;
