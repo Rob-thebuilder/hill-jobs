@@ -746,6 +746,34 @@ const PAY_STEPS = [40000, 60000, 80000, 100000, 125000, 150000];
 /** Lowercase words of a row, for the page's filter box. */
 const filterText = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
+/**
+ * A short id for one opening that stays the same from build to build: from its posting link, or the
+ * employer and title when it has none. Saved jobs and saved searches (assets/saved.js) remember these.
+ */
+export const openingId = (e, job) => createHash('sha256').update(job.url || `${e.id}|${job.title}`).digest('base64url').slice(0, 12);
+
+/**
+ * /openings/openings.json: today's openings for the Saved page, which counts what each saved search
+ * finds. Short keys keep it small. No personal data: it's the same list the Openings page shows.
+ */
+export function openingsData(rows, today) {
+  return {
+    checked: today,
+    openings: rows.map((r) => ({
+      id: openingId(r.e, r.job),
+      t: r.job.title,
+      e: r.e.id,
+      n: r.e.name,
+      k: r.e.type === 'federal' ? 'federal' : 'contractor',
+      ty: r.types,
+      x: filterText(`${r.job.title} ${r.e.name}`),
+      ...(r.job.pay ? { p: payTop(r.job.pay) } : {}),
+      ...(r.isNew ? { new: 1 } : {}),
+      ...(r.cleared ? { c: 1 } : {}),
+    })),
+  };
+}
+
 /** One opening as a list row: title links to the posting (or the employer's job board). */
 export function renderOpeningRow({ e, job, types, isNew: fresh, date, cleared }, prefix = '../') {
   const href = job.url || e.jobsUrl;
@@ -762,7 +790,7 @@ export function renderOpeningRow({ e, job, types, isNew: fresh, date, cleared },
     job.pay ? `<span class="op-pay">${esc(payLabel(job.pay))}</span>` : '',
     job.url ? '' : '<span class="op-board">Search their job board</span>',
   ].filter(Boolean).join(' ');
-  return `<li class="op" data-types="${esc(types.join(' '))}" data-kind="${kind}" data-employer="${esc(e.id)}"${fresh ? ' data-new="1"' : ''}${cleared ? ' data-clearance="1"' : ''}${job.pay ? ` data-pay="${payTop(job.pay)}"` : ''} data-text="${esc(filterText(`${job.title} ${e.name}`))}">
+  return `<li class="op" data-id="${openingId(e, job)}" data-types="${esc(types.join(' '))}" data-kind="${kind}" data-employer="${esc(e.id)}"${fresh ? ' data-new="1"' : ''}${cleared ? ' data-clearance="1"' : ''}${job.pay ? ` data-pay="${payTop(job.pay)}"` : ''} data-text="${esc(filterText(`${job.title} ${e.name}`))}">
 <a class="op-title" href="${esc(href)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="${job.url ? 'posting' : 'jobs'}">${esc(job.title)}<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 <p class="op-meta">${meta}</p>${tags ? `\n<p class="op-tags">${tags}</p>` : ''}
 </li>`;
@@ -881,6 +909,7 @@ export function renderCleared(jobsById, employers, jobTypes, base, site, templat
     <ul class="op-list">
 ${rows.slice(0, CLEARED_NEWEST).map((r) => renderOpeningRow(r)).join('\n')}
     </ul>
+${savedLink('../')}
   </section>`
     : '';
   const employersHtml = ranked.length
@@ -1171,6 +1200,7 @@ export function renderMission(m, file, base, allEmployers, site, template, jobsB
 ${openings.slice(0, MAX_MISSION_OPENINGS).map((r) => renderOpeningRow(r, prefix)).join('\n')}
     </ul>${n > MAX_MISSION_OPENINGS ? `\n    <p class="note">Plus ${n - MAX_MISSION_OPENINGS} more. <a href="${prefix}openings/">See every opening →</a></p>` : ''}
     <p class="note">Many jobs on this program don't name it in the title, so check each employer below too.</p>
+${savedLink(prefix)}
   </section>
 `
     : `  <p class="note">No current opening titles name ${shortName}${today ? ` (checked ${dateLabel(today)})` : ''}. Many jobs on this program don't say so in the title, so check each employer below.</p>
@@ -1514,6 +1544,14 @@ export function renderAbout(site, template, employerCount) {
   });
 }
 
+/** Link to the Saved page, shown by assets/saved.js once something is saved. */
+const savedLink = (prefix) => `    <p class="saved-link" data-saved-link hidden><a href="${prefix}saved/">Your saved jobs and searches (<span data-saved-count>0</span>)</a></p>`;
+
+/** The Saved page (/saved/): noindex and out of the sitemap, since it's different for every visitor. */
+export function renderSaved(site, template) {
+  return fill(template, { analytics: renderAnalytics(site), siteName: esc(site.siteName) });
+}
+
 export function renderThanks(site, template) {
   return fill(template, { siteName: esc(site.siteName) });
 }
@@ -1535,7 +1573,7 @@ const PRIVACY_CONTACT = `
 `;
 
 // Change this whenever the privacy page's wording changes.
-export const PRIVACY_UPDATED = 'December 15, 2026';
+export const PRIVACY_UPDATED = 'December 17, 2026';
 
 const CONNECT_LINK = `the <a href="../#contact-form">Let's Connect form</a> on the home page`;
 
@@ -3019,6 +3057,10 @@ async function main() {
   const openingsTemplate = await readFile(path.join(ROOT, 'templates/openings.html'), 'utf8');
   await mkdir(path.join(DIST, 'openings'), { recursive: true });
   await writeFile(path.join(DIST, 'openings', 'index.html'), withSecurityMeta(renderOpenings(jobsById, data.employers, jobTypes, data.bases.hill, site, openingsTemplate, today, historyStarted, careers?.checked)));
+  await writeFile(path.join(DIST, 'openings', 'openings.json'), JSON.stringify(openingsData(openingRows(jobsById, data.employers, jobTypes, today, historyStarted), today)));
+  // Saved jobs and searches: one page, filled in by assets/saved.js from this browser's own storage.
+  await mkdir(path.join(DIST, 'saved'), { recursive: true });
+  await writeFile(path.join(DIST, 'saved', 'index.html'), withSecurityMeta(renderSaved(site, await readFile(path.join(ROOT, 'templates/saved.html'), 'utf8'))));
   const allJobs = Object.values(jobsById).flat();
   const clearedTemplate = await readFile(path.join(ROOT, 'templates/cleared.html'), 'utf8');
   await mkdir(path.join(DIST, 'cleared'), { recursive: true });

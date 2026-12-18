@@ -233,6 +233,14 @@ Every current opening the build can read, on one page, so the site works like a 
 - **Earlier reads:** when a careers site can't be read and the build shows its openings from an earlier day (up to 3 days), the page says so after the "checked" date: "Openings from <employer> are from <date>, the last time its site could be read."
 - **Clearance in title:** a title that says Secret, Top Secret, TS/SCI, SCI, clearance or polygraph (`mentionsClearance()` in `scripts/lib/jobs.mjs`) gets a "Clearance in title" tag and a filter pill (`?clearance=1`). Only the title is checked, and the pages say so: many cleared jobs mention the clearance only inside the posting.
 
+## 4b-5a. Saved jobs and searches (`/saved/`)
+- **What:** a Save button on every opening row (Openings, Have a clearance?, program pages) and "Save this search" on the Openings page, for any mix of filters except "New this week". A link shows how many are saved.
+- **Where it's kept:** only in the visitor's browser (`localStorage`, key `workathill.saved.v1`). No account, and nothing is sent to the site. Google Analytics counts `save_job`, `save_search` and the matching `unsave_*` events, with no details. Up to 200 jobs and 20 searches.
+- **Ids:** each opening has a `data-id`: the first 12 characters of a SHA-256 of its posting link (or employer and title when it has none), so it stays the same from build to build.
+- **New since your last look:** a saved search remembers the ids it showed. When the person opens it again, openings it hadn't shown get a "New since your last look" tag, and the list is updated.
+- **The Saved page:** noindex and out of the sitemap. It loads `/openings/openings.json` (today's openings, short keys) and runs the same filter rules as the Openings page (`assets/match.js`, shared with the tests). For each search it shows today's count and how many are new; for each job, the title, employer, pay and date saved, or "No longer listed here" once the posting drops off. Without JavaScript, or where the browser won't store anything (some private windows), it says so.
+- **Later:** email alerts would reuse the same saved searches and `openings.json` (see the to-do list).
+
 ## 4b-6. Have a clearance? (`/cleared/`)
 
 For people who already hold a clearance and want a better job.
