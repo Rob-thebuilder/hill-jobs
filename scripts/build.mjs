@@ -351,6 +351,7 @@ ${list.map((e) => renderCard(e, site, jobCounts, 'h3', '../')).join('\n')}
     </section>`)
     .join('\n');
   return fill(template, {
+    chevron: CHEVRON,
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
     baseLabel: esc(label),
@@ -1879,15 +1880,16 @@ export function validateTraining(file, searchIndex = null) {
 function renderTrainingCard(t, prefix, level = 3) {
   const id = `t-${t.id}`;
   const facts = [['Length', t.length], ['Cost', t.cost], ['Credential', t.credential]].filter(([, v]) => v);
+  // The "Hill jobs" link sits with the facts, so the card ends with one button and its checked date.
   const jobs = t.search
-    ? `<a class="train-jobs" href="${prefix}?q=${esc(encodeURIComponent(t.search))}">Hill jobs for “${esc(t.search)}” <span aria-hidden="true">→</span></a>\n`
+    ? `<div class="train-jobs-row"><dt>Hill jobs</dt><dd><a class="train-jobs" href="${prefix}?q=${esc(encodeURIComponent(t.search))}">Search “${esc(t.search)}” <span aria-hidden="true">→</span></a></dd></div>`
     : '';
   return `<li><article class="res-card train-card" aria-labelledby="${esc(id)}">
 <div class="card-top"><span class="kind">${esc(t.provider)}</span></div>
 <h${level} id="${esc(id)}">${esc(t.name)}</h${level}>
-<dl class="res-facts"><div><dt>Where</dt><dd>${esc(t.city)}</dd></div>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+<dl class="res-facts"><div><dt>Where</dt><dd>${esc(t.city)}</dd></div>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}${jobs}</dl>
 ${t.note ? `<p class="desc">${esc(t.note)}</p>\n` : ''}<div class="card-actions"><a class="btn-outline" href="${esc(t.url)}" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(t.name)}, ${esc(t.provider)}</span>${NEW_TAB}</a>
-${jobs}</div>
+</div>
 <p class="meta"><span>Checked ${verifiedLabel(t.verified)}</span></p>
 </article></li>`;
 }
@@ -2425,10 +2427,12 @@ ${upcomingHtml}
 <ul class="annual-grid">
 ${annual.map(renderAnnual).join('\n')}
 </ul>
-<h3 class="group-title">More event calendars</h3>
-<ul class="more-cal">
+<details class="peek more-cal-peek">
+<summary class="peek-bar"><h3 class="peek-label">More event calendars</h3><span class="peek-text">${MORE_CALENDARS.length} calendars from the state, the Air Force, cities and schools</span>${CHEVRON}</summary>
+<div class="peek-body"><ul class="more-cal">
 ${MORE_CALENDARS.map(([label, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}${NEW_TAB}</a></li>`).join('\n')}
-</ul>
+</ul></div>
+</details>
 <p class="fine-print">${esc(checkedLabel)}</p>`;
 }
 

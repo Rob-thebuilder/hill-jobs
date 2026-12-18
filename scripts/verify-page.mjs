@@ -636,7 +636,7 @@ try {
       await loaded;
       await sleep(400);
       const r = await p.evaluate(`({ q: document.getElementById('q').value, shown: [...document.querySelectorAll('.card')].filter(c => c.offsetParent !== null).length })`);
-      check('a "Hill jobs for …" link opens the homepage search with matching employers', r.q === 'NDI' && r.shown > 0, JSON.stringify(r));
+      check('a "Hill jobs: Search …" link opens the homepage search with matching employers', r.q === 'NDI' && r.shown > 0, JSON.stringify(r));
       await p.close();
     }
   }
@@ -707,8 +707,16 @@ try {
     await p.close();
     const o = await openPage(`${ORIGIN}/openings/`, { width: 390 });
     const n = await o.evaluate(`({ rows: document.querySelectorAll('#olist > li').length, btns: document.querySelectorAll('#olist .btn-share').length })`);
-    check('openings: every opening has a "Send to a friend" button', n.rows === n.btns, JSON.stringify(n));
+    check('openings: every opening has a Share button', n.rows === n.btns, JSON.stringify(n));
     if (n.rows) {
+      // The Employer menu (All employers / Federal civilian / Contractors) filters by kind. Pull-request
+      // builds have no USAJOBS key, so federal can be 0 there; each kind must still match its own rows exactly.
+      for (const kind of ['federal', 'contractor']) {
+        await o.evaluate(`(() => { const s = document.getElementById('okind'); s.value = '${kind}'; s.dispatchEvent(new Event('change')); })()`);
+        const k = await o.evaluate(`(() => { const all = [...document.querySelectorAll('#olist > li')]; const shown = all.filter(li => !li.hidden); return { n: shown.length, want: all.filter(li => li.dataset.kind === '${kind}').length, kinds: [...new Set(shown.map(li => li.dataset.kind))], url: location.search }; })()`);
+        check(`openings: Employer menu "${kind}" shows exactly the ${kind} openings`, k.n === k.want && k.kinds.every((x) => x === kind) && k.url.includes(`kind=${kind}`), JSON.stringify(k));
+      }
+      await o.evaluate(`(() => { const s = document.getElementById('okind'); s.value = ''; s.dispatchEvent(new Event('change')); })()`);
       await o.evaluate(FAKE);
       await o.evaluate(click('#olist .btn-share'));
       await sleep(100);
@@ -809,9 +817,9 @@ try {
       await p.evaluate(`(() => { const i = document.getElementById('dq'); i.value = 'painter'; i.dispatchEvent(new Event('input')); })()`);
       const s = await p.evaluate(`({ shown: document.querySelectorAll('.dir-group li:not([hidden]) .card').length, count: document.getElementById('dcount').textContent, why: document.querySelector('.dir-group li:not([hidden]) .why')?.textContent || '', url: location.search })`);
       check('directory search "painter" narrows the list and explains matches', s.shown > 0 && s.shown < all && s.count === `${s.shown} employer${s.shown === 1 ? '' : 's'}` && /Matches/.test(s.why) && s.url === '?q=painter', JSON.stringify(s));
-      await p.evaluate(`(() => { const i = document.getElementById('dq'); i.value = ''; i.dispatchEvent(new Event('input')); document.querySelector('.chip[data-type="federal"]').click(); })()`);
-      const f = await p.evaluate(`({ types: [...new Set([...document.querySelectorAll('.dir-group li:not([hidden]) .card')].map(c => c.dataset.type))], groupsShown: document.querySelectorAll('.dir-group:not([hidden])').length, pressed: document.querySelector('.chip[data-type="federal"]').getAttribute('aria-pressed') })`);
-      check('directory "Federal civilian" pill shows only that group', f.types.join() === 'federal' && f.groupsShown === 1 && f.pressed === 'true', JSON.stringify(f));
+      await p.evaluate(`(() => { const i = document.getElementById('dq'); i.value = ''; i.dispatchEvent(new Event('input')); document.querySelector('#dtype-menu summary').click(); document.querySelector('.chip[data-type="federal"]').click(); })()`);
+      const f = await p.evaluate(`({ types: [...new Set([...document.querySelectorAll('.dir-group li:not([hidden]) .card')].map(c => c.dataset.type))], groupsShown: document.querySelectorAll('.dir-group:not([hidden])').length, label: document.getElementById('dtype-value').textContent, closed: !document.getElementById('dtype-menu').open, pressed: document.querySelector('.chip[data-type="federal"]').getAttribute('aria-pressed') })`);
+      check('directory Employer type "Federal civilian" shows only that group and labels the button', f.types.join() === 'federal' && f.groupsShown === 1 && f.pressed === 'true' && f.label === 'Federal civilian' && f.closed, JSON.stringify(f));
       await p.evaluate(`document.querySelector('.chip[data-type=""]').click()`);
       const back = await p.evaluate(`document.querySelectorAll('.dir-group li:not([hidden]) .card').length`);
       check('directory "All" pill shows every employer again', back === all, `${back} of ${all}`);
@@ -819,7 +827,7 @@ try {
     }
     {
       const p = await openPage(D, { width: 390 });
-      const small = await p.evaluate(`[...document.querySelectorAll('.chip, .btn-jobs, .back-home, .site-footer a')].map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44)`);
+      const small = await p.evaluate(`[...document.querySelectorAll('.fm-btn, .chip, .btn-jobs, .back-home, .site-footer a')].filter(a => a.checkVisibility()).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44)`);
       check('directory page: pills, buttons and links are at least 44px tap targets', small.length === 0, small.map((x) => `${x.t} ${x.w}×${x.h}`).join('; '));
       await p.close();
     }

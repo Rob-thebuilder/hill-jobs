@@ -1,4 +1,4 @@
-// "Send to a friend" buttons: one on each opening (Openings page) and one on each employer page.
+// "Share" buttons: a small one on each opening (Openings page), and "Send this page to a friend" on each employer page.
 // They use the phone's own share menu, or copy a link where there isn't one. Without this file the
 // buttons don't show. Nothing about who a link goes to ever reaches the site.
 (() => {
@@ -18,8 +18,8 @@
     const employer = li.querySelector('.op-meta a')?.textContent.trim() || '';
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'btn-share';
-    b.textContent = 'Send to a friend';
+    b.className = 'btn-share btn-share-sm';
+    b.textContent = 'Share';
     const more = document.createElement('span');
     more.className = 'sr-only';
     more.textContent = `: ${title}${employer ? ` at ${employer}` : ''}`;
