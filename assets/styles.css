@@ -699,7 +699,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
 
 /* ---------- Openings page (/openings/) ---------- */
 .op-search { margin-top: 1rem; }
-.op-filters { padding-top: 1rem; display: grid; gap: .6rem; }
+.op-filters { padding-top: 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
 .op-filter-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .op-select-label { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .op-select {

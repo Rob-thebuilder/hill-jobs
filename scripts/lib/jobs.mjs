@@ -2,7 +2,8 @@
 // A job is { title, url?, posted?, pay?, firstSeen? }:
 //   url       https link to the posting on the employer's own site (or USAJOBS), checked here
 //   posted    YYYY-MM-DD the source says it was posted
-//   pay       { min, max, per: 'hour' | 'year' } as posted, never estimated
+//   pay       { min, max, per: 'hour' | 'year', levels? } as posted, never estimated (levels: the posting
+//             gives a range for each of that many job levels; min and max cover them all)
 //   firstSeen YYYY-MM-DD the build first saw it (from the title history file)
 // Node built-ins only. Nothing here fetches.
 
@@ -102,12 +103,34 @@ export function makePay(min, max, interval) {
   return { min: lo, max: hi, per };
 }
 
-/** "$30.63–$35.74 an hour", "$55,000–$75,000 a year", or "$61,000 a year" when min = max. */
+/** "$30.63–$35.74 an hour", "$55,000–$75,000 a year" (", across 2 levels"), or "$61,000 a year" when min = max. */
 export function payLabel(pay) {
   if (!pay) return '';
   const f = (n) => (pay.per === 'hour' ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString('en-US')}`);
   const range = pay.min === pay.max ? f(pay.min) : `${f(pay.min)}–${f(pay.max)}`;
-  return `${range} ${pay.per === 'hour' ? 'an hour' : 'a year'}`;
+  return `${range} ${pay.per === 'hour' ? 'an hour' : 'a year'}${pay.levels > 1 ? `, across ${pay.levels} levels` : ''}`;
+}
+
+// Full-time hours in a year (40 x 52), only for comparing hourly with yearly pay in the filter. What shows is always as posted.
+export const HOURS_A_YEAR = 2080;
+
+/** The top of a job's posted range as a whole yearly amount, for the pay filter; 0 with no posted pay. */
+export const payTop = (pay) => (pay ? Math.round(pay.per === 'hour' ? pay.max * HOURS_A_YEAR : pay.max) : 0);
+
+/** Middle value of a list (the lower one of two), so it's always a number someone posted. */
+const middle = (list) => [...list].sort((a, b) => a - b)[Math.floor((list.length - 1) / 2)];
+
+/**
+ * What most postings pay: the middle low end and the middle top end, per unit, when at least `least`
+ * openings post pay that way: { hour: { min, max, n }, year: {…} }. One outlier can't stretch it.
+ */
+export function typicalPay(jobs, least = 5) {
+  const out = {};
+  for (const per of ['hour', 'year']) {
+    const list = jobs.filter((j) => j.pay?.per === per).map((j) => j.pay);
+    if (list.length >= least) out[per] = { min: middle(list.map((p) => p.min)), max: middle(list.map((p) => p.max)), n: list.length };
+  }
+  return out;
 }
 
 /** Lowest and highest posted pay per unit across jobs: { hour: { min, max, n }, year: {…} }. */

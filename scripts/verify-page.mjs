@@ -1061,7 +1061,7 @@ try {
     const O = `${ORIGIN}/openings/`;
     for (const [w, h] of [[320, 640], [390, 844]]) {
       const p = await openPage(O, { width: w, height: h });
-      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, small: [...document.querySelectorAll('.op-title, .chip, #otype, .crumbs a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
+      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, small: [...document.querySelectorAll('.op-title, .chip, #otype, #opay, .crumbs a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
       check(`openings: no sideways scroll at ${w} px, and links, pills and menu are 44 px tap targets`, r.sw <= w && r.small.length === 0, JSON.stringify(r).slice(0, 300));
       await p.close();
     }
@@ -1089,6 +1089,16 @@ try {
         check('openings: the job-type menu shows only that type', t.shown.length > 0 && t.shown.every(Boolean) && t.url.includes(`type=${info.type}`), JSON.stringify({ n: t.shown.length, url: t.url }));
         await p.evaluate(`document.querySelector('#oreset').click()`);
       }
+      const pays = await p.evaluate(`[...document.querySelectorAll('#opay option')].map(o => o.value).filter(Boolean)`);
+      for (const v of pays.slice(0, 3)) {
+        await p.evaluate(`document.querySelector('#oreset').click()`);
+        const q = await p.evaluate(`(() => { const s = document.querySelector('#opay'); s.value = ${JSON.stringify(v)}; s.dispatchEvent(new Event('change'));
+          const rows = [...document.querySelectorAll('#olist > li')];
+          return { shown: rows.filter(li => !li.hidden).length, want: rows.filter(li => Number(li.dataset.pay || 0) >= ${Number(v)}).length, none: rows.filter(li => !li.dataset.pay).length,
+            note: document.querySelector('#opaynote').hidden ? '' : document.querySelector('#opayhidden').textContent, option: s.selectedOptions[0].textContent, url: location.search, sw: document.documentElement.scrollWidth }; })()`);
+        check(`openings: the pay menu (${v}) shows only ranges that reach it, and says how many list no pay`, q.shown > 0 && q.shown === q.want && q.option.includes(`(${q.want})`) && q.url === `?pay=${v}` && (q.none ? q.note.startsWith(`${q.none} more`) : q.note === '') && q.sw <= 390, JSON.stringify(q));
+      }
+      if (pays.length) await p.evaluate(`document.querySelector('#oreset').click()`);
       await p.evaluate(`document.querySelector('#onew').click()`);
       const n = await p.evaluate(`[...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).length`);
       const emptyShown = await p.evaluate(`!document.querySelector('#oempty').hidden`);

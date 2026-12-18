@@ -1,10 +1,13 @@
-// Openings page: filter box, job-type menu, "New this week", "Clearance in title", Federal/Contractors and ?employer=.
+// Openings page: filter box, job-type and pay menus, "New this week", "Clearance in title", Federal/Contractors and ?employer=.
 // Without this file every opening still shows, newest first.
 (() => {
   const $ = (sel) => document.querySelector(sel);
   const list = $('#olist');
   const input = $('#oq');
   const typeSel = $('#otype');
+  const paySel = $('#opay');
+  const payNote = $('#opaynote');
+  const payHidden = $('#opayhidden');
   const newBtn = $('#onew');
   const clearBtn = $('#oclearance');
   const kindChips = [...document.querySelectorAll('.chip[data-kind]')];
@@ -24,9 +27,11 @@
     employer: li.dataset.employer,
     fresh: li.dataset.new === '1',
     cleared: li.dataset.clearance === '1',
+    pay: Number(li.dataset.pay) || 0, // top of the posted range, as a yearly amount; 0 = none listed
     employerName: li.querySelector('.op-meta a')?.textContent || li.dataset.employer,
   }));
   const TYPES = new Set([...typeSel.options].map((o) => o.value).filter(Boolean));
+  const PAYS = new Set(paySel ? [...paySel.options].map((o) => o.value).filter(Boolean) : []);
   const EMPLOYERS = new Map(rows.map((r) => [r.employer, r.employerName]));
 
   const fromUrl = () => {
@@ -35,6 +40,7 @@
     return {
       q: p.get('q') || '',
       type: TYPES.has(p.get('type')) ? p.get('type') : '',
+      pay: PAYS.has(p.get('pay')) ? p.get('pay') : '',
       fresh: p.get('new') === '1',
       cleared: p.get('clearance') === '1',
       kind: kind === 'federal' || kind === 'contractor' ? kind : '',
@@ -47,6 +53,7 @@
     const p = new URLSearchParams();
     if (state.q.trim()) p.set('q', state.q.trim());
     if (state.type) p.set('type', state.type);
+    if (state.pay) p.set('pay', state.pay);
     if (state.fresh) p.set('new', '1');
     if (state.cleared) p.set('clearance', '1');
     if (state.kind) p.set('kind', state.kind);
@@ -61,6 +68,7 @@
   const render = () => {
     const words = norm(state.q).split(' ').filter(Boolean);
     let shown = 0;
+    let unlisted = 0; // match the other filters, but list no pay
     for (const r of rows) {
       const ok = (!words.length || matchesText(r, words))
         && (!state.type || r.types.includes(state.type))
@@ -68,15 +76,22 @@
         && (!state.cleared || r.cleared)
         && (!state.kind || r.kind === state.kind)
         && (!state.employer || r.employer === state.employer);
-      r.li.hidden = !ok;
-      if (ok) shown++;
+      const paid = !state.pay || r.pay >= Number(state.pay);
+      if (ok && state.pay && !r.pay) unlisted++;
+      r.li.hidden = !(ok && paid);
+      if (ok && paid) shown++;
     }
     countEl.textContent = `${shown} opening${shown === 1 ? '' : 's'}`;
     list.hidden = shown === 0;
     emptyEl.hidden = shown !== 0;
-    const any = !!(state.q.trim() || state.type || state.fresh || state.cleared || state.kind || state.employer);
+    const any = !!(state.q.trim() || state.type || state.pay || state.fresh || state.cleared || state.kind || state.employer);
     resetBtn.hidden = !any;
     if (typeSel.value !== state.type) typeSel.value = state.type;
+    if (paySel && paySel.value !== state.pay) paySel.value = state.pay;
+    if (payNote) {
+      payNote.hidden = !state.pay;
+      payHidden.textContent = unlisted ? `${unlisted} more opening${unlisted === 1 ? '' : 's'} list${unlisted === 1 ? 's' : ''} no pay here, so ${unlisted === 1 ? 'it isn’t' : 'they aren’t'} shown.` : '';
+    }
     if (input.value !== state.q && document.activeElement !== input) input.value = state.q;
     newBtn?.setAttribute('aria-pressed', String(state.fresh));
     clearBtn?.setAttribute('aria-pressed', String(state.cleared));
@@ -103,12 +118,13 @@
     if (bar && bar.getBoundingClientRect().top > innerHeight * 0.6) bar.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   typeSel.addEventListener('change', () => { state.type = typeSel.value; render(); });
+  paySel?.addEventListener('change', () => { state.pay = paySel.value; render(); });
   newBtn?.addEventListener('click', () => { state.fresh = !state.fresh; render(); });
   clearBtn?.addEventListener('click', () => { state.cleared = !state.cleared; render(); });
   for (const c of kindChips) c.addEventListener('click', () => { state.kind = c.dataset.kind; render(); });
   $('#oemployer-clear')?.addEventListener('click', () => { state.employer = ''; render(); });
   const clearAll = () => {
-    state = { q: '', type: '', fresh: false, cleared: false, kind: '', employer: '' };
+    state = { q: '', type: '', pay: '', fresh: false, cleared: false, kind: '', employer: '' };
     input.value = '';
     render();
   };
