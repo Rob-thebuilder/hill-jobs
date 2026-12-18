@@ -709,10 +709,13 @@ try {
     const n = await o.evaluate(`({ rows: document.querySelectorAll('#olist > li').length, btns: document.querySelectorAll('#olist .btn-share').length })`);
     check('openings: every opening has a Share button', n.rows === n.btns, JSON.stringify(n));
     if (n.rows) {
-      // The Employer menu (All employers / Federal civilian / Contractors) filters by kind.
-      await o.evaluate(`(() => { const s = document.getElementById('okind'); s.value = 'federal'; s.dispatchEvent(new Event('change')); })()`);
-      const k = await o.evaluate(`(() => { const shown = [...document.querySelectorAll('#olist > li')].filter(li => !li.hidden); return { n: shown.length, kinds: [...new Set(shown.map(li => li.dataset.kind))], url: location.search }; })()`);
-      check('openings: Employer menu "Federal civilian" shows only federal openings', k.kinds.join() === (k.n ? 'federal' : '') && /kind=federal/.test(k.url), JSON.stringify(k));
+      // The Employer menu (All employers / Federal civilian / Contractors) filters by kind. Pull-request
+      // builds have no USAJOBS key, so federal can be 0 there; each kind must still match its own rows exactly.
+      for (const kind of ['federal', 'contractor']) {
+        await o.evaluate(`(() => { const s = document.getElementById('okind'); s.value = '${kind}'; s.dispatchEvent(new Event('change')); })()`);
+        const k = await o.evaluate(`(() => { const all = [...document.querySelectorAll('#olist > li')]; const shown = all.filter(li => !li.hidden); return { n: shown.length, want: all.filter(li => li.dataset.kind === '${kind}').length, kinds: [...new Set(shown.map(li => li.dataset.kind))], url: location.search }; })()`);
+        check(`openings: Employer menu "${kind}" shows exactly the ${kind} openings`, k.n === k.want && k.kinds.every((x) => x === kind) && k.url.includes(`kind=${kind}`), JSON.stringify(k));
+      }
       await o.evaluate(`(() => { const s = document.getElementById('okind'); s.value = ''; s.dispatchEvent(new Event('change')); })()`);
       await o.evaluate(FAKE);
       await o.evaluate(click('#olist .btn-share'));
