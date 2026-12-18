@@ -50,7 +50,7 @@ test('the main page links to the guide from the hero, the footer and the Resume 
   const base = await read('templates/base.html');
   const page = renderBase('hill', data.bases.hill, data.employers, site, base, null, null, null, { resources: [] });
   assert.match(page, /<a class="guide-link" href="\.\/how-hiring-works\/">New to Hill hiring\?/);
-  assert.match(page, /<p class="fine">[\s\S]*href="\.\/how-hiring-works\/">How hiring at Hill works<\/a>/);
+  assert.match(page, /<nav class="foot-nav" aria-label="Site">[\s\S]*href="\.\/how-hiring-works\/">How hiring at Hill works<\/a>/);
   assert.match(renderResourcesPanel([]), /href="\.\/how-hiring-works\/">how hiring at Hill works<\/a>/);
 });
 

@@ -115,7 +115,7 @@ test('linked from the homepage hero, every footer, Start here and the site searc
   const base = await readText('templates/base.html');
   assert.match(base, /<a class="guide-link" href="\{\{prefix\}\}building\/">New construction at Hill: future jobs/);
   for (const t of (await readdir(new URL('../templates/', import.meta.url))).filter((f) => f.endsWith('.html') && f !== 'og.html')) {
-    assert.match(await readText(`templates/${t}`), /<p class="fine">[\s\S]*?href="(?:\.\.\/|\.\.\/\.\.\/|\/|\{\{prefix\}\}|\.\/)?(?:building\/)?">Building at Hill<\/a>/, t);
+    assert.match(await readText(`templates/${t}`), /<nav class="foot-nav" aria-label="Site">[\s\S]*?href="(?:\.\.\/|\.\.\/\.\.\/|\/|\{\{prefix\}\}|\.\/)?(?:building\/)?">Building at Hill<\/a>/, t);
   }
   assert.equal(resolveRef('page:building', {}).href, 'building/');
   const pages = (await read('data/site-pages.json')).pages;
