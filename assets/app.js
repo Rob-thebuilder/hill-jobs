@@ -25,16 +25,21 @@
   const typeChips = $$('.chip[data-type]');
   const catChips = $$('.chip[data-cat]');
   const whereChip = $('.chip[data-where="off"]');
+  const typeMenu = $('#type-menu');
+  const catMenu = $('#cat-menu');
+  const typeValue = $('#type-value');
+  const catValue = $('#cat-value');
 
-  // Hero dropdowns ("Start here", "Browse"): one open at a time; Escape or a click outside closes them.
-  // They are <details>, so they open and close without this script too.
-  const menus = $$('.hero details.menu');
-  const closeMenus = (except) => menus.forEach((m) => { if (m !== except) m.open = false; });
-  menus.forEach((m) => m.addEventListener('toggle', () => { if (m.open) closeMenus(m); }));
-  document.addEventListener('click', (e) => { if (!e.target.closest('.hero details.menu')) closeMenus(); });
+  // Dropdowns (hero "Start here" and "Browse", the filter menus) and the events/news bars:
+  // one open at a time; Escape or a click outside closes them. They are <details>, so they
+  // open and close without this script too.
+  const menus = $$('details.menu, details.peek');
+  const closeMenus = (except) => menus.forEach((m) => { if (m !== except && m.matches('.menu')) m.open = false; });
+  menus.forEach((m) => m.addEventListener('toggle', () => { if (m.open && m.matches('.menu')) closeMenus(m); }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('details.menu')) closeMenus(); });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    const open = menus.find((m) => m.open);
+    const open = menus.find((m) => m.open && m.matches('.menu'));
     if (!open) return;
     open.open = false;
     open.querySelector('summary').focus();
@@ -228,6 +233,17 @@
     for (const chip of typeChips) chip.setAttribute('aria-pressed', String(chip.dataset.type === state.type));
     for (const chip of catChips) chip.setAttribute('aria-pressed', String(state.cats.has(chip.dataset.cat)));
     whereChip?.setAttribute('aria-pressed', String(state.off));
+    // The filter dropdown buttons say what's picked: "All" or the type; "Any", the one category, or "N picked".
+    if (typeValue) {
+      const t = typeChips.find((c) => c.dataset.type === state.type);
+      typeValue.textContent = t ? t.textContent : 'All';
+      typeMenu.classList.toggle('is-set', !!state.type);
+    }
+    if (catValue) {
+      const picked = catChips.filter((c) => state.cats.has(c.dataset.cat)).map((c) => c.textContent);
+      catValue.textContent = picked.length > 1 ? `${picked.length} picked` : picked[0] || 'Any';
+      catMenu.classList.toggle('is-set', picked.length > 0);
+    }
     if (input.value !== state.q && document.activeElement !== input) input.value = state.q;
   };
 
@@ -294,6 +310,7 @@
   for (const chip of typeChips) {
     chip.addEventListener('click', () => {
       state.type = chip.dataset.type;
+      if (typeMenu) typeMenu.open = false; // pick one, and the menu closes
       endBurst();
       render();
       commit('push');

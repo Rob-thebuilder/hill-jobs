@@ -220,6 +220,39 @@ button { font: inherit; }
 }
 .chip[data-cat][aria-pressed="true"]::before { content: "✓ "; }
 
+/* Home filters: Employer type and Job category dropdowns, plus the off-base toggle. */
+.js .filters:has(.filter-menu) { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.fm-btn {
+  display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; padding: .4rem .75rem .4rem 1rem;
+  border-radius: 999px; border: 1.5px solid var(--chip-border); background: var(--surface); color: var(--text);
+  font-weight: 700; font-size: .95rem; cursor: pointer; list-style: none; white-space: nowrap; user-select: none;
+}
+.fm-btn::-webkit-details-marker { display: none; }
+.fm-btn:hover, .filter-menu[open] > .fm-btn { border-color: var(--text); }
+.fm-label { color: var(--muted); font-weight: 600; }
+.filter-menu { min-width: 0; max-width: 100%; }
+.fm-btn { max-width: 100%; }
+.fm-label { flex: none; }
+.fm-narrow { display: none; }
+/* Phones: "Type:" and "Category:" so both buttons fit on one row (screen readers still hear the full label). */
+@media (max-width: 639px) {
+  .fm-wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fm-narrow { display: inline; }
+}
+.fm-value { min-width: 0; font-weight: 800; max-width: 14rem; overflow: hidden; text-overflow: ellipsis; }
+/* A filter that's on shows amber, like a picked chip. */
+.filter-menu.is-set > .fm-btn { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+.filter-menu.is-set .fm-label { color: var(--on-amber); }
+.fm-list { display: grid; }
+.fm-list .chip {
+  display: flex; align-items: center; gap: .5rem; width: 100%; border: 0; border-radius: 9px; padding: .45rem .75rem;
+  background: transparent; color: var(--text); text-align: left; white-space: normal; font-size: 1rem;
+}
+.fm-list .chip::before { content: ""; flex: none; width: 1.1em; font-weight: 900; color: var(--text); }
+.fm-list .chip[aria-pressed="true"]::before, .fm-list .chip[data-cat][aria-pressed="true"]::before { content: "✓"; }
+.fm-list .chip:hover, .fm-list .chip[aria-pressed="true"] { background: var(--tag-bg); color: var(--text); }
+.fm-list .chip:focus-visible { outline-offset: -2px; }
+
 /* ---------- results ---------- */
 .results { padding-top: 1.25rem; padding-bottom: 3rem; }
 .results:focus { outline: none; }
@@ -393,17 +426,29 @@ button { font: inherit; }
 .nu-title { font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
 .nu-where { font-size: .85rem; color: var(--muted); }
 .next-up-empty { color: var(--muted); font-weight: 600; }
-/* Phones: one line for the next event, so the employer list starts sooner. */
-.nu-compact { margin: 0; }
-.nu-compact a {
-  display: flex; align-items: baseline; gap: .45rem; min-height: 44px; padding: .55rem .8rem;
+/* Upcoming events and Latest news: one line each, opening to the cards. */
+.next-up.peek { padding-top: .75rem; }
+.peek-bar {
+  display: flex; align-items: center; gap: .75rem; min-height: 52px; padding: .45rem .8rem .45rem .9rem;
   border-radius: 12px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber);
-  color: var(--text); text-decoration: none; position: relative;
+  color: var(--text); cursor: pointer; list-style: none;
 }
-.nu-compact .nu-date { flex: none; }
-.nu-compact .nu-title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 639px) { .next-up-list { display: none; } .next-up { padding-top: .6rem; } }
-@media (min-width: 640px) { .nu-compact { display: none; } }
+.peek-bar::-webkit-details-marker { display: none; }
+.peek-bar:hover { border-color: var(--text); border-left-color: var(--amber); }
+.peek-bar .peek-label { flex: none; display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.peek-text { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.peek-text .nu-date { margin-right: .3rem; }
+.peek-text .nu-title { overflow-wrap: normal; }
+.peek .chev { flex: none; color: var(--muted); transition: transform .15s ease; }
+.peek[open] .chev { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .peek .chev { transition: none; } }
+.peek-body { padding-top: .6rem; }
+.peek-body .next-up-all { margin-top: .1rem; }
+@media (max-width: 639px) {
+  .peek-bar { flex-wrap: wrap; row-gap: 0; }
+  .peek-bar .peek-label { flex: 1 1 auto; }
+  .peek-text { order: 3; flex-basis: 100%; }
+}
 /* While a search is active, the strip steps aside so the results sit closer to the search box. */
 .searching .next-up { display: none; }
 

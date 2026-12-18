@@ -181,7 +181,7 @@ const CONTRAST = `(() => {
     for (const l of layers.reverse()) bg = blend(l, bg);
     return bg;
   };
-  const sels = ['h1', '.eyebrow', '.tagline', '.stat', '.stat strong', '.search label', '.chip-label', '.chip', '.count', '.badge', '.card h2', '.desc', '.tags li', '.btn-jobs', '.link-secondary', '.open-jobs', '.open-jobs .checked', '.meta span', '.meta a', '.site-footer p', '.recruiter', '.reset', '.empty p', '.btn-clear', '.search input', '.why', '.suggest', '.empty-usajobs a', '.tab', '.tab-n', '.nu-date', '.nu-title', '.nu-where', '.next-up-head h2', '.next-up-all', '.panel-intro h2', '.panel-intro p', '.group-n', '.note', '.kind', '.res-facts dt', '.res-facts dd', '.btn-outline', '.ev-mon', '.ev-day', '.ev-when', '.ev-repeats', '.ev-where', '.ev-host', '.ev-link', '.annual-timing', '.empty-note', '.more-cal a', '.fine-print', '.alert-title', '.signup-fine', '.signup-fine a', '.btn-signup', '.signup-title', '.signup-lead', '.signup-row input', '.more-ways h2', '.more-ways-lead', '.way-name', '.way-who', '.way-checked', '.empty-more a', '.page-hits-title', '.page-hits-list a', '.ph-kind', '.ph-context', '.page-hits-more'];
+  const sels = ['h1', '.eyebrow', '.tagline', '.stat', '.stat strong', '.search label', '.chip-label', '.chip', '.fm-btn', '.fm-label', '.fm-value', '.peek-label', '.peek-text', '.peek-text .nu-date', '.count', '.badge', '.card h2', '.desc', '.tags li', '.btn-jobs', '.link-secondary', '.open-jobs', '.open-jobs .checked', '.meta span', '.meta a', '.site-footer p', '.recruiter', '.reset', '.empty p', '.btn-clear', '.search input', '.why', '.suggest', '.empty-usajobs a', '.tab', '.tab-n', '.nu-date', '.nu-title', '.nu-where', '.next-up-head h2', '.next-up-all', '.panel-intro h2', '.panel-intro p', '.group-n', '.note', '.kind', '.res-facts dt', '.res-facts dd', '.btn-outline', '.ev-mon', '.ev-day', '.ev-when', '.ev-repeats', '.ev-where', '.ev-host', '.ev-link', '.annual-timing', '.empty-note', '.more-cal a', '.fine-print', '.alert-title', '.signup-fine', '.signup-fine a', '.btn-signup', '.signup-title', '.signup-lead', '.signup-row input', '.more-ways h2', '.more-ways-lead', '.way-name', '.way-who', '.way-checked', '.empty-more a', '.page-hits-title', '.page-hits-list a', '.ph-kind', '.ph-context', '.page-hits-more'];
   const out = [];
   for (const sel of sels) for (const el of document.querySelectorAll(sel)) {
     const r = el.getBoundingClientRect();
@@ -213,11 +213,12 @@ try {
     }
   }
 
-  // 2. Chip rows scroll sideways inside their own container on a phone.
+  // 2. Filter dropdowns on a phone: closed, the row fits; open, the list fits the screen with 44 px items.
   {
     const p = await openPage(H, { width: 390 });
-    const rows = await p.evaluate(`[...document.querySelectorAll('.chip-row')].map(r => ({ sw: r.scrollWidth, cw: r.clientWidth, ox: getComputedStyle(r).overflowX }))`);
-    check('category chip row scrolls horizontally at 390 px', rows[1].sw > rows[1].cw && rows[1].ox === 'auto', JSON.stringify(rows[1]));
+    await p.evaluate(`document.querySelector('#cat-menu').open = true`);
+    const r = await p.evaluate(`(() => { const items = [...document.querySelectorAll('#cat-menu .chip')].map(c => { const b = c.getBoundingClientRect(); return { h: Math.round(b.height), r: Math.round(b.right) }; }); return { n: items.length, small: items.filter(x => x.h < 44).length, out: items.filter(x => x.r > 390).length, sw: document.documentElement.scrollWidth, btn: Math.round(document.querySelector('#type-menu summary').getBoundingClientRect().height) }; })()`);
+    check('filter dropdowns at 390 px: 44 px button and items, nothing off screen', r.n > 3 && r.small === 0 && r.out === 0 && r.sw <= 390 && r.btn >= 44, JSON.stringify(r));
     await p.close();
   }
 
@@ -753,9 +754,9 @@ try {
     }
     for (const w of [390, 1024]) {
       const p = await openPage(H, { width: w });
-      const r = await p.evaluate(`(() => { const b = document.querySelector('.hero .news-btn'); const bb = b && b.getBoundingClientRect(); const cards = [...document.querySelectorAll('.news-up .next-up-list a')].filter(a => a.getClientRects().length).length; const line = document.querySelector('.news-up .nu-compact a'); return { btn: !!b && !!b.querySelector('svg.megaphone') && b.textContent.trim() === 'News', h: bb ? Math.round(bb.height) : 0, cards, compact: !!(line && line.getClientRects().length), sw: document.documentElement.scrollWidth }; })()`);
-      const want = w < 640 ? r.cards === 0 && r.compact : r.cards >= 1 && !r.compact;
-      check(`home at ${w}px: News button with megaphone (44px), and the news preview (${w < 640 ? 'one line' : 'cards'})`, r.btn && r.h >= 44 && want && r.sw <= w, JSON.stringify(r));
+      const r = await p.evaluate(`(() => { const b = document.querySelector('.hero .news-btn'); const bb = b && b.getBoundingClientRect(); const cards = [...document.querySelectorAll('.news-up .next-up-list a')].filter(a => a.checkVisibility()).length; const line = document.querySelector('.news-up .peek-text'); return { btn: !!b && !!b.querySelector('svg.megaphone') && b.textContent.trim() === 'News', h: bb ? Math.round(bb.height) : 0, cards, compact: !!(line && line.checkVisibility()), sw: document.documentElement.scrollWidth }; })()`);
+      const want = r.cards === 0 && r.compact;
+      check(`home at ${w}px: News button with megaphone (44px), and the news bar closed to one line`, r.btn && r.h >= 44 && want && r.sw <= w, JSON.stringify(r));
       await p.close();
     }
     {
@@ -994,10 +995,10 @@ try {
   {
     const p = await openPage(H, { width: 390, height: 844 });
     let r = await p.evaluate(`(() => {
-      const vis = (sel) => { const e = document.querySelector(sel); return !!e && e.getClientRects().length > 0; };
-      return { list: vis('.next-up-list'), compact: vis('.nu-compact') || vis('.next-up-empty'), jump: vis('#jump') };
+      const vis = (sel) => { const e = document.querySelector(sel); return !!e && e.checkVisibility(); };
+      return { list: vis('.next-up-list'), compact: vis('#events-peek .peek-text'), jump: vis('#jump') };
     })()`);
-    check('phone: the events strip is one line (the 3 event cards are hidden)', !r.list && r.compact, JSON.stringify(r));
+    check('phone: the events bar is closed to one line (the event cards are hidden)', !r.list && r.compact, JSON.stringify(r));
     check('phone: no "See N employers" link before searching', !r.jump, JSON.stringify(r));
     await p.type('painter');
     const want = expected({ q: 'painter' });
@@ -1018,8 +1019,9 @@ try {
     await p.close();
 
     const w = await openPage(H, { width: 1280, height: 900 });
-    const d = await w.evaluate(`(() => ({ list: document.querySelector('.next-up-list')?.getClientRects().length > 0, compact: document.querySelector('.nu-compact')?.getClientRects().length > 0 }))()`);
-    check('desktop: the events strip shows the event cards, not the one-line version', d.list !== false && !d.compact, JSON.stringify(d));
+    await w.evaluate(`document.querySelector('#events-peek summary').click()`);
+    const d = await w.evaluate(`(() => ({ open: document.querySelector('#events-peek').open, cards: [...document.querySelectorAll('#events-peek .next-up-list a')].filter(a => a.checkVisibility()).length, all: !!document.querySelector('#events-peek .next-up-all')?.checkVisibility() }))()`);
+    check('desktop: opening the events bar shows the event cards and "All events"', d.open && d.cards >= 1 && d.all, JSON.stringify(d));
     await w.close();
   }
 
