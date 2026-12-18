@@ -529,6 +529,24 @@ try {
     await p.close();
   }
 
+  // 9b. Runway jet: starts just past the left bars, stops just before the right bars, and moves with the dashes.
+  for (const width of [320, 390, 1280]) {
+    const p = await openPage(H, { width });
+    const at = (t) => p.evaluate(`(() => {
+      const an = document.getAnimations().filter(a => a.animationName === 'roll' || a.animationName === 'taxi');
+      an.forEach(a => { a.pause(); a.currentTime = ${t}; });
+      const keys = [...document.querySelectorAll('.runway-keys rect')].map(r => r.getBoundingClientRect());
+      const j = document.querySelector('.runway-jet').getBoundingClientRect();
+      return { n: an.length, jetL: j.left, jetR: j.right, leftEnd: keys[3].right, rightStart: keys[4].left, bg: parseFloat(getComputedStyle(document.querySelector('.runway .centerline')).backgroundPositionX) };
+    })()`);
+    const a = await at(0);
+    const m = await at(1800);
+    const z = await at(5000);
+    const r = { n: a.n, start: Math.round(a.jetL - a.leftEnd), stop: Math.round(z.rightStart - z.jetR), jetMoved: Math.round(m.jetL - a.jetL), dashesMoved: Math.round(m.bg - a.bg) };
+    check(`runway jet at ${width}px: rolls from the left bars to just before the right bars, with the dashes`, r.n === 2 && r.start > 0 && r.start < 16 && r.stop > 0 && r.stop < 16 && Math.abs(r.jetMoved - r.dashesMoved) <= 1 && r.jetMoved > 0, JSON.stringify(r));
+    await p.close();
+  }
+
   // 10. Reduced motion: no animations.
   {
     const p = await openPage(H, { width: 390 });

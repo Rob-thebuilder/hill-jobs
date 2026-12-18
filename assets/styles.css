@@ -169,15 +169,35 @@ button { font: inherit; }
 }
 .recruiter:hover { color: var(--amber); }
 
+/* The runway under the hero: four bars at each end, a dashed centerline and the site's jet.
+   The jet rolls from the left bars to just before the right bars while the dashes slide the same
+   distance with the same timing, so they move together at any screen width. */
 .runway {
   position: absolute; left: 0; right: 0; bottom: 0;
-  width: 100%; height: 34px;
+  height: 34px;
   color: rgb(255 255 255 / .22);
+  container-type: inline-size;
+  /* From just past the left bars (64 of 1200) to just before the right bars (1136 of 1200), less the jet. */
+  --jet-w: 36px; --jet-gap: 8px;
+  --roll: calc(100cqw * 1072 / 1200 - var(--jet-w) - 2 * var(--jet-gap));
+  --roll-time: 3.2s; --roll-ease: cubic-bezier(.45, .05, .25, 1);
 }
-.runway .centerline { animation: taxi 1.6s cubic-bezier(.2,.7,.2,1) 1 both; }
-@keyframes taxi { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+.runway-keys { position: absolute; inset: 0; width: 100%; height: 100%; }
+.runway .centerline {
+  position: absolute; left: 7.5%; right: 7.5%; top: calc(50% - 1.7px); height: 3.4px;
+  background: repeating-linear-gradient(90deg, currentColor 0 60%, transparent 60% 100%) 0 0 / calc(100cqw / 12) 100% repeat-x;
+  animation: taxi var(--roll-time) var(--roll-ease) .2s 1 both;
+}
+@keyframes taxi { from { background-position-x: calc(-1 * var(--roll)); } to { background-position-x: 0; } }
+.runway-jet {
+  position: absolute; top: 2px; left: calc(100cqw * 64 / 1200 + var(--jet-gap));
+  width: var(--jet-w); height: 30px; color: var(--amber);
+  transform: translateX(var(--roll)); /* where it stops; with reduced motion it simply sits here */
+  animation: roll var(--roll-time) var(--roll-ease) .2s 1 both;
+}
+@keyframes roll { from { transform: translateX(0); } to { transform: translateX(var(--roll)); } }
 @media (prefers-reduced-motion: reduce) {
-  .runway .centerline { animation: none; }
+  .runway .centerline, .runway-jet { animation: none; }
   * { scroll-behavior: auto !important; }
 }
 
