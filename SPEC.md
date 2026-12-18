@@ -28,6 +28,8 @@ All four groups are first-class users. Copy and categories should serve each of 
 - **Palette:** deep navy background in the hero, an amber/safety-orange accent for calls to action and active chips, and a light neutral surface for the card grid. All text meets WCAG AA contrast (4.5:1 for body text).
 - **Hero:** site name "Work At Hill", a one-line value proposition (e.g., "Who's hiring at Hill AFB, and where to apply."), a live count of employers, and the search box placed directly in the hero.
 - **Motif:** one subtle aviation element (runway centerline stripes or a faint aircraft silhouette as inline SVG). No photos in v1, and no US Air Force or DoD seals, logos, or insignia.
+- **Calm labels:** small labels are sentence case, never tiny all-caps with wide letter spacing (only the big page titles and the calendar month stay in capitals). Card types (employer, news, event, project, resource) are plain small text, not colored pills.
+- **Content first:** a page opens with its content. Notes on where the data comes from and when it was checked sit at the bottom of the page or section in one short line, and the newsletter card comes after the content (News, Building at Hill, Job Fairs).
 - **Runway under the home hero:** four bars at each end and a dashed centerline. On load the site's jet (the amber logo, turned to face right) rolls from just past the left bars to just before the right bars in 3.2 s, and the dashes slide the same distance with the same timing, so they move together at every screen width (both use container units on `.runway`). With reduced motion nothing moves and the jet sits at its stopping point.
 - **Cards:** a responsive grid (1 column on phones, 2 on tablets, 3 on desktop). Each card has strong typography, a type badge, category tags, and one prominent "View jobs →" button.
 - **Type:** a system font stack (no web-font download), with large, heavy headings.
@@ -41,7 +43,7 @@ All four groups are first-class users. Copy and categories should serve each of 
 | Field | Notes |
 |---|---|
 | Name | Required |
-| Type | One of: `Prime contractor`, `Subcontractor / supplier`, `Federal civilian`, `Services / support`. Shown as a badge. |
+| Type | One of: `Prime contractor`, `Subcontractor / supplier`, `Federal civilian`, `Services / support`. Shown as small text above the name, with a dot: green for federal, blue for contractors. |
 | Description | One line (≤ 120 characters) about what they do *at Hill*, not a generic company tagline |
 | Matches (only while searching) | "Matches: LO technician": the role, or live USAJOBS job title, that made this card match the search (see §5) |
 | Job categories | 1–5 tags from a fixed list: `Trades & Maintenance`, `Engineering`, `Software & IT`, `Logistics & Supply`, `Admin & Business`, `Internships & Entry-level`, `Base services` (clinic, commissary, Exchange) |

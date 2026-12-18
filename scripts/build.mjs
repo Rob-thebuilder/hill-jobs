@@ -1111,7 +1111,7 @@ ${missions.missions.map((m) => `      <li><a href="../programs/${esc(m.id)}/">${
     canonical: esc(`${root}/jobs/`),
     ogImage: esc(`${root}/assets/og.png`),
     description: esc(`Jobs at ${label} by type: aircraft mechanic, painting and LO coatings, engineering, IT and cyber, logistics and more, with every employer that hires for each.`),
-    groups: checked + groups + programs,
+    groups: groups + programs + checked,
   });
 }
 
@@ -2339,7 +2339,7 @@ export function renderResourcesPanel(resources, prefix = './', checkerLive = fal
   const byName = (a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true });
   return `<div class="panel-intro">
 <h2 id="resume-heading">Resume Resources Near Hill</h2>
-<p>Free resume resources are available at the base, state job centers, local colleges and public libraries. They review and explain federal resumes and run workshops. Free online resume builders and paid local resume professionals are listed after.</p>
+<p>Free resume help at the base, job centers, colleges and public libraries, then online builders and paid local pros.</p>
 <p>Applying for a federal job for the first time? Read <a href="${prefix}how-hiring-works/">how hiring at Hill works</a>: pay, clearances, getting on base and hiring preferences.</p>
 ${checkerLive ? `<p class="rc-callout">Will your resume get past the screening software? <a href="${prefix}resume-check/">Check it against a job posting</a>: missing keywords, likely knockouts and USAJOBS format problems. It runs in your browser, and nothing is uploaded.</p>\n` : ''}</div>
 <h3 class="group-title">Resources <span class="group-n">${free.length}</span></h3>
@@ -2418,7 +2418,7 @@ export function renderEventsPanel(list, annual, checkedLabel, { intro = true } =
     : `<p class="empty-note">No dated events are posted right now. The yearly events below are the ones to watch for.</p>`;
   const introHtml = intro ? `<div class="panel-intro">
 <h2 id="events-heading">Job Fairs, Workshops and Meet-and-Greets</h2>
-<p>Events at Hill AFB and in Northern Utah. Dates and details come from each host; check the event page before you go. To share this list, use <a href="job-fairs/">workathill.com/job-fairs</a>.</p>
+<p>At Hill and in Northern Utah. To share this list, use <a href="job-fairs/">workathill.com/job-fairs</a>.</p>
 </div>
 ` : '';
   return `${introHtml}<h3 class="group-title">Coming up <span class="group-n">${list.length}</span></h3>
@@ -2874,13 +2874,13 @@ async function main() {
   // Events: curated ones plus job-related events read from public calendars. Never stops the build.
   const today = mountainDate(new Date());
   let pulled = [];
-  let eventsChecked = 'Only Hand-Picked Events Shown';
+  let eventsChecked = 'Dates come from each host, so check the event page before you go.';
   if (!argv.includes('--no-events')) {
     try {
       const r = await fetchEvents(eventSources, places, { today });
       pulled = r.events;
       const ok = eventSources.sources.length - Object.keys(r.failed).length;
-      eventsChecked = `Event calendars last checked ${dateLabel(today)}.`;
+      eventsChecked = `Dates come from each host, so check the event page before you go. Event calendars last checked ${dateLabel(today)}.`;
       console.log(`${ok === eventSources.sources.length ? '✓' : 'WARN:'} Event calendars: ${ok}/${eventSources.sources.length} read, ${pulled.length} job-related events nearby`);
     } catch (err) {
       console.warn(`WARN: event calendars failed (${err?.name || 'error'}), showing curated events only`);
