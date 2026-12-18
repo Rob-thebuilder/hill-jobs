@@ -28,6 +28,19 @@ Pages read in a browser on 2026-11-30. Hill announcements close and change, so *
 | ✗ Average time to hire (101 days, FY2024) and the 80-day target | Only found in news coverage and PDFs that couldn't be read as text. | **Left out**; the OPM "15–30 days to hear back" FAQ is used instead. |
 | ✗ Firefighter certifications and maximum entry age | No firefighter announcement open at Hill on 2026-11-30 to quote. | **Left out** for now. |
 
+## 1c. Spotting job scams (added 2026-12-18)
+Pages read on 2026-12-18. The FTC page was updated 2026-08-13 (page metadata).
+
+| Claim | Source | Quote |
+|---|---|---|
+| Never pay to get a job; the federal government never asks; applying for a federal job is always free | https://consumer.ftc.gov/articles/job-scams | "Honest employers, including the federal government, will never ask you to pay to get a job. Anyone who does is a scammer." / "And it's always free to apply for a federal or postal job." |
+| Find and apply for federal jobs on USAJOBS | https://consumer.ftc.gov/articles/job-scams (and section 1: usajobs.gov is "The Federal Government's official employment site") | "Use official government websites to find and apply for a job with the federal government at USAJobs.gov." |
+| Never deposit an employer's check and send money back, or buy gift cards with it | https://consumer.ftc.gov/articles/job-scams | "No honest potential employer will ever send you a check to deposit and then tell you to send on part of the money, or buy gift cards with it." |
+| Look up the company or recruiter with "scam," "review" or "complaint" | https://consumer.ftc.gov/articles/job-scams | "Look up the name of the company or the person who's hiring you, plus the words 'scam,' 'review,' or 'complaint.'" |
+| Report job scams at ReportFraud.ftc.gov (linked as https://reportfraud.ftc.gov/) | https://consumer.ftc.gov/articles/job-scams | "If you see a job scam, or lose money to one, report it to the FTC at ReportFraud.ftc.gov." |
+| Foreign intelligence fake "consulting" job offers: who is targeted, red flags, report to AFOSI or the FBI | https://www.afsc.af.mil/News/Article/4162243/foreign-intel-job-scams-target-current-former-dod-employees/ (Thomas Brading, AFOSI Public Affairs; cites an April 2025 NCSC memo; no publication date shown) | "Everyone from uniformed service members and reservists to civilian employees, contractors and retirees are within scope." / "a high-paying consulting job from an unknown recruiter" / "consulting firms, headhunters and think tanks" / "pressure to move conversations off trusted platforms like LinkedIn, and use of encrypted messaging apps" / "If you believe you've been targeted, or know someone who has, report it." (the article sends tips to https://www.osi.af.mil/Contact-Us/ or the FBI at tips.fbi.gov, linked as https://tips.fbi.gov/) |
+| Work At Hill never takes applications, never sends job offers and never asks job seekers for money | Site policy (Rob), not an official claim. The "never takes applications" part was already on /about/. | — |
+
 ## 2. How pay works
 | Claim | Source | Quote |
 |---|---|---|

@@ -61,7 +61,8 @@ test('the weekly link check includes the guide sources', () => {
 });
 
 test('the step-by-step section quotes Hill announcements and OPM, and leaves out what it could not source', () => {
-  const section = html.slice(html.indexOf('<section id="applying"'), html.indexOf('<section id="pay"'));
+  const start = html.indexOf('<section id="applying"');
+  const section = html.slice(start, html.indexOf('<section', start + 1));
   assert.equal((section.match(/<li><strong>/g) || []).length, 6, 'six steps');
   for (const url of ['https://www.usajobs.gov/job/885616700', 'https://www.usajobs.gov/job/896535700', 'what-does-area-of-consideration-mean', 'why-have-i-not-heard-anything-back']) assert.ok(section.includes(url), url);
   assert.match(section, /two pages/);
