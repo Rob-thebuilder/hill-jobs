@@ -157,7 +157,7 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
   - links to more event calendars
   - when the calendars were last checked
   - When nothing is dated, it says so plainly rather than showing a blank list.
-- **"Upcoming events" strip:** the Employers tab starts with up to 3 upcoming events and an "All events →" link to the Events tab. On phones (under 640 px) it shows only the next event, on one line. While a search is active the strip is hidden, so results sit closer to the search box.
+- **"Upcoming events" bar:** the Employers tab starts with a one-line bar naming the next event. It opens (a `<details>` dropdown) to up to 3 upcoming events and an "All events →" link to the Events tab. While a search is active the bar is hidden, so results sit closer to the search box.
 - **Phone search:** while a search is active, a "See N employers ↓" link appears under the search box. Pressing Search (Enter) closes the keyboard and scrolls the result count into view, below the sticky tabs. A search for "remote" or "telework" that finds nothing says that Hill jobs are rarely remote and points to USAJOBS' remote filter.
 
 ## 4b. More ways to find Hill jobs (`data/programs.json`)
@@ -311,7 +311,7 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 - **What it is:** short news items about hiring and growth at and around Hill (construction, base programs, hiring, site news), newest first, each saying what it means for jobs. Written in our own words, with a link to the original announcement.
 - **Where:** its own page (`templates/news.html`, `data/news.json`, no JavaScript), plus:
   - a **News button** with a megaphone icon in the home page hero (an amber-outlined pill, last in the row, after Start here, Latest openings and Browse);
-  - a **"Latest news" preview** on the home page under Upcoming events: the 3 newest as cards on wider screens, the newest on one line on phones, and "All news →". It hides while a search is active, like the events strip;
+  - a **"Latest news" bar** on the home page under Upcoming events: one line with the newest headline, opening to the 3 newest as cards and "All news →". It hides while a search is active, like the events bar;
   - an **RSS feed** at `/news/feed.xml` (linked from the page head and the page);
   - every page's footer, Start here (`page:news`) and the site search.
 - **Each story:** a category badge, the date, the headline, a 1–3 sentence summary, an optional "What it means for jobs", an optional "Read more" link to a page on this site (`related`: a Building at Hill card, an employer, program or job-type page, or a main page; the build checks it exists) and the source (new tab).
@@ -371,9 +371,10 @@ Everything runs in the browser, with no server.
   - **Category words** (`categories` in `data/synonyms.json`): plain words that find every employer in a job category, such as "entry level", "no experience" or "first job" for Internships & Entry-level, and "skilled trades" for Trades & Maintenance. They're checked after roles, titles, description and name, and the card says "Matches: Internships & Entry-level".
   - **"Matches:" line:** while a search is active, each card shows why it matched ("Matches: LO technician", "Matches: open job “Aircraft mechanic”", or "Matches: description"). Name matches need no explanation.
   - **Required example searches:** "painter", "coater", "LO", "networking" and "admin" must each find at least one employer, with a "Matches:" line on every result. "painter" and "coater" must find the same employers. `node --test` prints what each one returns.
-- **Filter chips**, shown below the hero in two rows:
-  - **Type** (single-select, with "All" as the default)
-  - **Job category** (multi-select; an employer matches if it has *any* selected category)
+- **Filters**, shown below the hero as one row of dropdown buttons (Employer type, Job category), then the "Has an off-base office" toggle:
+  - **Employer type** (single-select, with "All" as the default; the menu closes after a pick). The button reads "Employer type: All" or the picked type.
+  - **Job category** (multi-select; an employer matches if it has *any* selected category; the menu stays open while picking). The button reads "Any", the one category, or "N picked".
+  - A button with a filter on turns amber. Escape or a click outside closes the menu.
 - Search and chips combine with AND.
 - **Result count** is announced live ("12 employers") through an `aria-live="polite"` region.
 - **Empty state**, instead of a blank page:
@@ -384,7 +385,7 @@ Everything runs in the browser, with no server.
   - A "Clear search and filters" button resets everything.
 - **State in the URL:** filters and the search term go in the query string (`?q=boeing&type=prime&cat=engineering`), so a filtered view can be shared or bookmarked. Back/forward should work.
 - **Sort order:** alphabetical by name. No paid or featured placement in v1.
-- On phones, the chip rows scroll horizontally inside their own container. The page itself never scrolls sideways.
+- On phones, an open filter menu drops full width under the row of buttons. The page itself never scrolls sideways.
 
 ## 6. Build and structure
 

@@ -2215,10 +2215,12 @@ export function renderNewsPreview(items, prefix = './') {
     return `<li><a href="${prefix}news/#n-${esc(n.id)}"><span class="nu-date">${MONTHS[m - 1]} ${d} · ${esc(NEWS_CATEGORIES[n.category])}</span><span class="nu-title">${esc(n.headline)}</span></a></li>`;
   };
   const first = list[0];
-  return `<aside class="next-up news-up wrap" aria-labelledby="news-up-heading">
-<div class="next-up-head"><h2 id="news-up-heading">${MEGAPHONE}Latest news</h2><a class="next-up-all" href="${prefix}news/">All news <span aria-hidden="true">→</span></a></div>
-<ul class="next-up-list">${list.map(card).join('')}</ul><p class="nu-compact"><a href="${prefix}news/#n-${esc(first.id)}"><span class="nu-date">News</span> <span class="nu-title">${esc(first.headline)}</span></a></p>
-</aside>`;
+  const [, fm, fd] = first.date.split('-').map(Number);
+  // Closed, it's one line with the newest headline; open, it shows the 3 newest.
+  return `<details class="next-up news-up peek wrap" id="news-peek">
+<summary class="peek-bar"><h2 class="peek-label" id="news-up-heading">${MEGAPHONE}Latest news</h2><span class="peek-text"><span class="nu-date">${MONTHS[fm - 1]} ${fd}</span> <span class="nu-title">${esc(first.headline)}</span></span>${CHEVRON}</summary>
+<div class="peek-body"><ul class="next-up-list">${list.map(card).join('')}</ul><a class="next-up-all" href="${prefix}news/">All news <span aria-hidden="true">→</span></a></div>
+</details>`;
 }
 
 const rfc822 = (ymd) => new Date(`${ymd}T12:00:00Z`).toUTCString().replace('GMT', '+0000');
@@ -2446,21 +2448,21 @@ export function renderNextUp(list) {
     const where = (e.city || '').replace(/,\s*(UT|Utah)$/i, '');
     return `<li><a href="${esc(e.url)}" target="_blank" rel="noopener"><span class="nu-date">${MONTHS[m - 1]} ${d}</span><span class="nu-title">${esc(e.title)}</span><span class="nu-where">${esc([where, EVENT_TYPES[e.type] || 'Event', e.audience].filter(Boolean).join(' · '))}</span>${NEW_TAB}</a></li>`;
   });
-  // Phones show only the next event on one line (.nu-compact); wider screens show up to 3 cards.
+  // Closed, it's one line with the next event; open, it shows up to 3 event cards.
   const next = list[0];
-  const compact = next
+  const peek = next
     ? (() => {
       const [, m, d] = next.start.slice(0, 10).split('-').map(Number);
-      return `<p class="nu-compact"><a href="${esc(next.url)}" target="_blank" rel="noopener"><span class="nu-date">Next: ${MONTHS[m - 1]} ${d}</span> <span class="nu-title">${next.audience ? `${esc(next.audience)}: ` : ''}${esc(next.title)}</span>${NEW_TAB}</a></p>`;
+      return `<span class="nu-date">Next: ${MONTHS[m - 1]} ${d}</span> <span class="nu-title">${next.audience ? `${esc(next.audience)}: ` : ''}${esc(next.title)}</span>`;
     })()
-    : '';
+    : 'No dated events right now';
   const body = items.length
-    ? `<ul class="next-up-list">${items.join('')}</ul>${compact}`
+    ? `<ul class="next-up-list">${items.join('')}</ul>`
     : `<p class="next-up-empty">No dated events right now. Yearly job fairs are listed under Events.</p>`;
-  return `<aside class="next-up wrap" aria-labelledby="next-up-heading">
-<div class="next-up-head"><h2 id="next-up-heading">Upcoming events</h2><a class="next-up-all" href="#events" data-tab-link="events">All events <span aria-hidden="true">→</span></a></div>
-${body}
-</aside>`;
+  return `<details class="next-up peek wrap" id="events-peek">
+<summary class="peek-bar"><h2 class="peek-label" id="next-up-heading">Upcoming events</h2><span class="peek-text">${peek}</span>${CHEVRON}</summary>
+<div class="peek-body">${body}<a class="next-up-all" href="#events" data-tab-link="events">All events <span aria-hidden="true">→</span></a></div>
+</details>`;
 }
 
 const RESOURCE_KEYS = ['id', 'name', 'cost', 'kind', 'description', 'services', 'who', 'city', 'url', 'verified', 'sourceUrl'];
