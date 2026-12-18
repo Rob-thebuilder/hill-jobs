@@ -276,6 +276,8 @@ button { font: inherit; }
 .results:focus { outline: none; }
 .results-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; margin-bottom: .75rem; }
 .count { font-weight: 800; font-size: 1.1rem; }
+/* Unfiltered home list: the count is for screen readers only and there's nothing to clear, so the bar takes no room. */
+#results .results-bar:has(> #count.sr-only):has(> #reset[hidden]) { min-height: 0; margin-bottom: 0; }
 .reset {
   min-height: 44px; padding: 0 .25rem;
   background: none; border: 0; color: var(--link);
@@ -368,14 +370,23 @@ button { font: inherit; }
 .open-jobs strong { font-weight: 900; font-size: 1.15em; }
 .open-jobs .checked { font-weight: 500; font-size: .85em; color: var(--muted); white-space: nowrap; }
 .btn-jobs {
-  display: flex; align-items: center; justify-content: center; gap: .4rem;
-  min-height: 50px; padding: .5rem 1rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem; align-self: flex-start;
+  min-height: 44px; padding: .45rem 1.1rem;
   background: var(--amber); color: var(--on-amber);
   border-radius: 10px;
-  font-weight: 900; font-size: 1.05rem; text-decoration: none;
+  font-weight: 800; font-size: 1rem; text-decoration: none;
   touch-action: manipulation;
 }
 .btn-jobs:hover { background: var(--amber-hover); }
+/* "Show more" under the home employer list. */
+#list > li.paged-out { display: none; }
+.show-more-row { margin: 1.25rem 0 0; text-align: center; }
+.btn-more {
+  min-height: 48px; padding: .5rem 1.4rem; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--chip-border); background: var(--surface); color: var(--text); font: 800 1rem/1.2 var(--font);
+}
+.btn-more:hover { border-color: var(--text); }
+.btn-more[hidden] { display: none; }
 .btn-jobs span[aria-hidden] { transition: transform .15s; }
 .btn-jobs:hover span[aria-hidden] { transform: translateX(3px); }
 .link-secondary {

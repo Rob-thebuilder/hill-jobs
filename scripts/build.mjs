@@ -203,7 +203,7 @@ function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
 ${where ? `<p class="where"><span class="sr-only">Where they work: </span>${esc(where)}</p>\n` : ''}<ul class="tags" aria-label="Job categories">${catLabels.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
 <p class="why" hidden></p>
 <div class="card-actions">
-${openJobsLine(e.id, jobCounts)}<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs <span aria-hidden="true">→</span><span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+${openJobsLine(e.id, jobCounts)}<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 <details class="card-more"><summary class="card-more-btn">More<span class="sr-only"> about ${esc(e.name)}</span>${CHEVRON}</summary>
 <div class="card-more-panel"><ul class="card-more-list">
@@ -225,7 +225,7 @@ function renderChips(employers) {
     .join('');
   // Only employers whose sources name an office in town; it doesn't promise no base visits.
   const whereChip = employers.some((e) => e.worksite?.offBase?.length)
-    ? '<button type="button" class="chip" data-where="off" aria-pressed="false">Has an off-base office</button>'
+    ? `<details class="menu filter-menu" id="where-menu"><summary class="fm-btn"><span class="fm-label">Where:</span> <span class="fm-value" id="where-value">Anywhere</span>${CHEVRON}</summary><div class="menu-panel"><div class="fm-list" role="group" aria-label="Where"><button type="button" class="chip" data-where="" aria-pressed="true">Anywhere</button><button type="button" class="chip" data-where="off" aria-pressed="false">Has an off-base office</button></div></div></details>`
     : '';
   return { typeChips, catChips, whereChip };
 }
@@ -657,7 +657,7 @@ export function renderJobType(t, jobTypes, base, allEmployers, site, template, j
 <h2 id="jt-${esc(e.id)}"><a class="card-name" href="../../employers/${esc(e.id)}/">${esc(e.name)}</a></h2>
 ${what}${open}
 <div class="card-actions">
-<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs <span aria-hidden="true">→</span><span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
   });
@@ -1234,7 +1234,7 @@ ${savedLink(prefix)}
 <h2 id="pg-${esc(e.id)}"><a class="card-name" href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a></h2>
 ${what}${open}
 <div class="card-actions">
-<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs <span aria-hidden="true">→</span><span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
   });
@@ -1899,13 +1899,13 @@ function renderTrainingCard(t, prefix, level = 3) {
   const facts = [['Length', t.length], ['Cost', t.cost], ['Credential', t.credential]].filter(([, v]) => v);
   // The "Hill jobs" link sits with the facts, so the card ends with one button and its checked date.
   const jobs = t.search
-    ? `<div class="train-jobs-row"><dt>Hill jobs</dt><dd><a class="train-jobs" href="${prefix}?q=${esc(encodeURIComponent(t.search))}">Search “${esc(t.search)}” <span aria-hidden="true">→</span></a></dd></div>`
+    ? `<div class="train-jobs-row"><dt>Hill jobs</dt><dd><a class="train-jobs" href="${prefix}?q=${esc(encodeURIComponent(t.search))}">Search “${esc(t.search)}”</a></dd></div>`
     : '';
   return `<li><article class="res-card train-card" aria-labelledby="${esc(id)}">
 <div class="card-top"><span class="kind">${esc(t.provider)}</span></div>
 <h${level} id="${esc(id)}">${esc(t.name)}</h${level}>
 <dl class="res-facts"><div><dt>Where</dt><dd>${esc(t.city)}</dd></div>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}${jobs}</dl>
-${t.note ? `<p class="desc">${esc(t.note)}</p>\n` : ''}<div class="card-actions"><a class="btn-outline" href="${esc(t.url)}" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(t.name)}, ${esc(t.provider)}</span>${NEW_TAB}</a>
+${t.note ? `<p class="desc">${esc(t.note)}</p>\n` : ''}<div class="card-actions"><a class="btn-outline" href="${esc(t.url)}" target="_blank" rel="noopener">Visit website<span class="sr-only"> for ${esc(t.name)}, ${esc(t.provider)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
 }
@@ -2025,9 +2025,9 @@ function renderProjectCard(p, employers, missions, prefix) {
   const id = `b-${p.id}`;
   const links = [
     ...p.employers.map((eid) => employers.find((e) => e.id === eid)).filter(Boolean)
-      .map((e) => `<a class="train-jobs" href="${prefix}employers/${esc(e.id)}/">Jobs: ${esc(e.name)} <span aria-hidden="true">→</span></a>`),
+      .map((e) => `<a class="train-jobs" href="${prefix}employers/${esc(e.id)}/">Jobs: ${esc(e.name)}</a>`),
     ...[missions?.missions?.find((m) => m.id === p.program)].filter(Boolean)
-      .map((m) => `<a class="train-jobs" href="${prefix}programs/${esc(m.id)}/">${esc(m.name)} jobs at Hill <span aria-hidden="true">→</span></a>`),
+      .map((m) => `<a class="train-jobs" href="${prefix}programs/${esc(m.id)}/">${esc(m.name)} jobs at Hill</a>`),
   ];
   return `<li><article class="res-card build-card" id="${esc(id)}" aria-labelledby="h-${esc(id)}">
 <div class="card-top"><span class="badge badge-st-${esc(p.status)}">${esc(CONSTRUCTION_STATUS[p.status])}</span><span class="kind">${esc(CONSTRUCTION_WHERE[p.where])}</span></div>
@@ -2238,7 +2238,7 @@ const NEWS_RELATED = (r) => (r.startsWith('building/') ? 'Read more on Building 
 function renderNewsItem(n, prefix) {
   const id = `n-${n.id}`;
   const links = [
-    n.related ? `<a class="train-jobs" href="${prefix}${esc(n.related)}">${NEWS_RELATED(n.related)} <span aria-hidden="true">→</span></a>` : '',
+    n.related ? `<a class="train-jobs" href="${prefix}${esc(n.related)}">${NEWS_RELATED(n.related)}</a>` : '',
   ].filter(Boolean);
   return `<li><article class="news-item" id="${esc(id)}" aria-labelledby="h-${esc(id)}">
 <div class="card-top"><span class="badge badge-news-${esc(n.category)}">${esc(NEWS_CATEGORIES[n.category])}</span><time class="news-date" datetime="${esc(n.date)}">${dateLabel(n.date)}</time></div>
@@ -2344,7 +2344,7 @@ function renderResource(r) {
 <p class="desc">${esc(r.description)}</p>
 <ul class="tags" aria-label="Services">${r.services.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <dl class="res-facts"><div><dt>For</dt><dd>${esc(r.who)}</dd></div><div><dt>Where</dt><dd>${esc(r.city)}</dd></div></dl>
-<div class="card-actions"><a class="btn-outline" href="${esc(r.url)}" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(r.name)}</span>${NEW_TAB}</a></div>
+<div class="card-actions"><a class="btn-outline" href="${esc(r.url)}" target="_blank" rel="noopener">Visit website<span class="sr-only"> for ${esc(r.name)}</span>${NEW_TAB}</a></div>
 </article></li>`;
 }
 
@@ -2407,7 +2407,7 @@ function renderEvent(e) {
 <p class="ev-when"><time datetime="${esc(e.start)}">${eventWhen(e)}</time>${repeats}</p>
 ${where ? `<p class="ev-where">${esc(where)}</p>` : ''}
 ${e.audience ? `<p class="ev-audience"><strong>${esc(e.audience)}</strong>, per ${esc(e.audienceBy)}</p>\n` : ''}<p class="ev-host">Listed by ${esc(e.host)}</p>
-<a class="ev-link" href="${esc(e.url)}" target="_blank" rel="noopener">Event details <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(e.title)}</span>${NEW_TAB}</a>
+<a class="ev-link" href="${esc(e.url)}" target="_blank" rel="noopener">Event details<span class="sr-only"> for ${esc(e.title)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
 }
@@ -2418,7 +2418,7 @@ function renderAnnual(a) {
 <h3 id="an-${esc(a.id)}">${esc(a.title)}</h3>
 <p class="annual-timing">${esc(a.timing)}</p>
 <p class="ev-host">${esc(a.host)}</p>
-<a class="ev-link" href="${esc(a.url)}" target="_blank" rel="noopener">Where it's announced <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(a.title)}</span>${NEW_TAB}</a>
+<a class="ev-link" href="${esc(a.url)}" target="_blank" rel="noopener">Where it's announced<span class="sr-only"> for ${esc(a.title)}</span>${NEW_TAB}</a>
 </article></li>`;
 }
 

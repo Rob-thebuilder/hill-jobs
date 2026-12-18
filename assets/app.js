@@ -25,6 +25,9 @@
   const typeChips = $$('.chip[data-type]');
   const catChips = $$('.chip[data-cat]');
   const whereChip = $('.chip[data-where="off"]');
+  const anywhereChip = $('.chip[data-where=""]');
+  const whereMenu = $('#where-menu');
+  const whereValue = $('#where-value');
   const typeMenu = $('#type-menu');
   const catMenu = $('#cat-menu');
   const typeValue = $('#type-value');
@@ -164,6 +167,13 @@
     for (const p of panels) p.hidden = p.dataset.panel !== state.tab;
   };
 
+  // "Show more": with JavaScript the list starts with 12 cards and grows 12 at a time. A new search or
+  // filter starts over at 12. Search and filters still look at every employer.
+  const PAGE = 12;
+  const moreBtn = $('#show-more');
+  let limit = PAGE;
+  let listKey = null;
+
   const render = () => {
     renderTabs();
     const q = state.q.trim();
@@ -179,6 +189,21 @@
       c.why.hidden = !why;
       if (match) shown++;
     }
+    const key = [q, state.type, [...state.cats].sort().join(','), state.off].join('|');
+    if (key !== listKey) { listKey = key; limit = PAGE; }
+    let seen = 0;
+    for (const c of cards) {
+      if (c.li.hidden) { c.li.classList.remove('paged-out'); continue; }
+      seen++;
+      c.li.classList.toggle('paged-out', seen > limit);
+    }
+    if (moreBtn) {
+      const left = shown - limit;
+      moreBtn.hidden = left <= 0;
+      if (left > 0) moreBtn.textContent = `Show ${Math.min(PAGE, left)} more (${left} left)`;
+    }
+    // Unfiltered, the tab already shows the total, so the count line is kept for screen readers only.
+    countEl.classList.toggle('sr-only', !(q || state.type || state.cats.size || state.off));
     // A typo fix ("northrup" -> "northrop") says which word it searched instead.
     const text = `${shown} employer${shown === 1 ? '' : 's'}${corrected && shown ? ` · showing results for “${corrected}”` : ''}`;
     if (countEl.textContent !== text) countEl.textContent = text;
@@ -220,6 +245,9 @@
     for (const chip of typeChips) chip.setAttribute('aria-pressed', String(chip.dataset.type === state.type));
     for (const chip of catChips) chip.setAttribute('aria-pressed', String(state.cats.has(chip.dataset.cat)));
     whereChip?.setAttribute('aria-pressed', String(state.off));
+    anywhereChip?.setAttribute('aria-pressed', String(!state.off));
+    if (whereValue) whereValue.textContent = state.off ? 'Off-base office' : 'Anywhere';
+    whereMenu?.classList.toggle('is-set', state.off);
     // The filter dropdown buttons say what's picked: "All" or the type; "Any", the one category, or "N picked".
     if (typeValue) {
       const t = typeChips.find((c) => c.dataset.type === state.type);
@@ -293,6 +321,23 @@
     resultsEl.focus({ preventScroll: true });
   });
 
+  moreBtn?.addEventListener('click', () => {
+    const firstNew = cards.filter((c) => !c.li.hidden)[limit];
+    limit += PAGE;
+    render();
+    // Keep keyboard users in place: if the button went away, go to the first card it revealed.
+    if (moreBtn.hidden) firstNew?.li.querySelector('.card-name')?.focus();
+  });
+  // A link straight to one card (#e-<id>) shows the list down to that card.
+  const revealCard = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const li = el?.closest?.('#list > li');
+    if (!li) return;
+    const i = cards.filter((c) => !c.li.hidden).findIndex((c) => c.li === li);
+    if (i >= limit) { limit = Math.ceil((i + 1) / PAGE) * PAGE; render(); el.scrollIntoView(); }
+  };
+  window.addEventListener('hashchange', revealCard);
+
   // ---- chips ----
   for (const chip of typeChips) {
     chip.addEventListener('click', () => {
@@ -314,12 +359,16 @@
     });
   }
 
-  whereChip?.addEventListener('click', () => {
-    state.off = !state.off;
-    endBurst();
-    render();
-    commit('push');
-  });
+  // "Where" menu: Anywhere, or only employers with an office off base. Pick one, and the menu closes.
+  for (const [chip, off] of [[anywhereChip, false], [whereChip, true]]) {
+    chip?.addEventListener('click', () => {
+      state.off = off;
+      if (whereMenu) whereMenu.open = false;
+      endBurst();
+      render();
+      commit('push');
+    });
+  }
 
   // Suggestion buttons in the empty state run that search (keeping the chips as they are).
   for (const btn of $$('.suggest')) {
@@ -417,6 +466,7 @@
 
   input.value = state.q;
   render();
+  revealCard();
   // Arriving from another page at an item inside a tab (e.g. /?tab=resume#r-hill-mfrc).
   if (location.hash && !HASH_TO_TAB[location.hash]) requestAnimationFrame(() => scrollToHash(location.hash, false));
 })();

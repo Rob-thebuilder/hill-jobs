@@ -160,8 +160,8 @@ async function openPage(url, { width = 390, height = 844, js = true, scheme = 'l
 
 // Reads the page's filter state in one round trip.
 const STATE = `(() => ({
-  // Counted by what's actually on screen, not by the hidden attribute.
-  shown: [...document.querySelectorAll('#list > li')].filter(li => li.getClientRects().length > 0).length,
+  // Every card the filters let through, whether on screen now or behind "Show more" (checked separately).
+  shown: [...document.querySelectorAll('#list > li')].filter(li => !li.hidden).length,
   hiddenButShown: [...document.querySelectorAll('#list > li')].filter(li => li.hidden && li.getClientRects().length > 0).length,
   count: document.querySelector('#count').textContent,
   empty: document.querySelector('#empty').getClientRects().length > 0,
@@ -408,7 +408,7 @@ try {
       await p.evaluate(click('#reset'));
       await p.evaluate(`(() => { const i = document.querySelector('#q'); i.value = ''; })()`);
       await p.type(q);
-      const r = await p.evaluate(`[...document.querySelectorAll('#list > li')].filter(li => li.getClientRects().length > 0).map(li => ({ id: li.querySelector('.card').dataset.id, why: li.querySelector('.why').getClientRects().length ? li.querySelector('.why').textContent : '' }))`);
+      const r = await p.evaluate(`[...document.querySelectorAll('#list > li')].filter(li => !li.hidden).map(li => ({ id: li.querySelector('.card').dataset.id, why: li.querySelector('.why').hidden ? '' : li.querySelector('.why').textContent }))`);
       const want = expected({ q });
       check(`example search "${q}" finds ${want} employer(s), each with a "Matches:" line`,
         r.length === want && want >= 1 && r.every((x) => x.why.startsWith('Matches: ')),
@@ -544,6 +544,24 @@ try {
     const z = await at(5000);
     const r = { n: a.n, start: Math.round(a.jetL - a.leftEnd), stop: Math.round(z.rightStart - z.jetR), jetMoved: Math.round(m.jetL - a.jetL), dashesMoved: Math.round(m.bg - a.bg) };
     check(`runway jet at ${width}px: rolls from the left bars to just before the right bars, with the dashes`, r.n === 2 && r.start > 0 && r.start < 16 && r.stop > 0 && r.stop < 16 && Math.abs(r.jetMoved - r.dashesMoved) <= 1 && r.jetMoved > 0, JSON.stringify(r));
+    await p.close();
+  }
+
+  // 9c. "Show more": 12 cards to start, 12 more per click, back to 12 on a new search; no sideways scroll.
+  {
+    const p = await openPage(H, { width: 390 });
+    const look = `(() => { const lis = [...document.querySelectorAll('#list > li')]; const b = document.getElementById('show-more'); return { onScreen: lis.filter(li => li.getClientRects().length > 0).length, matched: lis.filter(li => !li.hidden).length, btn: b.hidden ? '' : b.textContent, h: Math.round(b.getBoundingClientRect().height), countShown: document.getElementById('count').getClientRects().length > 0 && !document.getElementById('count').classList.contains('sr-only') }; })()`;
+    const a = await p.evaluate(look);
+    await p.evaluate(click('#show-more'));
+    const b = await p.evaluate(look);
+    await p.type('engineer');
+    const c = await p.evaluate(look);
+    const sw = await p.evaluate('document.documentElement.scrollWidth');
+    const total = hill.length;
+    check('home "Show more": 12 cards, then 24, and a new search starts over at 12 (all employers still searched)',
+      a.onScreen === Math.min(12, total) && a.matched === total && /^Show 12 more \(\d+ left\)$/.test(a.btn) && a.h >= 44 && !a.countShown
+      && b.onScreen === Math.min(24, total) && c.onScreen === Math.min(12, c.matched) && c.countShown && sw <= 390,
+      JSON.stringify({ a, b, c, sw }));
     await p.close();
   }
 
@@ -1072,8 +1090,8 @@ try {
     const p = await openPage(H, { width: 390 });
     const want = hill.filter((e) => e.worksite?.offBase?.length).length;
     await p.evaluate(click('.chip[data-where="off"]'));
-    const r = await p.evaluate(`({ shown: [...document.querySelectorAll('#list > li')].filter(li => li.getClientRects().length > 0).map(li => li.querySelector('.card').dataset.off === '1'), url: location.search, pressed: document.querySelector('.chip[data-where="off"]').getAttribute('aria-pressed'), where: document.querySelector('#list > li:not([hidden]) .where')?.textContent || '' })`);
-    check('home: "Has an off-base office" shows only employers with an office in town, and goes in the URL', r.shown.length === want && r.shown.every(Boolean) && r.url.includes('where=off') && r.pressed === 'true' && /Office/.test(r.where), JSON.stringify({ n: r.shown.length, want, url: r.url, where: r.where }));
+    const r = await p.evaluate(`({ shown: [...document.querySelectorAll('#list > li')].filter(li => !li.hidden).map(li => li.querySelector('.card').dataset.off === '1'), url: location.search, pressed: document.querySelector('.chip[data-where="off"]').getAttribute('aria-pressed'), where: document.querySelector('#list > li:not([hidden]) .where')?.textContent || '', label: document.getElementById('where-value').textContent, open: document.getElementById('where-menu').open })`);
+    check('home: Where "Has an off-base office" shows only employers with an office in town, labels the button, and goes in the URL', r.shown.length === want && r.shown.every(Boolean) && r.url.includes('where=off') && r.pressed === 'true' && /Office/.test(r.where) && r.label === 'Off-base office' && !r.open, JSON.stringify({ n: r.shown.length, want, url: r.url, where: r.where }));
     await p.close();
   }
 
