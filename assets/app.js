@@ -25,6 +25,21 @@
   const typeChips = $$('.chip[data-type]');
   const catChips = $$('.chip[data-cat]');
   const whereChip = $('.chip[data-where="off"]');
+
+  // Hero dropdowns ("Start here", "Browse"): one open at a time; Escape or a click outside closes them.
+  // They are <details>, so they open and close without this script too.
+  const menus = $$('.hero details.menu');
+  const closeMenus = (except) => menus.forEach((m) => { if (m !== except) m.open = false; });
+  menus.forEach((m) => m.addEventListener('toggle', () => { if (m.open) closeMenus(m); }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.hero details.menu')) closeMenus(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = menus.find((m) => m.open);
+    if (!open) return;
+    open.open = false;
+    open.querySelector('summary').focus();
+  });
+
   if (!Search || !input || !list) return;
 
   let index;

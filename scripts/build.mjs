@@ -980,12 +980,15 @@ export function validatePaths(file, ctx) {
   return errors;
 }
 
-/** The "Start here" row under the home search box. */
+/** Down-pointing arrow for the hero dropdown buttons; turns over when the menu is open. */
+export const CHEVRON = '<svg class="chev" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/** The "Start here" dropdown button under the home search box: one item per situation. */
 export function renderStartRow(paths, prefix = './') {
   if (!paths?.length) return '';
-  return `<nav class="start-row" aria-labelledby="start-label"><span class="start-label" id="start-label">Start here:</span><ul>${paths
+  return `<details class="menu" id="start-menu"><summary class="menu-btn menu-btn-primary">Start here${CHEVRON}</summary><div class="menu-panel"><p class="menu-head">Where are you starting from?</p><ul class="menu-list">${paths
     .map((p) => `<li><a class="start-chip" href="${prefix}${esc(p.href || `start/${p.id}/`)}">${esc(p.label)}</a></li>`)
-    .join('')}</ul></nav>`;
+    .join('')}</ul></div></details>`;
 }
 
 export function renderStart(p, paths, ctx, base, site, template) {
@@ -2657,7 +2660,8 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     startRow: renderStartRow(extras.paths || [], prefix),
     newsLink: `<a class="news-btn" href="${prefix}news/">${MEGAPHONE}News</a>`,
     newsPreview: renderNewsPreview(extras.news || [], prefix),
-    openingsLink: `<a class="guide-link" href="${prefix}openings/">${extras.openingsCount ? `Latest openings (${extras.openingsCount})` : 'Latest openings'} <span aria-hidden="true">→</span></a>`,
+    openingsLink: `<a class="menu-btn openings-btn" href="${prefix}openings/">${extras.openingsCount ? `Latest openings (${extras.openingsCount})` : 'Latest openings'}</a>`,
+    chevron: CHEVRON,
     resourcesPanel: renderResourcesPanel(extras.resources || [], prefix, extras.resumeCheckLive),
     moreWays: moreWays.section,
     moreWaysEmptyLink: moreWays.emptyLink,
