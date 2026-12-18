@@ -55,6 +55,16 @@ export function employerNames(employers = [], nearby = []) {
 }
 
 /**
+ * A feed's items, keeping only links that match its optional `linkPattern` (the DVIDS feed mixes
+ * news stories with photos, videos and podcasts; only /news/ links are stories).
+ */
+export function feedItems(items, feed = {}) {
+  if (!feed.linkPattern) return items;
+  const re = new RegExp(feed.linkPattern, 'i');
+  return items.filter((i) => re.test(i.url));
+}
+
+/**
  * Stories worth a look: from the last `days` days, about Hill plus a topic, or about a listed
  * employer plus a nearby place and hiring news. Leaves out ones already on the News page.
  * items: parseFeed() results. Returns [{ key, date, who, text, url, summary, why }].
@@ -261,7 +271,7 @@ async function watchMain() {
   let found = [];
   for (const f of cfg.feeds || []) {
     try {
-      found.push(...pickStories(parseFeed(await client(f.url)), f.name, cfg, { names, known, today }));
+      found.push(...pickStories(feedItems(parseFeed(await client(f.url)), f), f.name, cfg, { names, known, today }));
     } catch (err) {
       failed[`${f.name} feed`] = err.message;
     }
