@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { normUrl, employerNames, pickStories, staleClaims, endOf, newsLinks, changedLinks, verifyLinks, readState, nextState, renderReport } from '../scripts/find-news.mjs';
+import { normUrl, employerNames, feedItems, pickStories, staleClaims, endOf, newsLinks, changedLinks, verifyLinks, readState, nextState, renderReport } from '../scripts/find-news.mjs';
 
 const read = async (rel) => readFile(new URL(`../${rel}`, import.meta.url), 'utf8');
 const cfg = JSON.parse(await read('data/news-sources.json'));
@@ -16,6 +16,20 @@ test('settings: every feed is https with a name, and the patterns compile', () =
     assert.ok(f.checked === null || /^\d{4}-\d{2}$/.test(f.checked), `${f.name} checked`);
   }
   for (const k of ['hillPattern', 'topicPattern', 'placePattern', 'employerTopicPattern']) assert.doesNotThrow(() => new RegExp(cfg[k], 'i'), k);
+  for (const f of cfg.feeds) if (f.linkPattern) assert.doesNotThrow(() => new RegExp(f.linkPattern, 'i'), `${f.name} linkPattern`);
+});
+
+test('a feed with a linkPattern keeps only matching links (DVIDS: news stories, not photos or videos)', () => {
+  const dvids = cfg.feeds.find((f) => /dvidshub/.test(f.url));
+  assert.ok(dvids, 'the DVIDS Hill feed is listed');
+  const items = [
+    { title: '309th MXSS team builds in-house capability to sustain critical Ogden ALC test equipment', url: 'https://www.dvidshub.net/news/579939/309th-mxss-team', date: '2026-11-20', summary: 'Hill AFB maintenance team.' },
+    { title: '309th MXSS team builds in-house capability [Image 1 of 3]', url: 'https://www.dvidshub.net/image/10108743/309th-mxss-team', date: '2026-11-20', summary: 'Hill AFB maintenance team.' },
+    { title: 'Angel Tree 2026', url: 'https://www.dvidshub.net/video/1033640/angel-tree-2026', date: '2026-12-17', summary: '' },
+  ];
+  assert.deepEqual(feedItems(items, dvids).map((i) => i.url), ['https://www.dvidshub.net/news/579939/309th-mxss-team']);
+  assert.equal(feedItems(items, { name: 'KSL' }).length, 3, 'no linkPattern: every item');
+  assert.match('Ogden ALC test equipment', new RegExp(cfg.hillPattern, 'i'), '"Ogden ALC" counts as Hill');
 });
 
 test('addresses compare without tracking parameters, www or a trailing slash', () => {
