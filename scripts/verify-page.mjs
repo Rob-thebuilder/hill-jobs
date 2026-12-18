@@ -596,13 +596,22 @@ try {
     await p.close();
   }
 
+  // 11a-2. How hiring works: a link from another page to a section opens that bar and lands on it.
+  {
+    const p = await openPage(`${ORIGIN}/how-hiring-works/#scams`, { width: 390 });
+    await sleep(300);
+    const r = await p.evaluate(`(() => { const s = document.getElementById('scams'); const d = s.querySelector('details'); return { open: d.open, others: document.querySelectorAll('details.guide-sec[open]').length, top: Math.round(s.getBoundingClientRect().top), bodyShown: d.querySelector('.guide-body').checkVisibility() }; })()`);
+    check('how hiring works: a #scams link opens that section and scrolls to it', r.open && r.others === 1 && r.bodyShown && r.top >= -2 && r.top < 200, JSON.stringify(r));
+    await p.close();
+  }
+
   // 11b. The "How hiring at Hill works" guide page.
   {
     const G = `${ORIGIN}/how-hiring-works/`;
     for (const w of [320, 390, 414]) {
       const p = await openPage(G, { width: w });
-      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelectorAll('h1').length, sections: document.querySelectorAll('main section').length, toc: document.querySelectorAll('main nav.toc li').length })`);
-      check(`guide page: no sideways scroll at ${w}px, one h1, a section for each "On this page" link`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections >= 10 && r.sections === r.toc, JSON.stringify(r));
+      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelectorAll('h1').length, sections: document.querySelectorAll('main section').length, bars: document.querySelectorAll('main section > details.guide-sec > summary h2').length, open: document.querySelectorAll('main details.guide-sec[open]').length })`);
+      check(`guide page: no sideways scroll at ${w}px, one h1, every section a closed bar`, r.sw <= w && r.iw === w && r.h1 === 1 && r.sections >= 10 && r.bars === r.sections && r.open === 0, JSON.stringify(r));
       await p.close();
     }
     const guideSels = "const sels = ['h1', '.eyebrow a', '.tagline', '.guide h2', '.guide h3', '.guide p', '.guide li', '.guide a', '.guide-note', '.site-footer p', '.site-footer a'];";

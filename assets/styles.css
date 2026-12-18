@@ -674,6 +674,20 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .jump[hidden] { display: none; }
 
 /* ---------- "How hiring at Hill works" guide ---------- */
+.guide-lead { margin-top: .75rem; color: var(--muted); }
+/* How hiring works: each section is a bar that opens. */
+.guide section { margin-top: .6rem; scroll-margin-top: 1rem; }
+.guide-sec { border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 12px; background: var(--surface); }
+.guide-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 56px; padding: .5rem .9rem; cursor: pointer; list-style: none; }
+.guide-bar::-webkit-details-marker { display: none; }
+.guide .guide-bar h2 { margin: 0; font-size: clamp(1.05rem, 4.2vw, 1.25rem); }
+.guide-bar .chev { flex: none; color: var(--muted); transition: transform .15s ease; }
+.guide-sec[open] > .guide-bar .chev { transform: rotate(180deg); }
+.guide-sec[open] > .guide-bar { border-bottom: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { .guide-bar .chev { transition: none; } }
+.guide-body { padding: .25rem .9rem 1rem; }
+.guide-body > :first-child { margin-top: .5rem; }
+@media print { .guide-sec > .guide-body { display: block; } }
 .guide .toc, .training .toc { margin-top: .5rem; padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .guide .toc h2, .training .toc h2 { margin-top: 0; font-size: 1rem; }
 .guide .toc ol, .training .toc ol { margin: .25rem 0 0; padding-left: 1.25rem; }

@@ -2,7 +2,8 @@
    menus, each employer card's "More", the events/news/"More ways" bars, the contact form).
    They open and close without this script; it adds the extras:
    - only one dropdown menu open at a time; Escape or a click outside closes it;
-   - a link to something inside a closed one (#more-ways, #contact-form) opens it first. */
+   - a link to something inside a closed one (#more-ways, #contact-form, a How hiring works
+     section like #scams) opens it first. */
 (function () {
   'use strict';
   const MENUS = 'details.menu, details.card-more';
@@ -30,7 +31,9 @@
     for (let d = el.parentElement?.closest('details'); d; d = d.parentElement?.closest('details')) {
       if (!d.open) { d.open = true; opened = true; }
     }
-    if (el.matches('details') && !el.open) el.open = true;
+    // A link to a section (or its heading) on How hiring works opens that section's bar.
+    const own = el.matches('details') ? el : el.querySelector(':scope > details');
+    if (own && !own.open) { own.open = true; opened = true; }
     if (opened && scroll) el.scrollIntoView();
   }
   document.addEventListener('click', (e) => {

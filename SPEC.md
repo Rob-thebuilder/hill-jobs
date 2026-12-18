@@ -299,7 +299,8 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
   - security clearances, including what "required" and "able to obtain" mean in postings
   - getting on base for an interview (REAL ID, plus a link to Hill's own visitor page)
   - SkillBridge (limits by rank, defense company exception), veterans' preference (category rating vs points, documents, Direct Hire), VRA/30%/VEOA, the 180-day rule for military retirees, military spouse hiring, and VEVRAA for contractors
-- **Where:** its own page, built from `templates/guide.html` with no JavaScript. Linked from the hero ("New to Hill hiring? How it works →"), the footer and the Resume help tab.
+- **Where:** its own page, built from `templates/guide.html`. Linked from the hero ("New to Hill hiring? How it works →"), the footer and the Resume help tab.
+- **Layout:** each of the 10 sections is a closed bar (a `<details>`) showing its heading; tapping it opens that section. There's no separate "On this page" list, since the bars are the list. A link to a section or its heading from anywhere (for example `how-hiring-works/#scams`) opens that bar and scrolls to it, through `assets/menus.js`; browsers' find-in-page also opens a closed bar. Printing shows every section.
 - **Official sources only:**
   - Every fact links to a .gov or .mil page, and a test fails if any source link is on another domain.
   - `data/GUIDE-SOURCES.md` records each claim with its source URL and a short quote.

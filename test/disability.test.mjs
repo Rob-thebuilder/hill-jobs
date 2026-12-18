@@ -21,7 +21,7 @@ test('guide: a "Job seekers with disabilities" section with federal, applying an
     'Applying anywhere: accommodations and disability questions',
     'Free help in Utah',
   ]);
-  assert.match(html, /<li><a href="#disability">Job seekers with disabilities<\/a><\/li>/);
+  assert.match(html, /<section id="disability"[^>]*>\s*<details class="guide-sec">\s*<summary class="guide-bar"><h2 id="h-disability">Job seekers with disabilities<\/h2>/);
 });
 
 test('guide: states the current rules accurately', () => {

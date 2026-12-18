@@ -9,10 +9,10 @@ const template = await read('templates/guide.html');
 const html = renderGuide(site, template);
 const section = html.match(/<section id="scams"[\s\S]*?<\/section>/)?.[0] || '';
 
-test('the guide has a "Spotting job scams" section listed in "On this page"', () => {
+test('the guide has a "Spotting job scams" section as its own bar', () => {
   assert.ok(section, 'scams section');
   assert.equal(guideSections(template).scams, 'Spotting job scams');
-  assert.match(html, /<li><a href="#scams">Spotting job scams<\/a><\/li>/);
+  assert.match(html, /<section id="scams"[^>]*>\s*<details class="guide-sec">\s*<summary class="guide-bar"><h2 id="h-scams">Spotting job scams<\/h2>/);
 });
 
 test('the scams section says never pay, names USAJOBS, and cites only official sources', () => {

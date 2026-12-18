@@ -15,7 +15,7 @@ test('guide: "Getting to work at Hill" comes right after "Getting on base for an
   assert.ok(section, 'section missing');
   assert.equal(guideSections(template).commute, 'Getting to work at Hill');
   assert.ok(html.indexOf('<section id="getting-on-base"') < html.indexOf('<section id="commute"'));
-  assert.match(html, /<li><a href="#getting-on-base">[^<]+<\/a><\/li>\s*<li><a href="#commute">Getting to work at Hill<\/a><\/li>/);
+  assert.match(html, /<section id="getting-on-base"[\s\S]*?<\/section>\s*<section id="commute"[^>]*>\s*<details class="guide-sec">\s*<summary class="guide-bar"><h2 id="h-commute">Getting to work at Hill<\/h2>/);
   assert.deepEqual([...section.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), ['Defense Department employees: the transit benefit', 'Vanpools', 'Contractor employees']);
 });
 

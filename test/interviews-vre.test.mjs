@@ -22,7 +22,7 @@ test('guide: a "Job interviews" section before "Getting on base for an interview
   assert.equal(guideSections(template).interviews, 'Job interviews');
   assert.ok(html.indexOf('<section id="interviews"') < html.indexOf('<section id="getting-on-base"'));
   assert.deepEqual([...interviews.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), ['Federal jobs: structured and panel interviews', 'Contractor jobs', 'Practice for free']);
-  assert.match(html, /<li><a href="#interviews">Job interviews<\/a><\/li>\s*<li><a href="#getting-on-base">/);
+  assert.match(html, /<section id="interviews"[\s\S]*?<\/section>\s*<section id="getting-on-base"/);
 });
 
 test('interviews: OPM structured and panel interviews, behavioral and situational questions, SAR', () => {

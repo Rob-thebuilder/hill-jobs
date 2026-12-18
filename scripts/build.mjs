@@ -978,7 +978,7 @@ const START_PAGES = { openings: ['openings/', 'Every current opening near Hill']
 /** Section titles of the hiring guide, from its template: { id: title }. */
 export function guideSections(guideTemplate) {
   const out = {};
-  for (const m of String(guideTemplate || '').matchAll(/<section id="([a-z-]+)" aria-labelledby="[^"]+">\s*<h2 id="[^"]+">([^<]+)<\/h2>/g)) out[m[1]] = m[2].trim();
+  for (const m of String(guideTemplate || '').matchAll(/<section id="([a-z-]+)" aria-labelledby="[^"]+">\s*(?:<details[^>]*>\s*<summary[^>]*>\s*)?<h2 id="[^"]+">([^<]+)<\/h2>/g)) out[m[1]] = m[2].trim();
   return out;
 }
 
