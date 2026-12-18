@@ -121,7 +121,7 @@ test('employer pages show the clearance share from titles and link their program
   const html = renderEmployerPage(lm, hill, data.employers, site, eTemplate, null, null, TODAY, jobTypes, jobs, STARTED, null, missions);
   assert.match(html, /1 of 3 current openings mentions a security clearance in the title/);
   assert.match(html, /href="\.\.\/\.\.\/openings\/\?employer=lockheed-martin&amp;clearance=1">See it/);
-  assert.match(html, /Programs at Hill: <a href="\.\.\/\.\.\/programs\/f-35\/">F-35 jobs<\/a>/);
+  assert.match(html, /<p class="emp-browse-label">Programs at Hill<\/p><ul class="tags emp-cats" aria-label="Programs at Hill"><li><a href="\.\.\/\.\.\/programs\/f-35\/">F-35<span class="sr-only"> jobs<\/span><\/a>/);
   // No clearance titles: nothing is said (titles alone can't show a job needs none).
   const af = data.employers.find((e) => e.id === 'air-force-civilian-hill');
   const afHtml = renderEmployerPage(af, hill, data.employers, site, eTemplate, null, null, TODAY, jobTypes, jobs, STARTED, null, missions);

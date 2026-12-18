@@ -111,6 +111,6 @@ test('the Openings page tags and counts clearance titles, and the clearance page
   assert.match(c, /href="\.\.\/how-hiring-works\/#clearances"/);
   assert.ok(!c.includes('{{'));
   const none = renderCleared({}, data.employers, jobTypes, hill, site, await read('templates/cleared.html'), TODAY, null, programs);
-  assert.match(none, /No current opening titles mention a clearance today/);
+  assert.match(none, /No opening titles mention a clearance today/);
   assert.ok(!none.includes('op-list'));
 });

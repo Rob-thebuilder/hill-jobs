@@ -472,10 +472,12 @@ ${shown.map(titleItem).join('\n')}
 
   const types = jobTypesFor(e, jobTypes);
   const progs = missionsFor(e, missions);
+  // Job types and programs as small tags, like the categories above, instead of a wrapped run of links.
+  const tagRow = (cls, label, items) => `    <div class="emp-browse ${cls}"><p class="emp-browse-label">${label}</p><ul class="tags emp-cats" aria-label="${label}">${items.join('')}</ul></div>\n`;
   const jobTypeLinks = (types.length
-    ? `    <p class="emp-jobtypes">Browse by job type: ${types.map((t) => `<a href="${prefix}jobs/${esc(t.id)}/">${esc(t.name)} jobs</a>`).join(' · ')}</p>\n`
+    ? tagRow('emp-jobtypes', 'Browse by job type', types.map((t) => `<li><a href="${prefix}jobs/${esc(t.id)}/">${esc(t.name)}<span class="sr-only"> jobs</span></a></li>`))
     : '') + (progs.length
-    ? `    <p class="emp-jobtypes emp-programs">Programs at Hill: ${progs.map((m) => `<a href="${prefix}programs/${esc(m.id)}/">${esc(m.short)} jobs</a>`).join(' · ')}</p>\n`
+    ? tagRow('emp-programs', 'Programs at Hill', progs.map((m) => `<li><a href="${prefix}programs/${esc(m.id)}/">${esc(m.short)}<span class="sr-only"> jobs</span></a></li>`))
     : '');
 
   const sim = similarEmployers(e, allEmployers);
@@ -914,7 +916,7 @@ export function renderCleared(jobsById, employers, jobTypes, base, site, templat
   const ranked = [...byEmployer.values()].sort((a, b) => b.n - a.n || a.e.name.localeCompare(b.e.name));
   const tagline = n
     ? `${n} opening${n === 1 ? '' : 's'} near ${esc(label)} mention a clearance in the title, from ${countText(ranked.length)}. Checked <time datetime="${esc(today)}">${dateLabel(today)}</time>.`
-    : `No current opening titles mention a clearance today. Openings change daily; the places below list many more cleared jobs.`;
+    : `No opening titles mention a clearance today. The places below list many more cleared jobs.`;
   const cta = n
     ? `    <p class="cl-cta"><a class="btn-jobs" href="../openings/?clearance=1">See all ${n} on the Openings page <span aria-hidden="true">→</span></a></p>\n`
     : '';
