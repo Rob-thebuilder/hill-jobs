@@ -97,7 +97,7 @@ test('the RSS feed is valid RSS 2.0, newest first, with escaped text and links t
 
 test('linked from every footer, Start here and the site search; sources are in the weekly link check', async () => {
   for (const t of (await readdir(new URL('../templates/', import.meta.url))).filter((f) => f.endsWith('.html') && f !== 'og.html')) {
-    assert.match(await readText(`templates/${t}`), /<p class="fine">[\s\S]*?">News<\/a>/, t);
+    assert.match(await readText(`templates/${t}`), /<nav class="foot-nav" aria-label="Site">[\s\S]*?">News<\/a>/, t);
   }
   assert.equal(resolveRef('page:news', {}).href, 'news/');
   assert.ok((await read('data/site-pages.json')).pages.some((p) => p.path === 'news/' && p.keywords.includes('news')));

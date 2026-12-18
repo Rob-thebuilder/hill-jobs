@@ -142,6 +142,10 @@ async function openPage(url, { width = 390, height = 844, js = true, scheme = 'l
       await s('Input.insertText', { text });
       await sleep(250); // > 100 ms debounce
     },
+    key: async (key) => {
+      await s('Input.dispatchKeyEvent', { type: 'keyDown', key, code: key });
+      await s('Input.dispatchKeyEvent', { type: 'keyUp', key, code: key });
+    },
     nextLoad: () => waitFor(sessionId, 'Page.loadEventFired'),
     close: async () => {
       if (js) {
@@ -181,7 +185,7 @@ const CONTRAST = `(() => {
     for (const l of layers.reverse()) bg = blend(l, bg);
     return bg;
   };
-  const sels = ['h1', '.eyebrow', '.tagline', '.stat', '.stat strong', '.search label', '.chip-label', '.chip', '.fm-btn', '.fm-label', '.fm-value', '.peek-label', '.peek-text', '.peek-text .nu-date', '.count', '.badge', '.card h2', '.desc', '.tags li', '.btn-jobs', '.link-secondary', '.open-jobs', '.open-jobs .checked', '.meta span', '.meta a', '.site-footer p', '.recruiter', '.reset', '.empty p', '.btn-clear', '.search input', '.why', '.suggest', '.empty-usajobs a', '.tab', '.tab-n', '.nu-date', '.nu-title', '.nu-where', '.next-up-head h2', '.next-up-all', '.panel-intro h2', '.panel-intro p', '.group-n', '.note', '.kind', '.res-facts dt', '.res-facts dd', '.btn-outline', '.ev-mon', '.ev-day', '.ev-when', '.ev-repeats', '.ev-where', '.ev-host', '.ev-link', '.annual-timing', '.empty-note', '.more-cal a', '.fine-print', '.alert-title', '.signup-fine', '.signup-fine a', '.btn-signup', '.signup-title', '.signup-lead', '.signup-row input', '.more-ways h2', '.more-ways-lead', '.way-name', '.way-who', '.way-checked', '.empty-more a', '.page-hits-title', '.page-hits-list a', '.ph-kind', '.ph-context', '.page-hits-more'];
+  const sels = ['h1', '.eyebrow', '.tagline', '.stat', '.stat strong', '.search label', '.chip-label', '.chip', '.fm-btn', '.fm-label', '.fm-value', '.peek-label', '.peek-text', '.peek-text .nu-date', '.count', '.badge', '.card h2', '.desc', '.tags li', '.btn-jobs', '.link-secondary', '.open-jobs', '.open-jobs .checked', '.card-more-btn', '.foot-h', '.btn-contact', '.contact-toggle-text', '.site-footer p', '.recruiter', '.reset', '.empty p', '.btn-clear', '.search input', '.why', '.suggest', '.empty-usajobs a', '.tab', '.tab-n', '.nu-date', '.nu-title', '.nu-where', '.next-up-head h2', '.next-up-all', '.panel-intro h2', '.panel-intro p', '.group-n', '.note', '.kind', '.res-facts dt', '.res-facts dd', '.btn-outline', '.ev-mon', '.ev-day', '.ev-when', '.ev-repeats', '.ev-where', '.ev-host', '.ev-link', '.annual-timing', '.empty-note', '.more-cal a', '.fine-print', '.alert-title', '.signup-fine', '.signup-fine a', '.btn-signup', '.signup-title', '.signup-lead', '.signup-row input', '.more-ways h2', '.more-ways-lead', '.way-name', '.way-who', '.way-checked', '.empty-more a', '.page-hits-title', '.page-hits-list a', '.ph-kind', '.ph-context', '.page-hits-more'];
   const out = [];
   for (const sel of sels) for (const el of document.querySelectorAll(sel)) {
     const r = el.getBoundingClientRect();
@@ -219,6 +223,18 @@ try {
     await p.evaluate(`document.querySelector('#cat-menu').open = true`);
     const r = await p.evaluate(`(() => { const items = [...document.querySelectorAll('#cat-menu .chip')].map(c => { const b = c.getBoundingClientRect(); return { h: Math.round(b.height), r: Math.round(b.right) }; }); return { n: items.length, small: items.filter(x => x.h < 44).length, out: items.filter(x => x.r > 390).length, sw: document.documentElement.scrollWidth, btn: Math.round(document.querySelector('#type-menu summary').getBoundingClientRect().height) }; })()`);
     check('filter dropdowns at 390 px: 44 px button and items, nothing off screen', r.n > 3 && r.small === 0 && r.out === 0 && r.sw <= 390 && r.btn >= 44, JSON.stringify(r));
+    await p.close();
+  }
+
+  // 2b. Employer card "More" menu on a phone: opens on screen, 44 px items, Escape closes it.
+  {
+    const p = await openPage(H, { width: 390 });
+    await p.evaluate(`document.querySelectorAll('#list .card-more summary')[1].scrollIntoView({ block: 'center' })`);
+    await p.evaluate(`document.querySelectorAll('#list .card-more summary')[1].click()`);
+    const r = await p.evaluate(`(() => { const m = document.querySelectorAll('#list .card-more')[1]; const items = [...m.querySelectorAll('.card-more-list a')].map(a => a.getBoundingClientRect()); const pb = m.querySelector('.card-more-panel').getBoundingClientRect(); return { open: m.open, n: items.length, small: items.filter(b => b.height < 44).length, inView: pb.left >= 0 && pb.right <= innerWidth && pb.top >= 0, sw: document.documentElement.scrollWidth }; })()`);
+    await p.key('Escape');
+    const closed = await p.evaluate(`!document.querySelectorAll('#list .card-more')[1].open`);
+    check('card "More" menu at 390 px: on screen, 44 px items, Escape closes it', r.open && r.n >= 2 && r.small === 0 && r.inView && r.sw <= 390 && closed, JSON.stringify({ ...r, closed }));
     await p.close();
   }
 
@@ -457,10 +473,10 @@ try {
       check('"More ways ↓" in the empty state jumps to the section', r.top >= 0 && r.top <= r.third && r.focus === 'more-ways', JSON.stringify(r));
       await p.evaluate(click('#tab-events'));
       check('"More ways" section is hidden on other tabs', !(await p.evaluate(vis)));
-      await p.evaluate(click('.fine a[href="#more-ways"]'));
+      await p.evaluate(click('.foot-nav a[href="#more-ways"]'));
       await sleep(400);
-      const t = await p.evaluate(`({ tab: document.querySelector('.tab[aria-selected="true"]').dataset.tab, shown: ${vis} })`);
-      check('footer "More ways" link opens the Employers tab at the section', t.tab === 'employers' && t.shown, JSON.stringify(t));
+      const t = await p.evaluate(`({ tab: document.querySelector('.tab[aria-selected="true"]').dataset.tab, shown: ${vis}, open: document.querySelector('#more-ways').open })`);
+      check('footer "More ways" link opens the Employers tab and the More ways bar', t.tab === 'employers' && t.shown && t.open, JSON.stringify(t));
     }
     await p.close();
   }

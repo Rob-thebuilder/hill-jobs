@@ -31,6 +31,7 @@ All four groups are first-class users. Copy and categories should serve each of 
 - **Cards:** a responsive grid (1 column on phones, 2 on tablets, 3 on desktop). Each card has strong typography, a type badge, category tags, and one prominent "View jobs →" button.
 - **Type:** a system font stack (no web-font download), with large, heavy headings.
 - **Theme:** works in light and dark mode, following `prefers-color-scheme`.
+- **Footer links:** every page's footer groups its links into three short columns: **Find jobs** (Home, Employers, Openings, Jobs by type, Jobs by program where shown, Job fairs, More ways on the home page), **Get ready** (How hiring at Hill works, Get Trained, Building at Hill, News) and **About** (About, Sponsor while live, Privacy, Instagram).
 - **Disclaimer (footer, always visible):** "Work At Hill is an independent directory and is not affiliated with or endorsed by the U.S. Air Force, the Department of Defense, or any listed employer."
 
 ## 4. Employer listings
@@ -44,10 +45,9 @@ All four groups are first-class users. Copy and categories should serve each of 
 | Matches (only while searching) | "Matches: LO technician": the role, or live USAJOBS job title, that made this card match the search (see §5) |
 | Job categories | 1–5 tags from a fixed list: `Trades & Maintenance`, `Engineering`, `Software & IT`, `Logistics & Supply`, `Admin & Business`, `Internships & Entry-level`, `Base services` (clinic, commissary, Exchange) |
 | Primary link | "View jobs →" pointing to the careers page. If possible, the link is pre-filtered to Utah/Hill. |
-| Secondary link (optional) | Federal employers only: the agency's own hiring page, if one exists |
+| Secondary link (optional) | "Agency hiring page" (federal) or "More openings", in the card's **More** menu |
 | Open jobs (USAJOBS entries only) | "23 open jobs · checked Nov 6, 2026" ("1 open job", or "No open jobs right now" at 0), shown above "View jobs". It's fetched at build time and refreshed daily (see §4 *Open-job counts*). |
-| Verified date | Small text: "Link verified Nov 2026" |
-| Suggest a change | Small link to the recruiter feedback form, prefilled with the employer name (see §7) |
+| More menu | A small "More ▾" under View jobs (a `<details>`), opening upward over the card: "About this employer" (the employer page), the secondary link if any, "Suggest a change" (the recruiter feedback form, prefilled with the employer name, see §7), and the verified date ("Link verified Nov 2026"). One card menu open at a time; Escape or a click outside closes it. |
 
 **Not shown in v1:** logos, clearance requirements, veteran/SkillBridge flags, and headcount (see §10).
 
@@ -162,8 +162,8 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
 
 ## 4b. More ways to find Hill jobs (`data/programs.json`)
 - **What's listed:** programs and job boards that cover many employers, for example Pathways searches at Hill on USAJOBS, DoD SkillBridge, the Utah Aerospace Pathway, ClearanceJobs' Hill AFB search, and Ogden-Weber Tech's public job board.
-- **Where:** a section at the bottom of the Employers tab, after the employer grid. That keeps three tabs, which all fit at 320 px.
-  - It's linked from the search empty state ("More ways to find Hill jobs ↓") and from the footer; both links open the Employers tab at the section.
+- **Where:** a one-line bar at the bottom of the Employers tab, after the employer grid ("More ways to find Hill jobs · 8 programs and job boards: …"). It opens (a `<details>`) to the grouped cards. That keeps three tabs, which all fit at 320 px.
+  - It's linked from the search empty state ("More ways to find Hill jobs ↓") and from the footer; both links open the Employers tab at the bar and open it.
   - Without JavaScript, it shows as part of the Employers section.
 - **Each entry:** grouped by kind (Programs, Job boards, State services, On-base help, College job boards), A–Z, with a name link (new tab), a one-line "who it's for" (≤100 characters) and the month it was checked.
 - **Fields:** `id`, `name`, `kind`, `who`, `url`, `verified` (YYYY-MM), and `sourceUrl`, which is internal and never shown. The build validates them.
@@ -522,7 +522,7 @@ Job seekers can sign up for one email a week, sent Tuesdays at 6:00 a.m. Mountai
 
 ## 7b. "Let's Connect" contact form
 
-A short form at the bottom of the home page (name, email, message) for questions, ideas and corrections. Messages go to **rob@workathill.com**.
+A short form at the bottom of the home page (name, email, message) for questions, ideas and corrections. Messages go to **rob@workathill.com**. Closed, it's one line, "Questions, ideas or a correction?", with a **Contact us** button that opens the form (a `<details>`). Links to `#contact-form` (About page, Privacy page) open it.
 
 - **Form service:** [Web3Forms](https://web3forms.com). It emails each message to the address its access key was created with, so that address never appears in the page. The free plan allows 250 messages a month.
 - **Settings:** `data/site.json` → `contact.web3formsKey`. The key is meant to be public: it can only send messages to that one inbox. Until it's set, the form is left off the page and the build prints a warning.

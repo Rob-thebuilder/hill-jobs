@@ -30,20 +30,7 @@
   const typeValue = $('#type-value');
   const catValue = $('#cat-value');
 
-  // Dropdowns (hero "Start here" and "Browse", the filter menus) and the events/news bars:
-  // one open at a time; Escape or a click outside closes them. They are <details>, so they
-  // open and close without this script too.
-  const menus = $$('details.menu, details.peek');
-  const closeMenus = (except) => menus.forEach((m) => { if (m !== except && m.matches('.menu')) m.open = false; });
-  menus.forEach((m) => m.addEventListener('toggle', () => { if (m.open && m.matches('.menu')) closeMenus(m); }));
-  document.addEventListener('click', (e) => { if (!e.target.closest('details.menu')) closeMenus(); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    const open = menus.find((m) => m.open && m.matches('.menu'));
-    if (!open) return;
-    open.open = false;
-    open.querySelector('summary').focus();
-  });
+  // Dropdown menus and the one-line bars are handled by menus.js.
 
   if (!Search || !input || !list) return;
 

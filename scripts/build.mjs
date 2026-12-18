@@ -191,9 +191,13 @@ ${where ? `<p class="where"><span class="sr-only">Where they work: </span>${esc(
 <p class="why" hidden></p>
 <div class="card-actions">
 ${openJobsLine(e.id, jobCounts)}<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs <span aria-hidden="true">→</span><span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
-${e.secondaryUrl ? `<a class="link-secondary" href="${esc(e.secondaryUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="secondary">${e.type === 'federal' ? 'Agency hiring page' : 'More openings'}<span class="sr-only"> for ${esc(e.name)}</span>${NEW_TAB}</a>` : ''}
 </div>
-<p class="meta"><span>Link verified ${verifiedLabel(e.verified)}</span>${suggest ? `<a href="${esc(suggest.href)}"${suggest.newTab ? ' target="_blank" rel="noopener"' : ''}>Suggest a change<span class="sr-only"> for ${esc(e.name)}</span>${suggest.newTab ? NEW_TAB : ''}</a>` : ''}</p>
+<details class="card-more"><summary class="card-more-btn">More<span class="sr-only"> about ${esc(e.name)}</span>${CHEVRON}</summary>
+<div class="card-more-panel"><ul class="card-more-list">
+<li><a href="${prefix}employers/${esc(e.id)}/">About this employer</a></li>
+${e.secondaryUrl ? `<li><a class="link-secondary" href="${esc(e.secondaryUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="secondary">${e.type === 'federal' ? 'Agency hiring page' : 'More openings'}<span class="sr-only"> for ${esc(e.name)}</span>${NEW_TAB}</a></li>\n` : ''}${suggest ? `<li><a href="${esc(suggest.href)}"${suggest.newTab ? ' target="_blank" rel="noopener"' : ''}>Suggest a change<span class="sr-only"> for ${esc(e.name)}</span>${suggest.newTab ? NEW_TAB : ''}</a></li>\n` : ''}</ul>
+<p class="meta">Link verified ${verifiedLabel(e.verified)}</p></div>
+</details>
 </article></li>`;
 }
 
@@ -1424,9 +1428,12 @@ export function validateContact(site) {
 export function renderContact(site, prefix = './') {
   if (!contactReady(site)) return '';
   const root = site.siteUrl.replace(/\/$/, '');
-  return `<form class="contact" id="contact-form" action="${WEB3FORMS_ACTION}" method="post" aria-labelledby="contact-title">
+  // Closed, one line and a "Contact us" button; open, the form.
+  return `<details class="contact-peek" id="contact">
+    <summary class="contact-toggle"><span class="contact-toggle-text">Questions, ideas or a correction?</span> <span class="btn-contact">Contact us${CHEVRON}</span></summary>
+    <form class="contact" id="contact-form" action="${WEB3FORMS_ACTION}" method="post" aria-labelledby="contact-title">
       <h2 class="signup-title" id="contact-title">Let's Connect</h2>
-      <p class="signup-lead">Questions, ideas or a correction? Send a message.</p>
+      <p class="signup-lead">Send a message.</p>
       <input type="hidden" name="access_key" value="${esc(site.contact.web3formsKey)}">
       <input type="hidden" name="subject" value="New message from ${esc(new URL(root).host)}">
       <input type="hidden" name="from_name" value="${esc(site.siteName)}">
@@ -1440,7 +1447,8 @@ export function renderContact(site, prefix = './') {
       <button type="submit" class="btn-signup">Send message</button>
       <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
       <p class="signup-fine">Your email is used only to reply to you. <a href="${prefix}privacy/">Privacy</a></p>
-    </form>`;
+    </form>
+    </details>`;
 }
 
 /** Request types on the About page's listing form: [value in the URL, label in the menu and the email]. */
@@ -1751,18 +1759,23 @@ export function renderMoreWays(programs) {
   const groups = Object.keys(PROGRAM_KINDS)
     .map((kind) => [kind, programs.filter((p) => p.kind === kind).sort((a, b) => a.name.localeCompare(b.name))])
     .filter(([, list]) => list.length);
-  const section = `<section class="more-ways wrap" id="more-ways" aria-labelledby="more-ways-heading" tabindex="-1">
-    <h2 id="more-ways-heading">More ways to find Hill jobs</h2>
+  // Closed, one line naming a few of them; open, the program and job-board cards.
+  const names = programs.slice().sort((a, b) => a.name.localeCompare(b.name)).map((p) => p.name.replace(/\s*\(.*\)$/, '').replace(/:.*$/, ''));
+  const peek = `${programs.length} programs and job boards: ${[...new Set(names)].slice(0, 3).join(', ')} and more`;
+  const section = `<details class="more-ways peek wrap" id="more-ways" tabindex="-1">
+    <summary class="peek-bar"><h2 class="peek-label" id="more-ways-heading">More ways to find Hill jobs</h2><span class="peek-text">${esc(peek)}</span>${CHEVRON}</summary>
+    <div class="peek-body">
     <p class="more-ways-lead">Programs and job boards that cover many employers at once.</p>
 ${groups.map(([kind, list]) => `    <h3 class="group-title">${esc(PROGRAM_KINDS[kind])} <span class="group-n">${list.length}</span></h3>
     <ul class="ways-list">
 ${list.map((p) => `      <li><a class="way-name" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}${NEW_TAB}</a><p class="way-who">${esc(p.who)}</p><p class="way-checked">Checked ${verifiedLabel(p.verified)}</p></li>`).join('\n')}
     </ul>`).join('\n')}
-  </section>`;
+    </div>
+  </details>`;
   return {
     section,
     emptyLink: `<p class="empty-more"><a href="#more-ways" data-tab-link="employers">More ways to find Hill jobs <span aria-hidden="true">↓</span></a></p>`,
-    footerLink: `<a href="#more-ways" data-tab-link="employers">More ways to find Hill jobs</a> · `,
+    footerLink: `<li><a href="#more-ways" data-tab-link="employers">More ways to find Hill jobs</a></li>`,
   };
 }
 
@@ -2670,7 +2683,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     moreWaysFooterLink: moreWays.footerLink,
     eventsPanel: renderEventsPanel(extras.events || [], extras.annual || [], extras.eventsChecked || ''),
     sponsorSlot: renderSponsorSlot(extras.sponsor || null, site, prefix, 'home'),
-    advertiseFooterLink: advertiseStatus(site) === 'live' ? `<a href="${prefix}advertise/">Sponsor</a> · ` : '',
+    advertiseFooterLink: advertiseStatus(site) === 'live' ? `<li><a href="${prefix}advertise/">Sponsor</a></li>` : '',
   });
 }
 
