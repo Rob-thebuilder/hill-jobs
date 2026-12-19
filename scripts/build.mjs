@@ -2356,7 +2356,7 @@ export function renderResourcesPanel(resources, prefix = './', checkerLive = fal
   const paid = resources.filter((r) => r.cost === 'paid');
   const byName = (a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true });
   return `<div class="panel-intro">
-<h2 id="resume-heading">Resume help near Hill</h2>
+<h2 id="resume-heading">Resume Help Near Hill</h2>
 <p>Free resume help at the base, job centers, colleges and public libraries, then online builders and paid local pros.</p>
 <p>Applying for a federal job for the first time? Read <a href="${prefix}how-hiring-works/">how hiring at Hill works</a>: pay, clearances, getting on base and hiring preferences.</p>
 ${checkerLive ? `<p class="rc-callout">Will your resume get past the screening software? <a href="${prefix}resume-check/">Check it against a job posting</a>: missing keywords, likely knockouts and USAJOBS format problems. It runs in your browser, and nothing is uploaded.</p>\n` : ''}</div>
@@ -2643,7 +2643,7 @@ export function pageEntries(sitePages, extras = {}, training = []) {
   for (const p of sitePages || []) out.push({ id: `s-${p.id}`, kind: p.kind, title: p.title, path: p.path, keywords: p.keywords });
   if (extras.resumeCheckLive) {
     out.push({
-      id: 's-resume-check', kind: 'Resume help', title: 'Resume screen checker: will your resume pass the screen?', path: 'resume-check/',
+      id: 's-resume-check', kind: 'Resume Help', title: 'Resume screen checker: will your resume pass the screen?', path: 'resume-check/',
       keywords: ['resume checker', 'resume check', 'resume scanner', 'resume score', 'ats', 'applicant tracking system', 'keywords', 'resume keywords', 'screening', 'knockout questions', 'federal resume', 'usajobs resume', 'specialized experience'],
     });
   }
@@ -2676,9 +2676,9 @@ export function pageEntries(sitePages, extras = {}, training = []) {
   }
   for (const r of extras.resources || []) {
     out.push({
-      id: `r-${r.id}`, kind: 'Resume help', title: r.name, context: `${RESOURCE_KINDS[r.kind] || ''} · ${r.city}`, path: `?tab=resume#r-${r.id}`,
+      id: `r-${r.id}`, kind: 'Resume Help', title: r.name, context: `${RESOURCE_KINDS[r.kind] || ''} · ${r.city}`, path: `?tab=resume#r-${r.id}`,
       keywords: [...r.services, RESOURCE_KINDS[r.kind]].filter(Boolean), text: `${r.description} ${r.who}`,
-      last: r.cost === 'paid', // paid resume writers follow free help, as on the Resume help tab
+      last: r.cost === 'paid', // paid resume writers follow free help, as on the Resume Help tab
     });
   }
   for (const p of extras.programs || []) {
