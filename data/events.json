@@ -88,6 +88,15 @@
       "sourceUrl": "https://www.hill.af.mil/News/Article-Display/Article/4041732/hill-hiring-event-connects-recruiters-with-job-seekers/"
     },
     {
+      "id": "afnwc-hill-hiring-event",
+      "title": "Air Force Nuclear Weapons Center (AFNWC) hiring event at Hill",
+      "type": "job-fair",
+      "timing": "Held on base Mar 17–18, 2026 for ICBM jobs. Invitation only: send a resume first; those picked get interviews. The next date isn't posted yet",
+      "host": "Air Force Nuclear Weapons Center, ICBM Systems Directorate",
+      "url": "https://www.afnwc.af.mil/About-Us/Jobs.aspx",
+      "sourceUrl": "https://www.usajobs.gov/Event/5455"
+    },
+    {
       "id": "utah-virtual-job-fair",
       "title": "Utah Statewide Virtual Job Fair",
       "type": "job-fair",
