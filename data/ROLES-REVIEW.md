@@ -15,7 +15,7 @@ The `roles` lists in `data/employers.json` let job seekers search by trade ("pai
 
 **Answered (2026-11-08): LO is a painting/coating trade.** "LO", "low observable", "stealth coatings", "painter", "paint", "coater" and "coatings" are now one synonym group, so all of them find the same employers.
 
-**Checked Dec 19, 2026:** questions 1–3 are settled by postings (see the rows marked Dec 19, 2026): the Air Force posts LO work at Hill only as PAINTER (WG-4102), so the separate Air Force LO title was removed; no 419th or Air Force posting uses an LO title, so the 419th LO role was removed; Lockheed's F-35 structures posting includes LO coatings. Question 5 moved to the weekly employer scan, which reads every Hill posting. **Only question 4 (synonyms) is still yours.**
+**Checked Dec 19, 2026:** questions 1–3 are settled by postings (see the rows marked Dec 19, 2026): the Air Force posts LO work at Hill only as PAINTER (WG-4102), so the separate Air Force LO title was removed; no 419th or Air Force posting uses an LO title, so the 419th LO role was removed; Lockheed's F-35 structures posting includes LO coatings. Question 5 moved to the weekly employer scan, which reads every Hill posting. Question 4 answered by Rob Dec 19: RAM, stealth, RCS, primer, sanding and conductive joined the painting/LO group in `data/synonyms.json` (coatings, painter and low observable were already in it). Sealant, depaint and restoration were not added. A&P already finds aircraft mechanic jobs through its own group.
 
 The questions as first asked:
 

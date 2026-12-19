@@ -6,7 +6,7 @@
     "trades-maintenance": ["trades", "skilled trades", "blue collar"]
   },
   "groups": [
-    ["paint", "painter", "painting", "coater", "coating", "coatings", "lo", "low observable", "low observables", "low-observable", "stealth coatings"],
+    ["paint", "painter", "painting", "coater", "coating", "coatings", "lo", "low observable", "low observables", "low-observable", "stealth", "stealth coatings", "ram", "rcs", "primer", "sanding", "conductive"],
     ["networking", "network", "it", "information technology", "cyber", "cybersecurity"],
     ["admin", "administrative", "clerk", "office", "secretary"],
     ["ap", "a&p", "airframe and powerplant", "aircraft mechanic"],
