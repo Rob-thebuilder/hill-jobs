@@ -27,7 +27,8 @@ test('About page: casual intro, how listings work, recruiter form and a copyable
   assert.match(html, new RegExp(`Each of the ${hill.length} employers`));
   assert.match(html, /<div class="form-panel" id="update">\s*<form class="contact" id="update-form"/);
   assert.match(html, /<link rel="canonical" href="https:\/\/workathill\.com\/about\/">/);
-  assert.match(html, new RegExp(`free directory of the ${hill.length} employers hiring at Hill AFB`));
+  assert.match(html, new RegExp(`free, independent directory of the ${hill.length} employers that hire at and around Hill AFB`));
+  assert.ok(!/employers hiring at Hill AFB/.test(html), 'the blurb no longer says every employer is hiring');
   assert.match(html, /not affiliated with or endorsed by/);
   assert.ok(!/Lockheed/.test(html), 'no employer named in the bio');
 });
@@ -94,4 +95,19 @@ test('footers promise free listings with no pay-to-rank, and drop the old "No pa
     assert.match(html, /Free for job seekers\. Every employer is listed free, sorted A–Z[^.]*, and nobody can pay to rank higher\./, f);
     assert.ok(!/No paid placement/i.test(html), f);
   }
+});
+
+test('Link to Work At Hill: email line, copy buttons that start hidden, and link HTML shown as text', async () => {
+  const template = await read('templates/about.html');
+  const html = renderAbout(ready, template, hill.length);
+  const sub = ready.newsletter?.subscribeUrl;
+  if (sub) {
+    assert.match(html, /<div class="blurb" id="blurb">[\s\S]*class="blurb-email">Free Tuesday email with new Hill jobs: <a href="https:\/\/[^"]+">[^<]+<\/a><\/p>\s*<\/div>/, 'the email line sits inside the copied box');
+  }
+  const noEmail = renderAbout({ ...ready, newsletter: { subscribeUrl: null } }, template, hill.length);
+  assert.ok(!noEmail.includes('blurb-email'), 'no email line until the newsletter is set up');
+  assert.ok(!noEmail.includes('{{'), 'no unfilled placeholders');
+  assert.match(html, /<button type="button" class="btn-share" data-copy="blurb" hidden>Copy this text<\/button>/);
+  assert.match(html, /<button type="button" class="btn-share" data-copy="link-html" hidden>Copy the link HTML<\/button>/);
+  assert.match(html, /<code id="link-html">&lt;a href=&quot;https:\/\/workathill\.com\/&quot;&gt;Work At Hill: jobs at Hill AFB&lt;\/a&gt;<\/code>/, 'link HTML is escaped, so it shows as text');
 });

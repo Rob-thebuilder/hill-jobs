@@ -59,10 +59,14 @@
   <section id="link-to-us" aria-labelledby="h-link">
     <h2 id="h-link">Link to Work At Hill</h2>
     <p>Schools, job centers, recruiters and veteran groups are welcome to share the site. Feel free to copy this:</p>
-    <div class="blurb">
+    <div class="blurb" id="blurb">
       <p id="blurb-text">{{blurb}}</p>
       <p class="blurb-url"><a href="{{siteUrl}}">{{siteUrl}}</a></p>
-    </div>
+{{blurbEmail}}    </div>
+    <p class="copy-row"><button type="button" class="btn-share" data-copy="blurb" hidden>Copy this text</button></p>
+    <p>Adding it to a web page? Here's the link, ready to paste into your page's HTML:</p>
+    <pre class="blurb-code"><code id="link-html">{{linkHtml}}</code></pre>
+    <p class="copy-row"><button type="button" class="btn-share" data-copy="link-html" hidden>Copy the link HTML</button></p>
     <p>Questions or ideas? Use the <a href="../#contact-form">Let's Connect form</a> on the home page.</p>
     <p>Follow <a href="https://www.instagram.com/workathill/" target="_blank" rel="noopener">@workathill on Instagram<span class="sr-only"> (opens in new tab)</span></a> for new Hill jobs, hiring events and get-hired tips.</p>
   </section>
@@ -89,6 +93,29 @@
   const opt = select.querySelector(`option[data-topic="${CSS.escape(q.get('topic') || '')}"]`);
   if (opt) select.value = opt.value;
   if (company && q.get('company')) company.value = q.get('company').slice(0, 120);
+})();
+// "Copy" buttons in "Link to Work At Hill". Without JavaScript they stay hidden and people select the text.
+(() => {
+  const status = document.createElement('p');
+  status.className = 'sr-only';
+  status.setAttribute('role', 'status');
+  document.body.append(status);
+  for (const b of document.querySelectorAll('[data-copy]')) {
+    const box = document.getElementById(b.dataset.copy);
+    if (!box || !navigator.clipboard || !window.isSecureContext) continue;
+    b.hidden = false;
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      // The blurb copies as one line per paragraph; the link HTML copies exactly as shown.
+      const text = box.tagName === 'CODE' ? box.textContent : [...box.querySelectorAll('p')].map((p) => p.textContent.trim()).join('\n');
+      let said = 'Copied';
+      try { await navigator.clipboard.writeText(text); } catch (e) { said = 'Select the text and copy it'; }
+      b.textContent = said;
+      status.textContent = said;
+      clearTimeout(b.timer);
+      b.timer = setTimeout(() => { b.textContent = label; status.textContent = ''; }, 2500);
+    });
+  }
 })();
 </script>
 </body>

@@ -790,6 +790,9 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .blurb { margin-top: .75rem; padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 10px; }
 .blurb p { margin-top: 0; }
 .blurb .blurb-url { margin-top: .4rem; font-weight: 700; }
+.blurb .blurb-email { margin-top: .4rem; }
+.copy-row { margin-top: .25rem; }
+.blurb-code { margin: .5rem 0 0; padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
 @media (min-width: 640px) { .form-panel { padding: 1.5rem 1.5rem 1.75rem; } }
 
 /* ---------- Employer pages (/employers/<id>/) ---------- */
