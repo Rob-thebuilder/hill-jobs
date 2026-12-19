@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "date": "2026-12-19",
- "builtAt": "2026-12-19T17:05:15.320Z",
+ "builtAt": "2026-12-19T17:20:54.292Z",
  "historyStarted": "2026-12-01",
  "totals": {
-  "openings": 791,
-  "new": 117,
+  "openings": 790,
+  "new": 116,
   "employersWithOpenings": 29,
-  "withPay": 751,
+  "withPay": 749,
   "clearanceInTitle": 24
  },
  "reads": {
@@ -68,8 +68,8 @@
   "booz-allen": {
    "careers": "read",
    "status": "read",
-   "openings": 15,
-   "new": 7
+   "openings": 13,
+   "new": 6
   },
   "caci": {
    "careers": "read",
@@ -80,7 +80,7 @@
   "canvas": {
    "careers": "read",
    "status": "read",
-   "openings": 4,
+   "openings": 5,
    "new": 3
   },
   "credence": {
@@ -238,8 +238,8 @@
    "new": 2
   },
   "engineering": {
-   "openings": 476,
-   "new": 53
+   "openings": 475,
+   "new": 52
   },
   "environmental": {
    "openings": 2,
@@ -254,8 +254,8 @@
    "new": 0
   },
   "it-cybersecurity": {
-   "openings": 34,
-   "new": 10
+   "openings": 32,
+   "new": 9
   },
   "logistics-supply": {
    "openings": 5,
@@ -397,15 +397,14 @@
  {"employer":"booz-allen","title":"Network Engineer, Senior","firstSeen":"2026-12-03","pay":{"min":77600,"max":176000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Network-Engineer--Senior_R0252507"},
  {"employer":"booz-allen","title":"Kubernetes Infrastructure Engineer","firstSeen":"2026-12-03","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Kubernetes-Infrastructure-Engineer_R0253680"},
  {"employer":"booz-allen","title":"Cybersecurity PKI Engineer","posted":"2026-12-10","firstSeen":"2026-12-03","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Cybersecurity-PKI-Engineer_R0247051"},
- {"employer":"booz-allen","title":"Application Security Engineer","posted":"2026-12-16","firstSeen":"2026-12-03","pay":{"min":99000,"max":225000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Application-Security-Engineer_R0251884","new":true},
- {"employer":"booz-allen","title":"Network Security Engineer","firstSeen":"2026-12-03","pay":{"min":99000,"max":225000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Network-Security-Engineer_R0251891"},
  {"employer":"booz-allen","title":"PKI Engineer","firstSeen":"2026-12-04","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/PKI-Engineer_R0251907"},
  {"employer":"caci","title":"Chinese Operational Language Analyst","posted":"2026-05-28","firstSeen":"2026-12-01","pay":{"min":71500,"max":150200,"per":"year"},"url":"https://searchcareers.caci.com/careers/job/1443148808819"},
- {"employer":"caci","title":"Operational Language Analyst","posted":"2026-11-17","firstSeen":"2026-12-01","pay":{"min":75200,"max":158100,"per":"year"},"url":"https://searchcareers.caci.com/careers/job/1443148810181"},
  {"employer":"caci","title":"Spanish Operational Language Analyst","posted":"2026-12-01","firstSeen":"2026-12-03","pay":{"min":90300,"max":189600,"per":"year"},"url":"https://searchcareers.caci.com/careers/job/1443154884016"},
+ {"employer":"caci","title":"Operational Language Analyst","posted":"2026-11-17","firstSeen":"2026-12-01","pay":{"min":75200,"max":158100,"per":"year"},"url":"https://searchcareers.caci.com/careers/job/1443148810181"},
  {"employer":"canvas","title":"Avionics Equipment Specialist Support - Senior-2","posted":"2026-12-15","firstSeen":"2026-12-15","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hill-AFB-UT/Avionics-Equipment-Specialist-Support---Senior-2_JR100989","new":true},
  {"employer":"canvas","title":"Logistics Technical Advisor, Senior","posted":"2026-12-15","firstSeen":"2026-12-15","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hill-AFB-UT/Logistics-Technical-Advisor--Senior_JR100988","new":true},
  {"employer":"canvas","title":"Senior ICBM Guidance, Navigation & Control (GN&C) Test & Evaluation Engineer","posted":"2026-12-14","firstSeen":"2026-12-14","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hill-AFB-UT/Senior-ICBM-Guidance--Navigation---Control--GN-C--Test---Evaluation-Engineer_JR100980","new":true},
+ {"employer":"canvas","title":"10068 - Mechanical Engineer - Senior","posted":"2026-12-07","firstSeen":"2026-12-01","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hurlburt-Airfield-FL/XMLNAME-10068---Mechanical-Engineer---Senior_JR100888"},
  {"employer":"canvas","title":"ICBM Secondary Launch Capability (SLC) Command and Control Test Engineer","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hill-AFB-UT/ICBM-Secondary-Launch-Capability--SLC--Command-and-Control-Test-Engineer_JR100960"},
  {"employer":"credence","title":"Program and Logistics Manager, Senior F-16 WAM (Secret)-120","posted":"2026-12-03","firstSeen":"2026-12-03","url":"https://apply.workable.com/j/58F5E59A87"},
  {"employer":"credence","title":"Security Services Support F-16 WAM (Top-Secret) - 71","posted":"2026-12-14","firstSeen":"2026-12-14","url":"https://apply.workable.com/j/A479BAC515","new":true},
