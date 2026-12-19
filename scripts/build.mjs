@@ -2399,8 +2399,7 @@ function renderEvent(e) {
   return `<li><article class="event-card" aria-labelledby="${esc(id)}">
 <div class="ev-date" aria-hidden="true"><span class="ev-mon">${MONTHS[m - 1]}</span><span class="ev-day">${d}</span></div>
 <div class="ev-body">
-<span class="badge badge-ev badge-ev-${esc(e.type)}">${esc(EVENT_TYPES[e.type] || 'Event')}</span>
-<h3 id="${esc(id)}">${esc(e.title)}</h3>
+${e.type === 'job-fair' ? '' : `<span class="badge badge-ev badge-ev-${esc(e.type)}">${esc(EVENT_TYPES[e.type] || 'Event')}</span>\n`}<h3 id="${esc(id)}">${esc(e.title)}</h3>
 <p class="ev-when"><time datetime="${esc(e.start)}">${eventWhen(e)}</time>${repeats}</p>
 ${where ? `<p class="ev-where">${esc(where)}</p>` : ''}
 ${e.audience ? `<p class="ev-audience"><strong>${esc(e.audience)}</strong>, per ${esc(e.audienceBy)}</p>\n` : ''}<p class="ev-host">Listed by ${esc(e.host)}</p>
@@ -2411,8 +2410,7 @@ ${e.audience ? `<p class="ev-audience"><strong>${esc(e.audience)}</strong>, per 
 
 function renderAnnual(a) {
   return `<li><article class="annual-card" aria-labelledby="an-${esc(a.id)}">
-<span class="badge badge-ev badge-ev-${esc(a.type)}">${esc(EVENT_TYPES[a.type] || 'Event')}</span>
-<h3 id="an-${esc(a.id)}">${esc(a.title)}</h3>
+${a.type === 'job-fair' ? '' : `<span class="badge badge-ev badge-ev-${esc(a.type)}">${esc(EVENT_TYPES[a.type] || 'Event')}</span>\n`}<h3 id="an-${esc(a.id)}">${esc(a.title)}</h3>
 <p class="annual-timing">${esc(a.timing)}</p>
 <p class="ev-host">${esc(a.host)}</p>
 <a class="ev-link" href="${esc(a.url)}" target="_blank" rel="noopener">Where it's announced<span class="sr-only"> for ${esc(a.title)}</span>${NEW_TAB}</a>

@@ -556,6 +556,8 @@ button { font: inherit; }
 .ev-repeats { font-weight: 600; color: var(--muted); }
 .ev-audience { margin-top: .15rem; }
 .ev-where, .ev-host, .annual-timing { margin-top: .15rem; color: var(--muted); }
+/* Who listed it: small print. Cards label the kind of event only when it isn't a job fair. */
+.ev-host { font-size: .85rem; }
 .annual-timing { color: var(--text); margin-top: .4rem; }
 .ev-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; font-weight: 700; }
 .annual-card { padding: 1rem 1.1rem .5rem; display: flex; flex-direction: column; }
