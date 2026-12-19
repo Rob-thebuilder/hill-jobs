@@ -85,6 +85,7 @@
   const p = new URLSearchParams(location.search);
   let state = { q: p.get('q') || '', type: TYPES.has(p.get('type')) ? p.get('type') : '' };
 
+  let wasFiltering = false;
   const render = () => {
     const q = state.q.trim();
     const { results, corrected } = Search.search(index, q);
@@ -99,11 +100,17 @@
       c.why.hidden = !why;
       if (match) shown++;
     }
+    // Searching or picking a type opens every group with a match; clearing both closes them again.
+    const filtering = !!(q || state.type);
     for (const g of groups) {
       const n = g.querySelectorAll('.grid > li:not([hidden])').length;
       g.hidden = n === 0;
       g.querySelector('.group-n').textContent = n;
+      const bar = g.querySelector('details');
+      if (bar && filtering !== wasFiltering) bar.open = filtering && n > 0;
+      else if (bar && filtering && n > 0) bar.open = true;
     }
+    wasFiltering = filtering;
     countEl.textContent = `${shown} employer${shown === 1 ? '' : 's'}${corrected && shown ? ` · showing results for “${corrected}”` : ''}`;
     emptyEl.hidden = shown !== 0;
     for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.type === state.type));

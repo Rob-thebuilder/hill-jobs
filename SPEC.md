@@ -304,6 +304,10 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 - **Same pattern elsewhere:** Career moves (4 sections) works the same way. Get Trained keeps its two path headings (Skilled trades; Engineering, IT and cyber) with their intros; under them, and for High school, Paying for training, each section is a closed bar with its name and count ("Fast certificates 13"). Links into a section (`get-trained/#degrees`, `#apprenticeships`, a card's `#t-…`) open it.
 - **News and Building cards:** a news story shows its first sentence and "What it means for jobs"; the rest of the summary is behind "Read the rest ▾" (stories of one sentence have nothing to fold). A Building at Hill card keeps where, when, what and "Jobs it means" in view; its dated timeline and "Next" step fold behind "So far ▾".
 - **Home header:** eyebrow, title, tagline, then the search box. The employer total shows on the Employers tab, not as a separate line.
+- **Employers page:** each type (Prime contractors, Subcontractors & suppliers, Federal civilian employers, Services & support) is a closed bar with its count. Searching or picking a type opens every group with a match; clearing both closes them again. The nearby (off-base) list stays open below.
+- **Long employer lists:** job-type and program pages with more than 15 employers show 12 and a "Show 12 more (N left)" button (`assets/more.js`, `ul[data-more]`); without JavaScript every employer shows, and a link to one card opens the list down to it.
+- **Jobs by type / Jobs by program:** one row per item, name left and employer count right, the whole row a link (at least 44 px tall).
+- **Employer pages:** the "View open jobs" box says only "Link verified …"; the apply-on-their-site policy lives on About and in the footer.
 - **Official sources only:**
   - Every fact links to a .gov or .mil page, and a test fails if any source link is on another domain.
   - `data/GUIDE-SOURCES.md` records each claim with its source URL and a short quote.
