@@ -451,7 +451,8 @@
     try { target = hash && document.getElementById(decodeURIComponent(hash.slice(1))); } catch { target = null; }
     const behavior = smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
     if (!target || target.classList.contains('panel')) { if (smooth) tabsRow?.scrollIntoView({ block: 'start', behavior }); return; }
-    target.scrollIntoView({ block: 'start', behavior });
+    // A link to a card's name ("?tab=resume#r-…") shows the whole card, badges and name below the sticky tabs.
+    (target.closest('.panel li > article') || target).scrollIntoView({ block: 'start', behavior });
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
   };
