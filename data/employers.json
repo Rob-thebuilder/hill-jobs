@@ -146,7 +146,6 @@
         "Network operations center (NOC) technician",
         "Cybersecurity analyst"
       ],
-      "worksite": { "offBase": ["Sunset"] },
       "jobsUrl": "https://leidos.wd5.myworkdayjobs.com/External?q=Hill%20AFB",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -335,6 +334,7 @@
         "Occupational safety and health specialist",
         "Auditor"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=AF1Y",
       "secondaryUrl": "https://afciviliancareers.com/students-and-graduates/",
       "verified": "2026-11",
@@ -795,6 +795,7 @@
         "Missile navigation analyst",
         "Contractor program security officer"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://careers.jhuapl.edu/jobs?keywords=Hill%20AFB",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -864,6 +865,7 @@
         "Radar technical advisor",
         "Network administrator"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://jobs.workable.com/companies/chjfRDfAfQJs9EQSR11s4h",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1104,6 +1106,7 @@
         "MPC software test engineer / QA",
         "System support representative"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://app.trinethire.com/companies/20517-summit-technologies-inc/jobs",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1197,6 +1200,7 @@
         "Principal program manager",
         "Senior equipment specialist"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://careers-odysseyconsult.icims.com/jobs/search?ss=1&searchKeyword=Hill",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1221,6 +1225,7 @@
         "Security manager (F-16)",
         "Executive assistant"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://apply.workable.com/credence/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1269,7 +1274,6 @@
         "Technical writer and analytical support",
         "Program management analyst"
       ],
-      "worksite": { "onBase": true },
       "jobsUrl": "https://www.paycomonline.net/v4/ats/web.php/jobs?clientkey=4FA5F6A76EB2C22971D8A5EBA944D71F",
       "secondaryUrl": "https://www.siertek.com/careers",
       "verified": "2026-11",
@@ -1316,6 +1320,7 @@
         "Installation technician",
         "Power systems engineer"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://www.jt4llc.com/careers/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1433,6 +1438,7 @@
         "Network administrator",
         "Systems administrator"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://careers-i2xisys.icims.com/jobs/search?ss=1&searchKeyword=Hill",
       "secondaryUrl": "https://www.clearancejobs.com/jobs/i2x-technologies/utah",
       "verified": "2026-11",
@@ -1458,6 +1464,7 @@
         "ICBM transformation program manager",
         "Program analyst"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://spa.jibeapply.com/jobs?location=Utah&stretch=50&stretchUnit=MILES",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1503,7 +1510,6 @@
         "Machinist",
         "On-site supervisor"
       ],
-      "worksite": { "onBase": true },
       "jobsUrl": "https://www.bionetics.com/careers/",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1600,6 +1606,7 @@
         "Library project lead",
         "Engineering data specialist"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://jobs.dayforcehcm.com/kgs/CANDIDATEPORTAL",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1690,6 +1697,7 @@
         "Senior systems engineer",
         "Network administrator"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://recruiting.ultipro.com/APP1013ARSS",
       "secondaryUrl": "https://www.clearancejobs.com/jobs/applied-research-solutions/hill-afb-ut",
       "verified": "2026-11",
@@ -1729,6 +1737,7 @@
         "Groundwater sampling technician",
         "Remediation system operator"
       ],
+      "worksite": { "onBase": true },
       "jobsUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=132aceeb-628d-4505-9d7b-6d39cdc45adb&ccId=19000101_000001&lang=en_US",
       "secondaryUrl": null,
       "verified": "2026-11",
@@ -1814,6 +1823,7 @@
         "IT assurance specialist",
         "Security specialist"
       ],
+      "worksite": { "onBase": true },
       "aliases": [
         "System High"
       ],
@@ -1995,7 +2005,6 @@
         "Mechanical (HVAC) critical facility technician",
         "Facilities engineering manager"
       ],
-      "worksite": { "onBase": true },
       "aliases": [
         "MC Dean",
         "M. C. Dean"
@@ -2045,6 +2054,7 @@
         "Software systems engineer (MBSE)",
         "Technical expert (software architect)"
       ],
+      "worksite": { "offBase": ["Roy"] },
       "aliases": [
         "Davidson",
         "Davidson Tech"
@@ -2090,6 +2100,7 @@
         "System architecture engineer",
         "Senior test operations engineer"
       ],
+      "worksite": { "onBase": true },
       "aliases": [
         "MTSI"
       ],
