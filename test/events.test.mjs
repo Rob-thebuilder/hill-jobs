@@ -228,8 +228,8 @@ test('the page has three tabs and three panels, with counts', async () => {
     resources: resources.resources, events: list, annual: eventsFile.annual, eventsChecked: 'x',
   });
   for (const id of ['employers', 'resume-help', 'events']) assert.match(html, new RegExp(`<section id="${id}" class="panel`));
-  assert.match(html, new RegExp(`data-tab="resume">Resume help <span class="tab-n">${resources.resources.length}</span>`));
-  assert.match(html, /<h2 id="resume-heading">Resume help near Hill<\/h2>/);
+  assert.match(html, new RegExp(`data-tab="resume">Resume Help <span class="tab-n">${resources.resources.length}</span>`));
+  assert.match(html, /<h2 id="resume-heading">Resume Help Near Hill<\/h2>/);
   assert.match(html, /data-tab="events">Events <span class="tab-n">1<\/span>/);
   assert.equal((html.match(/<h1>/g) || []).length, 1);
   assert.match(html, /<p class="eyebrow">Hill AFB, Utah<\/p>/);
