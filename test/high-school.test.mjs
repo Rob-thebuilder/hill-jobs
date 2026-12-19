@@ -8,7 +8,7 @@ const site = JSON.parse(await read('data/site.json'));
 const file = JSON.parse(await read('data/training.json'));
 const html = renderTraining(site, await read('templates/training.html'), file);
 const section = html.match(/<section id="high-school"[\s\S]*?<\/section>/)?.[0] || '';
-const nav = html.match(/<nav class="toc train-paths"[\s\S]*?<\/nav>/)?.[0] || '';
+const lead = html.match(/<p class="guide-lead">[\s\S]*?<\/p>/)?.[0] || '';
 
 test('high school programs have their own section, outside both paths and before Paying for training', () => {
   const keys = Object.keys(TRAINING_SECTIONS);
@@ -29,7 +29,7 @@ test('every high school card says so in its name and note', () => {
   assert.ok(!file.training.some((t) => t.section !== 'high-school' && /high school only/i.test(t.name)));
 });
 
-test('the top of the page sends high schoolers to their section, apart from "For either path"', () => {
-  assert.match(nav, /Still in high school\? <a href="#high-school">For high school students<\/a>/);
-  assert.doesNotMatch(nav.match(/For either path:[^\n]*/)[0], /#high-school/);
+test('the top of the page sends high schoolers to their own section', () => {
+  assert.match(lead, /Still in high school\? See <a href="#high-school">for high school students<\/a>/);
+  assert.match(section, /<details class="guide-sec train-sec">/);
 });

@@ -266,6 +266,6 @@ test('worksite: schema checks the format; cards and pages say where; the off-bas
   assert.ok(withOffice >= 5);
   assert.equal((html.match(/data-off="1"/g) || []).length, withOffice);
   assert.equal((html.match(/<p class="where">/g) || []).length, data.employers.filter((e) => e.worksite).length);
-  assert.match(html, /data-where="off" aria-pressed="false">Has an off-base office</);
+  assert.match(html, /<details class="menu filter-menu" id="where-menu">[\s\S]*data-where="off" aria-pressed="false">Has an off-base office</);
   assert.ok(!/gate access/i.test(html), 'never promises no base visits');
 });

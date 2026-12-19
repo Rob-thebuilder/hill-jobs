@@ -39,12 +39,12 @@ test('headings nest: path h2, section h3, card h4; shared sections stay h2 with 
   assert.ok(!/<h3 id="t-davis-welding">/.test(html));
 });
 
-test('the top of the page offers both paths, with their sections and the shared links', () => {
-  const nav = html.match(/<nav class="toc train-paths"[\s\S]*?<\/nav>/)[0];
-  assert.match(nav, /<a class="path-link" href="#trades">Skilled trades/);
-  assert.match(nav, /<a class="path-link" href="#engineering-it">Engineering, IT and cyber/);
-  for (const k of Object.keys(TRAINING_SECTIONS)) assert.match(nav, new RegExp(`<a href="#${k}">`), k);
-  assert.match(nav, /For either path: <a href="#funding">Paying for training<\/a> · <a href="#more-paths">/);
+test('the top of the page names both paths, and every section is a bar with its count', () => {
+  const lead = html.match(/<p class="guide-lead">[\s\S]*?<\/p>/)[0];
+  assert.match(lead, /in two paths: skilled trades, and engineering, IT and cyber/);
+  for (const k of Object.keys(TRAINING_SECTIONS)) {
+    assert.match(html, new RegExp(`<section id="${k}" aria-labelledby="h-${k}">\\s*<details class="guide-sec train-sec">\\s*<summary class="guide-bar"><h[23] id="h-${k}" class="group-title">[^<]+ <span class="group-n">\\d+</span>`), k);
+  }
 });
 
 test('every section belongs to at most one path, and the check catches mistakes', () => {

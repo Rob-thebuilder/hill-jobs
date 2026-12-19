@@ -203,7 +203,7 @@ function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
 ${where ? `<p class="where"><span class="sr-only">Where they work: </span>${esc(where)}</p>\n` : ''}<ul class="tags" aria-label="Job categories">${catLabels.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
 <p class="why" hidden></p>
 <div class="card-actions">
-${openJobsLine(e.id, jobCounts)}<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs <span aria-hidden="true">→</span><span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+${openJobsLine(e.id, jobCounts)}<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 <details class="card-more"><summary class="card-more-btn">More<span class="sr-only"> about ${esc(e.name)}</span>${CHEVRON}</summary>
 <div class="card-more-panel"><ul class="card-more-list">
@@ -225,7 +225,7 @@ function renderChips(employers) {
     .join('');
   // Only employers whose sources name an office in town; it doesn't promise no base visits.
   const whereChip = employers.some((e) => e.worksite?.offBase?.length)
-    ? '<button type="button" class="chip" data-where="off" aria-pressed="false">Has an off-base office</button>'
+    ? `<details class="menu filter-menu" id="where-menu"><summary class="fm-btn"><span class="fm-label">Where:</span> <span class="fm-value" id="where-value">Anywhere</span>${CHEVRON}</summary><div class="menu-panel"><div class="fm-list" role="group" aria-label="Where"><button type="button" class="chip" data-where="" aria-pressed="true">Anywhere</button><button type="button" class="chip" data-where="off" aria-pressed="false">Has an off-base office</button></div></div></details>`
     : '';
   return { typeChips, catChips, whereChip };
 }
@@ -472,10 +472,12 @@ ${shown.map(titleItem).join('\n')}
 
   const types = jobTypesFor(e, jobTypes);
   const progs = missionsFor(e, missions);
+  // Job types and programs as small tags, like the categories above, instead of a wrapped run of links.
+  const tagRow = (cls, label, items) => `    <div class="emp-browse ${cls}"><p class="emp-browse-label">${label}</p><ul class="tags emp-cats" aria-label="${label}">${items.join('')}</ul></div>\n`;
   const jobTypeLinks = (types.length
-    ? `    <p class="emp-jobtypes">Browse by job type: ${types.map((t) => `<a href="${prefix}jobs/${esc(t.id)}/">${esc(t.name)} jobs</a>`).join(' · ')}</p>\n`
+    ? tagRow('emp-jobtypes', 'Browse by job type', types.map((t) => `<li><a href="${prefix}jobs/${esc(t.id)}/">${esc(t.name)}<span class="sr-only"> jobs</span></a></li>`))
     : '') + (progs.length
-    ? `    <p class="emp-jobtypes emp-programs">Programs at Hill: ${progs.map((m) => `<a href="${prefix}programs/${esc(m.id)}/">${esc(m.short)} jobs</a>`).join(' · ')}</p>\n`
+    ? tagRow('emp-programs', 'Programs at Hill', progs.map((m) => `<li><a href="${prefix}programs/${esc(m.id)}/">${esc(m.short)}<span class="sr-only"> jobs</span></a></li>`))
     : '');
 
   const sim = similarEmployers(e, allEmployers);
@@ -655,7 +657,7 @@ export function renderJobType(t, jobTypes, base, allEmployers, site, template, j
 <h2 id="jt-${esc(e.id)}"><a class="card-name" href="../../employers/${esc(e.id)}/">${esc(e.name)}</a></h2>
 ${what}${open}
 <div class="card-actions">
-<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs <span aria-hidden="true">→</span><span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
   });
@@ -914,7 +916,7 @@ export function renderCleared(jobsById, employers, jobTypes, base, site, templat
   const ranked = [...byEmployer.values()].sort((a, b) => b.n - a.n || a.e.name.localeCompare(b.e.name));
   const tagline = n
     ? `${n} opening${n === 1 ? '' : 's'} near ${esc(label)} mention a clearance in the title, from ${countText(ranked.length)}. Checked <time datetime="${esc(today)}">${dateLabel(today)}</time>.`
-    : `No current opening titles mention a clearance today. Openings change daily; the places below list many more cleared jobs.`;
+    : `No opening titles mention a clearance today. The places below list many more cleared jobs.`;
   const cta = n
     ? `    <p class="cl-cta"><a class="btn-jobs" href="../openings/?clearance=1">See all ${n} on the Openings page <span aria-hidden="true">→</span></a></p>\n`
     : '';
@@ -976,7 +978,7 @@ const START_PAGES = { openings: ['openings/', 'Every current opening near Hill']
 /** Section titles of the hiring guide, from its template: { id: title }. */
 export function guideSections(guideTemplate) {
   const out = {};
-  for (const m of String(guideTemplate || '').matchAll(/<section id="([a-z-]+)" aria-labelledby="[^"]+">\s*<h2 id="[^"]+">([^<]+)<\/h2>/g)) out[m[1]] = m[2].trim();
+  for (const m of String(guideTemplate || '').matchAll(/<section id="([a-z-]+)" aria-labelledby="[^"]+">\s*(?:<details[^>]*>\s*<summary[^>]*>\s*)?<h2 id="[^"]+">([^<]+)<\/h2>/g)) out[m[1]] = m[2].trim();
   return out;
 }
 
@@ -1232,7 +1234,7 @@ ${savedLink(prefix)}
 <h2 id="pg-${esc(e.id)}"><a class="card-name" href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a></h2>
 ${what}${open}
 <div class="card-actions">
-<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs <span aria-hidden="true">→</span><span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
   });
@@ -1897,13 +1899,13 @@ function renderTrainingCard(t, prefix, level = 3) {
   const facts = [['Length', t.length], ['Cost', t.cost], ['Credential', t.credential]].filter(([, v]) => v);
   // The "Hill jobs" link sits with the facts, so the card ends with one button and its checked date.
   const jobs = t.search
-    ? `<div class="train-jobs-row"><dt>Hill jobs</dt><dd><a class="train-jobs" href="${prefix}?q=${esc(encodeURIComponent(t.search))}">Search “${esc(t.search)}” <span aria-hidden="true">→</span></a></dd></div>`
+    ? `<div class="train-jobs-row"><dt>Hill jobs</dt><dd><a class="train-jobs" href="${prefix}?q=${esc(encodeURIComponent(t.search))}">Search “${esc(t.search)}”</a></dd></div>`
     : '';
   return `<li><article class="res-card train-card" aria-labelledby="${esc(id)}">
 <div class="card-top"><span class="kind">${esc(t.provider)}</span></div>
 <h${level} id="${esc(id)}">${esc(t.name)}</h${level}>
 <dl class="res-facts"><div><dt>Where</dt><dd>${esc(t.city)}</dd></div>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}${jobs}</dl>
-${t.note ? `<p class="desc">${esc(t.note)}</p>\n` : ''}<div class="card-actions"><a class="btn-outline" href="${esc(t.url)}" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(t.name)}, ${esc(t.provider)}</span>${NEW_TAB}</a>
+${t.note ? `<p class="desc">${esc(t.note)}</p>\n` : ''}<div class="card-actions"><a class="btn-outline" href="${esc(t.url)}" target="_blank" rel="noopener">Visit website<span class="sr-only"> for ${esc(t.name)}, ${esc(t.provider)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
 }
@@ -1919,13 +1921,18 @@ export function renderTraining(site, template, file) {
     const [heading, intro] = TRAINING_SECTIONS[key];
     const list = file.training.filter((t) => t.section === key).sort(byProvider);
     const pad = ' '.repeat(indent);
+    // Each section is a closed bar with its name and count; tap to open its cards.
     return `${pad}<section id="${key}" aria-labelledby="h-${key}">
-${pad}  <h${h} id="h-${key}" class="group-title">${esc(heading)} <span class="group-n">${list.length}</span></h${h}>
+${pad}  <details class="guide-sec train-sec">
+${pad}    <summary class="guide-bar"><h${h} id="h-${key}" class="group-title">${esc(heading)} <span class="group-n">${list.length}</span></h${h}>${CHEVRON}</summary>
+${pad}    <div class="guide-body">
 ${pad}  <p class="note">${esc(intro)}</p>
 ${pad}  <ul class="res-grid">
 ${list.map((t) => renderTrainingCard(t, prefix, h + 1)).join('\n')}
 ${pad}  </ul>
 ${pad}  ${checkedLine(list)}
+${pad}    </div>
+${pad}  </details>
 ${pad}</section>`;
   };
   const groups = Object.entries(TRAINING_GROUPS).map(([id, [heading, intro, keys]]) => `  <section id="${id}" class="train-path" aria-labelledby="h-${id}">
@@ -1935,20 +1942,6 @@ ${keys.map((k) => section(k, 3, 4)).join('\n')}
   </section>`);
   const shared = Object.keys(TRAINING_SECTIONS).filter((k) => !grouped.has(k)).map((k) => section(k, 2, 2));
   const sections = [...groups, ...shared].join('\n');
-  const count = (keys) => file.training.filter((t) => keys.includes(t.section)).length;
-  const toc = Object.entries(TRAINING_GROUPS)
-    .map(([id, [heading, intro, keys]]) => `      <li class="path-card">
-        <a class="path-link" href="#${id}">${esc(heading)} <span aria-hidden="true">→</span></a>
-        <p>${esc(intro.split('. ')[0].replace(/\.$/, ''))}. ${count(keys)} programs and resources.</p>
-        <ul>
-${keys.map((k) => `          <li><a href="#${k}">${esc(TRAINING_SECTIONS[k][0])}</a></li>`).join('\n')}
-        </ul>
-      </li>`)
-    .join('\n');
-  const alsoLinks = Object.keys(TRAINING_SECTIONS).filter((k) => !grouped.has(k) && k !== 'high-school')
-    .map((k) => `<a href="#${k}">${esc(TRAINING_SECTIONS[k][0])}</a>`)
-    .concat('<a href="#more-paths">More paths into Hill</a>')
-    .join(' · ');
   return fill(template, {
     siteName: esc(site.siteName),
     analytics: renderAnalytics(site),
@@ -1956,8 +1949,6 @@ ${keys.map((k) => `          <li><a href="#${k}">${esc(TRAINING_SECTIONS[k][0])}
     ogImage: esc(`${root}/assets/og.png`),
     count: String(file.training.length),
     checked: verifiedLabel(file.checked),
-    toc,
-    alsoLinks,
     sections,
   });
 }
@@ -2023,17 +2014,17 @@ function renderProjectCard(p, employers, missions, prefix) {
   const id = `b-${p.id}`;
   const links = [
     ...p.employers.map((eid) => employers.find((e) => e.id === eid)).filter(Boolean)
-      .map((e) => `<a class="train-jobs" href="${prefix}employers/${esc(e.id)}/">Jobs: ${esc(e.name)} <span aria-hidden="true">→</span></a>`),
+      .map((e) => `<a class="train-jobs" href="${prefix}employers/${esc(e.id)}/">Jobs: ${esc(e.name)}</a>`),
     ...[missions?.missions?.find((m) => m.id === p.program)].filter(Boolean)
-      .map((m) => `<a class="train-jobs" href="${prefix}programs/${esc(m.id)}/">${esc(m.name)} jobs at Hill <span aria-hidden="true">→</span></a>`),
+      .map((m) => `<a class="train-jobs" href="${prefix}programs/${esc(m.id)}/">${esc(m.name)} jobs at Hill</a>`),
   ];
   return `<li><article class="res-card build-card" id="${esc(id)}" aria-labelledby="h-${esc(id)}">
 <div class="card-top"><span class="badge badge-st-${esc(p.status)}">${esc(CONSTRUCTION_STATUS[p.status])}</span><span class="kind">${esc(CONSTRUCTION_WHERE[p.where])}</span></div>
 <h3 id="h-${esc(id)}">${esc(p.name)}</h3>
 <dl class="res-facts"><div><dt>Where</dt><dd>${esc(p.city)}</dd></div><div><dt>When</dt><dd>${esc(p.opens)}</dd></div></dl>
 <p class="desc">${esc(p.what)}</p>
-<h4 class="build-steps-title">So far</h4>
-<ol class="build-steps">${p.timeline.map((s) => `<li><time datetime="${esc(s.date)}">${s.date.length === 7 ? verifiedLabel(s.date) : dateLabel(s.date)}</time> ${esc(s.text)}</li>`).join('')}${p.next ? `<li class="build-next"><strong>Next:</strong> ${esc(p.next)}</li>` : ''}</ol>
+<details class="build-sofar"><summary class="build-sofar-btn"><h4 class="build-steps-title">So far</h4>${CHEVRON}</summary>
+<ol class="build-steps">${p.timeline.map((s) => `<li><time datetime="${esc(s.date)}">${s.date.length === 7 ? verifiedLabel(s.date) : dateLabel(s.date)}</time> ${esc(s.text)}</li>`).join('')}${p.next ? `<li class="build-next"><strong>Next:</strong> ${esc(p.next)}</li>` : ''}</ol></details>
 <p class="build-jobs"><strong>Jobs it means:</strong> ${esc(p.jobs)}</p>
 <div class="card-actions">${links.join('\n')}</div>
 <p class="meta"><span>Latest news <time datetime="${esc(p.updated)}">${dateLabel(p.updated)}</time></span><a href="${esc(p.url)}" target="_blank" rel="noopener">Source: ${esc(p.sourceLabel)}<span class="sr-only"> for ${esc(p.name)}</span>${NEW_TAB}</a></p>
@@ -2233,15 +2224,23 @@ export const newsOrder = (items) => [...items].sort((a, b) => b.date.localeCompa
 
 const NEWS_RELATED = (r) => (r.startsWith('building/') ? 'Read more on Building at Hill' : 'Read more on Work At Hill');
 
+/** A story's first sentence, with the rest folded behind "Read the rest" (nothing to fold if it's one sentence). */
+export function newsSummary(text) {
+  const m = String(text).match(/(?<![A-Z])(?<!\b[A-Z][a-z])[.!?]["”]?\s+(?=[A-Z])/);
+  const first = m ? text.slice(0, m.index + m[0].trimEnd().length) : text;
+  const rest = m ? text.slice(m.index + m[0].length) : '';
+  return `<p class="news-summary">${esc(first)}</p>${rest ? `\n<details class="news-rest"><summary class="news-rest-btn">Read the rest${CHEVRON}</summary><p class="news-summary">${esc(rest)}</p></details>` : ''}`;
+}
+
 function renderNewsItem(n, prefix) {
   const id = `n-${n.id}`;
   const links = [
-    n.related ? `<a class="train-jobs" href="${prefix}${esc(n.related)}">${NEWS_RELATED(n.related)} <span aria-hidden="true">→</span></a>` : '',
+    n.related ? `<a class="train-jobs" href="${prefix}${esc(n.related)}">${NEWS_RELATED(n.related)}</a>` : '',
   ].filter(Boolean);
   return `<li><article class="news-item" id="${esc(id)}" aria-labelledby="h-${esc(id)}">
 <div class="card-top"><span class="badge badge-news-${esc(n.category)}">${esc(NEWS_CATEGORIES[n.category])}</span><time class="news-date" datetime="${esc(n.date)}">${dateLabel(n.date)}</time></div>
 <h3 id="h-${esc(id)}">${esc(n.headline)}</h3>
-<p class="news-summary">${esc(n.summary)}</p>
+${newsSummary(n.summary)}
 ${n.jobs ? `<p class="build-jobs"><strong>What it means for jobs:</strong> ${esc(n.jobs)}</p>\n` : ''}${links.length ? `<div class="news-links">${links.join('')}</div>\n` : ''}${n.url ? `<p class="meta"><span>Source</span><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.sourceLabel)}<span class="sr-only"> for ${esc(n.headline)}</span>${NEW_TAB}</a></p>\n` : ''}</article></li>`;
 }
 
@@ -2342,7 +2341,7 @@ function renderResource(r) {
 <p class="desc">${esc(r.description)}</p>
 <ul class="tags" aria-label="Services">${r.services.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <dl class="res-facts"><div><dt>For</dt><dd>${esc(r.who)}</dd></div><div><dt>Where</dt><dd>${esc(r.city)}</dd></div></dl>
-<div class="card-actions"><a class="btn-outline" href="${esc(r.url)}" target="_blank" rel="noopener">Visit website <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(r.name)}</span>${NEW_TAB}</a></div>
+<div class="card-actions"><a class="btn-outline" href="${esc(r.url)}" target="_blank" rel="noopener">Visit website<span class="sr-only"> for ${esc(r.name)}</span>${NEW_TAB}</a></div>
 </article></li>`;
 }
 
@@ -2405,7 +2404,7 @@ function renderEvent(e) {
 <p class="ev-when"><time datetime="${esc(e.start)}">${eventWhen(e)}</time>${repeats}</p>
 ${where ? `<p class="ev-where">${esc(where)}</p>` : ''}
 ${e.audience ? `<p class="ev-audience"><strong>${esc(e.audience)}</strong>, per ${esc(e.audienceBy)}</p>\n` : ''}<p class="ev-host">Listed by ${esc(e.host)}</p>
-<a class="ev-link" href="${esc(e.url)}" target="_blank" rel="noopener">Event details <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(e.title)}</span>${NEW_TAB}</a>
+<a class="ev-link" href="${esc(e.url)}" target="_blank" rel="noopener">Event details<span class="sr-only"> for ${esc(e.title)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
 }
@@ -2416,7 +2415,7 @@ function renderAnnual(a) {
 <h3 id="an-${esc(a.id)}">${esc(a.title)}</h3>
 <p class="annual-timing">${esc(a.timing)}</p>
 <p class="ev-host">${esc(a.host)}</p>
-<a class="ev-link" href="${esc(a.url)}" target="_blank" rel="noopener">Where it's announced <span aria-hidden="true">→</span><span class="sr-only"> for ${esc(a.title)}</span>${NEW_TAB}</a>
+<a class="ev-link" href="${esc(a.url)}" target="_blank" rel="noopener">Where it's announced<span class="sr-only"> for ${esc(a.title)}</span>${NEW_TAB}</a>
 </article></li>`;
 }
 

@@ -18,6 +18,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/menus.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,20 +26,12 @@
   <div class="wrap hero-inner">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">{{siteName}}</a></li><li><span aria-current="page">Get Trained</span></li></ol></nav>
     <h1>Get Trained for a Job at Hill</h1>
-    <p class="tagline">Two paths into jobs at Hill AFB and its contractors: skilled trades, or engineering, IT and cyber. Schools, apprenticeships, certifications, degrees, and help paying for them.</p>
+    <p class="tagline">Schools, apprenticeships and help paying for them, for trades and tech jobs at Hill.</p>
   </div>
 </header>
 
 <main id="main" class="wrap training">
-  <nav class="toc train-paths" aria-labelledby="toc-heading">
-    <h2 id="toc-heading">Pick your path</h2>
-    <ul class="path-cards">
-{{toc}}
-    </ul>
-    <p class="path-also">For either path: {{alsoLinks}}</p>
-    <p class="path-also">Still in high school? <a href="#high-school">For high school students</a></p>
-  </nav>
-  <p class="train-checked">{{count}} programs and resources.</p>
+  <p class="guide-lead">{{count}} programs and resources in two paths: skilled trades, and engineering, IT and cyber. Open a section to see its schools and costs. Still in high school? See <a href="#high-school">for high school students</a>.</p>
 
 {{sections}}
 

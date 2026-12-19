@@ -5,7 +5,7 @@
       "id": "veteran",
       "label": "Separating or a veteran",
       "title": "Leaving the military, or a veteran",
-      "intro": "Where to start if you're getting out of the service or already have, and want a job at or near Hill.",
+      "intro": "Getting out of the service, or already out? Start here.",
       "items": [
         { "ref": "program:dod-skillbridge", "note": "Work with a civilian employer before you separate, on military pay. How long depends on your rank." },
         { "ref": "guide:preferences", "note": "SkillBridge steps and limits by rank, how veterans' preference works, and the rule for new military retirees." },
@@ -23,7 +23,7 @@
       "id": "trades",
       "label": "No degree, want a trade",
       "title": "No degree? Start a trade at Hill",
-      "intro": "Many jobs at Hill are hands-on trades. Here's where to train, how to pay for it, and who hires.",
+      "intro": "Where to train for a trades job at Hill, and who hires.",
       "items": [
         { "ref": "page:get-trained-trades", "note": "Trade schools and apprenticeships near Hill, with costs and how long they take." },
         { "ref": "training-section:apprenticeships", "note": "Paid work while you take the required classes, through union and college programs." },
@@ -42,7 +42,7 @@
       "id": "student",
       "label": "Student or new grad",
       "title": "Students and new grads",
-      "intro": "Internships, trainee programs and entry-level jobs at Hill, and the campus offices that can help.",
+      "intro": "Internships, trainee programs and entry-level jobs at Hill.",
       "items": [
         { "ref": "program:pathways-students" },
         { "ref": "program:pathways-recent-graduates" },
@@ -71,7 +71,7 @@
       "id": "spouse",
       "label": "Military spouse",
       "title": "Military spouses",
-      "intro": "Help for spouses looking for work at or near Hill, including a federal hiring path just for military spouses.",
+      "intro": "Help for military spouses looking for work at or near Hill.",
       "items": [
         { "ref": "guide:preferences", "note": "Who can be hired through the military spouse path, and how it works with veterans' preference." },
         { "ref": "resource:hill-mfrc" },
@@ -87,7 +87,7 @@
       "id": "disability",
       "label": "Have a disability",
       "title": "Job seekers with disabilities",
-      "intro": "Federal and contractor jobs at Hill are open to people with disabilities. Here's the special federal hiring path, your rights when you apply, and free help in Utah.",
+      "intro": "A special federal hiring path, your rights when you apply, and free help in Utah.",
       "items": [
         { "ref": "guide:disability", "note": "Schedule A, the proof-of-disability letter, asking for accommodations, and what contractors can ask." },
         { "ref": "program:usajobs-disability" },
