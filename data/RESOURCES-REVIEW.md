@@ -16,7 +16,7 @@ Researched 2026-11-08. **You approve every listing before launch.** The rules fo
 | Weber State Career Services | Free | high | [weber.edu/careerservices](https://www.weber.edu/careerservices); for students and alumni |
 | Davis Tech Career Placement Services | Free | high | [Official page](https://www.davistech.edu/career-placement-services): appointments and walk-ins for resume and cover letter reviews |
 | Ogden-Weber Tech Student Success Center | Free | high | [Official page](https://www.otech.edu/current-students/student-success-center/job-coach/): resume review, interview practice, job board |
-| Empire Resume | Paid | ⚑ medium | Ogden-area listings on [Yelp](https://www.yelp.com/biz/empire-resume-ogden) and BBB (serving Davis and Weber counties). The [website](https://www.empireresume.com/) has military and federal resume guides. Reviews are positive but come from competitor sites. Pricing from about $249 (unverified). |
+| ~~Empire Resume~~ | Removed 2026-12-19 | n/a | Taken off the site. Its website now says it is under new ownership as of 2026 and no longer operates as a resume-writing service (articles and free tools only; the new owner isn't named), so the "Ogden-area resume writing service" listing was no longer true. Checked on [empireresume.com/about](https://www.empireresume.com/about/) Dec 19. |
 | Notus Human Capital | Paid | ⚑ medium | BBB lists Farmington and Kaysville addresses, A+ rating, "resume services, career counseling". The [website](https://getnotus.com/) presents a career management and outplacement firm. Confirm they write resumes for individuals, not only for companies' outplacement. |
 
 ### Online resume builders (added 2026-11-27)
