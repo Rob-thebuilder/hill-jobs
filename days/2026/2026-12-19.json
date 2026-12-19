@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "date": "2026-12-19",
- "builtAt": "2026-12-19T19:08:11.813Z",
+ "builtAt": "2026-12-19T19:21:40.036Z",
  "historyStarted": "2026-12-01",
  "totals": {
-  "openings": 791,
+  "openings": 790,
   "new": 117,
   "employersWithOpenings": 29,
   "withPay": 750,
@@ -38,7 +38,7 @@
   "aerospace-corp": {
    "careers": "read",
    "status": "read",
-   "openings": 2,
+   "openings": 1,
    "new": 0
   },
   "af-civilian-career-training": {
@@ -314,7 +314,6 @@
  {"employer":"75th-medical-group","title":"Industrial Hygienist","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":74678,"max":97087,"per":"year"},"url":"https://www.usajobs.gov/job/895193500"},
  {"employer":"75th-medical-group","title":"Social Worker (Mental Health Consultant)","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":89508,"max":116362,"per":"year"},"url":"https://www.usajobs.gov/job/895226100"},
  {"employer":"aerospace-corp","title":"Industrial Security Specialist","firstSeen":"2026-12-03","url":"https://aero.wd5.myworkdayjobs.com/External/job/Hill-AFB-UT/Industrial-Security-Specialist_R017049"},
- {"employer":"aerospace-corp","title":"Sr. Cyber Security Lead – SDA PWSA Architecture","posted":"2026-11-20","firstSeen":"2026-12-03","url":"https://aero.wd5.myworkdayjobs.com/External/job/Chantilly-VA/Sr-Cyber-Security-Lead---SDA-PWSA-Architecture_R017280"},
  {"employer":"af-civilian-career-training","title":"Inventory Management Specialist","posted":"2026-10-01","firstSeen":"2026-12-01","pay":{"min":50460,"max":116362,"per":"year"},"url":"https://www.usajobs.gov/job/885615000"},
  {"employer":"af-civilian-career-training","title":"Logistics Management Specialist","posted":"2026-10-01","firstSeen":"2026-12-01","pay":{"min":50460,"max":135657,"per":"year"},"url":"https://www.usajobs.gov/job/885616700"},
  {"employer":"af-civilian-career-training","title":"Physical Scientist","posted":"2026-10-01","firstSeen":"2026-12-01","pay":{"min":50460,"max":93549,"per":"year"},"url":"https://www.usajobs.gov/job/887071800"},
@@ -495,11 +494,6 @@
  {"employer":"leidos","title":"TS Mission Lead - SOC","posted":"2026-12-07","firstSeen":"2026-12-03","pay":{"min":89700,"max":162150,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Whitehall-OH/TS-Mission-Lead---SOC_R-00193519"},
  {"employer":"leidos","title":"Lead Cyber Security Trainer","posted":"2026-12-07","firstSeen":"2026-12-03","pay":{"min":111150,"max":200925,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Odenton-MD/Lead-Cyber-Security-Trainer_R-00191840"},
  {"employer":"lockheed-martin","title":"Systems Engineer Sr - E3","posted":"2026-10-14","firstSeen":"2026-12-01","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996476305432"},
- {"employer":"lockheed-martin","title":"F-22 Depot IMIS Administrator Lead","posted":"2026-11-23","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477969052"},
- {"employer":"lockheed-martin","title":"Systems Engineer Stf - E4","posted":"2026-11-25","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478035762"},
- {"employer":"lockheed-martin","title":"Software Engineer Staff - Level 4","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":120600,"max":224000,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477046804"},
- {"employer":"lockheed-martin","title":"Software Engineer - Level 2","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":81100,"max":150500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477030954"},
- {"employer":"lockheed-martin","title":"Project Engineering Asc Mgr - L4","posted":"2026-12-01","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477108478"},
  {"employer":"lockheed-martin","title":"Systems Engineer, Staff","posted":"2026-11-17","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996476391297"},
  {"employer":"lockheed-martin","title":"Security Rep Stf - E4","posted":"2026-12-16","firstSeen":"2026-12-17","pay":{"min":89100,"max":165500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478308781","new":true},
  {"employer":"lockheed-martin","title":"Research Scientist Sr - E3","posted":"2026-12-15","firstSeen":"2026-12-01","pay":{"min":98100,"max":182100,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478495569","new":true},
@@ -513,6 +507,11 @@
  {"employer":"lockheed-martin","title":"Structures Technician, F-35 - Level 4","posted":"2026-12-02","firstSeen":"2026-12-03","pay":{"min":33.37,"max":61.92,"per":"hour"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478259098"},
  {"employer":"lockheed-martin","title":"Research Science Mgr - L5","posted":"2026-11-25","firstSeen":"2026-12-01","pay":{"min":148300,"max":275500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478015148"},
  {"employer":"lockheed-martin","title":"Electronics Engineer III, Interim Secret Clearance","posted":"2026-12-09","firstSeen":"2026-12-09","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478132945"},
+ {"employer":"lockheed-martin","title":"Software Engineer - Level 2","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":81100,"max":150500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477030954"},
+ {"employer":"lockheed-martin","title":"Project Engineering Asc Mgr - L4","posted":"2026-12-01","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477108478"},
+ {"employer":"lockheed-martin","title":"F-22 Depot IMIS Administrator Lead","posted":"2026-11-23","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477969052"},
+ {"employer":"lockheed-martin","title":"Systems Engineer Stf - E4","posted":"2026-11-25","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478035762"},
+ {"employer":"lockheed-martin","title":"Software Engineer Staff - Level 4","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":120600,"max":224000,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477046804"},
  {"employer":"lockheed-martin","title":"ERP Business Analyst Sr Stf - E5","posted":"2026-08-20","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476350861"},
  {"employer":"mitre","title":"Cryptography and Nuclear Codes Engineer, Lead","posted":"2026-10-29","firstSeen":"2026-12-01","pay":{"min":158800,"max":198500,"per":"year"},"url":"https://careers.mitre.org/us/en/job/R117892/Cryptography-and-Nuclear-Codes-Engineer-Lead"},
  {"employer":"mtsi","title":"System Architecture Engineer","posted":"2026-11-02","firstSeen":"2026-12-16","url":"https://talent.mtsi-va.com/careers/job/1133916684347"},
