@@ -357,11 +357,16 @@ export function renderDirectory(baseId, base, allEmployers, site, template, jobC
   const groups = Object.keys(LABELS.types)
     .map((t) => [t, employers.filter((e) => e.type === t)])
     .filter(([, list]) => list.length)
+    // Each type is a closed bar with its count; searching or picking a type opens the groups with matches.
     .map(([t, list]) => `    <section class="dir-group" id="type-${t}" aria-labelledby="g-${t}">
-      <h2 class="group-title" id="g-${t}">${esc(GROUP_TITLES[t])} <span class="group-n">${list.length}</span></h2>
+      <details class="guide-sec dir-sec">
+      <summary class="guide-bar"><h2 class="group-title" id="g-${t}">${esc(GROUP_TITLES[t])} <span class="group-n">${list.length}</span></h2>${CHEVRON}</summary>
+      <div class="guide-body">
       <ul class="grid">
 ${list.map((e) => renderCard(e, site, jobCounts, 'h3', '../')).join('\n')}
       </ul>
+      </div>
+      </details>
     </section>`)
     .join('\n');
   return fill(template, {

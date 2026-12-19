@@ -628,6 +628,29 @@ try {
     await b.close();
   }
 
+  // 11a-5. Long job-type pages show 12 employers and a "Show more" button; the Employers page groups are closed bars
+  // that open when you search.
+  {
+    const p = await openPage(`${ORIGIN}/jobs/engineering/`, { width: 390 });
+    const look = `(() => { const lis = [...document.querySelectorAll('.jt-grid > li')]; const b = document.querySelector('.show-more-row .btn-more'); return { all: lis.length, onScreen: lis.filter(li => li.checkVisibility()).length, btn: b && !b.hidden ? b.textContent : '' }; })()`;
+    const a = await p.evaluate(look);
+    await p.evaluate(click('.show-more-row .btn-more'));
+    const b = await p.evaluate(look);
+    check('job-type page: 12 employers, then 24 with "Show more"', a.all > 15 && a.onScreen === 12 && /^Show 12 more \(\d+ left\)$/.test(a.btn) && b.onScreen === Math.min(24, a.all), JSON.stringify({ a, b }));
+    await p.close();
+    const d = await openPage(`${ORIGIN}/employers/`, { width: 390 });
+    const closed = await d.evaluate(`[...document.querySelectorAll('.dir-sec')].filter(x => x.open).length`);
+    const setQ = (v) => d.evaluate(`(() => { const i = document.getElementById('dq'); i.value = '${v}'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    await setQ('boeing');
+    await sleep(250);
+    const r = await d.evaluate(`({ open: [...document.querySelectorAll('.dir-group:not([hidden]) .dir-sec')].map(x => x.open), card: !!document.querySelector('.dir-group li:not([hidden]) .card[data-id="boeing"]')?.checkVisibility() })`);
+    await setQ('');
+    await sleep(250);
+    const after = await d.evaluate(`[...document.querySelectorAll('.dir-sec')].filter(x => x.open).length`);
+    check('employers page: groups start closed, a search opens the ones with matches, clearing closes them', closed === 0 && r.open.length >= 1 && r.open.every(Boolean) && r.card && after === 0, JSON.stringify({ closed, r, after }));
+    await d.close();
+  }
+
   // 11b. The "How hiring at Hill works" guide page.
   {
     const G = `${ORIGIN}/how-hiring-works/`;
@@ -1056,7 +1079,7 @@ try {
     const programIds = JSON.parse(await readFile(path.join(ROOT, 'data/missions.json'), 'utf8')).missions.map((m) => m.id);
     for (const [rel, w] of [['programs/', 320], ...programIds.map((id) => [`programs/${id}/`, 320])]) {
       const p = await openPage(`${ORIGIN}/${rel}`, { width: w, height: 640 });
-      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, cards: document.querySelectorAll('.jt-grid .card').length, small: [...document.querySelectorAll('.jt-index a, .jt-related a, .crumbs a, .btn-jobs, .site-footer a')].map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
+      const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, cards: document.querySelectorAll('.jt-grid .card').length, small: [...document.querySelectorAll('.jt-index a, .jt-related a, .crumbs a, .btn-jobs, .site-footer a')].filter(a => a.checkVisibility()).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
       const cardsOk = rel === 'programs/' ? r.cards === 0 : r.cards >= 2;
       check(`${rel} at ${w}px: no sideways scroll, one h1, ${rel === 'programs/' ? 'program links' : 'employer cards'}, 44 px links`, r.sw <= w && r.h1 === 1 && cardsOk && r.small.length === 0, JSON.stringify(r).slice(0, 300));
       await p.close();
