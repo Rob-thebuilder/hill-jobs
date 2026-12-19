@@ -106,19 +106,6 @@
       "sourceUrl": "https://www.otech.edu/current-students/student-success-center/job-coach/"
     },
     {
-      "id": "empire-resume",
-      "name": "Empire Resume",
-      "cost": "paid",
-      "kind": "private",
-      "description": "Ogden-area resume writing service: resumes, cover letters and LinkedIn profiles, including military and federal resumes.",
-      "services": ["Resume writing", "Federal and military resumes", "Cover letters", "LinkedIn profiles"],
-      "who": "Anyone",
-      "city": "Ogden",
-      "url": "https://www.empireresume.com/",
-      "verified": "2026-11",
-      "sourceUrl": "https://www.yelp.com/biz/empire-resume-ogden"
-    },
-    {
       "id": "notus-human-capital",
       "name": "Notus Human Capital",
       "cost": "paid",
