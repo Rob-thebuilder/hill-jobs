@@ -60,7 +60,6 @@
         "Aircraft field support engineer (F-35)",
         "Field service engineer",
         "Research scientist (supportable low observables)",
-        "Logistics analyst",
         "IT systems administrator",
         "Quality assurance inspector (F-35)",
         "Cyber security analyst",
@@ -121,7 +120,7 @@
         "Flight test engineer",
         "Command and control engineer",
         "Engineering technician",
-        "Program control analyst"
+        "Financial analyst"
       ],
       "worksite": { "onBase": true },
       "jobsUrl": "https://jobs.baesystems.com/global/en/search-results?keywords=Hill%20AFB",
@@ -184,13 +183,10 @@
       "type": "prime",
       "description": "F-35 engine (F135) field service engineers on base supporting the 388th Fighter Wing and Ogden ALC",
       "categories": [
-        "engineering",
-        "trades-maintenance"
+        "engineering"
       ],
       "roles": [
-        "F135 field service engineer",
-        "Field service representative",
-        "Engine maintenance technician"
+        "F135 field service engineer"
       ],
       "worksite": { "onBase": true },
       "jobsUrl": "https://careers.rtx.com/global/en/search-results?keywords=Hill%20AFB",
@@ -208,9 +204,7 @@
         "engineering"
       ],
       "roles": [
-        "Rocket engine sustainment engineer",
-        "Field service engineer",
-        "Systems engineer"
+        "Project engineer"
       ],
       "worksite": { "onBase": true },
       "jobsUrl": "https://careers.l3harris.com/en/search-jobs/Utah",
@@ -233,7 +227,6 @@
       ],
       "roles": [
         "Aircraft painter",
-        "Stealth coatings (LO) technician",
         "Composite/plastic fabricator",
         "Sheet metal mechanic",
         "Aircraft mechanic",
@@ -241,7 +234,6 @@
         "Electronic integrated systems mechanic",
         "Electronics mechanic",
         "Aircraft engine mechanic",
-        "Nondestructive tester (NDI)",
         "Machinist",
         "Electroplater",
         "Powered support systems mechanic",
@@ -257,9 +249,6 @@
         "Telecommunications specialist",
         "Logistics management specialist",
         "Administrative support specialist",
-        "Welder",
-        "Aircraft electrician",
-        "HVAC equipment mechanic",
         "Facilities maintenance mechanic",
         "Firefighter",
         "Emergency vehicle dispatcher",
@@ -466,7 +455,6 @@
       ],
       "roles": [
         "Aircraft mechanic (F-35)",
-        "Low observable (LO) technician",
         "Aircraft ordnance systems mechanic",
         "Electronic integrated systems mechanic",
         "Aircraft overhaul leader",
@@ -547,10 +535,8 @@
         "Composite technician",
         "Aerospace coater",
         "Sheet metal technician",
-        "Aircraft structural repair technician",
         "Machinist",
-        "Structures engineer",
-        "Logistics specialist",
+        "Mechanical engineer",
         "Quality inspector"
       ],
       "worksite": { "offBase": ["Layton"] },
@@ -616,8 +602,7 @@
         "Java web developer",
         "Systems analyst",
         "Configuration manager",
-        "Software developer",
-        "Database developer (Oracle)"
+        "Software developer"
       ],
       "worksite": { "offBase": ["Clearfield"] },
       "jobsUrl": "https://systemsimplementers.isolvedhire.com/jobs/",
@@ -637,10 +622,7 @@
         "logistics-supply"
       ],
       "roles": [
-        "Test systems hardware/software engineer",
-        "Test and evaluation engineer",
-        "Electronics technician",
-        "Software engineer"
+        "Operational language analyst"
       ],
       "jobsUrl": "https://searchcareers.caci.com/careers?location=Hill%20AFB%2C%20UT",
       "secondaryUrl": null,
@@ -659,8 +641,6 @@
       "roles": [
         "Warehouse specialist",
         "Shipper/packer",
-        "Forklift operator",
-        "Material handler",
         "Warehouse team lead"
       ],
       "worksite": { "onBase": true },
@@ -695,14 +675,10 @@
       "type": "services",
       "description": "Engineering support for the F-16 program office at Hill AFB and F-35 paint booth construction there",
       "categories": [
-        "engineering",
-        "trades-maintenance"
+        "engineering"
       ],
       "roles": [
-        "Systems engineer (F-16 design and interface)",
-        "Engineering technician (F-16 avionics)",
-        "Electrical engineer",
-        "Avionics technician"
+        "Systems engineer (F-16 design and interface)"
       ],
       "jobsUrl": "https://jobs.dayforcehcm.com/brs/SGSCANDIDATEPORTAL",
       "secondaryUrl": null,
@@ -1243,8 +1219,7 @@
         "Senior logistics manager",
         "Senior network services engineer",
         "Senior test manager",
-        "Senior acquisition intel specialist",
-        "Test engineer"
+        "Senior acquisition intel specialist"
       ],
       "jobsUrl": "https://careers.astrion.us/jobs?keywords=Hill%20AFB",
       "secondaryUrl": null,
@@ -1969,8 +1944,7 @@
         "DevSecOps engineer",
         "Security control assessor representative (SCAR)",
         "Penetration tester",
-        "Test planner and manager",
-        "Senior systems test engineer (cloud)"
+        "Test planner and manager"
       ],
       "worksite": { "onBase": true },
       "aliases": [
@@ -1992,8 +1966,7 @@
       ],
       "roles": [
         "Electrical critical facility technician",
-        "Mechanical (HVAC) critical facility technician",
-        "Facilities engineering manager"
+        "Mechanical (HVAC) critical facility technician"
       ],
       "worksite": { "onBase": true },
       "aliases": [
@@ -2019,8 +1992,7 @@
       "roles": [
         "Avionics engineer (F-22)",
         "Senior software engineer (F-22)",
-        "Senior safety manager (F-22)",
-        "Acquisition program manager (F-22)"
+        "Senior safety manager (F-22)"
       ],
       "worksite": { "onBase": true },
       "aliases": [
