@@ -195,14 +195,16 @@ test('new synonym groups find the right roles', () => {
 
 test('base fire, police and building-trades searches find Air Force civilian jobs', () => {
   const af = 'air-force-civilian-hill';
-  for (const q of ['firefighter', 'fire fighter', 'police', 'law enforcement', 'security guard', 'hvac', 'air conditioning', 'welder', 'dispatcher']) {
+  // Welder and HVAC came off this card Dec 19, 2026: no Hill posting for either since 2017 (data/ROLES-REVIEW.md).
+  for (const q of ['firefighter', 'fire fighter', 'police', 'law enforcement', 'security guard', 'dispatcher']) {
     assert.ok(ids(q).includes(af), `"${q}" should find ${af}`);
   }
   assert.match(Search.explain(run('security guard')[af].reasons), /Police officer/);
   // "security guard" means physical security, not information-system security officers (ISSOs).
   for (const isso of ['accenture-federal', 'command-cyber-solutions', 'fed95']) assert.ok(!ids('security guard').includes(isso), isso);
   assert.ok(ids('teacher').includes('75th-force-support-squadron'), 'teacher -> child and youth program assistant');
-  assert.ok(ids('hvacr').includes(af), 'hvacr is the same as hvac');
+  assert.ok(ids('hvac').includes('mc-dean'), 'hvac finds the HVAC critical facility technicians');
+  assert.deepEqual(ids('hvacr').sort(), ids('hvac').sort(), 'hvacr is the same as hvac');
 });
 
 // The page passes each employer's categories and the category words (see build.mjs searchData).
