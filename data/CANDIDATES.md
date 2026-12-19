@@ -61,8 +61,8 @@ For the Monday scan, which can open boards in the built-in browser on Rob's Mac.
 The rule needs a job on the company's own board, so these are closed. Reopen one if its board turns up (the weekly employer-leads check will show new Hill contracts).
 Maintenance Engineers, T Square Logistics Services, OM Group, LOGMET, Titan Facility Services, Haight Bey & Associates, Design Criteria Inc., Mark G. Miller Inc., Moore Good Ideas, Katmai Professional Services, Anautics, Information Technology Strategies, Optimum Governmental Solutions, Amatriot.
 
-### Still Rob's call (1)
-Mission Support Inc. (Clearfield aircraft-parts depot repair, off base): in scope or not? (master to-do, decisions waiting).
+### Decided by Rob (1)
+Mission Support Inc. (Clearfield aircraft-parts depot repair, off base): **yes, Dec 19**, added to the off-base aerospace list (see that section).
 
 ### Seen along the way, not checked
 CW Resources (janitor/custodian at Hill AFB and Clearfield, on recruiter.com) and an Odyssey equipment specialist and program manager in Ogden (Odyssey is already listed).
@@ -2054,4 +2054,5 @@ Rob chose (Dec 7) to show aerospace plants **near** Hill that were skipped as su
 | Barnes Aerospace | yes | [barnesaero.com/careers](https://www.barnesaero.com/careers) (lists Ogden, UT; UKG board) | Ogden division, 1025 S Depot Dr: CNC machinists, welders, assemblers, chemical process operators, manufacturing and quality engineers (2026 postings). |
 | Janicki Industries | yes | [janicki.com/careers](https://www.janicki.com/careers/) (lists Layton, UT) | Layton plant machines large carbon-fiber and aluminum structures for aerospace and space: mill technicians, CNC programmers, mechatronics and production technicians (OTECH job board, 2026). |
 | Apogee Worx | yes | [apogeeworx.com/careers](https://www.apogeeworx.com/careers/) (resumes to the HR email on that page) | Ogden, 1400 W 4400 S. [GO Utah (2021)](https://business.utah.gov/news/aerospace-company-apogee-worx-will-expand-its-ogden-location/): aircraft systems integration with contracts upgrading Ogden ALC-supported aircraft such as the A-10C; up to 100 new jobs over eight years. Careers page (Dec 2026): 15 openings: engineers and interns, designer, technical writer, production, sheet metal and avionics technicians, logistician. |
+| Mission Support Inc. | yes (Dec 19, Rob) | [missionsupport.us](https://missionsupport.us/): a "new website coming soon" page with no careers link, so the card links it and says to call 801-773-7900 | Building Z-15, Freeport Center, Clearfield. Its own page: overhaul, repair and manufacture of airframe, flight controls and landing gear for government and aviation partners since 1990; AS9100 and ISO 9001:2015. Earlier rounds found aircraft sheet metal mechanic postings in Clearfield and Air Force B-52 strut and duct repair worked there; no live posting could be opened Dec 19. Swap the link for its careers page when the full site launches. |
 | Petersen Inc. | not yet | petersenincorporated.com couldn't be opened by the automated check | Ogden fabricator and machine shop (welders, machinists, NDE inspectors). Add once its own careers page is confirmed in a browser. |
