@@ -1549,7 +1549,11 @@ export function renderUpdateForm(site) {
 
 export function renderAbout(site, template, employerCount) {
   const root = site.siteUrl.replace(/\/$/, '');
-  const blurb = `${site.siteName} (${new URL(root).host}) is a free directory of the ${employerCount} employers hiring at Hill AFB, with direct links to each careers page, job fairs, training and resume help.`;
+  // "That hire at and around", not "hiring at": some listed employers have no opening on a given day,
+  // and some work near the base rather than on it. Other sites paste this text, so it stays careful.
+  const blurb = `${site.siteName} (${new URL(root).host}) is a free, independent directory of the ${employerCount} employers that hire at and around Hill AFB, with direct links to each careers page, plus job fairs, training and resume help.`;
+  const subscribeUrl = newsletterReady(site) ? site.newsletter.subscribeUrl : null;
+  const linkHtml = `<a href="${root}/">${site.siteName}: jobs at Hill AFB</a>`;
   const updateForm = renderUpdateForm(site);
   return fill(template, {
     analytics: renderAnalytics(site),
@@ -1559,6 +1563,10 @@ export function renderAbout(site, template, employerCount) {
     siteUrl: esc(root + '/'),
     count: String(employerCount),
     blurb: esc(blurb),
+    blurbEmail: subscribeUrl
+      ? `      <p class="blurb-email">Free Tuesday email with new Hill jobs: <a href="${esc(subscribeUrl)}">${esc(subscribeUrl.replace(/^https:\/\//, ''))}</a></p>\n`
+      : '',
+    linkHtml: esc(linkHtml),
     updateForm: updateForm
       ? updateForm
       : '<p>A request form will be posted here soon.</p>',
