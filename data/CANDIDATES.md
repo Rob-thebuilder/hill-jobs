@@ -10,6 +10,63 @@ Add a company when **both** hold:
 
 Rounds 1-13 also asked for 3+ kinds of Hill roles. That part is gone, so companies held back only for having one or two kinds can be rechecked. Still skipped: staffing agencies recruiting for a client, construction crews, one-off equipment or service visits, supply-only firms, and postings that depend on a contract the company hasn't won.
 
+## Round 15 (2026-12-19): lead cleanup, no one added
+
+Rob asked Dec 19 to cut the open-lead backlog. Every open lead from Rounds 10–14 was checked against the add rule (a real Hill-area workforce **and** a Hill-area job open today on the company's **own** board). Rob decided the same day that a lead failing the rule is closed. Nothing is added here: the three that pass go to the Monday employer scan, which writes their full entries. Pages were read with a fetch tool, not a browser, so boards that load by script couldn't be read.
+
+### Pass the rule: add at the Monday scan (3)
+| Employer | Own-board evidence (Dec 19) |
+|---|---|
+| RedTrace Technologies | [JazzHR board](https://redtracetechnologiesinc.applytojob.com/apply): Activity Security Representative I, Hill AFB, UT (1 of 47 openings, undated). Read live. |
+| TAC Integrated Solutions | [CATS board](https://tac.catsone.com/careers/127432/jobs/16789140-Activity-Security-Representative-II): Activity Security Representative II, Hill AFB, UT, Apply button live. |
+| Ladgov | [Own board](https://httpsladgovcomjobopenings.applytojob.com/apply), linked from ladgov.com: Protestant worship musician, music director and musician, all Hill AFB, UT (on-base chapel; likely part time). Stored copy dated Dec 18. |
+
+### Recheck live at the Monday scan (3)
+Read only from stored copies of unknown date, so the jobs may have closed.
+| Employer | Evidence |
+|---|---|
+| PeopleTec | Own iCIMS board: Systems Engineer and Junior Systems Engineer, Ogden, "Hill Air Force Base team" ([3878](https://futurecareers-peopletec.icims.com/jobs/3878/systems-engineer/job), [3879](https://futurecareers-peopletec.icims.com/jobs/3879/junior-systems-engineer/job)). |
+| CALIBRE Systems | [Own board, page 2](https://careers.calibresys.com/?page=2): VA Benefits Advisor - Hill AFB, Ogden. |
+| D2DInc (Design To Delivery) | [Own board](https://d2dinc.applytojob.com/apply/bKbCug7tF2/Senior-Engineering-Technician): Senior Engineering Technician, "Hill AFB, Utah area". |
+
+### Still open: board couldn't be read without a browser (10)
+For the Monday scan, which can open boards in the built-in browser on Rob's Mac.
+| Employer | Why |
+|---|---|
+| AllSource Global Management | PrismHR board needs a login. Also check whether it's a labor supplier (skipped by the rule). |
+| Goldbelt Frontier | iCIMS search blocked; the one Ogden copy found expired Sep 25, 2026. |
+| Strategic Technology Institute (STi) | Its job portal loads by script; an aggregator shows Aircraft Mechanic II at Hill (DOCAT5), about May 2026. |
+| Chickasaw Business Solutions | Workday loads by script. |
+| Textron Systems | "Hill AFB" is a filter option on its own search page, so it likely has a live Hill job; the filtered page was blocked. |
+| Parsons | jobs.parsons.com blocks fetches. |
+| Leader Communications | Its ADP board couldn't be fetched. |
+| Nelson Enterprise Technology Services | Site couldn't be fetched. |
+| CGI Federal | Own board not reached; job-board copies show a Jr. Computer Systems Analyst in Ogden / Hill AFB. |
+| DecisionPoint | Own iCIMS list was cut off and most rows show no place: no Utah job seen, but the check isn't complete. |
+
+### Closed: fails the rule (9)
+| Employer | Why |
+|---|---|
+| Kay and Associates (KAI) | Hill postings say "PENDING CONTRACT AWARD". |
+| Flatter | Hill postings are "in support of a proposal". |
+| Constellation Technologies | [Own board](https://jobs.lever.co/cti-md): every job in MD, VA, GA or CO. |
+| Targeted Solutions | [Own board](https://tsllcva.bamboohr.com/careers/list): 26 jobs, none in Utah. |
+| LMR Technical Group | Its careers page lists no jobs; copies show none in Utah. |
+| R&K Enterprise Solutions | No own board found; its only Utah job is a remote TSA role in Salt Lake City. No Hill tie. |
+| PGTEK | [Own board](https://apply.workable.com/pgtek/jobs/view/7D21F2CCEA.md): Ogden is one of 5 hybrid sites; the posting never names Hill. Reopen if the Ogden site is shown to support Hill. |
+| Tetra Tech | The only own-board hit (Salt Lake City, Apr 2024) is closed. |
+| Filius | No own board; the one Ogden copy closed May 4, 2026. |
+
+### Closed: no careers board found (14)
+The rule needs a job on the company's own board, so these are closed. Reopen one if its board turns up (the weekly employer-leads check will show new Hill contracts).
+Maintenance Engineers, T Square Logistics Services, OM Group, LOGMET, Titan Facility Services, Haight Bey & Associates, Design Criteria Inc., Mark G. Miller Inc., Moore Good Ideas, Katmai Professional Services, Anautics, Information Technology Strategies, Optimum Governmental Solutions, Amatriot.
+
+### Still Rob's call (1)
+Mission Support Inc. (Clearfield aircraft-parts depot repair, off base): in scope or not? (master to-do, decisions waiting).
+
+### Seen along the way, not checked
+CW Resources (janitor/custodian at Hill AFB and Clearfield, on recruiter.com) and an Odyssey equipment specialist and program manager in Ogden (Odyssey is already listed).
+
 ## Round 14 (2026-12-16): own boards read in a real browser
 
 Sources: web and job-board searches for Hill AFB, Ogden, Clearfield, Layton and Roy; USAspending orders performed at Hill; and rechecks of the open leads from Rounds 7-13, with careers boards read in the built-in browser on Rob's Mac. Same rule as Rounds 7-13: a real Hill workforce, the company's own careers board showing a Hill-area opening today, and 3+ kinds of Hill roles.
@@ -25,7 +82,7 @@ Sources: web and job-board searches for Hill AFB, Ogden, Clearfield, Layton and 
 | The JAAW Group | Cloud Engineer and Information System Security Officer, both on site at Hill AFB. | [Own BambooHR board](https://thejaawgroup.bamboohr.com/careers). Utah veteran-owned small business. Added under the new rule. |
 | Modern Technology Solutions (MTSI) | System Architecture Engineer and Senior Test Operations Engineer, Ogden and Hill AFB, for ICBM programs. | [Own board, Ogden search](https://talent.mtsi-va.com/careers?location=Ogden%2C%20UT%2C%20United%20States&domain=mtsi-va.com). Added under the new rule. |
 
-### Close: recheck next time
+### Close: recheck next time (settled Dec 19: see Round 15)
 | Employer | What we found |
 |---|---|
 | Flatter | New name. Five or so Hill IT postings (service desk, network engineer, configuration manager, IT project manager, client support), all "in support of a proposal". Add only if it wins the work. |
@@ -47,10 +104,10 @@ Sources: web and job-board searches for Hill AFB, Ogden, Clearfield, Layton and 
 ### Skipped (by the usual rules)
 Staffing firms: SNI, TEKsystems, Insight Global, Zachary Piper.
 
-### Recheck first under the new rule
+### Recheck first under the new rule (settled Dec 19: see Round 15)
 Held back for too few kinds of roles: RedTrace, Constellation Technologies, Information Technology Strategies, PeopleTec, DecisionPoint, Optimum Governmental Solutions, PGTEK, TAC Integrated Solutions, Targeted Solutions, R&K Enterprise Solutions, LMR, CALIBRE, STi, Tetra Tech, Ladgov. Each needs a Hill job open on its own board the day it's added.
 
-### Not rechecked this round
+### Not rechecked this round (settled Dec 19: see Round 15)
 Amatriot, D2DInc, LMR, STi, Filius, CALIBRE.
 
 ## Round 13 (2026-12-14): weekly scan
@@ -115,7 +172,7 @@ Sources: every ClearanceJobs posting listed in Hill AFB (122), Clearfield (124),
 ### Name fix
 - **Potawatomi Federal Solutions** postings at Hill (Computer Hardware Engineer, Senior Data Scientist) are on the Taleo board Command Cyber Solutions uses (org PFS, cws 51). Potawatomi is Command Cyber's parent, already listed. Added to `discovery.json` aliases; no new card.
 
-### Close: recheck next week
+### Close: recheck next week (settled Dec 19: see Round 15)
 | Employer | What we found |
 |---|---|
 | Modern Technology Solutions (MTSI) | Own board (talent.mtsi-va.com): System Architecture Engineer and Senior Test Operations Engineer, "Hill AFB, UT" and Ogden, for ICBM test work at the Air Force Nuclear Weapons Center. Two kinds of roles; one more qualifies it. |
@@ -202,7 +259,7 @@ Sources: the 10 "new this week" companies in the employer-leads issue (#26, refr
 
 Source: every Hill-area contract record in USAspending, pulled directly from its API: 3,411 prime contracts performed at Hill (ZIP 84056), 377 Air Force contracts performed in nearby ZIPs (Clearfield, Layton, Roy, Riverdale, Ogden, Kaysville, Syracuse, Brigham City), 45 subcontracts performed at Hill, and 623 subcontracts won by Hill-area companies. That's 865 companies. 42 are already on the site and 98 were reviewed in earlier rounds. Of the 724 never reviewed, 323 had at least one service contract; the rest were equipment, software, furniture, construction or rentals. Hand-sorting the 323 left the companies below. **No one was added this round**: careers boards still need to be opened to confirm a Hill opening today (the weekly scan picks these up first).
 
-### Strong leads: on-base workforce, Hill postings found (confirm the company's own board)
+### Strong leads: on-base workforce, Hill postings found (confirm the company's own board) (settled Dec 19: see Round 15)
 | Employer | What we found |
 |---|---|
 | AllSource Global Management | Overhead production support and AMXP operations task orders at Hill (skilled labor for the depot). Its own PrismHR board has posted a Material Support Technician, "Division: Hill AFB" (Layton). The board needs a login to browse, so check it in a browser. |
@@ -213,7 +270,7 @@ Source: every Hill-area contract record in USAspending, pulled directly from its
 | Strategic Technology Institute (STi) | Already a maybe (Round 3). Now posting Aircraft Mechanic II at Hill under the Depot On-Site Contract Augmentee Teams 5 (DOCAT5) task order for the 309th CMXG (ClearanceJobs). If its own board shows 3+ Hill roles, it qualifies. |
 | Kay and Associates (KAI) | Reviewed before. Aircraft Mechanic II and Machinist postings at the 309th CMXG, Hill AFB, marked "pending contract award". Recheck once the award is final. |
 
-### Worth a look: on-base service contracts, no postings found yet
+### Worth a look: on-base service contracts, no postings found yet (settled Dec 19: see Round 15)
 | Employer | Hill work in the contract data |
 |---|---|
 | T Square Logistics Services | Transient alert services at Hill (flight line). |
