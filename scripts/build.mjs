@@ -411,6 +411,12 @@ export function similarEmployers(e, allEmployers, n = 6) {
 
 const MAX_PAGE_TITLES = 20;
 
+/** The employer page's h1: says "jobs" and Hill once, for searches like "<employer> jobs Hill AFB". */
+export function employerHeading(e, base) {
+  if (/\bjobs\b/i.test(e.name)) return e.name;
+  return /\bHill\b/.test(e.name) ? `${e.name} jobs` : `${e.name} jobs at ${base.name}`;
+}
+
 /** One employer's own page: what they do at Hill, kinds of work, live job titles, similar employers. */
 export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null, careerChecked = null, missions = null) {
   const root = site.siteUrl.replace(/\/$/, '');
@@ -534,6 +540,7 @@ ${sim.map((o) => `      <li><a href="../${esc(o.id)}/">${esc(o.name)}</a> <span 
     type: esc(e.type),
     typeLabel: esc(LABELS.types[e.type]),
     baseLabel: esc(label),
+    heading: esc(employerHeading(e, base)),
     openJobs: openJobsLine(e.id, jobCounts) ? `    ${openJobsLine(e.id, jobCounts)}` : '',
     jobsUrl: esc(e.jobsUrl),
     id: esc(e.id),

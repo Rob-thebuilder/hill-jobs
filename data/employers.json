@@ -1629,7 +1629,27 @@
       "jobsUrl": "https://guidehouse.wd1.myworkdayjobs.com/External?q=Hill%20AFB",
       "secondaryUrl": null,
       "verified": "2026-11",
-      "sourceUrl": "https://guidehouse.dejobs.org/hill-afb-ut/materials-engineer/B6E2EC00CA374C48A0C5846280E655AD/job/"
+      "sourceUrl": "https://guidehouse.dejobs.org/hill-afb-ut/materials-engineer/B6E2EC00CA374C48A0C5846280E655AD/job/",
+      "page": {
+        "title": "Guidehouse jobs at Hill AFB: ICBM engineering",
+        "description": "Guidehouse engineering jobs at Hill AFB: the Air Force ICBM support contract behind them, what it covers, and other companies on ICBM work.",
+        "more": [
+          "Guidehouse holds the Air Force Nuclear Weapons Center's ICBM Integration Support Contract (ISC 2.0), awarded in April 2024 for 18 years. It covers today's Minuteman III and its replacement, the Sentinel.",
+          "The work supports the Air Force's ICBM Systems Directorate at Hill, which now runs Minuteman III and Sentinel as one directorate after the two were merged."
+        ],
+        "tips": [
+          "Guidehouse hires for many other clients across the country. Search for Hill AFB on its careers site and check each posting's location before you apply."
+        ],
+        "related": {
+          "text": "Other companies on ICBM work at Hill:",
+          "ids": [
+            "northrop-grumman",
+            "bae-systems",
+            "spa"
+          ]
+        },
+        "checked": "2026-12"
+      }
     },
     {
       "id": "viranim",
@@ -1826,7 +1846,27 @@
       "jobsUrl": "https://careers-americansystems.icims.com/jobs/search?ss=1&searchKeyword=Hill",
       "secondaryUrl": null,
       "verified": "2026-11",
-      "sourceUrl": "https://careers-americansystems.icims.com/jobs/5785/operations-research-analyst%2c-senior/job"
+      "sourceUrl": "https://careers-americansystems.icims.com/jobs/5785/operations-research-analyst%2c-senior/job",
+      "page": {
+        "title": "American Systems jobs at Hill AFB: ICBM test analysis",
+        "description": "American Systems jobs at Hill AFB: analysts and engineers on ICBM programs, including the Air Force's Sentinel operational test team.",
+        "more": [
+          "At Hill, American Systems puts analysts on the Air Force Operational Test and Evaluation Center's ICBM test team. AFOTEC Detachment 3 at Hill tests nuclear systems in realistic conditions; its main program now is the LGM-35A Sentinel, which replaces Minuteman III.",
+          "The operations research work leans on statistics: planning test events, choosing the statistical methods, building models and tools, and briefing results to senior leaders."
+        ],
+        "tips": [
+          "Search for Hill on American Systems' careers site. Its Hill jobs are listed under the location \"US-UT-Hill Air Force Base\".",
+          "Clearance and experience needs differ from one posting to the next. Go by the posting you're applying to."
+        ],
+        "related": {
+          "text": "Other companies on ICBM testing at Hill:",
+          "ids": [
+            "axient",
+            "mtsi"
+          ]
+        },
+        "checked": "2026-12"
+      }
     },
     {
       "id": "gmre",
@@ -1910,7 +1950,26 @@
       "jobsUrl": "https://phh.tbe.taleo.net/phh04/ats/careers/v2/jobSearch?act=redirectCwsV2&cws=37&org=DCSCORP2",
       "secondaryUrl": "https://www.clearancejobs.com/jobs/dcs-corporation/utah",
       "verified": "2026-12",
-      "sourceUrl": "https://phh.tbe.taleo.net/phh04/ats/careers/requisition.jsp?org=DCSCORP2&cws=37&rid=8667"
+      "sourceUrl": "https://phh.tbe.taleo.net/phh04/ats/careers/requisition.jsp?org=DCSCORP2&cws=37&rid=8667",
+      "page": {
+        "title": "DCS Corporation jobs at Hill AFB: C3BM engineering",
+        "description": "DCS Corporation jobs at Hill AFB: the Air Force office they support, why many engineering jobs are cybersecurity work, and how to find them.",
+        "more": [
+          "DCS engineers at Hill work on base for the Air Force Life Cycle Management Center's C3BM office (command, control, communications and battle management), in its Aerospace Dominance Enabler Division.",
+          "Some of these jobs carry an engineering title but are mostly cybersecurity work: risk assessments, checking security controls, and the paperwork to get Air Force systems approved under the Risk Management Framework (RMF). Read the duties, not just the title."
+        ],
+        "tips": [
+          "Search for Ogden, UT on DCS's careers site. Its Hill jobs are listed under Ogden.",
+          "Clearance and experience needs differ from one posting to the next. Go by the posting you're applying to."
+        ],
+        "related": {
+          "text": "Another contractor supporting the C3BM office at Hill:",
+          "ids": [
+            "odyssey-systems"
+          ]
+        },
+        "checked": "2026-12"
+      }
     },
     {
       "id": "nexone",
@@ -2010,7 +2069,25 @@
       "jobsUrl": "https://epeerless.com/careers/?postalCode=84015&distance=25mi",
       "secondaryUrl": null,
       "verified": "2026-12",
-      "sourceUrl": "https://epeerless.com/careers/?distance=25mi&jobId=b1d286c4-1c49-a3b1-e39b-cb2b2975a6ba"
+      "sourceUrl": "https://epeerless.com/careers/?distance=25mi&jobId=b1d286c4-1c49-a3b1-e39b-cb2b2975a6ba",
+      "page": {
+        "title": "Peerless Technologies jobs at Hill AFB: F-22 support",
+        "description": "Peerless Technologies jobs at Hill AFB: staff for the F-22 program office's sustainment branch, and where most of its F-22 jobs are instead.",
+        "more": [
+          "Peerless has supported the F-22 Raptor program office since 2012. Most of that work is at Wright-Patterson AFB in Ohio, with some positions at Hill.",
+          "Hill is also where all F-22 depot maintenance is done, at the Ogden Air Logistics Complex."
+        ],
+        "tips": [
+          "Most Peerless F-22 jobs are in Ohio. Check that the posting says Hill AFB or Utah before you apply."
+        ],
+        "related": {
+          "text": "The Air Force's own F-22 depot jobs at Hill are federal civilian positions:",
+          "ids": [
+            "air-force-civilian-hill"
+          ]
+        },
+        "checked": "2026-12"
+      }
     },
     {
       "id": "davidson-technologies",

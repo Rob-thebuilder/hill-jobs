@@ -1,6 +1,6 @@
 # Employer page details: review sheet
 
-Evidence for the `page` blocks in `data/employers.json` (extra content on six employer pages). Researched 2026-12-16. **Nothing here is approved until you've checked it.**
+Evidence for the `page` blocks in `data/employers.json` (extra content on ten employer pages). First six researched 2026-12-16; four more 2026-12-20 (see the last section). **Nothing here is approved until you've checked it.**
 
 - **high:** read on the organization's own page, a .gov/.mil page, or our own daily record of openings.
 - **medium:** read on a site that republished the posting, because the original couldn't be opened in full.
@@ -36,3 +36,19 @@ Evidence for the `page` blocks in `data/employers.json` (extra content on six em
 | ES3 | A different ES3 runs a grocery warehouse in York, PA | [ES3, LLC posting](https://www.careerbuilder.com/job-details/warehouse-order-selector-1st-shift-york-pa--f3ab6fcc-e165-47ff-a4e9-95ed26444007) |
 | HGL | Groundwater areas still tested near Hill | [hill.af.mil](https://www.hill.af.mil/Home/Environmental/IAP/) |
 | All federal pages | Federal resumes are limited to two pages (every federal employer page used to say "long, detailed resume", which was out of date) | [USAJOBS](https://help.usajobs.gov/faq/application/documents/resume/page-limit) |
+
+## Batch 2: four near-copy pages (2026-12-20)
+
+Picked by the Dec 20 SEO audit (`seo-audits.md` in the project): employer pages with no tracked openings whose text overlapped most with other employer pages. Same rules as above: no pay, no contract dollar values, no job requirements. All four rows are **high** (employer's own posting or site, or a .mil page). **Nothing here is approved until you've checked it.**
+
+| Employer | Fact | Source |
+|---|---|---|
+| American Systems | Analysts on AFOTEC's ICBM operational test team, focused on Sentinel; statistics-heavy duties (test planning, methods, models, briefings); location shown as "US-UT-HIll Air Force Base" | American Systems' own posting: [careers-americansystems.icims.com job 5785](https://careers-americansystems.icims.com/jobs/5785/operations-research-analyst%2c-senior/job) |
+| American Systems | AFOTEC Detachment 3 is at Hill and tests strategic nuclear systems in operationally realistic environments | [afotec.af.mil](https://www.afotec.af.mil/News/New-Stories/Article/3512250/afotec-stands-up-operating-location-at-vandenberg-sfb/); [afnwc.af.mil, 2020](https://www.afnwc.af.mil/News/Article/2399961/afotec-stands-up-gbsd-icbm-detachment) |
+| DCS | Supports the Aerospace Dominance Enabler Division (AFLCMC/C3BM) at Hill; on site; duties mostly cybersecurity and RMF under an engineering title; listed under Ogden, UT | DCS's own posting: [Taleo requisition 8667](https://phh.tbe.taleo.net/phh04/ats/careers/requisition.jsp?org=DCSCORP2&cws=37&rid=8667) |
+| Guidehouse | ISC 2.0, awarded April 2024, 18 years, covers Minuteman III and Sentinel | [guidehouse.com](https://guidehouse.com/news/defense/2024/icbm-win) |
+| Guidehouse | AFNWC merged its Minuteman III and Sentinel directorates into one ICBM Systems Directorate at Hill | [kirtland.af.mil](https://www.kirtland.af.mil/News/Article/3886485/air-force-nuclear-weapons-center-stands-up-merged-icbm-systems-directorate) |
+| Peerless | On the F-22 program since 2012; bulk of the work at Wright-Patterson, positions also at Hill | [epeerless.com, Sep 2019](https://epeerless.com/?p=5143) (older; the Hill sustainment-branch jobs themselves were confirmed on Peerless's careers site 2026-12) |
+| Peerless | All F-22 depot maintenance consolidated at the Ogden ALC, Hill AFB | [af.mil](https://www.af.mil/News/Article-Display/Article/109120/air-force-to-consolidate-f-22-depot-maintenance-at-hill-afb/) |
+
+**Left out on purpose:** Guidehouse's expected headcount and Clearfield office (only seen in a republished press release, not on Guidehouse's own page); STS Systems Defense (the only detail found was a republished Dice posting, medium confidence; F-16 avionics modification design work) and Illumination Works (posting couldn't be opened). Both stay as they are until a first-party source turns up.
