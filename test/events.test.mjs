@@ -241,3 +241,23 @@ test('the page has three tabs and three panels, with counts', async () => {
   assert.equal((html.match(/<h1>/g) || []).length, 1);
   assert.match(html, /<p class="eyebrow">Hill AFB, Utah<\/p>/);
 });
+
+test('job fairs page: a yearly event with a date coming up shows once, and the rest fold into one bar', () => {
+  const vjf = eventsFile.annual.find((a) => a.id === 'utah-virtual-job-fair');
+  const list = [
+    { ...ev('2027-01-07T10:00', 'Utah Statewide Virtual Job Fair'), id: 'utah-virtual-job-fair-2027-01' },
+    ev('2027-01-20T10:00', 'Some Other Fair'),
+  ];
+  const html = renderEventsPanel(list, eventsFile.annual, '', { intro: false });
+  assert.ok(vjf);
+  assert.equal((html.match(/id="an-utah-virtual-job-fair"/g) || []).length, 1, 'one anchor for the yearly event');
+  assert.match(html, /<article class="event-card" id="an-utah-virtual-job-fair"/, 'its old link lands on the dated card');
+  assert.ok(!html.includes('<article class="annual-card" aria-labelledby="an-utah-virtual-job-fair"'), 'no second card');
+  const n = eventsFile.annual.length - 1;
+  assert.match(html, /<section id="annual" class="annual-sec" aria-labelledby="annual-h">\n<details class="peek annual-peek">/);
+  assert.match(strip(html), new RegExp(`Yearly events to watch for ${n} that come back each year`));
+  assert.equal((html.match(/class="annual-card"/g) || []).length, n);
+  // Matched by title too (calendar events don't share our ids).
+  const byTitle = renderEventsPanel([ev('2027-09-09', 'Hill AFB Area Veterans Job Fair')], eventsFile.annual, '', { intro: false });
+  assert.match(byTitle, /<article class="event-card" id="an-hill-veterans-job-fair"/);
+});

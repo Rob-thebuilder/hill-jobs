@@ -734,6 +734,13 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .train-card .desc { font-size: .95rem; }
 .train-jobs { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .train-jobs-row dd { margin: -.65rem 0; }
+/* Job Fairs: the yearly events fold into one bar above "More event calendars". */
+.annual-sec { margin-top: 1.5rem; scroll-margin-top: 1rem; }
+.annual-peek .peek-body { padding-top: .6rem; }
+.annual-sec + .more-cal-peek { margin-top: .6rem; }
+.event-card:target { outline: 3px solid var(--amber); outline-offset: 2px; scroll-margin-top: 1rem; }
+/* A link to one yearly event lands with its card's top in view, not with the heading flush at the edge. */
+.annual-card h3[id] { scroll-margin-top: 2rem; }
 .more-cal-peek { margin-top: 1.5rem; }
 .more-cal-peek .peek-body { padding-top: .4rem; }
 .paths-list { margin: 0; padding-left: 1.25rem; max-width: 70ch; }

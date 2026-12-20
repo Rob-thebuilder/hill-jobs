@@ -305,6 +305,24 @@ try {
     check('a shared ?tab=events link opens the Events tab', t.visible === 'events', t.visible);
     const r = await e.evaluate(`({ upcoming: document.querySelectorAll('#events .event-card').length, annual: document.querySelectorAll('#events .annual-card').length, empty: !!document.querySelector('#events .empty-note'), more: document.querySelector('#events .ev-more a')?.getAttribute('href') })`);
     check('events tab lists upcoming events (or says none), then links to the yearly events on Job Fairs', (r.upcoming > 0 || r.empty) && r.annual === 0 && r.more === 'job-fairs/#annual', JSON.stringify(r));
+    {
+      // Job Fairs: yearly events fold into one closed bar; none repeats a dated card; links open the bar.
+      const JF = `${ORIGIN}/job-fairs/`;
+      const jf = await openPage(JF, { width: 390 });
+      const norm = "t => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()";
+      const st = await jf.evaluate(`(() => { const n = ${norm}; const dated = [...document.querySelectorAll('.event-card h3')].map(h => n(h.textContent)); const yearly = [...document.querySelectorAll('.annual-card h3')].map(h => n(h.textContent)); const d = document.querySelector('#annual > details'); return { open: d.open, shownCards: [...document.querySelectorAll('.annual-card')].filter(c => c.checkVisibility()).length, yearly: yearly.length, dupes: yearly.filter(t => dated.includes(t)), h: Math.round(d.querySelector('summary').getBoundingClientRect().height), sw: document.documentElement.scrollWidth }; })()`);
+      await jf.evaluate(click('#annual summary'));
+      const opened = await jf.evaluate(`[...document.querySelectorAll('.annual-card')].filter(c => c.checkVisibility()).length`);
+      check('job fairs: yearly events are one closed bar, open on tap, and none repeats a dated event', !st.open && st.shownCards === 0 && st.yearly > 0 && st.dupes.length === 0 && st.h >= 44 && st.sw <= 390 && opened === st.yearly, JSON.stringify({ ...st, opened }));
+      await jf.close();
+      const an = await openPage(`${JF}#annual`, { width: 390 });
+      const a1 = await an.evaluate(`document.querySelector('#annual > details').open`);
+      await an.close();
+      const one = await openPage(`${JF}#an-hill-hiring-event`, { width: 390 });
+      const a2 = await one.evaluate(`(() => { const el = document.getElementById('an-hill-hiring-event'); const b = el.getBoundingClientRect(); return { vis: el.checkVisibility(), top: Math.round(b.top), inView: b.top >= -2 && b.top < innerHeight }; })()`);
+      await one.close();
+      check('job fairs: the Events tab link (#annual) and a yearly-event link open the bar', a1 && a2.vis && a2.inView, JSON.stringify({ a1, a2 }));
+    }
     await e.close();
     {
       // Resume Help: three closed bars with counts; tapping one opens its cards.

@@ -167,7 +167,7 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
 - **The Events tab** on the home page lists only the upcoming events, then one link, "Yearly events and N more event calendars", to the Job Fairs page, so the two don't repeat each other.
 - **The Job Fairs page** (`/job-fairs/`) lists:
   - upcoming events (date, type, time, place, host, details link)
-  - "Yearly events to watch for" (the `annual` list: the Hill AFB hiring event, Utah's virtual job fair, college fairs, the federal resume workshop, and the IRS Ogden Service Center hiring events, labeled "near Hill, not on base")
+  - "Yearly events to watch for", folded into one closed bar with its count. A yearly event that already has a date coming up (same id prefix, e.g. `utah-virtual-job-fair-2027-01`, or the same title) shows once, as the dated card, and its `#an-…` link lands on that card. (The `annual` list: the Hill AFB hiring event, Utah's virtual job fair, college fairs, the federal resume workshop, and the IRS Ogden Service Center hiring events, labeled "near Hill, not on base")
   - links to more event calendars, in a one-line "More event calendars" bar that opens to the list
   - when the calendars were last checked
   - When nothing is dated, it says so plainly rather than showing a blank list.
