@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { renderEmployerPage, similarEmployers, employerPath, renderBase, LABELS } from '../scripts/build.mjs';
+import { renderEmployerPage, employerHeading, similarEmployers, employerPath, renderBase, LABELS } from '../scripts/build.mjs';
 
 const read = async (rel) => readFile(new URL(`../${rel}`, import.meta.url), 'utf8');
 const data = JSON.parse(await read('data/employers.json'));
@@ -16,7 +16,9 @@ test('every Hill employer gets a page with one h1, its name, a canonical URL and
     const html = page(e);
     const name = e.name.replace(/&/g, '&amp;');
     assert.equal((html.match(/<h1>/g) || []).length, 1, e.id);
-    assert.ok(html.includes(`<h1>${name}</h1>`), e.id);
+    assert.ok(html.includes(`<h1>${employerHeading(e, data.bases.hill).replace(/&/g, '&amp;')}</h1>`), e.id);
+    assert.equal((employerHeading(e, data.bases.hill).match(/\bjobs\b/g) || []).length, 1, e.id);
+    assert.equal((employerHeading(e, data.bases.hill).match(/\bHill\b/g) || []).length, 1, e.id);
     assert.ok(html.includes(`<link rel="canonical" href="https://workathill.com${employerPath(e)}">`), e.id);
     assert.ok(html.includes(`href="${e.jobsUrl.replace(/&/g, '&amp;')}" target="_blank" rel="noopener"`), e.id);
     assert.ok(html.includes(`badge-${e.type}">${LABELS.types[e.type].replace(/&/g, '&amp;')}`), e.id);
@@ -107,7 +109,7 @@ test('hand-checked page details show on that page only, escaped, with the month 
   const schema = JSON.parse(await read('data/employers.schema.json'));
   const { validateData } = await import('../scripts/build.mjs');
   const detailed = hill.filter((e) => e.page);
-  assert.deepEqual(detailed.map((e) => e.id).sort(), ['75th-medical-group', 'amentum', 'disa', 'dla-hill', 'es3', 'hgl']);
+  assert.deepEqual(detailed.map((e) => e.id).sort(), ['75th-medical-group', 'amentum', 'american-systems', 'dcs-corp', 'disa', 'dla-hill', 'es3', 'guidehouse', 'hgl', 'peerless-technologies']);
   for (const e of detailed) {
     const html = page(e);
     const plain = html.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
