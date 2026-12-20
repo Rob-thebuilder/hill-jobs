@@ -193,15 +193,14 @@ export function worksiteText(w) {
 
 function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
   const typeLabel = LABELS.types[e.type];
-  const catLabels = e.categories.map((c) => LABELS.categories[c]);
+  // No category pills on the card: the Category filter does that job, and the employer's own page lists them.
   const suggest = listingLink(site, prefix, 'fix', e.name);
   const where = worksiteText(e.worksite);
   return `<li><article class="card" data-type="${esc(e.type)}" data-cats="${esc(e.categories.join(' '))}" data-id="${esc(e.id)}"${e.worksite?.offBase?.length ? ' data-off="1"' : ''} aria-labelledby="e-${esc(e.id)}">
 <div class="card-top"><span class="badge badge-${esc(e.type)}">${esc(typeLabel)}</span></div>
 <${h} id="e-${esc(e.id)}"><a class="card-name" href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a></${h}>
 <p class="desc">${esc(e.description)}</p>
-${where ? `<p class="where"><span class="sr-only">Where they work: </span>${esc(where)}</p>\n` : ''}<ul class="tags" aria-label="Job categories">${catLabels.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
-<p class="why" hidden></p>
+${where ? `<p class="where"><span class="sr-only">Where they work: </span>${esc(where)}</p>\n` : ''}<p class="why" hidden></p>
 <div class="card-actions">
 ${openJobsLine(e.id, jobCounts)}<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>

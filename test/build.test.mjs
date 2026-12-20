@@ -269,3 +269,11 @@ test('worksite: schema checks the format; cards and pages say where; the off-bas
   assert.match(html, /<details class="menu filter-menu" id="where-menu">[\s\S]*data-where="off" aria-pressed="false">Has an off-base office</);
   assert.ok(!/gate access/i.test(html), 'never promises no base visits');
 });
+
+test('employer cards carry no category pills (the Category filter covers that)', () => {
+  const html = render(null);
+  const cards = html.match(/<article class="card"[\s\S]*?<\/article>/g) || [];
+  assert.equal(cards.length, data.employers.length);
+  for (const c of cards) assert.ok(!c.includes('aria-label="Job categories"'), 'no category pills on a card');
+  assert.ok(cards.every((c) => /data-cats="[^"]+"/.test(c)), 'filtering still reads data-cats');
+});
