@@ -97,7 +97,7 @@ test('the Openings page tags and counts clearance titles, and the clearance page
   const withClear = { ...jobs, 'bae-systems': [{ title: 'Cybersecurity Analyst - TS/SCI', url: 'https://jobs.baesystems.com/global/en/job/1/x', posted: '2026-11-29' }],
     'lockheed-martin': [...jobs['lockheed-martin'], { title: 'Stress Analyst - Clearance Required', url: 'https://lockheedmartin.eightfold.ai/careers/job/2' }, { title: 'Systems Engineer III - Secret clearance', url: 'https://lockheedmartin.eightfold.ai/careers/job/3' }] };
   const o = renderOpenings(withClear, data.employers, jobTypes, hill, site, template, TODAY, '2026-11-01');
-  assert.match(o, /Clearance in title <span class="chip-n">3<\/span>/);
+  assert.match(o, /Clearance in Title <span class="chip-n">3<\/span>/);
   assert.equal((o.match(/data-clearance="1"/g) || []).length, 3);
   assert.equal((o.match(/<span class="op-clear">Clearance in title<\/span>/g) || []).length, 3);
   const { renderCleared } = await import('../scripts/build.mjs');

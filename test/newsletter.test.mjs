@@ -53,7 +53,7 @@ test('only an https beehiiv (or own-domain) subscribe page is accepted', () => {
 test('footer signup is a button to beehiiv with UTM tags, and no form or third-party script', () => {
   assert.equal(renderSignupFooter(off), '');
   const html = renderSignupFooter(ready);
-  assert.match(html, /<a class="btn-signup" href="https:\/\/workathill\.beehiiv\.com\/subscribe\?utm_source=workathill\.com&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener" data-signup="footer">Sign up free/);
+  assert.match(html, /<a class="btn-signup" href="https:\/\/workathill\.beehiiv\.com\/subscribe\?utm_source=workathill\.com&amp;utm_medium=website&amp;utm_campaign=footer" target="_blank" rel="noopener" data-signup="footer">Sign Up Free/);
   assert.match(html, /href="\.\/privacy\/">Privacy<\/a>/);
   assert.match(html, /confirm by email first/);
   assert.ok(!/<form|<script|<iframe/.test(html));

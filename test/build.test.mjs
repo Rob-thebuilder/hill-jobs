@@ -266,7 +266,7 @@ test('worksite: schema checks the format; cards and pages say where; the off-bas
   assert.ok(withOffice >= 5);
   assert.equal((html.match(/data-off="1"/g) || []).length, withOffice);
   assert.equal((html.match(/<p class="where">/g) || []).length, data.employers.filter((e) => e.worksite).length);
-  assert.match(html, /<details class="menu filter-menu" id="where-menu">[\s\S]*data-where="off" aria-pressed="false">Has an off-base office</);
+  assert.match(html, /<details class="menu filter-menu" id="where-menu">[\s\S]*data-where="off" aria-pressed="false">Has an Off-Base Office</);
   assert.ok(!/gate access/i.test(html), 'never promises no base visits');
 });
 
@@ -276,4 +276,13 @@ test('employer cards carry no category pills (the Category filter covers that)',
   assert.equal(cards.length, data.employers.length);
   for (const c of cards) assert.ok(!c.includes('aria-label="Job categories"'), 'no category pills on a card');
   assert.ok(cards.every((c) => /data-cats="[^"]+"/.test(c)), 'filtering still reads data-cats');
+});
+
+test('titleCase: buttons read in Title Case, short joining words stay lowercase', async () => {
+  const { titleCase } = await import('../scripts/build.mjs');
+  assert.equal(titleCase('Prime contractor'), 'Prime Contractor');
+  assert.equal(titleCase('Subcontractor / supplier'), 'Subcontractor / Supplier');
+  assert.equal(titleCase('Internships & Entry-level'), 'Internships & Entry-level');
+  assert.equal(titleCase('send this page to a friend'), 'Send This Page to a Friend');
+  assert.equal(titleCase('things to watch for'), 'Things to Watch For');
 });

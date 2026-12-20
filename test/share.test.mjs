@@ -19,7 +19,7 @@ test('"Got hired?" offers the email and a way to help, and links to a real form 
 
 test('employer pages have a share button that stays hidden until the script runs', async () => {
   const html = renderEmployerPage(employers[0], bases.hill, employers, site, await readText('templates/employer.html'));
-  assert.match(html, new RegExp(`<button type="button" class="btn-share" data-share-page="${employers[0].id}"[^>]* hidden>Send this page to a friend</button>`));
+  assert.match(html, new RegExp(`<button type="button" class="btn-share" data-share-page="${employers[0].id}"[^>]* hidden>Send This Page to a Friend</button>`));
   assert.match(html, /<script src="\.\.\/\.\.\/assets\/share\.js" defer>/);
 });
 

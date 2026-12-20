@@ -75,7 +75,7 @@ test('home page: a News button with a megaphone, and a "Latest news" preview of 
   const base = renderBase('hill', data.bases.hill, data.employers, site, await readText('templates/base.html'), null, null, null, { news: file.items });
   assert.match(base, /<a class="news-btn" href="\.\/news\/"><svg class="megaphone" aria-hidden="true"[^]*?<\/svg>News<\/a>/);
   const preview = base.slice(base.indexOf('<details class="next-up news-up peek wrap"'), base.indexOf('</details>', base.indexOf('news-up')));
-  assert.match(preview, /<summary class="peek-bar"><h2 class="peek-label" id="news-up-heading"><svg class="megaphone"[^]*?<\/svg>Latest news<\/h2>/);
+  assert.match(preview, /<summary class="peek-bar"><h2 class="peek-label" id="news-up-heading"><svg class="megaphone"[^]*?<\/svg>Latest News<\/h2>/);
   assert.match(preview, /<a class="next-up-all" href="\.\/news\/">All news/);
   const top = newsOrder(file.items).slice(0, 3);
   for (const n of top) assert.ok(preview.includes(`href="./news/#n-${n.id}"`), n.id);
@@ -112,7 +112,7 @@ test('signup card: what the email has, one big button tagged for the page, and n
   assert.match(card, /<div class="signup-card-head"><img class="signup-card-logo" src="\.\.\/assets\/favicon\.svg" alt="" width="52" height="52"><h2 id="signup-card-title">Follow what's happening at Hill<\/h2><\/div>/);
   assert.match(card, /One building project each week: what it is and when it opens/);
   assert.match(card, /New job openings from 70 employers near Hill, for you or someone you know/);
-  assert.match(card, /class="btn-signup" href="https:\/\/workathill\.beehiiv\.com\/subscribe\?utm_source=workathill\.com&amp;utm_medium=website&amp;utm_campaign=news" target="_blank" rel="noopener" data-signup="news">Sign up free/);
+  assert.match(card, /class="btn-signup" href="https:\/\/workathill\.beehiiv\.com\/subscribe\?utm_source=workathill\.com&amp;utm_medium=website&amp;utm_campaign=news" target="_blank" rel="noopener" data-signup="news">Sign Up Free/);
   assert.match(card, /One email a week, on Tuesdays\. Free, and every email has an unsubscribe link\. <a href="\.\.\/privacy\/">Privacy<\/a>/);
   assert.ok(page.indexOf('signup-card') > page.indexOf('id="stories"'), 'the card comes after the stories, so the news is first');
   const off = renderNewsPage({ ...site, newsletter: { subscribeUrl: null } }, await readText('templates/news.html'), file, 70);

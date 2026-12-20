@@ -651,7 +651,7 @@ function renderResults(r) {
   if (r.total) {
     const chip = (k, cls) => `<li class="rc-chip rc-${cls}">${h(k.display)}${cls === 'miss' && k.required ? ' <span class="rc-tag">Required</span>' : ''}</li>`;
     html += `<div class="rc-box"><h2>Keywords</h2>
-<div class="rc-row"><h3>Missing (${r.missing.length})</h3>${r.missing.length ? '<button type="button" class="rc-btn rc-small" id="rc-copy">Copy list</button>' : ''}</div>
+<div class="rc-row"><h3>Missing (${r.missing.length})</h3>${r.missing.length ? '<button type="button" class="rc-btn rc-small" id="rc-copy">Copy List</button>' : ''}</div>
 <p class="rc-hint">Most important first. Only add what you can honestly back up, and use the posting's exact wording.</p>
 ${r.missing.length ? `<ul class="rc-chips">${r.missing.map((k) => chip(k, 'miss')).join('')}</ul>` : '<p class="rc-empty">Nothing missing. Nice work.</p>'}
 <h3>Use the posting's wording (${r.near.length})</h3>
@@ -665,7 +665,7 @@ ${r.found.length ? `<ul class="rc-chips">${r.found.map((k) => chip(k, 'hit')).jo
 
   html += `<div class="rc-box"><h2>Format checks</h2><p class="rc-hint">Problems that can make screening software misread your resume.</p><ul class="rc-checks">${r.format.map(checkItem).join('')}</ul></div>`;
   html += `<p class="rc-honesty"><strong>Be accurate.</strong> Match the posting's words to work you've really done. Recruiters, hiring managers, and background checks verify what's on your resume${r.mode === 'federal' ? ', and federal HR checks it against your questionnaire answers' : ''}.</p>`;
-  html += '<div class="rc-actions"><button type="button" class="rc-btn" id="rc-again">Check another posting</button></div>';
+  html += '<div class="rc-actions"><button type="button" class="rc-btn" id="rc-again">Check Another Posting</button></div>';
   return html;
 }
 
@@ -790,7 +790,7 @@ function mount(doc) {
       out.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function copy(text, btn) {
-      const done = () => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy list'; }, 1800); };
+      const done = () => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy List'; }, 1800); };
       const fallback = () => {
         const ta = doc.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.className = 'rc-offscreen';
         doc.body.appendChild(ta); ta.select();

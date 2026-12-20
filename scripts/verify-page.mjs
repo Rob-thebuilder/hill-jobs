@@ -586,7 +586,7 @@ try {
     const sw = await p.evaluate('document.documentElement.scrollWidth');
     const total = hill.length;
     check('home "Show more": 12 cards, then 24, and a new search starts over at 12 (all employers still searched)',
-      a.onScreen === Math.min(12, total) && a.matched === total && /^Show 12 more \(\d+ left\)$/.test(a.btn) && a.h >= 44 && !a.countShown
+      a.onScreen === Math.min(12, total) && a.matched === total && /^Show 12 More \(\d+ Left\)$/.test(a.btn) && a.h >= 44 && !a.countShown
       && b.onScreen === Math.min(24, total) && c.onScreen === Math.min(12, c.matched) && c.countShown && sw <= 390,
       JSON.stringify({ a, b, c, sw }));
     await p.close();
@@ -641,6 +641,36 @@ try {
     await p.close();
   }
 
+  // 11a-3b. Buttons read in Title Case ("Sign Up Free", "View Jobs", "Show 12 More (67 Left)"); short joining words stay lowercase.
+  {
+    const SEL = '.btn-jobs, .btn-signup, .btn-share, .btn-more, .btn-outline, .btn-clear, .btn-save-search, .btn-contact, .menu-btn, .fm-btn .fm-label, .peek-label, [role=tab], .rc-btn, button.reset, .card-more-btn, .chip';
+    const bad = [];
+    for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/admin-hr/', 'openings/', 'job-fairs/', 'news/', 'about/', 'resume-check/', 'get-trained/', 'saved/']) {
+      const p = await openPage(`${ORIGIN}/${rel}`, { width: 1280 });
+      const found = await p.evaluate(`(() => {
+        const small = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'in', 'nor', 'of', 'on', 'or', 'the', 'to', 'with']);
+        const out = [];
+        for (const el of document.querySelectorAll('${SEL}')) {
+          const c = el.cloneNode(true);
+          c.querySelectorAll('.sr-only, svg, .chip-n, .group-n, .fm-value, [aria-hidden="true"]').forEach((x) => x.remove());
+          const text = c.textContent.replace(/\\s+/g, ' ').replace(/[→↓]/g, '').trim();
+          if (!text) continue;
+          const words = text.split(' ').filter((w) => /[A-Za-z]/.test(w));
+          const ok = words.every((w, i) => {
+            const bare = w.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
+            if (i > 0 && i < words.length - 1 && small.has(bare.toLowerCase())) return bare === bare.toLowerCase();
+            return /^[^a-z]/.test(bare);
+          });
+          if (!ok) out.push(text);
+        }
+        return [...new Set(out)];
+      })()`);
+      for (const t of found) bad.push(`/${rel}: "${t}"`);
+      await p.close();
+    }
+    check('buttons read in Title Case on every main page', bad.length === 0, bad.slice(0, 12).join('; '));
+  }
+
   // 11a-4. News stories show their first sentence with the rest a tap away; Building cards fold "So far".
   {
     const n = await openPage(`${ORIGIN}/news/`, { width: 390 });
@@ -656,7 +686,7 @@ try {
       while (await n2.evaluate(`!!document.querySelector('#stories .btn-more:not([hidden])')`)) await n2.evaluate(click('#stories .btn-more:not([hidden])'));
       const b2 = await n2.evaluate(`({ onScreen: [...document.querySelectorAll('.news-list > li')].filter(li => li.checkVisibility()).length, focus: !!document.activeElement.closest('.news-item') })`);
       await n2.close();
-      check('news: 6 stories, then "Show 6 more", until every story shows', a.all <= 9 ? a.onScreen === a.all && a.btn === '' : a.onScreen === 6 && /^Show \d+ more \(\d+ left\)$/.test(a.btn) && a.h >= 44 && b2.onScreen === a.all && b2.focus, JSON.stringify({ a, b2 }));
+      check('news: 6 stories, then "Show 6 more", until every story shows', a.all <= 9 ? a.onScreen === a.all && a.btn === '' : a.onScreen === 6 && /^Show \d+ More \(\d+ Left\)$/.test(a.btn) && a.h >= 44 && b2.onScreen === a.all && b2.focus, JSON.stringify({ a, b2 }));
       const last = await (async () => { const x = await openPage(`${ORIGIN}/news/`, { width: 390 }); const id = await x.evaluate(`[...document.querySelectorAll('.news-item')].at(-1).id`); await x.close(); return id; })();
       const n3 = await openPage(`${ORIGIN}/news/#${last}`, { width: 390 });
       const t = await n3.evaluate(`document.getElementById('${last}').checkVisibility()`);
@@ -683,7 +713,7 @@ try {
     const a = await p.evaluate(look);
     await p.evaluate(click('.show-more-row .btn-more'));
     const b = await p.evaluate(look);
-    check('job-type page: 12 employers, then 24 with "Show more"', a.all > 15 && a.onScreen === 12 && /^Show 12 more \(\d+ left\)$/.test(a.btn) && b.onScreen === Math.min(24, a.all), JSON.stringify({ a, b }));
+    check('job-type page: 12 employers, then 24 with "Show more"', a.all > 15 && a.onScreen === 12 && /^Show 12 More \(\d+ Left\)$/.test(a.btn) && b.onScreen === Math.min(24, a.all), JSON.stringify({ a, b }));
     await p.close();
     const d = await openPage(`${ORIGIN}/employers/`, { width: 390 });
     const closed = await d.evaluate(`[...document.querySelectorAll('.dir-sec')].filter(x => x.open).length`);
@@ -856,7 +886,7 @@ try {
       const c = await o.evaluate(look);
       await o.evaluate(click('#onew'));
       check('openings: 25 on screen, "Show more" adds 25, and a filter starts over at 25',
-        a.onScreen === Math.min(25, a.matched) && (a.matched <= 25 ? a.btn === '' : /^Show 25 more \(\d+ left\)$/.test(a.btn) && a.h >= 44)
+        a.onScreen === Math.min(25, a.matched) && (a.matched <= 25 ? a.btn === '' : /^Show 25 More \(\d+ Left\)$/.test(a.btn) && a.h >= 44)
         && b.onScreen === Math.min(50, b.matched) && c.onScreen === Math.min(25, c.matched),
         JSON.stringify({ a, b, c }));
       // The Employer menu (All employers / Federal civilian / Contractors) filters by kind. Pull-request
@@ -969,7 +999,7 @@ try {
       check('directory search "painter" narrows the list and explains matches', s.shown > 0 && s.shown < all && s.count === `${s.shown} employer${s.shown === 1 ? '' : 's'}` && /Matches/.test(s.why) && s.url === '?q=painter', JSON.stringify(s));
       await p.evaluate(`(() => { const i = document.getElementById('dq'); i.value = ''; i.dispatchEvent(new Event('input')); document.querySelector('#dtype-menu summary').click(); document.querySelector('.chip[data-type="federal"]').click(); })()`);
       const f = await p.evaluate(`({ types: [...new Set([...document.querySelectorAll('.dir-group li:not([hidden]) .card')].map(c => c.dataset.type))], groupsShown: document.querySelectorAll('.dir-group:not([hidden])').length, label: document.getElementById('dtype-value').textContent, closed: !document.getElementById('dtype-menu').open, pressed: document.querySelector('.chip[data-type="federal"]').getAttribute('aria-pressed') })`);
-      check('directory Employer type "Federal civilian" shows only that group and labels the button', f.types.join() === 'federal' && f.groupsShown === 1 && f.pressed === 'true' && f.label === 'Federal civilian' && f.closed, JSON.stringify(f));
+      check('directory Employer type "Federal civilian" shows only that group and labels the button', f.types.join() === 'federal' && f.groupsShown === 1 && f.pressed === 'true' && f.label === 'Federal Civilian' && f.closed, JSON.stringify(f));
       await p.evaluate(`document.querySelector('.chip[data-type=""]').click()`);
       const back = await p.evaluate(`document.querySelectorAll('.dir-group li:not([hidden]) .card').length`);
       check('directory "All" pill shows every employer again', back === all, `${back} of ${all}`);
@@ -1205,7 +1235,7 @@ try {
     const want = hill.filter((e) => e.worksite?.offBase?.length).length;
     await p.evaluate(click('.chip[data-where="off"]'));
     const r = await p.evaluate(`({ shown: [...document.querySelectorAll('#list > li')].filter(li => !li.hidden).map(li => li.querySelector('.card').dataset.off === '1'), url: location.search, pressed: document.querySelector('.chip[data-where="off"]').getAttribute('aria-pressed'), where: document.querySelector('#list > li:not([hidden]) .where')?.textContent || '', label: document.getElementById('where-value').textContent, open: document.getElementById('where-menu').open })`);
-    check('home: Where "Has an off-base office" shows only employers with an office in town, labels the button, and goes in the URL', r.shown.length === want && r.shown.every(Boolean) && r.url.includes('where=off') && r.pressed === 'true' && /Office/.test(r.where) && r.label === 'Off-base office' && !r.open, JSON.stringify({ n: r.shown.length, want, url: r.url, where: r.where }));
+    check('home: Where "Has an off-base office" shows only employers with an office in town, labels the button, and goes in the URL', r.shown.length === want && r.shown.every(Boolean) && r.url.includes('where=off') && r.pressed === 'true' && /Office/.test(r.where) && r.label === 'Off-Base Office' && !r.open, JSON.stringify({ n: r.shown.length, want, url: r.url, where: r.where }));
     await p.close();
   }
 
@@ -1377,7 +1407,7 @@ try {
       await p.evaluate(`(() => { const s = document.querySelector('#otype'); s.value = ${JSON.stringify(type)}; s.dispatchEvent(new Event('change')); document.querySelector('#osave').click(); })()`);
       const s = await p.evaluate(`(() => { const d = JSON.parse(localStorage.getItem('${KEY}')); const b = document.querySelector('#osave');
         return { n: d.searches.length, query: d.searches[0]?.query, label: d.searches[0]?.label, seen: d.searches[0]?.seen.length, shown: [...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).length, pressed: b.getAttribute('aria-pressed'), text: b.textContent }; })()`);
-      check('saved: "Save this search" stores the filters, a label and every opening it shows as seen', s.n === 1 && s.query === `type=${type}` && s.label && !/\(\d+\)/.test(s.label) && s.seen === s.shown && s.pressed === 'true' && s.text === 'Search saved', JSON.stringify(s));
+      check('saved: "Save this search" stores the filters, a label and every opening it shows as seen', s.n === 1 && s.query === `type=${type}` && s.label && !/\(\d+\)/.test(s.label) && s.seen === s.shown && s.pressed === 'true' && s.text === 'Search Saved', JSON.stringify(s));
       // Pretend two of those openings appeared since the last look.
       await p.evaluate(`(() => { const d = JSON.parse(localStorage.getItem('${KEY}')); d.searches[0].seen = d.searches[0].seen.slice(2); localStorage.setItem('${KEY}', JSON.stringify(d)); })()`);
       await p.close();
