@@ -178,7 +178,8 @@ test('resume help: free listings first, then online builders, then paid with the
   assert.ok(freeAt > -1 && buildersAt > -1, 'both group headings show their counts');
   assert.ok(freeAt < buildersAt);
   assert.ok(buildersAt < text.indexOf('Resume professionals'));
-  assert.match(html, /<h3 class="group-title" id="resume-builders">/);
+  assert.match(html, /<section class="res-group" id="resume-builders" aria-labelledby="g-resume-builders">\n<details class="guide-sec">/);
+  assert.equal((html.match(/<details class="guide-sec">/g) || []).length, 3, 'each group is a closed bar');
   assert.match(text, /only accept resumes up to two pages/);
   for (const r of resources.resources) assert.ok(html.includes(r.name.replace(/&/g, '&amp;')), r.name);
   assert.match(text, /doesn't endorse them, and nobody pays to be listed/);
@@ -187,10 +188,16 @@ test('resume help: free listings first, then online builders, then paid with the
 
 test('events panel: upcoming events, yearly events and an honest empty state', () => {
   const list = upcoming([ev('2026-11-29T10:00', 'Military Networking'), ev('2026-12-27T10:00', 'Military Networking')], '2026-11-08');
-  const html = renderEventsPanel(list, eventsFile.annual, 'Event calendars last checked Nov 8, 2026.');
+  const html = renderEventsPanel(list, eventsFile.annual, 'Event calendars last checked Nov 8, 2026.', { intro: false });
   assert.match(strip(html), /Sun, Nov 29, 2026 · 10:00 a\.m\. · repeats \(1 more date\)/);
   for (const a of eventsFile.annual) assert.ok(html.includes(`id="an-${a.id}"`));
-  assert.match(strip(renderEventsPanel([], eventsFile.annual, '')), /No dated events are posted right now/);
+  assert.match(strip(renderEventsPanel([], eventsFile.annual, '', { intro: false })), /No dated events are posted right now\. The yearly events below/);
+  // The home Events tab shows only what's coming up, then one link to the full Job Fairs page.
+  const tab = renderEventsPanel(list, eventsFile.annual, '');
+  assert.match(strip(tab), /Sun, Nov 29, 2026/);
+  assert.ok(!tab.includes('id="an-'), 'yearly events live on the Job Fairs page only');
+  assert.match(tab, /<a href="job-fairs\/#annual">Yearly events and \d+ more event calendars<\/a>/);
+  assert.match(strip(renderEventsPanel([], eventsFile.annual, '')), /No dated events are posted right now\. The Job Fairs page lists the yearly events/);
 });
 
 test('the "Upcoming events" strip shows at most 3 and links to the Events tab', () => {
