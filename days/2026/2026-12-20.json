@@ -1,17 +1,17 @@
 {
  "schema": 1,
  "date": "2026-12-20",
- "builtAt": "2026-12-20T16:52:20.403Z",
+ "builtAt": "2026-12-20T17:30:15.452Z",
  "historyStarted": "2026-12-01",
  "totals": {
-  "openings": 777,
-  "new": 94,
-  "employersWithOpenings": 29,
-  "withPay": 736,
+  "openings": 797,
+  "new": 95,
+  "employersWithOpenings": 32,
+  "withPay": 748,
   "clearanceInTitle": 24
  },
  "reads": {
-  "read": 33,
+  "read": 36,
   "reused": 0,
   "failed": 0,
   "notRead": 0
@@ -71,6 +71,12 @@
    "openings": 8,
    "new": 4
   },
+  "c3el": {
+   "careers": "read",
+   "status": "read",
+   "openings": 7,
+   "new": 0
+  },
   "caci": {
    "careers": "read",
    "status": "read",
@@ -88,6 +94,12 @@
    "status": "read",
    "openings": 3,
    "new": 1
+  },
+  "dark-wolf-solutions": {
+   "careers": "read",
+   "status": "read",
+   "openings": 8,
+   "new": 0
   },
   "davidson-technologies": {
    "careers": "read",
@@ -116,7 +128,7 @@
   "draper": {
    "careers": "read",
    "status": "read",
-   "openings": 11,
+   "openings": 15,
    "new": 1
   },
   "el-blake": {
@@ -130,6 +142,12 @@
    "status": "read",
    "openings": 7,
    "new": 3
+  },
+  "gdit": {
+   "careers": "read",
+   "status": "read",
+   "openings": 2,
+   "new": 1
   },
   "guidehouse": {
    "careers": "read",
@@ -158,7 +176,7 @@
   "leidos": {
    "careers": "read",
    "status": "read",
-   "openings": 10,
+   "openings": 9,
    "new": 4
   },
   "lockheed-martin": {
@@ -230,7 +248,7 @@
    "new": 1
   },
   "business-finance": {
-   "openings": 17,
+   "openings": 15,
    "new": 5
   },
   "custodial-facilities": {
@@ -238,12 +256,16 @@
    "new": 1
   },
   "engineering": {
-   "openings": 465,
+   "openings": 475,
    "new": 40
   },
   "environmental": {
    "openings": 2,
    "new": 0
+  },
+  "fire-police-security": {
+   "openings": 2,
+   "new": 1
   },
   "healthcare": {
    "openings": 1,
@@ -254,7 +276,7 @@
    "new": 0
   },
   "it-cybersecurity": {
-   "openings": 32,
+   "openings": 42,
    "new": 10
   },
   "logistics-supply": {
@@ -300,7 +322,7 @@
    "new": 22
   },
   "networks-data-centers": {
-   "openings": 5,
+   "openings": 9,
    "new": 3
   }
  },
@@ -392,9 +414,16 @@
  {"employer":"booz-allen","title":"Kubernetes Infrastructure Engineer","firstSeen":"2026-12-03","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Kubernetes-Infrastructure-Engineer_R0253680"},
  {"employer":"booz-allen","title":"Cybersecurity PKI Engineer","posted":"2026-12-10","firstSeen":"2026-12-03","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Cybersecurity-PKI-Engineer_R0247051"},
  {"employer":"booz-allen","title":"Application Security Engineer","posted":"2026-12-16","firstSeen":"2026-12-03","pay":{"min":99000,"max":225000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Application-Security-Engineer_R0251884","new":true},
- {"employer":"caci","title":"Spanish Operational Language Analyst","posted":"2026-12-01","firstSeen":"2026-12-03","pay":{"min":90300,"max":189600,"per":"year"},"url":"https://searchcareers.caci.com/careers/job/1443154884016"},
+ {"employer":"c3el","title":"AISR NOC Technician","posted":"2026-02-20","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/5058073007"},
+ {"employer":"c3el","title":"JRSS Network Technician","posted":"2025-10-13","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/4944302007"},
+ {"employer":"c3el","title":"Missile Defense Agency (MDA) NOC Technician","posted":"2026-04-01","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/5096784007"},
+ {"employer":"c3el","title":"Network Administrator (SATCOM)","posted":"2025-05-30","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/4746119007"},
+ {"employer":"c3el","title":"Space Development Agency (SDA) NOC Technician","posted":"2026-03-03","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/5068208007"},
+ {"employer":"c3el","title":"Transport/IP (TRIP) Network Technician","posted":"2025-02-26","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/4662707007"},
+ {"employer":"c3el","title":"Unified Capabilities (UC) Network Specialist","posted":"2026-02-20","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/5058032007"},
  {"employer":"caci","title":"Operational Language Analyst","posted":"2026-11-17","firstSeen":"2026-12-01","pay":{"min":75200,"max":158100,"per":"year"},"url":"https://searchcareers.caci.com/careers/job/1443148810181"},
  {"employer":"caci","title":"Chinese Operational Language Analyst","posted":"2026-05-28","firstSeen":"2026-12-01","pay":{"min":71500,"max":150200,"per":"year"},"url":"https://searchcareers.caci.com/careers/job/1443148808819"},
+ {"employer":"caci","title":"Spanish Operational Language Analyst","posted":"2026-12-01","firstSeen":"2026-12-03","pay":{"min":90300,"max":189600,"per":"year"},"url":"https://searchcareers.caci.com/careers/job/1443154884016"},
  {"employer":"canvas","title":"Avionics Equipment Specialist Support - Senior-2","posted":"2026-12-15","firstSeen":"2026-12-15","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hill-AFB-UT/Avionics-Equipment-Specialist-Support---Senior-2_JR100989","new":true},
  {"employer":"canvas","title":"Logistics Technical Advisor, Senior","posted":"2026-12-15","firstSeen":"2026-12-15","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hill-AFB-UT/Logistics-Technical-Advisor--Senior_JR100988","new":true},
  {"employer":"canvas","title":"Senior ICBM Guidance, Navigation & Control (GN&C) Test & Evaluation Engineer","posted":"2026-12-14","firstSeen":"2026-12-14","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hill-AFB-UT/Senior-ICBM-Guidance--Navigation---Control--GN-C--Test---Evaluation-Engineer_JR100980","new":true},
@@ -403,6 +432,14 @@
  {"employer":"credence","title":"Program and Logistics Manager, Senior F-16 WAM (Secret)-120","posted":"2026-12-03","firstSeen":"2026-12-03","url":"https://apply.workable.com/j/58F5E59A87"},
  {"employer":"credence","title":"Security Services Support F-16 WAM (Top-Secret) - 71","posted":"2026-12-14","firstSeen":"2026-12-14","url":"https://apply.workable.com/j/A479BAC515","new":true},
  {"employer":"credence","title":"Structural Engineering Support (HSTAB) Principal F-16-214","posted":"2026-11-06","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/24412D9530"},
+ {"employer":"dark-wolf-solutions","title":"Cloud Operations Support Specialist (Tier 2)","posted":"2026-11-02","firstSeen":"2026-12-20","pay":{"min":60000,"max":110000,"per":"year"},"url":"https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8160102003"},
+ {"employer":"dark-wolf-solutions","title":"Cloud Systems Engineer","posted":"2026-10-30","firstSeen":"2026-12-20","pay":{"min":90000,"max":150000,"per":"year"},"url":"https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8105270003"},
+ {"employer":"dark-wolf-solutions","title":"DevSecOps Engineer","posted":"2026-11-10","firstSeen":"2026-12-20","pay":{"min":90000,"max":150000,"per":"year"},"url":"https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8200827003"},
+ {"employer":"dark-wolf-solutions","title":"Google Customer Engineer","posted":"2026-09-17","firstSeen":"2026-12-20","pay":{"min":125000,"max":150000,"per":"year"},"url":"https://job-boards.greenhouse.io/darkwolfsolutions/jobs/7997573003"},
+ {"employer":"dark-wolf-solutions","title":"Penetration Tester","posted":"2026-11-04","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8196083003"},
+ {"employer":"dark-wolf-solutions","title":"Security Control Assessor Representative (SCAR)","posted":"2026-10-15","firstSeen":"2026-12-20","pay":{"min":130000,"max":180000,"per":"year"},"url":"https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8034445003"},
+ {"employer":"dark-wolf-solutions","title":"Test Planner and Manager","posted":"2026-12-09","firstSeen":"2026-12-20","pay":{"min":140000,"max":185000,"per":"year"},"url":"https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8229953003"},
+ {"employer":"dark-wolf-solutions","title":"Tier 1 Help Desk Technician","posted":"2026-10-22","firstSeen":"2026-12-20","pay":{"min":60000,"max":90000,"per":"year"},"url":"https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8041523003"},
  {"employer":"davidson-technologies","title":"Software Systems Engineer (MBSE) - Roy, UT","posted":"2026-11-01","firstSeen":"2026-12-16","url":"https://davidsontech.applicantpro.com/jobs/4262339"},
  {"employer":"deca-hill-commissary","title":"Sales Store Checker","posted":"2026-04-01","firstSeen":"2026-12-01","pay":{"min":17.47,"max":21.46,"per":"hour"},"url":"https://www.usajobs.gov/job/863402000"},
  {"employer":"deca-hill-commissary","title":"Store Associate","posted":"2026-05-01","firstSeen":"2026-12-01","pay":{"min":17.82,"max":23.28,"per":"hour"},"url":"https://www.usajobs.gov/job/867105800"},
@@ -425,12 +462,16 @@
  {"employer":"draper","title":"System Quality Engineer","firstSeen":"2026-12-02","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Principal-System-Quality-Engineer_JR002749"},
  {"employer":"draper","title":"Classified Systems Administrator 2","posted":"2026-11-25","firstSeen":"2026-12-02","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Classified-Systems-Administrator-2_JR003152"},
  {"employer":"draper","title":"Isso 2","posted":"2026-12-08","firstSeen":"2026-12-02","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/ISSO-2_JR003149"},
+ {"employer":"draper","title":"Senior Sensor Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Sensor-Electronics-Engineer_JR002812"},
+ {"employer":"draper","title":"Principal Hardware Electronic Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":95000,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Hardware-Electronic-Engineer_JR002805"},
+ {"employer":"draper","title":"Senior Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Electronics-Design-Engineer_JR002806"},
+ {"employer":"draper","title":"Electronics Hardware Design Engineer","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":75000,"max":156000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Electronics-Hardware-Design-Engineer_JR002807"},
  {"employer":"draper","title":"Principal Hardware Instrument Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":95000,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Hardware-Instrument-Engineer_JR002813"},
  {"employer":"draper","title":"Senior Power Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Power-Electronics-Engineer_JR002799"},
  {"employer":"draper","title":"Principal Power Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":82300,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Power-Electronics-Engineer_JR002800"},
- {"employer":"draper","title":"Sr. Program Finance Analyst","posted":"2026-12-04","firstSeen":"2026-12-05","pay":{"min":95000,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Sr-Program-Finance-Analyst_JR003213"},
- {"employer":"draper","title":"Program Finance Analyst 2","posted":"2026-11-25","firstSeen":"2026-12-04","pay":{"min":75000,"max":156000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Program-Finance-Analyst-2_JR002889"},
- {"employer":"draper","title":"Sr. Supply Chain Specialist","firstSeen":"2026-12-04","pay":{"min":75000,"max":156000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Sr-Supply-Chain-Specialist_JR003142"},
+ {"employer":"draper","title":"Senior Mixed Signal Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Mixed-Signal-Electronics-Design-Engineer_JR002803"},
+ {"employer":"draper","title":"Senior Digital Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","pay":{"min":82300,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Digital-Electronics-Design-Engineer_JR002811"},
+ {"employer":"draper","title":"ECAD Layout Designer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":38,"max":66.59,"per":"hour"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/ECAD-Layout-Design-Engineer_JR002976"},
  {"employer":"el-blake","title":"Technical Publications Specialist","posted":"2026-10-19","firstSeen":"2026-12-01","pay":{"min":55000,"max":75000,"per":"year"},"url":"https://elblakecorp.applicantpro.com/jobs/4247746"},
  {"employer":"el-blake","title":"FMS Training Specialist","posted":"2026-10-19","firstSeen":"2026-12-03","pay":{"min":60000,"max":80000,"per":"year"},"url":"https://elblakecorp.applicantpro.com/jobs/4248366"},
  {"employer":"el-blake","title":"Foreign Military Sales (FMS) Subject Matter Expert (SME)","posted":"2026-10-30","firstSeen":"2026-12-01","pay":{"min":80000,"max":100000,"per":"year"},"url":"https://elblakecorp.applicantpro.com/jobs/4261879"},
@@ -445,6 +486,8 @@
  {"employer":"es3","title":"Project Engineer I","firstSeen":"2026-12-14","url":"https://www.es3inc.com/employment-opportunity/270","new":true},
  {"employer":"es3","title":"Machine Shop Technician","firstSeen":"2026-12-14","url":"https://www.es3inc.com/employment-opportunity/271","new":true},
  {"employer":"es3","title":"Aerospace Business Development","firstSeen":"2026-12-18","url":"https://www.es3inc.com/employment-opportunity/272","new":true},
+ {"employer":"gdit","title":"Activity Security Representative (ASR) I","posted":"2026-12-03","firstSeen":"2026-12-20","pay":{"min":64230,"max":83950,"per":"year"},"url":"https://gdit.wd5.myworkdayjobs.com/External_Career_Site/job/USA-UT-Ogden/Activity-Security-Representative--ASR--I_RQ233368-1"},
+ {"employer":"gdit","title":"Activity Security Representative (ASR) II","posted":"2026-12-17","firstSeen":"2026-12-20","pay":{"min":75442,"max":98785,"per":"year"},"url":"https://gdit.wd5.myworkdayjobs.com/External_Career_Site/job/USA-UT-Ogden/Activity-Security-Representative--ASR--II_RQ233997-1","new":true},
  {"employer":"kbr","title":"Logistics Supply Clerk","posted":"2026-12-15","firstSeen":"2026-12-15","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Ogden-Utah/Logistics-Supply-Clerk_R3002270","new":true},
  {"employer":"kbr","title":"JR Electrical & Computer Engineer","firstSeen":"2026-12-01","pay":{"min":76100,"max":93000,"per":"year"},"url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Electrical---Computer-Engineer_R2128746"},
  {"employer":"kbr","title":"JR Software Engineer","firstSeen":"2026-12-01","pay":{"min":77900,"max":95200,"per":"year"},"url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Software-Engineer_R2128745"},
@@ -480,7 +523,6 @@
  {"employer":"leidos","title":"Unified Capabilities (UC) NOC Technician 2","posted":"2026-12-16","firstSeen":"2026-12-17","pay":{"min":41500,"max":75200,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Sunset-UT/Unified-Capabilities--UC--NOC-Technician-2_R-00199353","new":true},
  {"employer":"leidos","title":"Missile Defense Agency (MDA) NOC Technician III","posted":"2026-12-17","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Ogden-UT/Missile-Defense-Agency--MDA--NOC-Technician-III_R-00199483","new":true},
  {"employer":"leidos","title":"TS Mission Lead - SOC","posted":"2026-12-07","firstSeen":"2026-12-03","pay":{"min":89700,"max":162150,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Whitehall-OH/TS-Mission-Lead---SOC_R-00193519"},
- {"employer":"leidos","title":"Lead Cyber Security Trainer","posted":"2026-12-07","firstSeen":"2026-12-03","pay":{"min":111150,"max":200925,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Odenton-MD/Lead-Cyber-Security-Trainer_R-00191840"},
  {"employer":"lockheed-martin","title":"Software Engineer Staff - Level 4","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":120600,"max":224000,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477046804"},
  {"employer":"lockheed-martin","title":"Project Engineering Asc Mgr - L4","posted":"2026-12-01","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477108478"},
  {"employer":"lockheed-martin","title":"F-22 Depot IMIS Administrator Lead","posted":"2026-11-23","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477969052"},
