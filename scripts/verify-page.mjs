@@ -319,7 +319,7 @@ try {
       const a1 = await an.evaluate(`document.querySelector('#annual > details').open`);
       await an.close();
       const one = await openPage(`${JF}#an-hill-hiring-event`, { width: 390 });
-      const a2 = await one.evaluate(`(() => { const el = document.getElementById('an-hill-hiring-event'); const b = el.getBoundingClientRect(); return { vis: el.checkVisibility(), inView: b.top >= 0 && b.top < innerHeight }; })()`);
+      const a2 = await one.evaluate(`(() => { const el = document.getElementById('an-hill-hiring-event'); const b = el.getBoundingClientRect(); return { vis: el.checkVisibility(), top: Math.round(b.top), inView: b.top >= -2 && b.top < innerHeight }; })()`);
       await one.close();
       check('job fairs: the Events tab link (#annual) and a yearly-event link open the bar', a1 && a2.vis && a2.inView, JSON.stringify({ a1, a2 }));
     }

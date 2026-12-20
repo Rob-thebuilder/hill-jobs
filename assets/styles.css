@@ -739,6 +739,8 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .annual-peek .peek-body { padding-top: .6rem; }
 .annual-sec + .more-cal-peek { margin-top: .6rem; }
 .event-card:target { outline: 3px solid var(--amber); outline-offset: 2px; scroll-margin-top: 1rem; }
+/* A link to one yearly event lands with its card's top in view, not with the heading flush at the edge. */
+.annual-card h3[id] { scroll-margin-top: 2rem; }
 .more-cal-peek { margin-top: 1.5rem; }
 .more-cal-peek .peek-body { padding-top: .4rem; }
 .paths-list { margin: 0; padding-left: 1.25rem; max-width: 70ch; }
