@@ -167,7 +167,7 @@
       const d = load();
       const s = key && d.searches.find((x) => x.query === key);
       saveBtn.setAttribute('aria-pressed', String(!!s));
-      saveBtn.textContent = s ? 'Search saved' : 'Save this search';
+      saveBtn.textContent = s ? 'Search Saved' : 'Save This Search';
       if (marked && marked !== key) unmark();
       if (!s || marked === key) return;
       // First look at a saved search on this visit: tag what's new since last time, then remember it all as seen.
@@ -309,7 +309,7 @@
       }
       const clearGone = app.querySelector('#saved-clear-gone');
       clearGone.hidden = !gone;
-      clearGone.textContent = `Remove the ${gone} no longer listed`;
+      clearGone.textContent = `Remove the ${gone} No Longer Listed`;
       app.querySelector('#saved-jobs-count').textContent = d.jobs.length ? ` (${d.jobs.length})` : '';
       app.querySelector('#saved-searches-count').textContent = d.searches.length ? ` (${d.searches.length})` : '';
       app.querySelector('[data-state="ready"]').hidden = false;

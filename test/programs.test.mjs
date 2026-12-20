@@ -36,7 +36,7 @@ test('no programs: no section and no links to it', () => {
 test('the section groups by kind, A–Z, with safe new-tab links and no internal source links', () => {
   const { section, emptyLink, footerLink } = renderMoreWays(sample);
   const text = strip(section);
-  assert.match(text, /^More ways to find Hill jobs/);
+  assert.match(text, /^More Ways to Find Hill Jobs/);
   assert.ok(text.indexOf('Programs 2') < text.indexOf('Job boards 1'), 'programs before job boards');
   assert.ok(text.indexOf('DoD SkillBridge') < text.indexOf('Ogden ALC apprenticeships'), 'A–Z within a group');
   const links = [...section.matchAll(/<a [^>]*>/g)].map((m) => m[0]);

@@ -255,7 +255,7 @@ test('job fairs page: a yearly event with a date coming up shows once, and the r
   assert.ok(!html.includes('<article class="annual-card" aria-labelledby="an-utah-virtual-job-fair"'), 'no second card');
   const n = eventsFile.annual.length - 1;
   assert.match(html, /<section id="annual" class="annual-sec" aria-labelledby="annual-h">\n<details class="peek annual-peek">/);
-  assert.match(strip(html), new RegExp(`Yearly events to watch for ${n} that come back each year`));
+  assert.match(strip(html), new RegExp(`Yearly Events to Watch For ${n} that come back each year`));
   assert.equal((html.match(/class="annual-card"/g) || []).length, n);
   // Matched by title too (calendar events don't share our ids).
   const byTitle = renderEventsPanel([ev('2027-09-09', 'Hill AFB Area Veterans Job Fair')], eventsFile.annual, '', { intro: false });

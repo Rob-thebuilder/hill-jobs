@@ -191,6 +191,13 @@ export function worksiteText(w) {
   ].filter(Boolean).join(' · ');
 }
 
+/** Title Case for button text: "Prime contractor" → "Prime Contractor"; short joining words stay lowercase. */
+const SMALL_WORDS = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'in', 'nor', 'of', 'on', 'or', 'the', 'to', 'with']);
+export function titleCase(s) {
+  const words = String(s).split(' ');
+  return words.map((w, i) => (i > 0 && i < words.length - 1 && SMALL_WORDS.has(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
+}
+
 function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
   const typeLabel = LABELS.types[e.type];
   // No category pills on the card: the Category filter does that job, and the employer's own page lists them.
@@ -202,7 +209,7 @@ function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
 <p class="desc">${esc(e.description)}</p>
 ${where ? `<p class="where"><span class="sr-only">Where they work: </span>${esc(where)}</p>\n` : ''}<p class="why" hidden></p>
 <div class="card-actions">
-${openJobsLine(e.id, jobCounts)}<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+${openJobsLine(e.id, jobCounts)}<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 <details class="card-more"><summary class="card-more-btn">More<span class="sr-only"> about ${esc(e.name)}</span>${CHEVRON}</summary>
 <div class="card-more-panel"><ul class="card-more-list">
@@ -217,14 +224,14 @@ function renderChips(employers) {
   const usedTypes = Object.keys(LABELS.types).filter((t) => employers.some((e) => e.type === t));
   const usedCats = Object.keys(LABELS.categories).filter((c) => employers.some((e) => e.categories.includes(c)));
   const typeChips = [`<button type="button" class="chip" data-type="" aria-pressed="true">All</button>`]
-    .concat(usedTypes.map((t) => `<button type="button" class="chip" data-type="${t}" aria-pressed="false">${esc(LABELS.types[t])}</button>`))
+    .concat(usedTypes.map((t) => `<button type="button" class="chip" data-type="${t}" aria-pressed="false">${esc(titleCase(LABELS.types[t]))}</button>`))
     .join('');
   const catChips = usedCats
-    .map((c) => `<button type="button" class="chip" data-cat="${c}" aria-pressed="false">${esc(LABELS.categories[c])}</button>`)
+    .map((c) => `<button type="button" class="chip" data-cat="${c}" aria-pressed="false">${esc(titleCase(LABELS.categories[c]))}</button>`)
     .join('');
   // Only employers whose sources name an office in town; it doesn't promise no base visits.
   const whereChip = employers.some((e) => e.worksite?.offBase?.length)
-    ? `<details class="menu filter-menu" id="where-menu"><summary class="fm-btn"><span class="fm-label">Where:</span> <span class="fm-value" id="where-value">Anywhere</span>${CHEVRON}</summary><div class="menu-panel"><div class="fm-list" role="group" aria-label="Where"><button type="button" class="chip" data-where="" aria-pressed="true">Anywhere</button><button type="button" class="chip" data-where="off" aria-pressed="false">Has an off-base office</button></div></div></details>`
+    ? `<details class="menu filter-menu" id="where-menu"><summary class="fm-btn"><span class="fm-label">Where:</span> <span class="fm-value" id="where-value">Anywhere</span>${CHEVRON}</summary><div class="menu-panel"><div class="fm-list" role="group" aria-label="Where"><button type="button" class="chip" data-where="" aria-pressed="true">Anywhere</button><button type="button" class="chip" data-where="off" aria-pressed="false">Has an Off-Base Office</button></div></div></details>`
     : '';
   return { typeChips, catChips, whereChip };
 }
@@ -555,7 +562,7 @@ ${sim.map((o) => `      <li><a href="../${esc(o.id)}/">${esc(o.name)}</a> <span 
     tips,
     similar,
     suggest,
-    share: `  <p class="share-row"><button type="button" class="btn-share" data-share-page="${esc(e.id)}" data-share-text="${esc(`Hill AFB jobs at ${e.name}`)}" hidden>Send this page to a friend</button></p>\n`,
+    share: `  <p class="share-row"><button type="button" class="btn-share" data-share-page="${esc(e.id)}" data-share-text="${esc(`Hill AFB jobs at ${e.name}`)}" hidden>Send This Page to a Friend</button></p>\n`,
   });
 }
 
@@ -668,7 +675,7 @@ export function renderJobType(t, jobTypes, base, allEmployers, site, template, j
 <h2 id="jt-${esc(e.id)}"><a class="card-name" href="../../employers/${esc(e.id)}/">${esc(e.name)}</a></h2>
 ${what}${open}
 <div class="card-actions">
-<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
   });
@@ -1047,7 +1054,7 @@ export const CHEVRON = '<svg class="chev" aria-hidden="true" focusable="false" v
 /** The "Start here" dropdown button under the home search box: one item per situation. */
 export function renderStartRow(paths, prefix = './') {
   if (!paths?.length) return '';
-  return `<details class="menu" id="start-menu"><summary class="menu-btn menu-btn-primary">Start here${CHEVRON}</summary><div class="menu-panel"><p class="menu-head">Where are you starting from?</p><ul class="menu-list">${paths
+  return `<details class="menu" id="start-menu"><summary class="menu-btn menu-btn-primary">Start Here${CHEVRON}</summary><div class="menu-panel"><p class="menu-head">Where are you starting from?</p><ul class="menu-list">${paths
     .map((p) => `<li><a class="start-chip" href="${prefix}${esc(p.href || `start/${p.id}/`)}">${esc(p.label)}</a></li>`)
     .join('')}</ul></div></details>`;
 }
@@ -1245,7 +1252,7 @@ ${savedLink(prefix)}
 <h2 id="pg-${esc(e.id)}"><a class="card-name" href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a></h2>
 ${what}${open}
 <div class="card-actions">
-<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
   });
@@ -1327,7 +1334,7 @@ export function renderSignupFooter(site, prefix = './') {
   return `<section class="signup" aria-labelledby="signup-title">
       <h2 class="signup-title" id="signup-title">Get the Tuesday email</h2>
       <p class="signup-lead">New jobs near Hill, one employer to know, a get-hired tip and upcoming job fairs. Free, once a week.</p>
-      <p class="signup-row"><a class="btn-signup" href="${esc(subscribeLink(site, 'footer'))}" target="_blank" rel="noopener" data-signup="footer">Sign up free<span class="sr-only"> (opens in new tab)</span></a></p>
+      <p class="signup-row"><a class="btn-signup" href="${esc(subscribeLink(site, 'footer'))}" target="_blank" rel="noopener" data-signup="footer">Sign Up Free<span class="sr-only"> (opens in new tab)</span></a></p>
       <p class="signup-fine">Signup is on beehiiv, our email service. You'll confirm by email first, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
     </section>`;
 }
@@ -1350,7 +1357,7 @@ export function renderSignupCard(site, placement, prefix = '../', employerCount 
     <ul class="signup-card-list">
 ${lines.map((l) => `      <li>${l}</li>`).join('\n')}
     </ul>
-    <p class="signup-card-row"><a class="btn-signup" href="${esc(subscribeLink(site, placement))}" target="_blank" rel="noopener" data-signup="${esc(placement)}">Sign up free <span aria-hidden="true">→</span><span class="sr-only"> (opens in new tab)</span></a></p>
+    <p class="signup-card-row"><a class="btn-signup" href="${esc(subscribeLink(site, placement))}" target="_blank" rel="noopener" data-signup="${esc(placement)}">Sign Up Free <span aria-hidden="true">→</span><span class="sr-only"> (opens in new tab)</span></a></p>
     <p class="signup-fine">One email a week${follow ? ', on Tuesdays' : ''}. Free, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
   </section>
 `;
@@ -1486,9 +1493,9 @@ export function validateContact(site) {
 export function renderContact(site, prefix = './') {
   if (!contactReady(site)) return '';
   const root = site.siteUrl.replace(/\/$/, '');
-  // Closed, one line and a "Contact us" button; open, the form.
+  // Closed, one line and a "Contact Us" button; open, the form.
   return `<details class="contact-peek" id="contact">
-    <summary class="contact-toggle"><span class="contact-toggle-text">Questions, ideas or a correction?</span> <span class="btn-contact">Contact us${CHEVRON}</span></summary>
+    <summary class="contact-toggle"><span class="contact-toggle-text">Questions, ideas or a correction?</span> <span class="btn-contact">Contact Us${CHEVRON}</span></summary>
     <form class="contact" id="contact-form" action="${WEB3FORMS_ACTION}" method="post" aria-labelledby="contact-title">
       <h2 class="signup-title" id="contact-title">Let's Connect</h2>
       <p class="signup-lead">Send a message.</p>
@@ -1502,7 +1509,7 @@ export function renderContact(site, prefix = './') {
         <p class="field"><label for="contact-email">Email</label><input id="contact-email" type="email" name="email" required autocomplete="email" inputmode="email" maxlength="200"></p>
       </div>
       <p class="field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" required rows="5" maxlength="4000"></textarea></p>
-      <button type="submit" class="btn-signup">Send message</button>
+      <button type="submit" class="btn-signup">Send Message</button>
       <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
       <p class="signup-fine">Your email is used only to reply to you. <a href="${prefix}privacy/">Privacy</a></p>
     </form>
@@ -1548,7 +1555,7 @@ export function renderUpdateForm(site) {
         <p class="field"><label for="update-email">Your email</label><input id="update-email" type="email" name="email" required autocomplete="email" inputmode="email" maxlength="200"></p>
       </div>
       <p class="field"><label for="update-message">Details</label><textarea id="update-message" name="message" required rows="5" maxlength="4000" placeholder="For example: the right careers link, what your team does at Hill, or the event date and link."></textarea></p>
-      <button type="submit" class="btn-signup">Send request</button>
+      <button type="submit" class="btn-signup">Send Request</button>
       <p class="signup-fine">Your email is used only to reply to you. <a href="../privacy/">Privacy</a></p>
     </form>`;
 }
@@ -1837,7 +1844,7 @@ export function renderMoreWays(programs) {
   const names = programs.slice().sort((a, b) => a.name.localeCompare(b.name)).map((p) => p.name.replace(/\s*\(.*\)$/, '').replace(/:.*$/, ''));
   const peek = `${programs.length} programs and job boards: ${[...new Set(names)].slice(0, 3).join(', ')} and more`;
   const section = `<details class="more-ways peek wrap" id="more-ways" tabindex="-1">
-    <summary class="peek-bar"><h2 class="peek-label" id="more-ways-heading">More ways to find Hill jobs</h2><span class="peek-text">${esc(peek)}</span>${CHEVRON}</summary>
+    <summary class="peek-bar"><h2 class="peek-label" id="more-ways-heading">More Ways to Find Hill Jobs</h2><span class="peek-text">${esc(peek)}</span>${CHEVRON}</summary>
     <div class="peek-body">
     <p class="more-ways-lead">Programs and job boards that cover many employers at once.</p>
 ${groups.map(([kind, list]) => `    <h3 class="group-title">${esc(PROGRAM_KINDS[kind])} <span class="group-n">${list.length}</span></h3>
@@ -1849,8 +1856,8 @@ ${list.map((p) => `      <li><a class="way-name" href="${esc(p.url)}" target="_b
   </details>`;
   return {
     section,
-    emptyLink: `<p class="empty-more"><a href="#more-ways" data-tab-link="employers">More ways to find Hill jobs <span aria-hidden="true">↓</span></a></p>`,
-    footerLink: `<li><a href="#more-ways" data-tab-link="employers">More ways to find Hill jobs</a></li>`,
+    emptyLink: `<p class="empty-more"><a href="#more-ways" data-tab-link="employers">More Ways to Find Hill Jobs <span aria-hidden="true">↓</span></a></p>`,
+    footerLink: `<li><a href="#more-ways" data-tab-link="employers">More Ways to Find Hill Jobs</a></li>`,
   };
 }
 
@@ -1924,7 +1931,7 @@ function renderTrainingCard(t, prefix, level = 3) {
 <div class="card-top"><span class="kind">${esc(t.provider)}</span></div>
 <h${level} id="${esc(id)}">${esc(t.name)}</h${level}>
 <dl class="res-facts"><div><dt>Where</dt><dd>${esc(t.city)}</dd></div>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}${jobs}</dl>
-${t.note ? `<p class="desc">${esc(t.note)}</p>\n` : ''}<div class="card-actions"><a class="btn-outline" href="${esc(t.url)}" target="_blank" rel="noopener">Visit website<span class="sr-only"> for ${esc(t.name)}, ${esc(t.provider)}</span>${NEW_TAB}</a>
+${t.note ? `<p class="desc">${esc(t.note)}</p>\n` : ''}<div class="card-actions"><a class="btn-outline" href="${esc(t.url)}" target="_blank" rel="noopener">Visit Website<span class="sr-only"> for ${esc(t.name)}, ${esc(t.provider)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
 }
@@ -2316,7 +2323,7 @@ export function renderNewsPreview(items, prefix = './') {
   const [, fm, fd] = first.date.split('-').map(Number);
   // Closed, it's one line with the newest headline; open, it shows the 3 newest.
   return `<details class="next-up news-up peek wrap" id="news-peek">
-<summary class="peek-bar"><h2 class="peek-label" id="news-up-heading">${MEGAPHONE}Latest news</h2><span class="peek-text"><span class="nu-date">${MONTHS[fm - 1]} ${fd}</span> <span class="nu-title">${esc(first.headline)}</span></span>${CHEVRON}</summary>
+<summary class="peek-bar"><h2 class="peek-label" id="news-up-heading">${MEGAPHONE}Latest News</h2><span class="peek-text"><span class="nu-date">${MONTHS[fm - 1]} ${fd}</span> <span class="nu-title">${esc(first.headline)}</span></span>${CHEVRON}</summary>
 <div class="peek-body"><ul class="next-up-list">${list.map(card).join('')}</ul><a class="next-up-all" href="${prefix}news/">All news <span aria-hidden="true">→</span></a></div>
 </details>`;
 }
@@ -2372,7 +2379,7 @@ function renderResource(r) {
 <p class="desc">${esc(r.description)}</p>
 <ul class="tags" aria-label="Services">${r.services.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <dl class="res-facts"><div><dt>For</dt><dd>${esc(r.who)}</dd></div><div><dt>Where</dt><dd>${esc(r.city)}</dd></div></dl>
-<div class="card-actions"><a class="btn-outline" href="${esc(r.url)}" target="_blank" rel="noopener">Visit website<span class="sr-only"> for ${esc(r.name)}</span>${NEW_TAB}</a></div>
+<div class="card-actions"><a class="btn-outline" href="${esc(r.url)}" target="_blank" rel="noopener">Visit Website<span class="sr-only"> for ${esc(r.name)}</span>${NEW_TAB}</a></div>
 </article></li>`;
 }
 
@@ -2489,14 +2496,14 @@ ${upcomingHtml}
 ${datedHtml}
 <section id="annual" class="annual-sec" aria-labelledby="annual-h">
 <details class="peek annual-peek">
-<summary class="peek-bar"><h3 class="peek-label" id="annual-h">Yearly events to watch for</h3><span class="peek-text">${yearly.length} that come back each year</span>${CHEVRON}</summary>
+<summary class="peek-bar"><h3 class="peek-label" id="annual-h">Yearly Events to Watch For</h3><span class="peek-text">${yearly.length} that come back each year</span>${CHEVRON}</summary>
 <div class="peek-body"><ul class="annual-grid">
 ${yearly.map(renderAnnual).join('\n')}
 </ul></div>
 </details>
 </section>
 <details class="peek more-cal-peek">
-<summary class="peek-bar"><h3 class="peek-label">More event calendars</h3><span class="peek-text">${MORE_CALENDARS.length} calendars from the state, the Air Force, cities and schools</span>${CHEVRON}</summary>
+<summary class="peek-bar"><h3 class="peek-label">More Event Calendars</h3><span class="peek-text">${MORE_CALENDARS.length} calendars from the state, the Air Force, cities and schools</span>${CHEVRON}</summary>
 <div class="peek-body"><ul class="more-cal">
 ${MORE_CALENDARS.map(([label, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}${NEW_TAB}</a></li>`).join('\n')}
 </ul></div>
@@ -2583,7 +2590,7 @@ export function renderNextUp(list) {
     ? `<ul class="next-up-list">${items.join('')}</ul>`
     : `<p class="next-up-empty">No dated events right now. Yearly job fairs are listed under Events.</p>`;
   return `<details class="next-up peek wrap" id="events-peek">
-<summary class="peek-bar"><h2 class="peek-label" id="next-up-heading">Upcoming events</h2><span class="peek-text">${peek}</span>${CHEVRON}</summary>
+<summary class="peek-bar"><h2 class="peek-label" id="next-up-heading">Upcoming Events</h2><span class="peek-text">${peek}</span>${CHEVRON}</summary>
 <div class="peek-body">${body}<a class="next-up-all" href="#events" data-tab-link="events">All events <span aria-hidden="true">→</span></a></div>
 </details>`;
 }
@@ -2785,7 +2792,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     startRow: renderStartRow(extras.paths || [], prefix),
     newsLink: `<a class="news-btn" href="${prefix}news/">${MEGAPHONE}News</a>`,
     newsPreview: renderNewsPreview(extras.news || [], prefix),
-    openingsLink: `<a class="menu-btn openings-btn" href="${prefix}openings/">${extras.openingsCount ? `Latest openings (${extras.openingsCount})` : 'Latest openings'}</a>`,
+    openingsLink: `<a class="menu-btn openings-btn" href="${prefix}openings/">${extras.openingsCount ? `Latest Openings (${extras.openingsCount})` : 'Latest Openings'}</a>`,
     chevron: CHEVRON,
     resourcesPanel: renderResourcesPanel(extras.resources || [], prefix, extras.resumeCheckLive),
     moreWays: moreWays.section,

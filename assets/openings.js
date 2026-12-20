@@ -71,7 +71,7 @@
     if (moreBtn) {
       const left = shown - limit;
       moreBtn.hidden = left <= 0;
-      if (left > 0) moreBtn.textContent = `Show ${Math.min(PAGE, left)} more (${left} left)`;
+      if (left > 0) moreBtn.textContent = `Show ${Math.min(PAGE, left)} More (${left} Left)`;
     }
     countEl.textContent = `${shown} opening${shown === 1 ? '' : 's'}`;
     list.hidden = shown === 0;

@@ -200,7 +200,7 @@
     if (moreBtn) {
       const left = shown - limit;
       moreBtn.hidden = left <= 0;
-      if (left > 0) moreBtn.textContent = `Show ${Math.min(PAGE, left)} more (${left} left)`;
+      if (left > 0) moreBtn.textContent = `Show ${Math.min(PAGE, left)} More (${left} Left)`;
     }
     // Unfiltered, the tab already shows the total, so the count line is kept for screen readers only.
     countEl.classList.toggle('sr-only', !(q || state.type || state.cats.size || state.off));
@@ -246,7 +246,7 @@
     for (const chip of catChips) chip.setAttribute('aria-pressed', String(state.cats.has(chip.dataset.cat)));
     whereChip?.setAttribute('aria-pressed', String(state.off));
     anywhereChip?.setAttribute('aria-pressed', String(!state.off));
-    if (whereValue) whereValue.textContent = state.off ? 'Off-base office' : 'Anywhere';
+    if (whereValue) whereValue.textContent = state.off ? 'Off-Base Office' : 'Anywhere';
     whereMenu?.classList.toggle('is-set', state.off);
     // The filter dropdown buttons say what's picked: "All" or the type; "Any", the one category, or "N picked".
     if (typeValue) {

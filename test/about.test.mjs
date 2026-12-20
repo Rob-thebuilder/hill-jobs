@@ -107,7 +107,7 @@ test('Link to Work At Hill: email line, copy buttons that start hidden, and link
   const noEmail = renderAbout({ ...ready, newsletter: { subscribeUrl: null } }, template, hill.length);
   assert.ok(!noEmail.includes('blurb-email'), 'no email line until the newsletter is set up');
   assert.ok(!noEmail.includes('{{'), 'no unfilled placeholders');
-  assert.match(html, /<button type="button" class="btn-share" data-copy="blurb" hidden>Copy this text<\/button>/);
-  assert.match(html, /<button type="button" class="btn-share" data-copy="link-html" hidden>Copy the link HTML<\/button>/);
+  assert.match(html, /<button type="button" class="btn-share" data-copy="blurb" hidden>Copy This Text<\/button>/);
+  assert.match(html, /<button type="button" class="btn-share" data-copy="link-html" hidden>Copy the Link HTML<\/button>/);
   assert.match(html, /<code id="link-html">&lt;a href=&quot;https:\/\/workathill\.com\/&quot;&gt;Work At Hill: jobs at Hill AFB&lt;\/a&gt;<\/code>/, 'link HTML is escaped, so it shows as text');
 });

@@ -20,7 +20,7 @@
       items.forEach((li, i) => li.classList.toggle('paged-out', i >= limit));
       const left = items.length - limit;
       btn.hidden = left <= 0;
-      if (left > 0) btn.textContent = `Show ${Math.min(PAGE, left)} more (${left} left)`;
+      if (left > 0) btn.textContent = `Show ${Math.min(PAGE, left)} More (${left} Left)`;
     };
     btn.addEventListener('click', () => {
       const first = items[limit];
