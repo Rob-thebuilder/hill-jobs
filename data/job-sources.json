@@ -24,7 +24,16 @@
     "credence": { "type": "workable", "account": "credence" },
     "canvas": { "type": "workday", "host": "canvasinc.wd108.myworkdayjobs.com", "tenant": "canvasinc", "site": "Canvas", "searchText": "Hill AFB" },
     "torch-technologies": { "type": "workday", "host": "starfish.wd501.myworkdayjobs.com", "tenant": "starfish", "site": "Careers", "searchText": "Hill" },
-    "guidehouse": { "type": "workday", "host": "guidehouse.wd1.myworkdayjobs.com", "tenant": "guidehouse", "site": "External", "searchText": "Hill AFB" }
+    "guidehouse": { "type": "workday", "host": "guidehouse.wd1.myworkdayjobs.com", "tenant": "guidehouse", "site": "External", "searchText": "Hill AFB" },
+    "c3el": { "type": "greenhouse", "board": "c3el" },
+    "dark-wolf-solutions": { "type": "greenhouse", "board": "darkwolfsolutions" },
+    "gdit": { "type": "workday", "host": "gdit.wd5.myworkdayjobs.com", "tenant": "gdit", "site": "External_Career_Site", "searchText": "Utah" },
+    "spa": { "type": "icims", "host": "careers-spa.icims.com" },
+    "odyssey-systems": { "type": "icims", "host": "careers-odysseyconsult.icims.com" },
+    "i2x": { "type": "icims", "host": "careers-i2xisys.icims.com" },
+    "axient": { "type": "icims", "host": "careers-axient.icims.com" },
+    "american-systems": { "type": "icims", "host": "careers-americansystems.icims.com" },
+    "peraton": { "type": "icims", "host": "careers-peraton.icims.com" }
   },
   "skipped": {
     "saic": "jobs.saic.com refuses automated requests (HTTP 403, even for robots.txt).",
@@ -45,22 +54,16 @@
     "summit-technologies": "TriNet Hire board; not a supported platform yet.",
     "nurses-etc-staffing": "Sourceflow job board whose search isn't in the page HTML.",
     "accenture-federal": "Salesforce careers portal (its old Greenhouse board redirects there); no adapter.",
-    "c3el": "Greenhouse board; no adapter yet.",
-    "dark-wolf-solutions": "Greenhouse board; no adapter yet.",
     "peerless-technologies": "ClearCompany job list that loads by script, only after the visitor scrolls or moves the mouse; no adapter.",
     "jaaw-group": "BambooHR board; no adapter.",
     "mc-dean": "Custom careers site that only renders in a browser; no adapter.",
-    "odyssey-systems": "iCIMS board; no adapter.",
     "astrion": "Careers portal search loads by script; no adapter.",
     "siertek": "Paycom job board; no adapter.",
     "bechtel": "Careers search drops the location filter; no adapter.",
     "jt4": "Careers page lists jobs by category through an external system; no adapter.",
     "toyon": "toyon.com refuses automated requests (HTTP 403).",
-    "i2x": "iCIMS board; no adapter.",
-    "spa": "iCIMS board; no adapter.",
     "fed95": "ADP Workforce Now board; no adapter.",
     "bionetics": "Paycom job board; no adapter.",
-    "axient": "iCIMS board; no adapter.",
     "tyonek": "ApplicantPro board; its domain id hasn't been found yet.",
     "koniag-integration-solutions": "Candidate portal on koniag-gs.com disallows automated reads (robots.txt).",
     "viranim": "ApplicantPro board; its domain id hasn't been found yet.",
@@ -68,10 +71,7 @@
     "aptim": "ADP Recruiting board; no adapter.",
     "hgl": "ADP Workforce Now board; no adapter.",
     "illumination-works": "ADP Workforce Now board; no adapter.",
-    "peraton": "iCIMS board; no adapter.",
     "system-high": "Paycom job board; no adapter.",
-    "american-systems": "iCIMS board; no adapter.",
-    "gmre": "Paylocity job board; no adapter.",
-    "gdit": "Job search runs on Workday (gdit.wd5.myworkdayjobs.com, site External_Career_Site); not added as a source until the tenant and a Utah search are checked in a browser."
+    "gmre": "Paylocity job board; no adapter."
   }
 }
