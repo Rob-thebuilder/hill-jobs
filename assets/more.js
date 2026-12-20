@@ -1,10 +1,11 @@
-/* "Show more" for long employer lists on job-type and program pages (ul[data-more]).
-   The list starts with 12 and grows 12 at a time. Short lists (15 or fewer) show in full,
-   and without this script every employer shows. A link to one card (#e-…) opens the list to it. */
+/* "Show more" for long lists: employers on job-type and program pages (data-more, 12 at a time)
+   and stories on the News page (data-more="6"). A list grows by its page size; a list no more
+   than 3 past it shows in full, and without this script everything shows. A link to one card
+   (#e-…, #n-…) opens the list down to it. */
 (function () {
   'use strict';
-  const PAGE = 12;
-  for (const list of document.querySelectorAll('ul[data-more]')) {
+  for (const list of document.querySelectorAll('ul[data-more], ol[data-more]')) {
+    const PAGE = Number(list.dataset.more) || 12;
     const items = [...list.children];
     if (items.length <= PAGE + 3) continue;
     let limit = PAGE;
@@ -25,7 +26,7 @@
       const first = items[limit];
       limit += PAGE;
       render();
-      if (btn.hidden) first?.querySelector('a')?.focus();
+      if (btn.hidden) first?.querySelector('a, summary')?.focus();
     });
     const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     const at = target ? items.indexOf(target.closest('li')) : -1;
