@@ -395,21 +395,3 @@ test('Greenhouse: reads the public board API, keeps Hill-area jobs, links the bo
   assert.equal(bad.url ?? null, null, 'a link off the board is dropped');
   assert.ok(fetchImpl.calls.some((c) => c.url.includes('content=true')));
 });
-
-test('iCIMS: limits the list to Utah, reads each job with its locations, and stops when a page adds nothing', async () => {
-  const row = (id, title, loc) => `<div class="row">
-    <div class="col-xs-12 title"><a href="https://careers-spa.icims.com/jobs/${id}/${title.toLowerCase().replace(/\W+/g, '-')}/job?in_iframe=1" class="iCIMS_Anchor" title="${id} - ${title}"><span class="sr-only field-label">Title</span><h3>${title}</h3></a></div>
-    <div class="col-xs-6 header left"><span class="sr-only field-label">Job Locations</span><span>${loc}</span></div>
-    <div class="col-xs-6 header right"><span class="sr-only field-label">ID</span><span>2026-${id}</span></div></div>`;
-  const fetchImpl = fakeFetch([
-    [/pr=0/, () => text(row(19293, 'Sentinel ICBM Operations Program Manager', 'US-UT-Ogden') + row(19300, 'Systems Engineer &amp; Analyst', 'US-UT-Hill Air Force Base') + row(19301, 'Program Analyst', 'US-VA-Arlington'))],
-    [/pr=1/, () => text(row(19293, 'Sentinel ICBM Operations Program Manager', 'US-UT-Ogden'))],
-  ]);
-  const r = await fetchCareers(only('spa'), places, { fetchImpl, log: quiet, polite: fast });
-  assert.deepEqual(r.titles.spa, ['Sentinel ICBM Operations Program Manager', 'Systems Engineer & Analyst']);
-  assert.equal(r.jobs.spa[0].url, 'https://careers-spa.icims.com/jobs/19293/sentinel-icbm-operations-program-manager/job');
-  assert.equal(r.counts.spa.seen, 3);
-  const listCalls = fetchImpl.calls.filter((c) => c.url.includes('/jobs/search'));
-  assert.equal(listCalls.length, 2, 'page 1 added no new job, so paging stopped');
-  assert.ok(listCalls.every((c) => c.url.includes('searchLocation=-12828-')), 'limited to Utah');
-});

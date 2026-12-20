@@ -2771,7 +2771,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
   });
 }
 
-const SOURCE_TYPES = ['eightfold', 'workday', 'phenom', 'workable', 'applicantpro', 'es3', 'radancy-sitemap', 'greenhouse', 'icims'];
+const SOURCE_TYPES = ['eightfold', 'workday', 'phenom', 'workable', 'applicantpro', 'es3', 'radancy-sitemap', 'greenhouse'];
 
 export function validateJobSources(cfg, data) {
   const errors = [];
