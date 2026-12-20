@@ -27,13 +27,7 @@
     "guidehouse": { "type": "workday", "host": "guidehouse.wd1.myworkdayjobs.com", "tenant": "guidehouse", "site": "External", "searchText": "Hill AFB" },
     "c3el": { "type": "greenhouse", "board": "c3el" },
     "dark-wolf-solutions": { "type": "greenhouse", "board": "darkwolfsolutions" },
-    "gdit": { "type": "workday", "host": "gdit.wd5.myworkdayjobs.com", "tenant": "gdit", "site": "External_Career_Site", "searchText": "Utah" },
-    "spa": { "type": "icims", "host": "careers-spa.icims.com" },
-    "odyssey-systems": { "type": "icims", "host": "careers-odysseyconsult.icims.com" },
-    "i2x": { "type": "icims", "host": "careers-i2xisys.icims.com" },
-    "axient": { "type": "icims", "host": "careers-axient.icims.com" },
-    "american-systems": { "type": "icims", "host": "careers-americansystems.icims.com" },
-    "peraton": { "type": "icims", "host": "careers-peraton.icims.com" }
+    "gdit": { "type": "workday", "host": "gdit.wd5.myworkdayjobs.com", "tenant": "gdit", "site": "External_Career_Site", "searchText": "Utah" }
   },
   "skipped": {
     "saic": "jobs.saic.com refuses automated requests (HTTP 403, even for robots.txt).",
@@ -72,6 +66,12 @@
     "hgl": "ADP Workforce Now board; no adapter.",
     "illumination-works": "ADP Workforce Now board; no adapter.",
     "system-high": "Paycom job board; no adapter.",
-    "gmre": "Paylocity job board; no adapter."
+    "gmre": "Paylocity job board; no adapter.",
+    "spa": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
+    "odyssey-systems": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
+    "i2x": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
+    "axient": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
+    "american-systems": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
+    "peraton": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read."
   }
 }

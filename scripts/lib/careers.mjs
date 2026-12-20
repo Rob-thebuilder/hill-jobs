@@ -346,37 +346,6 @@ const adapters = {
     }));
   },
 
-  // iCIMS (SPA, Odyssey, I2X, Axient, American Systems, Peraton): the plain job list (in_iframe=1),
-  // limited to Utah (iCIMS state id 12828), 20 or so per page. Each job is a link to /jobs/<id>/<slug>/job
-  // with its locations ("US-UT-Ogden") after it.
-  async icims(src, get) {
-    const filter = src.searchLocation ?? '-12828-';
-    const out = [];
-    const seen = new Set();
-    for (let page = 0; page < MAX_PAGES; page++) {
-      const html = await pageOrStop(page, out, () => get(`https://${src.host}/jobs/search?ss=1&searchLocation=${encodeURIComponent(filter)}&in_iframe=1&pr=${page}`));
-      if (html === null) break;
-      const links = [...html.matchAll(/<a\b[^>]*href="([^"]*\/jobs\/(\d+)\/[^"/]*\/job[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)];
-      let added = 0;
-      for (let i = 0; i < links.length; i++) {
-        const [whole, href, id, inner] = links[i];
-        if (seen.has(id)) continue;
-        seen.add(id);
-        added++;
-        const start = links[i].index + whole.length;
-        const block = html.slice(start, i + 1 < links.length ? links[i + 1].index : start + 3000);
-        const fromTitleAttr = (whole.match(/\btitle="\d+\s*-\s*([^"]+)"/) || [])[1];
-        const title = decode((inner.match(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/i) || [])[1] || fromTitleAttr || inner);
-        // Locations look like "US-UT-Ogden" or "US-UT-Hill Air Force Base"; several may follow one job.
-        const locations = [...decode(block).matchAll(/\b([A-Z]{2})-([A-Z]{2})-([A-Za-z .'-]+?)(?=\s+(?:[A-Z]{2}-[A-Z]{2}-|ID\b|Category\b|Type\b|Posted\b|Posting\b|Job\b|$)|\s*$)/g)]
-          .map((m) => `${m[3].trim()}, ${m[2]}`);
-        out.push({ title, locations, url: safeUrl(decode(href).replace(/[?&]in_iframe=1/, ''), `https://${src.host}/`, `https://${src.host}/`) });
-      }
-      if (!added) break;
-    }
-    return out;
-  },
-
   // Radancy sitemaps (Boeing, L3Harris): job URLs carry a city slug; open only the nearby ones.
   async 'radancy-sitemap'(src, get, places) {
     const xml = await get(src.sitemap);
