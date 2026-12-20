@@ -303,9 +303,18 @@ try {
     const e = await openPage(H + '?tab=events', { width: 390 });
     t = await e.evaluate(TABSTATE);
     check('a shared ?tab=events link opens the Events tab', t.visible === 'events', t.visible);
-    const r = await e.evaluate(`({ upcoming: document.querySelectorAll('.event-card').length, annual: document.querySelectorAll('.annual-card').length, empty: !!document.querySelector('.empty-note') })`);
-    check('events tab lists upcoming events (or says none) and the yearly events', (r.upcoming > 0 || r.empty) && r.annual >= 3, JSON.stringify(r));
+    const r = await e.evaluate(`({ upcoming: document.querySelectorAll('#events .event-card').length, annual: document.querySelectorAll('#events .annual-card').length, empty: !!document.querySelector('#events .empty-note'), more: document.querySelector('#events .ev-more a')?.getAttribute('href') })`);
+    check('events tab lists upcoming events (or says none), then links to the yearly events on Job Fairs', (r.upcoming > 0 || r.empty) && r.annual === 0 && r.more === 'job-fairs/#annual', JSON.stringify(r));
     await e.close();
+    {
+      // Resume Help: three closed bars with counts; tapping one opens its cards.
+      const rp = await openPage(H + '?tab=resume', { width: 390 });
+      const before = await rp.evaluate(`({ bars: [...document.querySelectorAll('#resume-help .res-group > details')].map(d => d.open), cards: [...document.querySelectorAll('#resume-help .res-card')].filter(c => c.checkVisibility()).length, h: Math.round(document.querySelector('#resume-help .guide-bar').getBoundingClientRect().height), sw: document.documentElement.scrollWidth })`);
+      await rp.evaluate(click('#resume-builders .guide-bar'));
+      const after = await rp.evaluate(`[...document.querySelectorAll('#resume-help .res-card')].filter(c => c.checkVisibility()).length`);
+      check('resume help: groups are closed bars that open on tap', before.bars.length === 3 && before.bars.every((o) => !o) && before.cards === 0 && before.h >= 44 && before.sw <= 390 && after > 0, JSON.stringify({ before, after }));
+      await rp.close();
+    }
     const h = await openPage(H + '#resume-help', { width: 390 });
     t = await h.evaluate(TABSTATE);
     check('an old #resume-help link opens the Resume help tab', t.visible === 'resume-help', t.visible);
@@ -752,7 +761,7 @@ try {
     }
     {
       const p = await openPage(B, { width: 390 });
-      const small = await p.evaluate(`[...document.querySelectorAll('.back-home, .train-jobs, .build-card .meta a, .signup-card a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44)`);
+      const small = await p.evaluate(`[...document.querySelectorAll('.back-home, .train-jobs, .job-tags a, .build-card .meta a, .signup-card a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44)`);
       check('building page: links are at least 44px tap targets', small.length === 0, small.map((x) => `${x.t} ${x.w}×${x.h}`).join('; '));
       await p.close();
     }

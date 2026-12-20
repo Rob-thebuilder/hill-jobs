@@ -2027,9 +2027,9 @@ function renderProjectCard(p, employers, missions, prefix) {
   const id = `b-${p.id}`;
   const links = [
     ...p.employers.map((eid) => employers.find((e) => e.id === eid)).filter(Boolean)
-      .map((e) => `<a class="train-jobs" href="${prefix}employers/${esc(e.id)}/">Jobs: ${esc(e.name)}</a>`),
+      .map((e) => `<li><a href="${prefix}employers/${esc(e.id)}/"><span>${esc(e.name)}</span></a></li>`),
     ...[missions?.missions?.find((m) => m.id === p.program)].filter(Boolean)
-      .map((m) => `<a class="train-jobs" href="${prefix}programs/${esc(m.id)}/">${esc(m.name)} jobs at Hill</a>`),
+      .map((m) => `<li><a href="${prefix}programs/${esc(m.id)}/"><span>${esc(m.name)}</span></a></li>`),
   ];
   return `<li><article class="res-card build-card" id="${esc(id)}" aria-labelledby="h-${esc(id)}">
 <div class="card-top"><span class="badge badge-st-${esc(p.status)}">${esc(CONSTRUCTION_STATUS[p.status])}</span><span class="kind">${esc(CONSTRUCTION_WHERE[p.where])}</span></div>
@@ -2039,8 +2039,7 @@ function renderProjectCard(p, employers, missions, prefix) {
 <details class="build-sofar"><summary class="build-sofar-btn"><h4 class="build-steps-title">So far</h4>${CHEVRON}</summary>
 <ol class="build-steps">${p.timeline.map((s) => `<li><time datetime="${esc(s.date)}">${s.date.length === 7 ? verifiedLabel(s.date) : dateLabel(s.date)}</time> ${esc(s.text)}</li>`).join('')}${p.next ? `<li class="build-next"><strong>Next:</strong> ${esc(p.next)}</li>` : ''}</ol></details>
 <p class="build-jobs"><strong>Jobs it means:</strong> ${esc(p.jobs)}</p>
-<div class="card-actions">${links.join('\n')}</div>
-<p class="meta"><span>Latest news <time datetime="${esc(p.updated)}">${dateLabel(p.updated)}</time></span><a href="${esc(p.url)}" target="_blank" rel="noopener">Source: ${esc(p.sourceLabel)}<span class="sr-only"> for ${esc(p.name)}</span>${NEW_TAB}</a></p>
+${links.length ? `<div class="job-tags"><span class="job-tags-label" id="jt-${esc(id)}">Jobs at</span><ul aria-labelledby="jt-${esc(id)}">${links.join('')}</ul></div>\n` : ''}<p class="meta"><span>Latest news <time datetime="${esc(p.updated)}">${dateLabel(p.updated)}</time></span><a href="${esc(p.url)}" target="_blank" rel="noopener">Source: ${esc(p.sourceLabel)}<span class="sr-only"> for ${esc(p.name)}</span>${NEW_TAB}</a></p>
 </article></li>`;
 }
 
@@ -2238,11 +2237,12 @@ export const newsOrder = (items) => [...items].sort((a, b) => b.date.localeCompa
 const NEWS_RELATED = (r) => (r.startsWith('building/') ? 'Read more on Building at Hill' : 'Read more on Work At Hill');
 
 /** A story's first sentence, with the rest folded behind "Read the rest" (nothing to fold if it's one sentence). */
-export function newsSummary(text) {
+export function newsSummary(text, more = '') {
   const m = String(text).match(/(?<![A-Z])(?<!\b[A-Z][a-z])[.!?]["”]?\s+(?=[A-Z])/);
   const first = m ? text.slice(0, m.index + m[0].trimEnd().length) : text;
   const rest = m ? text.slice(m.index + m[0].length) : '';
-  return `<p class="news-summary">${esc(first)}</p>${rest ? `\n<details class="news-rest"><summary class="news-rest-btn">Read the rest${CHEVRON}</summary><p class="news-summary">${esc(rest)}</p></details>` : ''}`;
+  // A "Read more on…" link goes inside the folded part (a one-sentence story has none; its caller shows the link).
+  return `<p class="news-summary">${esc(first)}</p>${rest ? `\n<details class="news-rest"><summary class="news-rest-btn">Read the rest${CHEVRON}</summary><p class="news-summary">${esc(rest)}</p>${more}</details>` : ''}`;
 }
 
 function renderNewsItem(n, prefix) {
@@ -2250,11 +2250,13 @@ function renderNewsItem(n, prefix) {
   const links = [
     n.related ? `<a class="train-jobs" href="${prefix}${esc(n.related)}">${NEWS_RELATED(n.related)}</a>` : '',
   ].filter(Boolean);
+  const more = links.length ? `<div class="news-links">${links.join('')}</div>` : '';
+  const summary = newsSummary(n.summary, more);
   return `<li><article class="news-item" id="${esc(id)}" aria-labelledby="h-${esc(id)}">
 <div class="card-top"><span class="badge badge-news-${esc(n.category)}">${esc(NEWS_CATEGORIES[n.category])}</span><time class="news-date" datetime="${esc(n.date)}">${dateLabel(n.date)}</time></div>
 <h3 id="h-${esc(id)}">${esc(n.headline)}</h3>
-${newsSummary(n.summary)}
-${n.jobs ? `<p class="build-jobs"><strong>What it means for jobs:</strong> ${esc(n.jobs)}</p>\n` : ''}${links.length ? `<div class="news-links">${links.join('')}</div>\n` : ''}${n.url ? `<p class="meta"><span>Source</span><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.sourceLabel)}<span class="sr-only"> for ${esc(n.headline)}</span>${NEW_TAB}</a></p>\n` : ''}</article></li>`;
+${summary}
+${n.jobs ? `<p class="build-jobs"><strong>What it means for jobs:</strong> ${esc(n.jobs)}</p>\n` : ''}${summary.includes('news-rest') || !more ? '' : `${more}\n`}${n.url ? `<p class="meta"><span>Source</span><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.sourceLabel)}<span class="sr-only"> for ${esc(n.headline)}</span>${NEW_TAB}</a></p>\n` : ''}</article></li>`;
 }
 
 /** The News page: every item, newest first, with a feed link and (when set up) the email signup. */
@@ -2368,23 +2370,23 @@ export function renderResourcesPanel(resources, prefix = './', checkerLive = fal
 <p>Free resume help at the base, job centers, colleges and public libraries, then online builders and paid local pros.</p>
 <p>Applying for a federal job for the first time? Read <a href="${prefix}how-hiring-works/">how hiring at Hill works</a>: pay, clearances, getting on base and hiring preferences.</p>
 ${checkerLive ? `<p class="rc-callout">Will your resume get past the screening software? <a href="${prefix}resume-check/">Check it against a job posting</a>: missing keywords, likely knockouts and USAJOBS format problems. It runs in your browser, and nothing is uploaded.</p>\n` : ''}</div>
-<h3 class="group-title">Resources <span class="group-n">${free.length}</span></h3>
-<ul class="res-grid">
-${free.sort(byName).map(renderResource).join('\n')}
+${resGroup('resume-free', 'Resources', free.sort(byName), '')}
+${builders.length ? `${resGroup('resume-builders', 'Build your resume online', builders.sort(byName), 'Free tools that walk you through writing a resume. Federal jobs only accept resumes up to two pages, and the USAJOBS builder enforces that.')}\n` : ''}${resGroup('resume-pros', 'Resume professionals', paid.sort(byName), "Listed for convenience: Work At Hill doesn't endorse them, and nobody pays to be listed. Ask for samples (especially federal resumes) and check reviews before you buy.")}`;
+}
+
+/** One Resume Help group: a closed bar with its name and count; tap to open its cards. (note is trusted HTML.) */
+function resGroup(id, title, list, note) {
+  return `<section class="res-group" id="${id}" aria-labelledby="g-${id}">
+<details class="guide-sec">
+<summary class="guide-bar"><h3 class="group-title" id="g-${id}">${esc(title)} <span class="group-n">${list.length}</span></h3>${CHEVRON}</summary>
+<div class="guide-body">
+${note ? `<p class="note">${note}</p>\n` : ''}<ul class="res-grid">
+${list.map(renderResource).join('\n')}
 </ul>
-${checkedLine(free)}
-${builders.length ? `<h3 class="group-title" id="resume-builders">Build your resume online <span class="group-n">${builders.length}</span></h3>
-<p class="note">Free tools that walk you through writing a resume. Federal jobs only accept resumes up to two pages, and the USAJOBS builder enforces that.</p>
-<ul class="res-grid">
-${builders.sort(byName).map(renderResource).join('\n')}
-</ul>
-${checkedLine(builders)}
-` : ''}<h3 class="group-title">Resume professionals <span class="group-n">${paid.length}</span></h3>
-<p class="note">Listed for convenience: Work At Hill doesn't endorse them, and nobody pays to be listed. Ask for samples (especially federal resumes) and check reviews before you buy.</p>
-<ul class="res-grid">
-${paid.sort(byName).map(renderResource).join('\n')}
-</ul>
-${checkedLine(paid)}`;
+${checkedLine(list)}
+</div>
+</details>
+</section>`;
 }
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -2442,15 +2444,21 @@ const MORE_CALENDARS = [
 export function renderEventsPanel(list, annual, checkedLabel, { intro = true } = {}) {
   const upcomingHtml = list.length
     ? `<ul class="event-list">\n${list.map(renderEvent).join('\n')}\n</ul>`
-    : `<p class="empty-note">No dated events are posted right now. The yearly events below are the ones to watch for.</p>`;
-  const introHtml = intro ? `<div class="panel-intro">
+    : `<p class="empty-note">No dated events are posted right now. ${intro ? 'The Job Fairs page lists the yearly events to watch for.' : 'The yearly events below are the ones to watch for.'}</p>`;
+  if (intro) {
+    // The Events tab shows only what's coming up; the yearly events and other calendars live on the Job Fairs page.
+    return `<div class="panel-intro">
 <h2 id="events-heading">Job Fairs, Workshops and Meet-and-Greets</h2>
 <p>At Hill and in Northern Utah. To share this list, use <a href="job-fairs/">workathill.com/job-fairs</a>.</p>
 </div>
-` : '';
-  return `${introHtml}<h3 class="group-title">Coming up <span class="group-n">${list.length}</span></h3>
+<h3 class="group-title">Coming up <span class="group-n">${list.length}</span></h3>
 ${upcomingHtml}
-<h3 class="group-title">Yearly events to watch for</h3>
+<p class="ev-more"><a href="job-fairs/#annual">Yearly events and ${MORE_CALENDARS.length} more event calendars</a></p>
+<p class="fine-print">${esc(checkedLabel)}</p>`;
+  }
+  return `<h3 class="group-title">Coming up <span class="group-n">${list.length}</span></h3>
+${upcomingHtml}
+<h3 id="annual" class="group-title">Yearly events to watch for</h3>
 <ul class="annual-grid">
 ${annual.map(renderAnnual).join('\n')}
 </ul>
