@@ -305,13 +305,13 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 - **Where:** its own page, built from `templates/guide.html`. Linked from the hero ("New to Hill hiring? How it works →"), the footer and the Resume help tab.
 - **Layout:** each of the 10 sections is a closed bar (a `<details>`) showing its heading; tapping it opens that section. There's no separate "On this page" list, since the bars are the list. A link to a section or its heading from anywhere (for example `how-hiring-works/#scams`) opens that bar and scrolls to it, through `assets/menus.js`; browsers' find-in-page also opens a closed bar. Printing shows every section.
 - **Same pattern elsewhere:** Career moves (4 sections) works the same way. Get Trained keeps its two path headings (Skilled trades; Engineering, IT and cyber) with their intros; under them, and for High school, Paying for training, each section is a closed bar with its name and count ("Fast certificates 13"). Links into a section (`get-trained/#degrees`, `#apprenticeships`, a card's `#t-…`) open it.
+- **Resume Help tab:** its three groups (Resources, Build your resume online, Resume professionals) are closed bars with their counts; tap one to open its cards. A link to one card or group opens its bar.
+- **Building at Hill cards:** the employers and programs a project means jobs for show as one row of small tags after "Jobs at".
+- **News page:** a story's "Read more on…" link sits inside "Read the rest"; a one-sentence story shows it under the story.
 - **News and Building cards:** a news story shows its first sentence and "What it means for jobs"; the rest of the summary is behind "Read the rest ▾" (stories of one sentence have nothing to fold). A Building at Hill card keeps where, when, what and "Jobs it means" in view; its dated timeline and "Next" step fold behind "So far ▾".
 - **Home header:** eyebrow, title, tagline, then the search box. The employer total shows on the Employers tab, not as a separate line.
 - **Employers page:** each type (Prime contractors, Subcontractors & suppliers, Federal civilian employers, Services & support) is a closed bar with its count. Searching or picking a type opens every group with a match; clearing both closes them again. The nearby (off-base) list stays open below.
 - **Long employer lists:** job-type and program pages with more than 15 employers show 12 and a "Show 12 more (N left)" button (`assets/more.js`, `ul[data-more]`); without JavaScript every employer shows, and a link to one card opens the list down to it.
-- **Resume Help tab:** its three groups (Resources, Build your resume online, Resume professionals) are closed bars with their counts; tap one to open its cards. A link to one card or group opens its bar.
-- **Building at Hill cards:** the employers and programs a project means jobs for show as one row of small tags after "Jobs at".
-- **News page:** a story's "Read more on…" link sits inside "Read the rest"; a one-sentence story shows it under the story.
 - **Jobs by type / Jobs by program:** one row per item, name left and employer count right, the whole row a link (at least 44 px tall).
 - **Employer pages:** the "View open jobs" box says only "Link verified …"; the apply-on-their-site policy lives on About and in the footer.
 - **Official sources only:**
