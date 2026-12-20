@@ -164,7 +164,8 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
   - Past events drop off at each build (the daily deploy).
   - The same event listed twice is shown once.
   - A repeating series shows its next date with "repeats (N more dates)".
-- **The Events tab** lists:
+- **The Events tab** on the home page lists only the upcoming events, then one link, "Yearly events and N more event calendars", to the Job Fairs page, so the two don't repeat each other.
+- **The Job Fairs page** (`/job-fairs/`) lists:
   - upcoming events (date, type, time, place, host, details link)
   - "Yearly events to watch for" (the `annual` list: the Hill AFB hiring event, Utah's virtual job fair, college fairs, the federal resume workshop, and the IRS Ogden Service Center hiring events, labeled "near Hill, not on base")
   - links to more event calendars, in a one-line "More event calendars" bar that opens to the list
@@ -308,6 +309,9 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 - **Home header:** eyebrow, title, tagline, then the search box. The employer total shows on the Employers tab, not as a separate line.
 - **Employers page:** each type (Prime contractors, Subcontractors & suppliers, Federal civilian employers, Services & support) is a closed bar with its count. Searching or picking a type opens every group with a match; clearing both closes them again. The nearby (off-base) list stays open below.
 - **Long employer lists:** job-type and program pages with more than 15 employers show 12 and a "Show 12 more (N left)" button (`assets/more.js`, `ul[data-more]`); without JavaScript every employer shows, and a link to one card opens the list down to it.
+- **Resume Help tab:** its three groups (Resources, Build your resume online, Resume professionals) are closed bars with their counts; tap one to open its cards. A link to one card or group opens its bar.
+- **Building at Hill cards:** the employers and programs a project means jobs for show as one row of small tags after "Jobs at".
+- **News page:** a story's "Read more on…" link sits inside "Read the rest"; a one-sentence story shows it under the story.
 - **Jobs by type / Jobs by program:** one row per item, name left and employer count right, the whole row a link (at least 44 px tall).
 - **Employer pages:** the "View open jobs" box says only "Link verified …"; the apply-on-their-site policy lives on About and in the footer.
 - **Official sources only:**
