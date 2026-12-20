@@ -800,6 +800,18 @@ try {
     const n = await o.evaluate(`({ rows: document.querySelectorAll('#olist > li').length, btns: document.querySelectorAll('#olist .btn-share').length })`);
     check('openings: every opening has a Share button', n.rows === n.btns, JSON.stringify(n));
     if (n.rows) {
+      // "Show more": 25 openings on screen, 25 more per click, back to 25 when a filter changes.
+      const look = `(() => { const lis = [...document.querySelectorAll('#olist > li')]; const b = document.getElementById('omore'); return { matched: lis.filter(li => !li.hidden).length, onScreen: lis.filter(li => li.checkVisibility()).length, btn: b.hidden ? '' : b.textContent, h: Math.round(b.getBoundingClientRect().height) }; })()`;
+      const a = await o.evaluate(look);
+      await o.evaluate(click('#omore'));
+      const b = await o.evaluate(look);
+      await o.evaluate(click('#onew'));
+      const c = await o.evaluate(look);
+      await o.evaluate(click('#onew'));
+      check('openings: 25 on screen, "Show more" adds 25, and a filter starts over at 25',
+        a.onScreen === Math.min(25, a.matched) && (a.matched <= 25 ? a.btn === '' : /^Show 25 more \(\d+ left\)$/.test(a.btn) && a.h >= 44)
+        && b.onScreen === Math.min(50, b.matched) && c.onScreen === Math.min(25, c.matched),
+        JSON.stringify({ a, b, c }));
       // The Employer menu (All employers / Federal civilian / Contractors) filters by kind. Pull-request
       // builds have no USAJOBS key, so federal can be 0 there; each kind must still match its own rows exactly.
       for (const kind of ['federal', 'contractor']) {
