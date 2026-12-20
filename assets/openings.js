@@ -43,6 +43,14 @@
     return location.pathname + (qs ? `?${qs}` : '');
   };
 
+  // "Show more": the list starts with 25 matches and grows 25 at a time; changing any filter or the
+  // search starts over at 25. Filters and search always look at every opening. Without this script,
+  // every opening shows.
+  const PAGE = 25;
+  const moreBtn = $('#omore');
+  let limit = PAGE;
+  let listKey = null;
+
   const render = () => {
     let shown = 0;
     let unlisted = 0; // match the other filters, but list no pay
@@ -51,6 +59,19 @@
       if (fit === 'nopay') unlisted++;
       r.li.hidden = fit !== 'yes';
       if (fit === 'yes') shown++;
+    }
+    const key = M.toQuery(state);
+    if (key !== listKey) { listKey = key; limit = PAGE; }
+    let seen = 0;
+    for (const r of rows) {
+      if (r.li.hidden) { r.li.classList.remove('paged-out'); continue; }
+      seen++;
+      r.li.classList.toggle('paged-out', seen > limit);
+    }
+    if (moreBtn) {
+      const left = shown - limit;
+      moreBtn.hidden = left <= 0;
+      if (left > 0) moreBtn.textContent = `Show ${Math.min(PAGE, left)} more (${left} left)`;
     }
     countEl.textContent = `${shown} opening${shown === 1 ? '' : 's'}`;
     list.hidden = shown === 0;
@@ -103,8 +124,26 @@
   resetBtn.addEventListener('click', clearAll);
   $('#oclear')?.addEventListener('click', () => { clearAll(); input.focus(); });
 
+  moreBtn?.addEventListener('click', () => {
+    const firstNew = rows.filter((r) => !r.li.hidden)[limit];
+    limit += PAGE;
+    render();
+    // Keep keyboard users in place: if the button went away, go to the first opening it revealed.
+    if (moreBtn.hidden) firstNew?.li.querySelector('.op-title')?.focus();
+  });
+  // A link straight to one opening (#…) shows the list down to it.
+  const revealRow = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const li = el?.closest?.('#olist > li');
+    if (!li) return;
+    const i = rows.filter((r) => !r.li.hidden).findIndex((r) => r.li === li);
+    if (i >= limit) { limit = Math.ceil((i + 1) / PAGE) * PAGE; render(); el.scrollIntoView(); }
+  };
+  window.addEventListener('hashchange', revealRow);
+
   input.value = state.q;
   render();
+  revealRow();
   // saved.js loads after this file; it asks for the current filters once it's ready.
   document.addEventListener('workathill:filters-wanted', render);
 })();
