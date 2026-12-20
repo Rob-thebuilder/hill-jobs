@@ -19,6 +19,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/more.js" defer></script>
 <script type="application/ld+json">{{breadcrumbs}}</script>
 </head>
 <body>
@@ -35,7 +36,7 @@
   <section id="stories" aria-labelledby="h-stories">
     <h2 id="h-stories" class="group-title">Latest stories <span class="group-n">{{count}}</span></h2>
     <p class="note">New buildings are on <a href="../building/">Building at Hill</a>.{{reportLink}}</p>
-    <ol class="news-list">
+    <ol class="news-list" data-more="6">
 {{items}}
     </ol>
   </section>

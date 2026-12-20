@@ -644,10 +644,25 @@ try {
   // 11a-4. News stories show their first sentence with the rest a tap away; Building cards fold "So far".
   {
     const n = await openPage(`${ORIGIN}/news/`, { width: 390 });
-    const r = await n.evaluate(`(() => { const items = [...document.querySelectorAll('.news-item')]; const btns = [...document.querySelectorAll('.news-rest-btn')]; return { items: items.length, firstShown: items.every(i => i.querySelector('.news-summary').checkVisibility()), rest: btns.length, closed: document.querySelectorAll('.news-rest[open]').length === 0, small: btns.filter(b => b.getBoundingClientRect().height < 44).length }; })()`);
+    const r = await n.evaluate(`(() => { const items = [...document.querySelectorAll('.news-item')]; const btns = [...document.querySelectorAll('.news-rest-btn')]; return { items: items.length, firstShown: items.filter(i => !i.closest('li').classList.contains('paged-out')).every(i => i.querySelector('.news-summary').checkVisibility()), rest: btns.length, closed: document.querySelectorAll('.news-rest[open]').length === 0, small: btns.filter(b => b.checkVisibility() && b.getBoundingClientRect().height < 44).length }; })()`);
     await n.evaluate(`document.querySelector('.news-rest-btn')?.click()`);
     const opened = await n.evaluate(`!!document.querySelector('.news-rest[open] .news-summary')?.checkVisibility()`);
     check('news: each story shows its first sentence, and "Read the rest" (44 px) opens the rest', r.items > 0 && r.firstShown && r.closed && r.small === 0 && (r.rest === 0 || opened), JSON.stringify({ ...r, opened }));
+    {
+      // 6 stories, then "Show 6 more (N left)"; after the last click, focus moves to the first new story.
+      const look = `(() => { const lis = [...document.querySelectorAll('.news-list > li')]; const b = document.querySelector('#stories .btn-more'); return { all: lis.length, onScreen: lis.filter(li => li.checkVisibility()).length, btn: b && !b.hidden ? b.textContent : '', h: b ? Math.round(b.getBoundingClientRect().height) : 0 }; })()`;
+      const n2 = await openPage(`${ORIGIN}/news/`, { width: 390 });
+      const a = await n2.evaluate(look);
+      while (await n2.evaluate(`!!document.querySelector('#stories .btn-more:not([hidden])')`)) await n2.evaluate(click('#stories .btn-more:not([hidden])'));
+      const b2 = await n2.evaluate(`({ onScreen: [...document.querySelectorAll('.news-list > li')].filter(li => li.checkVisibility()).length, focus: !!document.activeElement.closest('.news-item') })`);
+      await n2.close();
+      check('news: 6 stories, then "Show 6 more", until every story shows', a.all <= 9 ? a.onScreen === a.all && a.btn === '' : a.onScreen === 6 && /^Show \d+ more \(\d+ left\)$/.test(a.btn) && a.h >= 44 && b2.onScreen === a.all && b2.focus, JSON.stringify({ a, b2 }));
+      const last = await (async () => { const x = await openPage(`${ORIGIN}/news/`, { width: 390 }); const id = await x.evaluate(`[...document.querySelectorAll('.news-item')].at(-1).id`); await x.close(); return id; })();
+      const n3 = await openPage(`${ORIGIN}/news/#${last}`, { width: 390 });
+      const t = await n3.evaluate(`document.getElementById('${last}').checkVisibility()`);
+      await n3.close();
+      check('news: a link to an older story opens the list down to it', t, last);
+    }
     await n.close();
     const b = await openPage(`${ORIGIN}/building/`, { width: 390 });
     const q = await b.evaluate(`({ cards: document.querySelectorAll('.build-card').length, folds: document.querySelectorAll('.build-card details.build-sofar:not([open])').length, sw: document.documentElement.scrollWidth })`);
