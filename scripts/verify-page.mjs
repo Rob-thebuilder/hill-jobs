@@ -634,6 +634,11 @@ try {
     const b = await openPage(`${ORIGIN}/building/`, { width: 390 });
     const q = await b.evaluate(`({ cards: document.querySelectorAll('.build-card').length, folds: document.querySelectorAll('.build-card details.build-sofar:not([open])').length, sw: document.documentElement.scrollWidth })`);
     check('building: every card folds its "So far" timeline', q.cards > 0 && q.folds === q.cards && q.sw <= 390, JSON.stringify(q));
+    {
+      // Each card shows one sentence; "Read the rest" opens the rest and the timeline together.
+      const f = await b.evaluate(`(() => { const c = [...document.querySelectorAll('.build-card')].find(c => c.querySelector('.build-sofar > .desc')); if (!c) return null; const d = c.querySelector('.build-sofar'); const hid = !c.querySelector('.build-sofar > .desc').checkVisibility() && !c.querySelector('.build-steps').checkVisibility(); const btn = d.querySelector('summary'); const h = Math.round(btn.getBoundingClientRect().height); btn.click(); return { label: btn.textContent.trim(), hid, h, shown: c.querySelector('.build-sofar > .desc').checkVisibility() && c.querySelector('.build-steps').checkVisibility() }; })()`);
+      check('building: "Read the rest" opens the rest of the description and "So far" together', f && f.label === 'Read the rest' && f.hid && f.shown && f.h >= 44, JSON.stringify(f));
+    }
     await b.close();
   }
 

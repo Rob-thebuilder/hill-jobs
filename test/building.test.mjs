@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { validateConstruction, renderBuilding, constructionOrder, CONSTRUCTION_STATUS, resolveRef } from '../scripts/build.mjs';
+import { validateConstruction, renderBuilding, constructionOrder, CONSTRUCTION_STATUS, resolveRef, splitFirstSentence } from '../scripts/build.mjs';
 import { collectLinks } from '../scripts/check-links.mjs';
 
 const readText = (rel) => readFile(new URL(`../${rel}`, import.meta.url), 'utf8');
@@ -126,4 +126,20 @@ test('the weekly link check covers every project source shown on the page', () =
   const links = collectLinks({ construction: file.projects });
   assert.deepEqual(links.map((l) => l.url), file.projects.map((p) => p.url));
   assert.ok(links.every((l) => l.field === 'building source'));
+});
+
+test('a building card shows its first sentence; the rest and "So far" fold together', async () => {
+  assert.deepEqual(splitFirstSentence('One. Two three.'), ['One.', 'Two three.']);
+  assert.deepEqual(splitFirstSentence('Only one, U.S. style.'), ['Only one, U.S. style.', '']);
+  const tpl = await readText('templates/building.html');
+  const file = await read('data/construction.json');
+  const html = renderBuilding(site, tpl, file);
+  for (const p of file.projects) {
+    const card = html.slice(html.indexOf(`id="b-${p.id}"`), html.indexOf('</article>', html.indexOf(`id="b-${p.id}"`)));
+    const [first, rest] = splitFirstSentence(p.what);
+    const shown = card.slice(0, card.indexOf('<details class="build-sofar">'));
+    assert.ok(!rest || !shown.includes(rest.slice(0, 30).replace(/&/g, '&amp;')), `${p.id}: the rest is folded`);
+    assert.match(card, rest ? /<summary class="build-sofar-btn">Read the rest/ : /<summary class="build-sofar-btn"><h4 class="build-steps-title">So far<\/h4>/, p.id);
+    assert.ok(first.length > 0);
+  }
 });

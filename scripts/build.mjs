@@ -2032,6 +2032,8 @@ export const constructionOrder = (projects) => [...projects].sort((a, b) => b.up
 
 function renderProjectCard(p, employers, missions, prefix) {
   const id = `b-${p.id}`;
+  // First sentence shows; the rest of the description and the "So far" timeline open together.
+  const [first, rest] = splitFirstSentence(p.what);
   const links = [
     ...p.employers.map((eid) => employers.find((e) => e.id === eid)).filter(Boolean)
       .map((e) => `<li><a href="${prefix}employers/${esc(e.id)}/"><span>${esc(e.name)}</span></a></li>`),
@@ -2042,8 +2044,12 @@ function renderProjectCard(p, employers, missions, prefix) {
 <div class="card-top"><span class="badge badge-st-${esc(p.status)}">${esc(CONSTRUCTION_STATUS[p.status])}</span><span class="kind">${esc(CONSTRUCTION_WHERE[p.where])}</span></div>
 <h3 id="h-${esc(id)}">${esc(p.name)}</h3>
 <dl class="res-facts"><div><dt>Where</dt><dd>${esc(p.city)}</dd></div><div><dt>When</dt><dd>${esc(p.opens)}</dd></div></dl>
-<p class="desc">${esc(p.what)}</p>
-<details class="build-sofar"><summary class="build-sofar-btn"><h4 class="build-steps-title">So far</h4>${CHEVRON}</summary>
+<p class="desc">${esc(first)}</p>
+<details class="build-sofar">${rest
+    ? `<summary class="build-sofar-btn">Read the rest${CHEVRON}</summary>
+<p class="desc">${esc(rest)}</p>
+<h4 class="build-steps-title">So far</h4>`
+    : `<summary class="build-sofar-btn"><h4 class="build-steps-title">So far</h4>${CHEVRON}</summary>`}
 <ol class="build-steps">${p.timeline.map((s) => `<li><time datetime="${esc(s.date)}">${s.date.length === 7 ? verifiedLabel(s.date) : dateLabel(s.date)}</time> ${esc(s.text)}</li>`).join('')}${p.next ? `<li class="build-next"><strong>Next:</strong> ${esc(p.next)}</li>` : ''}</ol></details>
 <p class="build-jobs"><strong>Jobs it means:</strong> ${esc(p.jobs)}</p>
 ${links.length ? `<div class="job-tags"><span class="job-tags-label" id="jt-${esc(id)}">Jobs at</span><ul aria-labelledby="jt-${esc(id)}">${links.join('')}</ul></div>\n` : ''}<p class="meta"><span>Latest news <time datetime="${esc(p.updated)}">${dateLabel(p.updated)}</time></span><a href="${esc(p.url)}" target="_blank" rel="noopener">Source: ${esc(p.sourceLabel)}<span class="sr-only"> for ${esc(p.name)}</span>${NEW_TAB}</a></p>
@@ -2244,10 +2250,14 @@ export const newsOrder = (items) => [...items].sort((a, b) => b.date.localeCompa
 const NEWS_RELATED = (r) => (r.startsWith('building/') ? 'Read more on Building at Hill' : 'Read more on Work At Hill');
 
 /** A story's first sentence, with the rest folded behind "Read the rest" (nothing to fold if it's one sentence). */
-export function newsSummary(text, more = '') {
+/** [first sentence, the rest] ("rest" is '' for one sentence). Skips "U.S." and "Mr." style abbreviations. */
+export function splitFirstSentence(text) {
   const m = String(text).match(/(?<![A-Z])(?<!\b[A-Z][a-z])[.!?]["”]?\s+(?=[A-Z])/);
-  const first = m ? text.slice(0, m.index + m[0].trimEnd().length) : text;
-  const rest = m ? text.slice(m.index + m[0].length) : '';
+  return m ? [text.slice(0, m.index + m[0].trimEnd().length), text.slice(m.index + m[0].length)] : [String(text), ''];
+}
+
+export function newsSummary(text, more = '') {
+  const [first, rest] = splitFirstSentence(text);
   // A "Read more on…" link goes inside the folded part (a one-sentence story has none; its caller shows the link).
   return `<p class="news-summary">${esc(first)}</p>${rest ? `\n<details class="news-rest"><summary class="news-rest-btn">Read the rest${CHEVRON}</summary><p class="news-summary">${esc(rest)}</p>${more}</details>` : ''}`;
 }
