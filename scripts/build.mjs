@@ -2422,12 +2422,12 @@ export function eventWhen(e) {
   return out;
 }
 
-function renderEvent(e) {
+function renderEvent(e, anchor = '') {
   const id = `ev-${e.id}`;
   const [, m, d] = e.start.slice(0, 10).split('-').map(Number);
   const where = [e.venue, e.city].filter(Boolean).join(', ');
   const repeats = e.moreDates ? ` <span class="ev-repeats">· repeats (${e.moreDates} more date${e.moreDates === 1 ? '' : 's'})</span>` : '';
-  return `<li><article class="event-card" aria-labelledby="${esc(id)}">
+  return `<li><article class="event-card"${anchor ? ` id="${esc(anchor)}"` : ''} aria-labelledby="${esc(id)}">
 <div class="ev-date" aria-hidden="true"><span class="ev-mon">${MONTHS[m - 1]}</span><span class="ev-day">${d}</span></div>
 <div class="ev-body">
 ${e.type === 'job-fair' ? '' : `<span class="badge badge-ev badge-ev-${esc(e.type)}">${esc(EVENT_TYPES[e.type] || 'Event')}</span>\n`}<h3 id="${esc(id)}">${esc(e.title)}</h3>
@@ -2472,12 +2472,29 @@ ${upcomingHtml}
 <p class="ev-more"><a href="job-fairs/#annual">Yearly events and ${MORE_CALENDARS.length} more event calendars</a></p>
 <p class="fine-print">${esc(checkedLabel)}</p>`;
   }
+  // A yearly event that already has a date coming up shows once, as the dated card. Its old #an- link
+  // lands on that card. The rest fold into one "Yearly events to watch for" bar.
+  const norm = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const datedFor = new Map();
+  for (const a of annual) {
+    const e = list.find((x) => !datedFor.has(x) && (String(x.id).startsWith(`${a.id}-`) || norm(x.title) === norm(a.title)));
+    if (e) datedFor.set(e, a);
+  }
+  const covered = new Set(datedFor.values());
+  const yearly = annual.filter((a) => !covered.has(a));
+  const datedHtml = list.length
+    ? `<ul class="event-list">\n${list.map((e) => renderEvent(e, datedFor.has(e) ? `an-${datedFor.get(e).id}` : '')).join('\n')}\n</ul>`
+    : upcomingHtml;
   return `<h3 class="group-title">Coming up <span class="group-n">${list.length}</span></h3>
-${upcomingHtml}
-<h3 id="annual" class="group-title">Yearly events to watch for</h3>
-<ul class="annual-grid">
-${annual.map(renderAnnual).join('\n')}
-</ul>
+${datedHtml}
+<section id="annual" class="annual-sec" aria-labelledby="annual-h">
+<details class="peek annual-peek">
+<summary class="peek-bar"><h3 class="peek-label" id="annual-h">Yearly events to watch for</h3><span class="peek-text">${yearly.length} that come back each year</span>${CHEVRON}</summary>
+<div class="peek-body"><ul class="annual-grid">
+${yearly.map(renderAnnual).join('\n')}
+</ul></div>
+</details>
+</section>
 <details class="peek more-cal-peek">
 <summary class="peek-bar"><h3 class="peek-label">More event calendars</h3><span class="peek-text">${MORE_CALENDARS.length} calendars from the state, the Air Force, cities and schools</span>${CHEVRON}</summary>
 <div class="peek-body"><ul class="more-cal">
