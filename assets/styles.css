@@ -14,6 +14,7 @@
   --tag-bg: #eef1f5;
   --tag-text: #334155;
   --link: #1a4fa0;
+  --quiet-line: #0b1f3a;
   --focus: #c2410c;
   --shadow: 0 1px 2px rgb(15 27 45 / 0.06), 0 4px 16px rgb(15 27 45 / 0.06);
   --b-prime-bg: #dbe7ff; --b-prime: #123a7a;
@@ -35,6 +36,7 @@
     --tag-bg: #1a2a44;
     --tag-text: #c9d4e3;
     --link: #8fb8ff;
+    --quiet-line: #ffb81c;
     --focus: #ffb81c;
     --shadow: none;
     --b-prime-bg: #1c3260; --b-prime: #c4d7ff;
@@ -378,6 +380,10 @@ button { font: inherit; }
   touch-action: manipulation;
 }
 .btn-jobs:hover { background: var(--amber-hover); }
+/* "View Jobs" on employer cards: outlined, so a list of cards isn't a column of yellow buttons.
+   Solid amber is kept for the one main action on a screen (Start Here, Sign Up Free, View Open Jobs). */
+.btn-jobs.btn-quiet { background: transparent; color: var(--text); border: 1.5px solid var(--quiet-line); font-weight: 700; }
+.btn-jobs.btn-quiet:hover { background: var(--tag-bg); }
 /* "Show more" under the home employer list. */
 #list > li.paged-out, [data-more] > li.paged-out, #olist > li.paged-out { display: none; }
 .show-more-row { margin: 1.25rem 0 0; text-align: center; }

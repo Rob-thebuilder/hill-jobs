@@ -96,7 +96,7 @@ test('every "View jobs" link on home, directory, employer and job-type pages car
     page(byId('engineering')),
   ];
   for (const html of pages) {
-    const jobLinks = [...html.matchAll(/<a class="(?:btn-jobs|link-secondary)"[^>]*>/g)].map((m) => m[0]);
+    const jobLinks = [...html.matchAll(/<a class="(?:btn-jobs(?: btn-quiet)?|link-secondary)"[^>]*>/g)].map((m) => m[0]);
     assert.ok(jobLinks.length > 0);
     for (const a of jobLinks) assert.match(a, /data-employer="[a-z0-9-]+"/, a);
   }
