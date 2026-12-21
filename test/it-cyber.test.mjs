@@ -14,7 +14,7 @@ test('Get Trained has an IT and cybersecurity section, before Paying for trainin
   assert.ok(keys.indexOf('it-cyber') >= 0 && keys.indexOf('it-cyber') < keys.indexOf('funding'));
   assert.ok(section, 'section missing');
   assert.match(section, /DoD 8140/);
-  assert.match(html, /<h1>Get Trained for a Job at Hill<\/h1>/);
+  assert.match(html, /<h1>Get trained for a job at Hill<\/h1>/);
 });
 
 test('the DoD 8140 lookup comes first in the section, then the schools A–Z', () => {

@@ -17,7 +17,7 @@ test('job fairs page: titled for Hill AFB job fair searches, one h1, canonical, 
   const html = renderJobFairsPage(site, template, upcoming, eventsFile.annual, 'Event calendars last checked Dec 13, 2026.');
   assert.match(html, /<title>Hill AFB Job Fairs and Hiring Events · Work At Hill<\/title>/);
   assert.equal((html.match(/<h1>/g) || []).length, 1);
-  assert.match(html, /<h1>Hill AFB Job Fairs and Hiring Events<\/h1>/);
+  assert.match(html, /<h1>Hill AFB job fairs and hiring events<\/h1>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/workathill\.com\/job-fairs\/">/);
   for (const e of upcoming) assert.ok(html.includes(`id="ev-${e.id}"`), e.id);
   for (const a of eventsFile.annual) assert.ok(html.includes(`id="an-${a.id}"`), a.id);

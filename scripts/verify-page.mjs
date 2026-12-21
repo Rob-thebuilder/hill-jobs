@@ -671,6 +671,18 @@ try {
     check('buttons read in Title Case on every main page', bad.length === 0, bad.slice(0, 12).join('; '));
   }
 
+  // 11a-3d. Headlines are normal case, not ALL CAPS, and none runs off a phone screen.
+  {
+    const bad = [];
+    for (const rel of ['', 'employers/', 'programs/f-35/', 'jobs/', 'job-fairs/', 'get-trained/', 'news/', 'start/veteran/']) {
+      const p = await openPage(`${ORIGIN}/${rel}`, { width: 375 });
+      const r = await p.evaluate(`(() => { const h = document.querySelector('h1'); return { tt: getComputedStyle(h).textTransform, over: h.scrollWidth > h.clientWidth + 1, sw: document.documentElement.scrollWidth }; })()`);
+      if (r.tt !== 'none' || r.over || r.sw > 375) bad.push(`/${rel} ${JSON.stringify(r)}`);
+      await p.close();
+    }
+    check('headlines are normal case and fit a 375 px phone', bad.length === 0, bad.join('; '));
+  }
+
   // 11a-3c. About: "Link to Work At Hill" is one closed bar; a link to #link-to-us opens it with the copy buttons.
   {
     const ab = await openPage(`${ORIGIN}/about/`, { width: 390 });
