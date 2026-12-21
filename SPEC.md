@@ -306,6 +306,7 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 - **Where:** its own page, built from `templates/guide.html`. Linked from the hero ("New to Hill hiring? How it works →"), the footer and the Resume help tab.
 - **Layout:** each of the 10 sections is a closed bar (a `<details>`) showing its heading; tapping it opens that section. There's no separate "On this page" list, since the bars are the list. A link to a section or its heading from anywhere (for example `how-hiring-works/#scams`) opens that bar and scrolls to it, through `assets/menus.js`; browsers' find-in-page also opens a closed bar. Printing shows every section.
 - **Same pattern elsewhere:** Career moves (4 sections) works the same way. Get Trained keeps its two path headings (Skilled trades; Engineering, IT and cyber) with their intros; under them, and for High school, Paying for training, each section is a closed bar with its name and count ("Fast certificates 13"). Links into a section (`get-trained/#degrees`, `#apprenticeships`, a card's `#t-…`) open it.
+- **Employer pages:** "Kinds of work" shows 6 roles and one "Show All N" button when there are more than 9 (`assets/more.js`, `data-more="6" data-more-all`; without JavaScript every role shows). Job types, programs and categories share one "Related jobs" row of tags (a category named like a job type shows once). Each similar employer is one link: the name, with its type on the line below.
 - **Resume Help tab:** its three groups (Resources, Build your resume online, Resume professionals) are closed bars with their counts; tap one to open its cards. A link to one card or group opens its bar.
 - **Building at Hill cards:** the employers and programs a project means jobs for show as one row of small tags after "Jobs at". "Jobs it means" (and "What it means for jobs" on News) is a plain line with a bold label, not a shaded box.
 - **News page:** a story's "Read more on…" link sits inside "Read the rest"; a one-sentence story shows it under the story. With JavaScript the page shows the newest 6 stories and "Show 6 more (N left)" (`assets/more.js`, `data-more="6"`); site announcements stay in the feed. A link to an older story (`#n-…`) opens the list down to it, and without JavaScript every story shows.
@@ -513,14 +514,14 @@ A permanent day-by-day record of every opening the build reads, for trends ("air
 
 ## 7. Recruiter feedback
 
-- **The form:** "Add or fix a listing" on the About page (§4e), sent through the same Web3Forms inbox as Let's Connect (§7b), so requests arrive at rob@workathill.com. No Google account or second service is needed. Fields:
+- **The form:** "Add or fix a listing" on the About page (§4e), sent through the same Web3Forms inbox as Contact Us (§7b), so requests arrive at rob@workathill.com. No Google account or second service is needed. Fields:
   - What's this about? (`request`, required): Add my company / Fix a listing / Remove a listing / List my resume service / Add an event / Link to or partner with the site / Something else
   - Company or organization (`company`, optional)
   - Your name, Your email, Details (required)
-  - The email subject reads "Listing request from workathill.com". The form uses the same spam guard and `/thanks/` redirect as Let's Connect.
+  - The email subject reads "Listing request from workathill.com". The form uses the same spam guard and `/thanks/` redirect as Contact Us.
 - **Links into it (same tab):**
   - Each card's "Suggest a change" goes to `about/?topic=fix&company=<name>#update`.
-  - The "Recruiter? Add or update your company" link, at the bottom of the home page (footer, above Let's Connect), goes to `about/?topic=add#update`.
+  - The "Recruiter? Add or update your company" link, at the bottom of the home page (footer, above Contact Us), goes to `about/?topic=add#update`.
   - A short script on the About page reads `topic` and `company` and fills them in. Without JavaScript the form still works; the person picks these fields themselves.
 - **Fallback:** if `contact.web3formsKey` isn't set, the links use the optional Google Form in `site.json` → `form` (prefill URL, new tab). If neither is set, the links and the form are left out.
 - **Workflow:** a request comes in → you check it → you edit `employers.json` (or ask Claude to) → push → the site redeploys. Nothing updates on the site automatically.
@@ -540,10 +541,10 @@ Job seekers can sign up for one email a week, sent Tuesdays at 6:00 a.m. Mountai
   - A "Last updated" date (`PRIVACY_UPDATED` in `scripts/build.mjs`; change it whenever the wording changes).
   - Google Analytics (cookies) counts visits and employer-link clicks; nothing is sold; link to Google's opt-out add-on. If `analyticsId` is null, the short version says browsing collects nothing, but the template's GA bullets must be edited by hand.
   - The weekly-email section appears only while signup is live: beehiiv keeps the email address (and the page the signup came from); how to confirm, unsubscribe and ask for deletion.
-  - The Let's Connect section appears only while the contact form is live (section 7b).
+  - The Contact Us section appears only while the contact form is live (section 7b).
   - Children: meant for adults; nothing knowingly collected from under-13s, and deleted on request.
   - Changes: the page and its date change first; while the weekly email runs, a change that affects subscribers is also mentioned there.
-  - Contact: the Let's Connect form, plus `postalAddress` if set; a placeholder only if neither is set up.
+  - Contact: the Contact Us form, plus `postalAddress` if set; a placeholder only if neither is set up.
   - Linked from the footer and the signup.
 - **Content plan:** `data/newsletter-plan.json` holds the `tips` and one entry per issue: `sendDate` (a Tuesday), `headline`, `lead`, `spotlight` (an employer id; spotlights go A–Z), `tip` (a tip id), `training` (a `training.json` id) and, optionally, `building` (1–2 `construction.json` ids to feature). The build checks every date and id. Lockheed Martin's spotlight waits for the conflict-of-interest check.
 - **The weekly draft** (`.github/workflows/weekly-email.yml`, Mondays 13:00 UTC, plus manual runs). beehiiv's Free plan has no API for creating posts, so the workflow builds the issue and a person pastes it in:
@@ -556,7 +557,7 @@ Job seekers can sign up for one email a week, sent Tuesdays at 6:00 a.m. Mountai
   - The issue title is written by the script to a file, never built in the shell from page text.
   - No API keys are involved.
 
-## 7b. "Let's Connect" contact form
+## 7b. "Contact Us" contact form
 
 A short form at the bottom of the home page (name, email, message) for questions, ideas and corrections. Messages go to **rob@workathill.com**. Closed, it's one line, "Questions, ideas or a correction?", with a **Contact us** button that opens the form (a `<details>`). Links to `#contact-form` (About page, Privacy page) open it.
 

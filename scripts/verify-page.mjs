@@ -883,6 +883,15 @@ try {
     await sleep(100);
     const r = await p.evaluate(`({ sent: window.__sent, h: Math.round(document.querySelector('.btn-share').getBoundingClientRect().height) })`);
     check('employer page: "Send this page to a friend" shares that page (44 px)', r.h >= 44 && r.sent.length === 1 && r.sent[0].url.endsWith(`/employers/${hill[0].id}/`), JSON.stringify(r));
+    {
+      // Kinds of work: 6, then "Show All N"; one Related jobs row; each similar employer's type on its own line.
+      const ep = await openPage(`${ORIGIN}/employers/air-force-civilian-hill/`, { width: 390 });
+      const a = await ep.evaluate(`(() => { const lis = [...document.querySelectorAll('.emp-roles > li')]; const b = document.querySelector('.emp-roles + .show-more-row .btn-more'); return { all: lis.length, onScreen: lis.filter(li => li.checkVisibility()).length, btn: b && !b.hidden ? b.textContent : '', h: b ? Math.round(b.getBoundingClientRect().height) : 0, rows: document.querySelectorAll('.emp-browse').length, related: document.querySelectorAll('.emp-related a').length, sim: [...document.querySelectorAll('.emp-similar li')].map(li => { const n = li.querySelector('.emp-sim-name').getBoundingClientRect(), t = li.querySelector('.emp-sim-type').getBoundingClientRect(); return t.top >= n.bottom - 2 && Math.abs(t.left - n.left) < 2; }), sw: document.documentElement.scrollWidth }; })()`);
+      await ep.evaluate(click('.emp-roles + .show-more-row .btn-more'));
+      const b = await ep.evaluate(`({ onScreen: [...document.querySelectorAll('.emp-roles > li')].filter(li => li.checkVisibility()).length, focus: document.activeElement.closest('.emp-roles') !== null })`);
+      await ep.close();
+      check('employer page: 6 kinds of work then "Show All", one Related jobs row, similar employers line up', a.all > 9 && a.onScreen === 6 && a.btn === `Show All ${a.all}` && a.h >= 44 && b.onScreen === a.all && b.focus && a.rows === 1 && a.related > 0 && a.sim.length > 0 && a.sim.every(Boolean) && a.sw <= 390, JSON.stringify({ a, b }));
+    }
     await p.close();
     const o = await openPage(`${ORIGIN}/openings/`, { width: 390 });
     const n = await o.evaluate(`({ rows: document.querySelectorAll('#olist > li').length, btns: document.querySelectorAll('#olist .btn-share').length })`);

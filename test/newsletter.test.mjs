@@ -86,7 +86,7 @@ test('privacy page has a date, children and changes sections, and a working cont
   assert.match(withForm, /Last updated [A-Z][a-z]+ \d{1,2}, \d{4}/);
   assert.match(withForm, /<h2>Children<\/h2>[\s\S]*under 13/);
   assert.match(withForm, /<h2>Changes to this page<\/h2>/);
-  assert.match(withForm, /<h2>Contact<\/h2>\s*<p>Questions, or want something deleted\? Use the <a href="\.\.\/#contact-form">Let's Connect form<\/a>/);
+  assert.match(withForm, /<h2>Contact<\/h2>\s*<p>Questions, or want something deleted\? Use the <a href="\.\.\/#contact-form">Contact Us form<\/a>/);
   assert.ok(!withForm.includes('will be posted here'));
   const nothing = renderPrivacy({ ...baseSite, contact: { web3formsKey: null }, newsletter: { subscribeUrl: null, postalAddress: null } }, template);
   assert.match(nothing, /A way to contact Work At Hill will be posted here soon/);

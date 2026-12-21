@@ -631,7 +631,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .site-footer .signup-fine, .site-footer .signup-fine a { color: #b4c0d3; }
 .site-footer a { color: #cfe0ff; }
 
-/* ---------- "Let's Connect" contact form ---------- */
+/* ---------- "Contact Us" form ---------- */
 .contact { margin-bottom: 1.75rem; max-width: 640px; }
 .contact .hp { display: none; }
 .contact-row { display: flex; flex-wrap: wrap; gap: 0 .75rem; }
@@ -846,7 +846,12 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .emp-titles, .emp-similar { padding-left: 1.25rem; }
 .emp-titles li { overflow-wrap: anywhere; }
 .emp-similar a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; overflow-wrap: anywhere; }
-.emp-sim-type { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+/* Similar employers: the name, then its type on its own line, the same for every row. */
+.emp-similar li { margin-bottom: .2rem; }
+.emp-similar a { display: block; min-height: 44px; padding: .25rem 0; text-decoration: none; }
+.emp-similar .emp-sim-name { text-decoration: underline; }
+.emp-similar a:hover .emp-sim-name { text-decoration-thickness: 2px; }
+.emp-sim-type { display: block; font-size: .8rem; font-weight: 400; color: var(--muted); }
 .emp-suggest a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 
 /* ---------- Jobs by type (/jobs/ and /jobs/<id>/) ---------- */
