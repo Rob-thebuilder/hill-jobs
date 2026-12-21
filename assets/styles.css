@@ -110,11 +110,12 @@ button { font: inherit; }
 }
 .hero h1 {
   margin-top: .35rem;
-  font-size: clamp(2.6rem, 11vw, 5rem);
-  line-height: .95;
+  font-size: clamp(2.4rem, 10vw, 4.5rem);
+  line-height: 1.02;
   font-weight: 900;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  /* Normal case (Dec 21): all-caps headlines on every page read as a template. Headings are sentence case;
+     the brand keeps its capitals ("Work At Hill"). */
 }
 .tagline {
   margin-top: .75rem;
