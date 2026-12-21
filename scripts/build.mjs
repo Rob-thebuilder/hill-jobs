@@ -209,7 +209,7 @@ function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
 <p class="desc">${esc(e.description)}</p>
 ${where ? `<p class="where"><span class="sr-only">Where they work: </span>${esc(where)}</p>\n` : ''}<p class="why" hidden></p>
 <div class="card-actions">
-${openJobsLine(e.id, jobCounts)}<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+${openJobsLine(e.id, jobCounts)}<a class="btn-jobs btn-quiet" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 <details class="card-more"><summary class="card-more-btn">More<span class="sr-only"> about ${esc(e.name)}</span>${CHEVRON}</summary>
 <div class="card-more-panel"><ul class="card-more-list">
@@ -680,7 +680,7 @@ export function renderJobType(t, jobTypes, base, allEmployers, site, template, j
 <h2 id="jt-${esc(e.id)}"><a class="card-name" href="../../employers/${esc(e.id)}/">${esc(e.name)}</a></h2>
 ${what}${open}
 <div class="card-actions">
-<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+<a class="btn-jobs btn-quiet" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
   });
@@ -1257,7 +1257,7 @@ ${savedLink(prefix)}
 <h2 id="pg-${esc(e.id)}"><a class="card-name" href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a></h2>
 ${what}${open}
 <div class="card-actions">
-<a class="btn-jobs" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+<a class="btn-jobs btn-quiet" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
   });
