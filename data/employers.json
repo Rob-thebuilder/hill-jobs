@@ -63,7 +63,8 @@
         "IT systems administrator",
         "Quality assurance inspector (F-35)",
         "Cyber security analyst",
-        "Electronics engineer"
+        "Electronics engineer",
+        "Security representative"
       ],
       "worksite": { "onBase": true },
       "aliases": ["LM", "LMCO"],
@@ -885,7 +886,10 @@
         "ICBM physical security systems engineer",
         "Electrical engineer",
         "Air vehicle component execution & induction manager",
-        "ICBM requirements and integration manager"
+        "ICBM requirements and integration manager",
+        "Cryptography engineer and analyst",
+        "Network infrastructure engineer",
+        "Network engineer"
       ],
       "worksite": { "onBase": true },
       "jobsUrl": "https://bah.wd1.myworkdayjobs.com/en-US/BAH_Jobs?q=Hill%20AFB",
@@ -1224,7 +1228,9 @@
         "Senior logistics manager",
         "Senior network services engineer",
         "Senior test manager",
-        "Senior acquisition intel specialist"
+        "Senior acquisition intel specialist",
+        "Information system security officer (ISSO)",
+        "Security assistant"
       ],
       "jobsUrl": "https://careers.astrion.us/jobs?keywords=Hill%20AFB",
       "secondaryUrl": null,
@@ -1886,7 +1892,8 @@
         "Work card planner",
         "Program security manager",
         "Production and operations specialist",
-        "Program manager"
+        "Program manager",
+        "Project management support specialist"
       ],
       "worksite": { "offBase": ["South Ogden"] },
       "aliases": [
@@ -2157,6 +2164,50 @@
       "secondaryUrl": null,
       "verified": "2026-12",
       "sourceUrl": "https://talent.mtsi-va.com/careers?location=Ogden%2C%20UT%2C%20United%20States&domain=mtsi-va.com"
+    },
+    {
+      "id": "tac-integrated-solutions",
+      "base": "hill",
+      "name": "TAC Integrated Solutions",
+      "type": "services",
+      "description": "Activity security representatives for Air Force programs at Hill AFB",
+      "categories": [
+        "admin-business"
+      ],
+      "roles": [
+        "Activity security representative"
+      ],
+      "aliases": [
+        "TAC"
+      ],
+      "jobsUrl": "https://tac.catsone.com/careers/127432",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://tac.catsone.com/careers/127432/jobs/16789140-Activity-Security-Representative-II"
+    },
+    {
+      "id": "ladgov",
+      "base": "hill",
+      "name": "Ladgov",
+      "type": "services",
+      "description": "Part-time Protestant musicians, music director and worship leader for the base chapel at Hill AFB",
+      "categories": [
+        "base-services"
+      ],
+      "roles": [
+        "Chapel musician (Protestant)",
+        "Chapel music director (Protestant)",
+        "Chapel worship leader (Protestant)"
+      ],
+      "worksite": { "onBase": true },
+      "aliases": [
+        "Ladgov Corporation",
+        "LADGOV"
+      ],
+      "jobsUrl": "https://httpsladgovcomjobopenings.applytojob.com/apply",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://httpsladgovcomjobopenings.applytojob.com/apply/jobs/details/1mdgOSOyGI"
     }
   ]
 }

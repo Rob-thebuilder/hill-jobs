@@ -10,6 +10,49 @@ Add a company when **both** hold:
 
 Rounds 1-13 also asked for 3+ kinds of Hill roles. That part is gone, so companies held back only for having one or two kinds can be rechecked. Still skipped: staffing agencies recruiting for a client, construction crews, one-off equipment or service visits, supply-only firms, and postings that depend on a contract the company hasn't won.
 
+## Round 16 (2026-12-21): weekly scan
+
+Sources: no `employer-leads` issue was open (the Monday leads Action didn't run this week; its last run was Dec 14). Instead: the three Round 15 companies marked "add at the Monday scan", 12 rechecks from Rounds 13–15, the [ClearanceJobs Hill AFB list](https://api.clearancejobs.com/jobs/hill-afb-ut) (read live Dec 21), DoD contract announcements, Hill news and GovConWire/Washington Technology. Rule: a real Hill-area workforce and at least one Hill-area job open today on the company's own board.
+
+**This run had no browser.** Pages were read with a fetch tool, which can only open links that a web search returns. Many boards came back only as undated stored copies, which don't prove an opening today; those rows say "couldn't confirm". DoD announcements for Dec 14–18 (war.gov) couldn't be opened; the forth.news copies for Dec 1–11 show no work at Hill.
+
+### Added (2)
+| Employer | Hill opening today | Evidence |
+|---|---|---|
+| TAC Integrated Solutions | Activity Security Representative II, Hill AFB, Utah (Apply Now live). | Own CATS portal: [posting](https://tac.catsone.com/careers/127432/jobs/16789140-Activity-Security-Representative-II), [all jobs](https://tac.catsone.com/careers/127432). The ASR III seen in a November copy of the board is gone from its "More openings" list. No company website found to confirm the portal link; the portal carries the TAC name and lists jobs at other Air Force bases. |
+| Ladgov | Protestant Worship Musician / Worship Leader, part time, "lead worship services at Hill Air Force Base Chapel". Its job list also shows a Protestant Musician and a Protestant Music Director at Hill AFB. | Own JazzHR board, linked as "Career Page" from [ladgov.com](https://ladgov.com/): [posting](https://httpsladgovcomjobopenings.applytojob.com/apply/jobs/details/1mdgOSOyGI). The board's front page couldn't be opened directly (fetch tool limit); its full job list was read through another of its pages. |
+
+### Role additions (existing employers)
+| Employer | Roles added | Evidence |
+|---|---|---|
+| Booz Allen Hamilton | Cryptography engineer and analyst; network infrastructure engineer; network engineer | [ClearanceJobs Hill AFB list](https://api.clearancejobs.com/jobs/hill-afb-ut), Dec 21: four Booz Allen postings at Hill AFB, on-site, posted 3–5 days earlier. |
+| Astrion | Information system security officer (ISSO); security assistant | [ClearanceJobs Hill AFB list](https://api.clearancejobs.com/jobs/hill-afb-ut), Dec 21: two Journeyman ISSO postings and a [Principal Security Assistant](https://api.clearancejobs.com/jobs/8988834/principal-security-assistant) for AFLCMC at Hill AFB. A "Principal Test Engineer" at Hill now also shows under Astrion; not re-added, since Round 15 found the earlier one was McBride Consulting's. |
+| Lockheed Martin | Security representative | "Security Rep Stf - E4", Hill AFB, on-site, [ClearanceJobs Hill AFB list](https://api.clearancejobs.com/jobs/hill-afb-ut), Dec 21. |
+| GMRE | Project management support specialist | Hill AFB, on-site, [ClearanceJobs Hill AFB list](https://api.clearancejobs.com/jobs/hill-afb-ut), Dec 21. |
+
+### Researched, not added
+| Employer | Why |
+|---|---|
+| RedTrace Technologies | Couldn't confirm: its JazzHR job list couldn't be opened, and the posting pages that did open were stored copies for other bases. Aggregators still show Hill AFB ASR and COMSEC manager postings. Recheck. |
+| PeopleTec | Couldn't confirm: iCIMS systems engineer and junior systems engineer pages ("our dynamic Hill Air Force Base team in Ogden") came back as undated stored copies again. |
+| CALIBRE Systems | Couldn't confirm: its board's page 2 (stored copy, undated) lists VA Benefits Advisor - Hill AFB; an aggregator copy is dated June 18, 2026. |
+| D2DInc (Design To Delivery) | Couldn't confirm: the Senior Engineering Technician ("Hill AFB, Utah area") page is an undated stored copy. |
+| Solidus Technical Solutions | New name. System Safety Engineer (Secret), Hill AFB, on-site, on ClearanceJobs about Dec 18. Women- and veteran-owned engineering firm ([solidus-ts.com](https://www.solidus-ts.com/)); its own SmartSearch board couldn't be opened. Recheck. |
+| Textron Systems | Couldn't confirm: its own search offers "Hill AFB" as a city filter, but the page read showed no Hill job; ClearanceJobs copies list Hill AFB as one of several sites (Systems Engineer IV, Wilmington MA, Hill AFB, Hunt Valley MD). |
+| Strategic Technology Institute (STi) | Couldn't confirm: its ClearanceJobs Hill page showed no jobs (Dec 7 copy); aggregator copies of Aircraft Mechanic II and Maintenance Machinist "(CMXG, UT)". Own board not reached. |
+| CGI Federal | Couldn't confirm: only aggregator copies (Jr. Computer Systems Analyst, Hill AFB). |
+| CW Resources | No own board found; janitor/custodian postings only on recruiter.com, and a SHRM copy is no longer active. |
+| Hurricane Consulting (HCI) | No own board found; general maintenance worker and lube technician at Hill only on aggregators (May 2026). |
+| Integrits | No own board reached; Electronic Maintenance Technician II at Hill only on aggregators. |
+| Amentum (listed) | Won the ICBM IDOS systems engineering task order run by the Nuclear Weapons Center at Hill (Washington Technology and GovConWire, Dec 1; their links carry the award amount, so they aren't copied here). Its Ogden "IDOS" posting is a talent pipeline (systems, cyber and data roles, expected start June 2027), not specific openings. Add engineering roles when it posts them. |
+| Lightgrid | MDA NOC Technician IV at Hill on ClearanceJobs; same network-operations teaming as Round 12. Not a separate employer on its own board. |
+
+### Skipped (by the usual rules)
+TEKsystems (staffing firm; SatCom analyst and network analyst at Hill).
+
+### Not reached this week
+Goldbelt Frontier, Chickasaw Business Solutions, Parsons, Leader Communications, Nelson Enterprise Technology Services, DecisionPoint, AllSource Global Management, Woodbury Technologies, Tactical Air Support, ManTech, HQE Systems.
+
 ## Round 15 (2026-12-19): lead cleanup, no one added
 
 Rob asked Dec 19 to cut the open-lead backlog. Every open lead from Rounds 10–14 was checked against the add rule (a real Hill-area workforce **and** a Hill-area job open today on the company's **own** board). Rob decided the same day that a lead failing the rule is closed. Nothing is added here: the three that pass go to the Monday employer scan, which writes their full entries. Pages were read with a fetch tool, not a browser, so boards that load by script couldn't be read.

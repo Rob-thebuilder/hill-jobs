@@ -6,7 +6,7 @@
 - **Falcon Hill** has buildings inside and outside the base fence ([Falcon Hill overview](https://woodburycorp.com/?p=2056)), so it's its own value and never counts as off base. Employer pages say to ask whether base access is needed.
 - **The pill says "Has an off-base office", not "No gate access needed".** Contractors with an office in town may still send people onto the base.
 
-## Recorded (62)
+## Recorded (63)
 
 | Employer | Worksite | Evidence | Confidence |
 |---|---|---|---|
@@ -72,6 +72,7 @@
 | HydroGeoLogic (HGL) | on base | Optimized Remediation Contract field technicians | high (Dec 19, 2026): "7981 Georgia St, Hill AFB, UT 84056", "commute to the site located at Hill AFB" ([job-board copy](https://www.thejobnetwork.com/job/9542230c-d439-4bdb-b7e6-5ef5c5c5b463/environmental-field-technician-ii)) |
 | System High Corporation | on base | Security staff for classified programs | high (Dec 19, 2026): "Hill AFB, UT", work arrangement onsite ([Teal copy](https://www.tealhq.com/job/program-security-representative-i_7ea1a6617ae236498c71812b12c8a14687f97)) |
 | Koniag Integration Solutions | on base | Technical order library for F-16 and F-35 | medium (Dec 19, 2026): "This position is in office at Hill Air Force Base", "an in-office position located at Hill AFB" ([ClearanceJobs copy](https://www.clearancejobs.com/jobs/9138988/to-librarian-jr-swing-shift)). Close call: "in office at" rather than "on base" |
+| Ladgov | on base | Hill AFB chapel musicians (scan, Dec 21, 2026) | high: own JazzHR posting: "provide musical accompaniment and lead worship services at Hill Air Force Base Chapel, Utah" ([posting](https://httpsladgovcomjobopenings.applytojob.com/apply/jobs/details/1mdgOSOyGI)) |
 
 ## No public source (checked Dec 19, 2026)
 
@@ -84,6 +85,7 @@ Rob decided Dec 19 that a worksite with no public source stays blank. These were
 | E.L. Blake | postings say "Location: Hill AFB, Utah"; one copy tags Clearfield with no address |
 | KBR (Trinzic) | postings show no location text |
 | HX5 | postings say "at Hill AFB, Ogden, Utah" only |
+| TAC Integrated Solutions | own board says only "Location: Hill AFB, Utah" (scan, Dec 21, 2026) |
 | ASRC Federal (NetCentric Technologies) | "Ogden, UT (On-Site/Office)" is ClearanceJobs' generic tag |
 | Astrion | "Hill AFB, UT Or Remote" |
 | Axient | "located at Hill Air Force Base (HAFB), as part of the ICBM Lead Developmental Test & Evaluation Organization", with no on-site wording; close call |
