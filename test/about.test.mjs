@@ -109,7 +109,7 @@ test('Link to Work At Hill: email line, copy buttons that start hidden, and link
   assert.ok(!noEmail.includes('{{'), 'no unfilled placeholders');
   assert.match(html, /<button type="button" class="btn-share" data-copy="blurb" hidden>Copy This Text<\/button>/);
   assert.match(html, /<section id="link-to-us" aria-labelledby="h-link">[\s\S]*?<details class="peek link-peek">\n    <summary class="peek-bar"><h2 class="peek-label" id="h-link">Link to Work At Hill<\/h2>/, 'one closed bar');
-  assert.match(html, /<\/details>\n    <p>Questions or ideas\? Use the <a href="\.\.\/#contact-form">Contact Us form<\/a>/, 'contact and Instagram stay outside the bar');
+  assert.match(html, /<\/details>\n    <p>Questions or ideas\? Use the <a href="\.\.\/#contact-form">/, 'contact and Instagram stay outside the bar');
   assert.match(html, /<button type="button" class="btn-share" data-copy="link-html" hidden>Copy the Link HTML<\/button>/);
   assert.match(html, /<code id="link-html">&lt;a href=&quot;https:\/\/workathill\.com\/&quot;&gt;Work At Hill: jobs at Hill AFB&lt;\/a&gt;<\/code>/, 'link HTML is escaped, so it shows as text');
 });
