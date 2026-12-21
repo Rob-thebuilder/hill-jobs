@@ -320,17 +320,17 @@ button { font: inherit; }
 @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .grid > li { display: flex; min-width: 0; }
 
+/* Accent rule: cards, bars and list rows get a plain 1px border. Amber edges are kept for a single
+   callout on a page (the employer page's apply box, the signup card, guide notes) and for "new" openings. */
 .card {
   flex: 1; min-width: 0;
   display: flex; flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-top: 4px solid var(--navy);
   border-radius: 14px;
   padding: 1.1rem 1.1rem .5rem;
   box-shadow: var(--shadow);
 }
-@media (prefers-color-scheme: dark) { .card { border-top-color: var(--amber); } }
 .card-top { display: flex; }
 .badge {
   display: inline-flex; align-items: center; gap: .4rem;
@@ -478,10 +478,10 @@ button { font: inherit; }
 .next-up-list a {
   display: grid; gap: .1rem; height: 100%;
   padding: .65rem .8rem; border-radius: 12px;
-  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber);
+  background: var(--surface); border: 1px solid var(--line);
   color: var(--text); text-decoration: none;
 }
-.next-up-list a:hover { border-color: var(--text); border-left-color: var(--amber); }
+.next-up-list a:hover { border-color: var(--text); }
 .nu-date { font-size: .9rem; font-weight: 900; color: var(--muted); }
 .nu-title { font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
 .nu-where { font-size: .85rem; color: var(--muted); }
@@ -490,11 +490,11 @@ button { font: inherit; }
 .next-up.peek { padding-top: .75rem; }
 .peek-bar {
   display: flex; align-items: center; gap: .75rem; min-height: 52px; padding: .45rem .8rem .45rem .9rem;
-  border-radius: 12px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber);
+  border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
   color: var(--text); cursor: pointer; list-style: none;
 }
 .peek-bar::-webkit-details-marker { display: none; }
-.peek-bar:hover { border-color: var(--text); border-left-color: var(--amber); }
+.peek-bar:hover { border-color: var(--text); }
 .peek-bar .peek-label { flex: none; display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; font-weight: 700; color: var(--muted); }
 .peek-text { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .peek-text .nu-date { margin-right: .3rem; }
@@ -529,8 +529,7 @@ button { font: inherit; }
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
   box-shadow: var(--shadow);
 }
-.res-card { display: flex; flex-direction: column; padding: 1.1rem 1.1rem .5rem; border-top: 4px solid var(--navy); }
-@media (prefers-color-scheme: dark) { .res-card { border-top-color: var(--amber); } }
+.res-card { display: flex; flex-direction: column; padding: 1.1rem 1.1rem .5rem; }
 .card-top { gap: .5rem; align-items: center; flex-wrap: wrap; }
 .kind { font-size: .8rem; font-weight: 700; color: var(--muted); }
 .res-card h3, .train-card h4, .annual-card h3, .event-card h3 { margin: .5rem 0 0; font-size: 1.2rem; line-height: 1.2; font-weight: 900; overflow-wrap: anywhere; }
@@ -589,9 +588,8 @@ button { font: inherit; }
 @media (min-width: 1024px) { .ways-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ways-list li {
   min-width: 0; padding: .35rem 1rem .6rem;
-  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
 }
-@media (prefers-color-scheme: dark) { .ways-list li { border-left-color: var(--amber); } }
 .way-name { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; font-size: 1.05rem; overflow-wrap: anywhere; }
 .way-who { color: var(--text); }
 .way-checked { margin-top: .2rem; font-size: .8rem; color: var(--muted); }
@@ -689,7 +687,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .guide-lead { margin-top: .75rem; color: var(--muted); }
 /* How hiring works: each section is a bar that opens. */
 .guide section { margin-top: .6rem; scroll-margin-top: 1rem; }
-.guide-sec { border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 12px; background: var(--surface); }
+.guide-sec { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .guide-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 56px; padding: .5rem .9rem; cursor: pointer; list-style: none; }
 .guide-bar::-webkit-details-marker { display: none; }
 .guide .guide-bar h2 { margin: 0; font-size: clamp(1.05rem, 4.2vw, 1.25rem); }
@@ -724,8 +722,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .training .train-paths { max-width: none; padding: 0; background: none; border: 0; }
 .path-cards { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .75rem; }
 @media (min-width: 640px) { .path-cards { grid-template-columns: 1fr 1fr; } }
-.path-card { padding: .75rem 1rem 1rem; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 12px; box-shadow: var(--shadow); }
-@media (prefers-color-scheme: dark) { .path-card { border-top-color: var(--amber); } }
+.path-card { padding: .75rem 1rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
 .training .path-link { font-size: 1.2rem; font-weight: 900; }
 .path-card p { margin: .25rem 0 .25rem; color: var(--muted); font-size: .95rem; }
 .path-card ul { margin: 0; padding-left: 1.25rem; }
@@ -1034,7 +1031,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .news-h1 .megaphone { width: .85em; height: .85em; color: var(--amber); }
 .news-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; max-width: 760px; }
 .news-item {
-  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--amber);
+  background: var(--surface); border: 1px solid var(--line);
   border-radius: 14px; box-shadow: var(--shadow); padding: 1rem 1.1rem .5rem; scroll-margin-top: 1rem;
 }
 .news-item:target { outline: 3px solid var(--amber); outline-offset: 2px; }
