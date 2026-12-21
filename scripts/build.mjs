@@ -1569,6 +1569,7 @@ export function renderAbout(site, template, employerCount) {
   const linkHtml = `<a href="${root}/">${site.siteName}: jobs at Hill AFB</a>`;
   const updateForm = renderUpdateForm(site);
   return fill(template, {
+    chevron: CHEVRON,
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
     canonical: esc(`${root}/about/`),

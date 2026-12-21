@@ -653,7 +653,7 @@ try {
         for (const el of document.querySelectorAll('${SEL}')) {
           const c = el.cloneNode(true);
           c.querySelectorAll('.sr-only, svg, .chip-n, .group-n, .fm-value, [aria-hidden="true"]').forEach((x) => x.remove());
-          const text = c.textContent.replace(/\\s+/g, ' ').replace(/[→↓]/g, '').trim();
+          const text = c.textContent.replace(/\\s+/g, ' ').replace(/[→↓]/g, '').replace(/Work At Hill/g, 'WorkAtHill').trim(); // the brand keeps its capital A
           if (!text) continue;
           const words = text.split(' ').filter((w) => /[A-Za-z]/.test(w));
           const ok = words.every((w, i) => {
@@ -669,6 +669,17 @@ try {
       await p.close();
     }
     check('buttons read in Title Case on every main page', bad.length === 0, bad.slice(0, 12).join('; '));
+  }
+
+  // 11a-3c. About: "Link to Work At Hill" is one closed bar; a link to #link-to-us opens it with the copy buttons.
+  {
+    const ab = await openPage(`${ORIGIN}/about/`, { width: 390 });
+    const a = await ab.evaluate(`(() => { const d = document.querySelector('#link-to-us > details'); return { open: d.open, blurb: document.getElementById('blurb').checkVisibility(), h: Math.round(d.querySelector('summary').getBoundingClientRect().height), after: !!document.querySelector('#link-to-us > details + p a[href="../#contact-form"]') }; })()`);
+    await ab.close();
+    const ab2 = await openPage(`${ORIGIN}/about/#link-to-us`, { width: 390 });
+    const b = await ab2.evaluate(`({ open: document.querySelector('#link-to-us > details').open, blurb: document.getElementById('blurb').checkVisibility(), copy: [...document.querySelectorAll('[data-copy]')].filter(x => x.checkVisibility()).length })`);
+    await ab2.close();
+    check('about: "Link to Work At Hill" starts closed; #link-to-us opens it with both copy buttons', !a.open && !a.blurb && a.h >= 44 && a.after && b.open && b.blurb && b.copy === 2, JSON.stringify({ a, b }));
   }
 
   // 11a-4. News stories show their first sentence with the rest a tap away; Building cards fold "So far".
