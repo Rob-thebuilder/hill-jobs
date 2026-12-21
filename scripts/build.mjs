@@ -435,7 +435,7 @@ export function renderEmployerPage(e, base, allEmployers, site, template, jobCou
     ? `    <a class="link-secondary" href="${esc(e.secondaryUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="secondary">${e.type === 'federal' ? 'Agency hiring page' : 'More openings'}<span class="sr-only"> for ${name}</span>${NEW_TAB}</a>\n`
     : '';
   const roles = e.roles.length
-    ? `    <p>${name} hires people at Hill for work like:</p>\n    <ul>\n${e.roles.map((r) => `      <li>${esc(r)}</li>`).join('\n')}\n    </ul>\n`
+    ? `    <p>${name} hires people at Hill for work like:</p>\n    <ul class="emp-roles" data-more="6" data-more-all>\n${e.roles.map((r) => `      <li>${esc(r)}</li>`).join('\n')}\n    </ul>\n`
     : '';
   const categories = e.categories
     .map((c) => `<li><a href="${prefix}?cat=${encodeURIComponent(c)}">${esc(LABELS.categories[c])}<span class="sr-only">: more Hill employers</span></a></li>`)
@@ -489,13 +489,18 @@ ${shown.map(titleItem).join('\n')}
 
   const types = jobTypesFor(e, jobTypes);
   const progs = missionsFor(e, missions);
-  // Job types and programs as small tags, like the categories above, instead of a wrapped run of links.
-  const tagRow = (cls, label, items) => `    <div class="emp-browse ${cls}"><p class="emp-browse-label">${label}</p><ul class="tags emp-cats" aria-label="${label}">${items.join('')}</ul></div>\n`;
-  const jobTypeLinks = (types.length
-    ? tagRow('emp-jobtypes', 'Browse by job type', types.map((t) => `<li><a href="${prefix}jobs/${esc(t.id)}/">${esc(t.name)}<span class="sr-only"> jobs</span></a></li>`))
-    : '') + (progs.length
-    ? tagRow('emp-programs', 'Programs at Hill', progs.map((m) => `<li><a href="${prefix}programs/${esc(m.id)}/">${esc(m.short)}<span class="sr-only"> jobs</span></a></li>`))
-    : '');
+  // One "Related jobs" row of small tags: job types, then programs, then the broad categories
+  // (each a link). A category with the same name as a job type shows once, as the job type.
+  const seen = new Set();
+  const once = (label) => { const k = label.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; };
+  const related = [
+    ...types.filter((t) => once(t.name)).map((t) => `<li><a href="${prefix}jobs/${esc(t.id)}/">${esc(t.name)}<span class="sr-only"> jobs</span></a></li>`),
+    ...progs.filter((m) => once(m.short)).map((m) => `<li><a href="${prefix}programs/${esc(m.id)}/">${esc(m.short)}<span class="sr-only"> jobs</span></a></li>`),
+    ...e.categories.filter((c) => once(LABELS.categories[c])).map((c) => `<li><a href="${prefix}?cat=${encodeURIComponent(c)}">${esc(LABELS.categories[c])}<span class="sr-only">: more Hill employers</span></a></li>`),
+  ];
+  const jobTypeLinks = related.length
+    ? `    <div class="emp-browse emp-related"><p class="emp-browse-label" id="h-related">Related jobs</p><ul class="tags emp-cats" aria-labelledby="h-related">${related.join('')}</ul></div>\n`
+    : '';
 
   const sim = similarEmployers(e, allEmployers);
   const similar = sim.length
@@ -503,7 +508,7 @@ ${shown.map(titleItem).join('\n')}
   <section aria-labelledby="h-similar">
     <h2 id="h-similar">Similar employers at Hill</h2>
     <ul class="emp-similar">
-${sim.map((o) => `      <li><a href="../${esc(o.id)}/">${esc(o.name)}</a> <span class="emp-sim-type">${esc(LABELS.types[o.type])}</span></li>`).join('\n')}
+${sim.map((o) => `      <li><a href="../${esc(o.id)}/"><span class="emp-sim-name">${esc(o.name)}</span> <span class="emp-sim-type">${esc(LABELS.types[o.type])}</span></a></li>`).join('\n')}
     </ul>
     <p><a href="../">All employers at Hill →</a></p>
   </section>
