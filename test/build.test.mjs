@@ -186,8 +186,9 @@ test('build with a working API: counts on the USAJOBS cards, sent with the right
     assert.match(r.out, new RegExp(`USAJOBS counts: ${FED_COUNT}/${FED_COUNT}`));
     assert.equal((r.html.match(/class="open-jobs"/g) || []).length, FED_COUNT);
     assert.ok(!r.out.includes(FAKE_KEY) && !r.out.includes(FAKE_EMAIL), 'credentials printed');
-    // Each federal card's opening reaches /openings/ with its announcement link and pay.
-    assert.equal((r.openings.match(/href="https:\/\/www\.usajobs\.gov\/job\/857441800"/g) || []).length, FED_COUNT);
+    // The fake API returns the same announcement for every federal card: /openings/ lists that posting once
+    // (one row per posting, so Save has one id per row), with its announcement link and pay.
+    assert.equal((r.openings.match(/href="https:\/\/www\.usajobs\.gov\/job\/857441800"/g) || []).length, 1);
     assert.match(r.openings, /\$30\.63–\$35\.74 an hour/);
     // The hiring record: every federal source read, one opening each, counted by job type the same way as the pages.
     assert.equal(r.record.reads.read, FED_COUNT);
