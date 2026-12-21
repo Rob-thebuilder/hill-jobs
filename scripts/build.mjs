@@ -1378,7 +1378,7 @@ ${newsletterReady(site) ? `    <p>Keep getting the Tuesday email, and forward it
 /** Full state names for the label at the top of a base's page ("Hill AFB, Utah"). */
 const STATE_NAMES = { UT: 'Utah' };
 
-// ---------- "Let's Connect" contact form (Web3Forms) ----------
+// ---------- "Contact Us" contact form (Web3Forms) ----------
 
 export const WEB3FORMS_ACTION = 'https://api.web3forms.com/submit';
 const WEB3FORMS_KEY = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -1497,7 +1497,7 @@ export function renderContact(site, prefix = './') {
   return `<details class="contact-peek" id="contact">
     <summary class="contact-toggle"><span class="contact-toggle-text">Questions, ideas or a correction?</span> <span class="btn-contact">Contact Us${CHEVRON}</span></summary>
     <form class="contact" id="contact-form" action="${WEB3FORMS_ACTION}" method="post" aria-labelledby="contact-title">
-      <h2 class="signup-title" id="contact-title">Let's Connect</h2>
+      <h2 class="signup-title" id="contact-title">Contact Us</h2>
       <p class="signup-lead">Send a message.</p>
       <input type="hidden" name="access_key" value="${esc(site.contact.web3formsKey)}">
       <input type="hidden" name="subject" value="New message from ${esc(new URL(root).host)}">
@@ -1607,7 +1607,7 @@ export function renderNotFound(site, template) {
 const PRIVACY_CONTACT = `
   <h2>The contact and listing forms (optional)</h2>
   <ul>
-    <li><strong>Which forms:</strong> the Let's Connect form on the home page and the "Add or fix a listing" form on the <a href="../about/">About page</a>.</li>
+    <li><strong>Which forms:</strong> the Contact Us form on the home page and the "Add or fix a listing" form on the <a href="../about/">About page</a>.</li>
     <li><strong>What's sent:</strong> what you type: your name, email address and message, plus the request type and company on the listing form. Nothing is sent until you press the send button.</li>
     <li><strong>How it's sent:</strong> <a href="https://web3forms.com/privacy" rel="noopener">Web3Forms</a>, a form service, emails your message to Work At Hill. Work At Hill keeps it in its email inbox.</li>
     <li><strong>How it's used:</strong> only to read and reply to your message. It's never added to any mailing list, sold, rented or shared.</li>
@@ -1618,7 +1618,7 @@ const PRIVACY_CONTACT = `
 // Change this whenever the privacy page's wording changes.
 export const PRIVACY_UPDATED = 'December 17, 2026';
 
-const CONNECT_LINK = `the <a href="../#contact-form">Let's Connect form</a> on the home page`;
+const CONNECT_LINK = `the <a href="../#contact-form">Contact Us form</a> on the home page`;
 
 // Shown only while signup is live, like the contact-form section.
 function privacyNewsletter(contactOn) {
@@ -1643,7 +1643,7 @@ export function renderPrivacy(site, template, { sponsorsOn = false } = {}) {
     ? ['Work At Hill uses Google Analytics, which sets cookies, to count visits and see which employer links get clicked. It never sells personal information.']
     : ['browsing Work At Hill collects nothing about you.'];
   if (newsOn) short.push('If you sign up for the weekly email, your email address is kept by our email service, beehiiv, and used only to send you that email.');
-  if (contactOn) short.push("If you send a message through the Let's Connect form, it's used only to reply to you.");
+  if (contactOn) short.push("If you send a message through the Contact Us form, it's used only to reply to you.");
   const contact = [];
   if (contactOn) contact.push(`  <p>Questions, or want something deleted? Use ${CONNECT_LINK}.</p>`);
   const address = site.newsletter?.postalAddress;

@@ -472,7 +472,7 @@
   if (location.hash && !HASH_TO_TAB[location.hash]) requestAnimationFrame(() => scrollToHash(location.hash, false));
 })();
 
-// "Let's Connect" form: send in the background and show the result here, instead of leaving the page.
+// "Contact Us" form: send in the background and show the result here, instead of leaving the page.
 // Without JavaScript the form still posts normally and Web3Forms returns to /thanks/.
 (() => {
   const form = document.getElementById('contact-form');
