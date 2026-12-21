@@ -513,14 +513,14 @@ A permanent day-by-day record of every opening the build reads, for trends ("air
 
 ## 7. Recruiter feedback
 
-- **The form:** "Add or fix a listing" on the About page (§4e), sent through the same Web3Forms inbox as Let's Connect (§7b), so requests arrive at rob@workathill.com. No Google account or second service is needed. Fields:
+- **The form:** "Add or fix a listing" on the About page (§4e), sent through the same Web3Forms inbox as Contact Us (§7b), so requests arrive at rob@workathill.com. No Google account or second service is needed. Fields:
   - What's this about? (`request`, required): Add my company / Fix a listing / Remove a listing / List my resume service / Add an event / Link to or partner with the site / Something else
   - Company or organization (`company`, optional)
   - Your name, Your email, Details (required)
-  - The email subject reads "Listing request from workathill.com". The form uses the same spam guard and `/thanks/` redirect as Let's Connect.
+  - The email subject reads "Listing request from workathill.com". The form uses the same spam guard and `/thanks/` redirect as Contact Us.
 - **Links into it (same tab):**
   - Each card's "Suggest a change" goes to `about/?topic=fix&company=<name>#update`.
-  - The "Recruiter? Add or update your company" link, at the bottom of the home page (footer, above Let's Connect), goes to `about/?topic=add#update`.
+  - The "Recruiter? Add or update your company" link, at the bottom of the home page (footer, above Contact Us), goes to `about/?topic=add#update`.
   - A short script on the About page reads `topic` and `company` and fills them in. Without JavaScript the form still works; the person picks these fields themselves.
 - **Fallback:** if `contact.web3formsKey` isn't set, the links use the optional Google Form in `site.json` → `form` (prefill URL, new tab). If neither is set, the links and the form are left out.
 - **Workflow:** a request comes in → you check it → you edit `employers.json` (or ask Claude to) → push → the site redeploys. Nothing updates on the site automatically.
@@ -540,10 +540,10 @@ Job seekers can sign up for one email a week, sent Tuesdays at 6:00 a.m. Mountai
   - A "Last updated" date (`PRIVACY_UPDATED` in `scripts/build.mjs`; change it whenever the wording changes).
   - Google Analytics (cookies) counts visits and employer-link clicks; nothing is sold; link to Google's opt-out add-on. If `analyticsId` is null, the short version says browsing collects nothing, but the template's GA bullets must be edited by hand.
   - The weekly-email section appears only while signup is live: beehiiv keeps the email address (and the page the signup came from); how to confirm, unsubscribe and ask for deletion.
-  - The Let's Connect section appears only while the contact form is live (section 7b).
+  - The Contact Us section appears only while the contact form is live (section 7b).
   - Children: meant for adults; nothing knowingly collected from under-13s, and deleted on request.
   - Changes: the page and its date change first; while the weekly email runs, a change that affects subscribers is also mentioned there.
-  - Contact: the Let's Connect form, plus `postalAddress` if set; a placeholder only if neither is set up.
+  - Contact: the Contact Us form, plus `postalAddress` if set; a placeholder only if neither is set up.
   - Linked from the footer and the signup.
 - **Content plan:** `data/newsletter-plan.json` holds the `tips` and one entry per issue: `sendDate` (a Tuesday), `headline`, `lead`, `spotlight` (an employer id; spotlights go A–Z), `tip` (a tip id), `training` (a `training.json` id) and, optionally, `building` (1–2 `construction.json` ids to feature). The build checks every date and id. Lockheed Martin's spotlight waits for the conflict-of-interest check.
 - **The weekly draft** (`.github/workflows/weekly-email.yml`, Mondays 13:00 UTC, plus manual runs). beehiiv's Free plan has no API for creating posts, so the workflow builds the issue and a person pastes it in:
@@ -556,7 +556,7 @@ Job seekers can sign up for one email a week, sent Tuesdays at 6:00 a.m. Mountai
   - The issue title is written by the script to a file, never built in the shell from page text.
   - No API keys are involved.
 
-## 7b. "Let's Connect" contact form
+## 7b. "Contact Us" contact form
 
 A short form at the bottom of the home page (name, email, message) for questions, ideas and corrections. Messages go to **rob@workathill.com**. Closed, it's one line, "Questions, ideas or a correction?", with a **Contact us** button that opens the form (a `<details>`). Links to `#contact-form` (About page, Privacy page) open it.
 

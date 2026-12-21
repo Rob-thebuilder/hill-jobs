@@ -631,7 +631,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .site-footer .signup-fine, .site-footer .signup-fine a { color: #b4c0d3; }
 .site-footer a { color: #cfe0ff; }
 
-/* ---------- "Let's Connect" contact form ---------- */
+/* ---------- "Contact Us" form ---------- */
 .contact { margin-bottom: 1.75rem; max-width: 640px; }
 .contact .hp { display: none; }
 .contact-row { display: flex; flex-wrap: wrap; gap: 0 .75rem; }

@@ -28,7 +28,7 @@ test("contact form posts to Web3Forms with labeled, required fields and returns 
   assert.match(html, new RegExp(`name="access_key" value="${KEY}"`));
   assert.match(html, /name="redirect" value="https:\/\/workathill\.com\/thanks\/"/);
   assert.match(html, /name="subject" value="New message from workathill\.com"/);
-  assert.match(html, /<h2 class="signup-title" id="contact-title">Let's Connect<\/h2>/);
+  assert.match(html, /<h2 class="signup-title" id="contact-title">Contact Us<\/h2>/);
   for (const [id, name] of [['contact-name', 'name'], ['contact-email', 'email'], ['contact-message', 'message']]) {
     assert.match(html, new RegExp(`<label for="${id}">`), `${id} has a label`);
     assert.match(html, new RegExp(`id="${id}"[^>]*name="${name}"[^>]*required`), `${id} is required`);
@@ -61,4 +61,10 @@ test('thank-you page is not indexed and links home', async () => {
   assert.match(html, /<h1>Message sent<\/h1>/);
   assert.match(html, /href="\.\.\/"/);
   assert.ok(!html.includes('{{'));
+});
+
+test('the contact form has one name everywhere: "Contact Us"', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const files = ['scripts/build.mjs', 'templates/about.html', 'templates/base.html', 'assets/app.js', 'assets/styles.css'];
+  for (const f of files) assert.ok(!/Let(?:'|&#39;)s Connect/.test(await readFile(new URL(`../${f}`, import.meta.url), 'utf8')), f);
 });
