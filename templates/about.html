@@ -18,6 +18,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/menus.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -57,7 +58,10 @@
 {{advertiseLine}}  </section>
 
   <section id="link-to-us" aria-labelledby="h-link">
-    <h2 id="h-link">Link to Work At Hill</h2>
+    <!-- Mostly for schools and recruiters, so it starts closed. A link to #link-to-us opens it (menus.js). -->
+    <details class="peek link-peek">
+    <summary class="peek-bar"><h2 class="peek-label" id="h-link">Link to Work At Hill</h2><span class="peek-text">Text and a link to share the site</span>{{chevron}}</summary>
+    <div class="peek-body">
     <p>Schools, job centers, recruiters and veteran groups are welcome to share the site. Feel free to copy this:</p>
     <div class="blurb" id="blurb">
       <p id="blurb-text">{{blurb}}</p>
@@ -67,6 +71,8 @@
     <p>Adding it to a web page? Here's the link, ready to paste into your page's HTML:</p>
     <pre class="blurb-code"><code id="link-html">{{linkHtml}}</code></pre>
     <p class="copy-row"><button type="button" class="btn-share" data-copy="link-html" hidden>Copy the Link HTML</button></p>
+    </div>
+    </details>
     <p>Questions or ideas? Use the <a href="../#contact-form">Contact Us form</a> on the home page.</p>
     <p>Follow <a href="https://www.instagram.com/workathill/" target="_blank" rel="noopener">@workathill on Instagram<span class="sr-only"> (opens in new tab)</span></a> for new Hill jobs, hiring events and get-hired tips.</p>
   </section>

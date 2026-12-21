@@ -742,6 +742,12 @@ a.btn-signup:hover { filter: brightness(1.05); }
 /* A link to one yearly event lands with its card's top in view, not with the heading flush at the edge. */
 .annual-card h3[id] { scroll-margin-top: 2rem; }
 .more-cal-peek { margin-top: 1.5rem; }
+/* About: "Link to Work At Hill" is one closed bar. */
+.link-peek { margin-top: 2rem; }
+.link-peek .peek-body > p:first-child { margin-top: .6rem; }
+.link-peek .peek-label { margin: 0; }
+.link-peek + p { margin-top: 1.25rem; }
+#link-to-us { scroll-margin-top: 1rem; }
 .more-cal-peek .peek-body { padding-top: .4rem; }
 .paths-list { margin: 0; padding-left: 1.25rem; max-width: 70ch; }
 .paths-list li { margin-top: .5rem; }
