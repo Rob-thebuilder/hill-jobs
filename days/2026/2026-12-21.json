@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "date": "2026-12-21",
- "builtAt": "2026-12-21T10:51:55.714Z",
+ "builtAt": "2026-12-21T19:57:27.079Z",
  "historyStarted": "2026-12-01",
  "totals": {
-  "openings": 801,
-  "new": 73,
-  "employersWithOpenings": 32,
-  "withPay": 752,
+  "openings": 806,
+  "new": 86,
+  "employersWithOpenings": 33,
+  "withPay": 758,
   "clearanceInTitle": 24
  },
  "reads": {
@@ -26,8 +26,8 @@
   "75th-force-support-squadron": {
    "usajobs": "read",
    "status": "read",
-   "openings": 0,
-   "new": 0
+   "openings": 1,
+   "new": 1
   },
   "75th-medical-group": {
    "usajobs": "read",
@@ -50,8 +50,8 @@
   "air-force-civilian-hill": {
    "usajobs": "read",
    "status": "read",
-   "openings": 19,
-   "new": 6
+   "openings": 20,
+   "new": 7
   },
   "bae-systems": {
    "careers": "read",
@@ -68,8 +68,8 @@
   "booz-allen": {
    "careers": "read",
    "status": "read",
-   "openings": 12,
-   "new": 5
+   "openings": 15,
+   "new": 6
   },
   "c3el": {
    "careers": "read",
@@ -104,7 +104,7 @@
   "davidson-technologies": {
    "careers": "read",
    "status": "read",
-   "openings": 1,
+   "openings": 2,
    "new": 0
   },
   "deca-hill-commissary": {
@@ -122,8 +122,8 @@
   "dla-hill": {
    "usajobs": "read",
    "status": "read",
-   "openings": 8,
-   "new": 5
+   "openings": 10,
+   "new": 7
   },
   "draper": {
    "careers": "read",
@@ -176,7 +176,7 @@
   "leidos": {
    "careers": "read",
    "status": "read",
-   "openings": 10,
+   "openings": 9,
    "new": 4
   },
   "lockheed-martin": {
@@ -206,13 +206,13 @@
   "northrop-grumman": {
    "careers": "read",
    "status": "read",
-   "openings": 567,
-   "new": 37
+   "openings": 566,
+   "new": 45
   },
   "parc-hill": {
    "careers": "read",
    "status": "read",
-   "openings": 3,
+   "openings": 2,
    "new": 1
   },
   "systems-implementers": {
@@ -249,15 +249,15 @@
   },
   "business-finance": {
    "openings": 17,
-   "new": 4
+   "new": 5
   },
   "custodial-facilities": {
-   "openings": 9,
+   "openings": 7,
    "new": 1
   },
   "engineering": {
-   "openings": 475,
-   "new": 29
+   "openings": 482,
+   "new": 35
   },
   "environmental": {
    "openings": 2,
@@ -272,16 +272,16 @@
    "new": 0
   },
   "internships-entry": {
-   "openings": 6,
-   "new": 0
+   "openings": 7,
+   "new": 1
   },
   "it-cybersecurity": {
    "openings": 43,
    "new": 8
   },
   "logistics-supply": {
-   "openings": 5,
-   "new": 0
+   "openings": 6,
+   "new": 1
   },
   "ndi-quality": {
    "openings": 3,
@@ -296,12 +296,12 @@
    "new": 1
   },
   "sheet-metal-machinist": {
-   "openings": 20,
-   "new": 1
+   "openings": 21,
+   "new": 2
   },
   "software": {
-   "openings": 30,
-   "new": 4
+   "openings": 31,
+   "new": 5
   }
  },
  "programs": {
@@ -314,12 +314,12 @@
    "new": 0
   },
   "f-35": {
-   "openings": 2,
-   "new": 0
+   "openings": 3,
+   "new": 1
   },
   "icbm-sentinel": {
-   "openings": 278,
-   "new": 16
+   "openings": 281,
+   "new": 20
   },
   "networks-data-centers": {
    "openings": 9,
@@ -332,6 +332,7 @@
  {"employer":"419th-fighter-wing","title":"Aircraft overhaul leader","posted":"2026-08-18","firstSeen":"2026-12-01","pay":{"min":58436,"max":116872,"per":"year"},"url":"https://www.usajobs.gov/job/880913700"},
  {"employer":"419th-fighter-wing","title":"Aircraft mechanic supervisor","posted":"2026-08-18","firstSeen":"2026-12-01","pay":{"min":59897,"max":134403,"per":"year"},"url":"https://www.usajobs.gov/job/880927300"},
  {"employer":"419th-fighter-wing","title":"Electronic integrated systems mechanic","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":71918,"max":83856,"per":"year"},"url":"https://www.usajobs.gov/job/895383800"},
+ {"employer":"75th-force-support-squadron","title":"Child and youth program assistant (ENTRY LEVEL)","posted":"2026-12-21","firstSeen":"2026-12-21","pay":{"min":18.7,"max":18.7,"per":"hour"},"url":"https://www.usajobs.gov/job/897496900","new":true},
  {"employer":"75th-medical-group","title":"Clinical Psychologist (Mental Health)","posted":"2026-11-02","firstSeen":"2026-12-02","pay":{"min":106437,"max":138370,"per":"year"},"url":"https://www.usajobs.gov/job/891037300"},
  {"employer":"75th-medical-group","title":"Industrial Hygienist","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":74678,"max":97087,"per":"year"},"url":"https://www.usajobs.gov/job/895193500"},
  {"employer":"75th-medical-group","title":"Social Worker (Mental Health Consultant)","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":89508,"max":116362,"per":"year"},"url":"https://www.usajobs.gov/job/895226100"},
@@ -373,6 +374,7 @@
  {"employer":"air-force-civilian-hill","title":"Electronic integrated systems mechanic","posted":"2026-12-16","firstSeen":"2026-12-17","pay":{"min":71918,"max":83856,"per":"year"},"url":"https://www.usajobs.gov/job/897022000","new":true},
  {"employer":"air-force-civilian-hill","title":"Personnel liaison specialist","posted":"2026-12-17","firstSeen":"2026-12-17","pay":{"min":40736,"max":97087,"per":"year"},"url":"https://www.usajobs.gov/job/897071300","new":true},
  {"employer":"air-force-civilian-hill","title":"General engineer","posted":"2026-12-21","firstSeen":"2026-12-01","pay":{"min":89508,"max":138370,"per":"year"},"url":"https://www.usajobs.gov/job/897340400","new":true},
+ {"employer":"air-force-civilian-hill","title":"Child and youth program assistant (ENTRY LEVEL)","posted":"2026-12-21","firstSeen":"2026-12-21","pay":{"min":18.7,"max":18.7,"per":"hour"},"url":"https://www.usajobs.gov/job/897496900","new":true},
  {"employer":"bae-systems","title":"Cybersecurity Analyst (ISSO)","posted":"2026-11-11","firstSeen":"2026-12-01","pay":{"min":88189,"max":149922,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/126357BR/Cybersecurity-Analyst-ISSO"},
  {"employer":"bae-systems","title":"Configuration Manager/Data Manager","posted":"2026-11-11","firstSeen":"2026-12-01","pay":{"min":88189,"max":149922,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131250BR/Configuration-Manager-Data-Manager"},
  {"employer":"bae-systems","title":"Lead Electrical Engineer","posted":"2026-11-11","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131584BR/Lead-Electrical-Engineer"},
@@ -395,10 +397,10 @@
  {"employer":"bae-systems","title":"Flight Test Engineering Analyst/Manager","posted":"2026-12-09","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131019BR/Flight-Test-Engineering-Analyst-Manager"},
  {"employer":"bae-systems","title":"IT Solutions Architect","posted":"2026-12-16","firstSeen":"2026-12-17","url":"https://jobs.baesystems.com/global/en/job/134064BR/IT-Solutions-Architect","new":true},
  {"employer":"bae-systems","title":"Nuclear Environments Section Manager","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133178BR/Nuclear-Environments-Section-Manager"},
+ {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":59023,"max":100339,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician"},
  {"employer":"bae-systems","title":"Supervisory Acquisition Program Manager","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":136000,"max":174550,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132463BR/Supervisory-Acquisition-Program-Manager"},
  {"employer":"bae-systems","title":"Future Payload Capabilities Lead Test PM","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":136000,"max":231200,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132466BR/Future-Payload-Capabilities-Lead-Test-PM"},
- {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":59023,"max":100339,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician"},
- {"employer":"bae-systems","title":"ICBM Futures - Program Manager","posted":"2026-12-03","firstSeen":"2026-12-03","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131987BR/ICBM-Futures-Program-Manager"},
+ {"employer":"bae-systems","title":"ICBM Futures - Program Manager","posted":"2026-12-11","firstSeen":"2026-12-03","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133897BR/ICBM-Futures-Program-Manager"},
  {"employer":"bae-systems","title":"Associate Project Manager (SAP IT Infrastructure)","posted":"2026-12-16","firstSeen":"2026-12-17","url":"https://jobs.baesystems.com/global/en/job/133724BR/Associate-Project-Manager-SAP-IT-Infrastructure","new":true},
  {"employer":"boeing","title":"Quality Multi-Family Manager","firstSeen":"2026-12-18","pay":{"min":112200,"max":151800,"per":"year"},"url":"https://jobs.boeing.com/job/layton/quality-multi-family-manager/185/104746185232","new":true},
  {"employer":"boeing","title":"Associate Electrical System Design Engineer","firstSeen":"2026-12-09","pay":{"min":91800,"max":124200,"per":"year"},"url":"https://jobs.boeing.com/job/layton/associate-electrical-system-design-engineer/185/104397560176"},
@@ -412,10 +414,13 @@
  {"employer":"booz-allen","title":"Network Infrastructure Engineer","posted":"2026-12-15","firstSeen":"2026-12-15","pay":{"min":61900,"max":141000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Network-Infrastructure-Engineer_R0255346","new":true},
  {"employer":"booz-allen","title":"Network Engineer","posted":"2026-12-15","firstSeen":"2026-12-03","pay":{"min":61900,"max":141000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Network-Engineer_R0255335","new":true},
  {"employer":"booz-allen","title":"Cryptography Engineer & Analyst","posted":"2026-12-18","firstSeen":"2026-12-18","pay":{"min":86800,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Cryptography-Engineer---Analyst_R0255609-1","new":true},
- {"employer":"booz-allen","title":"DevOps Platform Engineer","firstSeen":"2026-12-03","pay":{"min":62000,"max":141000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Arlington-VA/DevOps-Platform-Engineer_R0253070"},
+ {"employer":"booz-allen","title":"DevOps Platform Engineer","firstSeen":"2026-12-03","pay":{"min":77600,"max":176000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Arlington-VA/DevOps-Platform-Engineer_R0253441"},
  {"employer":"booz-allen","title":"DevOps Engineer","posted":"2026-12-17","firstSeen":"2026-12-18","pay":{"min":61900,"max":141000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Eglin-AFB-FL/DevOps-Engineer_R0255604","new":true},
  {"employer":"booz-allen","title":"F-35 Sustainment Engineering Analyst","posted":"2026-12-14","firstSeen":"2026-12-03","pay":{"min":86800,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Worth-TX/F-35-Sustainment-Engineering-Analyst_R0254348"},
- {"employer":"booz-allen","title":"Cybersecurity PKI Engineer","firstSeen":"2026-12-03","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Cybersecurity-PKI-Engineer_R0251692"},
+ {"employer":"booz-allen","title":"F-35 FMS ALIS Site Activation Analyst, Senior","posted":"2026-12-17","firstSeen":"2026-12-18","pay":{"min":69400,"max":158000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Arlington-VA/F-35-FMS-ALIS-Site-Activation-Analyst--Senior_R0246364","new":true},
+ {"employer":"booz-allen","title":"Network Engineer, Senior","firstSeen":"2026-12-03","pay":{"min":77600,"max":176000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Network-Engineer--Senior_R0252507"},
+ {"employer":"booz-allen","title":"Kubernetes Infrastructure Engineer","firstSeen":"2026-12-03","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Kubernetes-Infrastructure-Engineer_R0253680"},
+ {"employer":"booz-allen","title":"Cybersecurity PKI Engineer","posted":"2026-12-10","firstSeen":"2026-12-03","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Cybersecurity-PKI-Engineer_R0247051"},
  {"employer":"booz-allen","title":"Application Security Engineer","posted":"2026-12-16","firstSeen":"2026-12-03","pay":{"min":99000,"max":225000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Application-Security-Engineer_R0251884","new":true},
  {"employer":"booz-allen","title":"Network Security Engineer","firstSeen":"2026-12-03","pay":{"min":99000,"max":225000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Network-Security-Engineer_R0251891"},
  {"employer":"booz-allen","title":"PKI Engineer","firstSeen":"2026-12-04","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/PKI-Engineer_R0251907"},
@@ -426,9 +431,9 @@
  {"employer":"c3el","title":"Space Development Agency (SDA) NOC Technician","posted":"2026-03-03","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/5068208007"},
  {"employer":"c3el","title":"Transport/IP (TRIP) Network Technician","posted":"2025-02-26","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/4662707007"},
  {"employer":"c3el","title":"Unified Capabilities (UC) Network Specialist","posted":"2026-02-20","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/5058032007"},
+ {"employer":"caci","title":"Operational Language Analyst","posted":"2026-11-17","firstSeen":"2026-12-01","pay":{"min":75200,"max":158100,"per":"year"},"url":"https://searchcareers.caci.com/careers/job/1443148810181"},
  {"employer":"caci","title":"Spanish Operational Language Analyst","posted":"2026-12-01","firstSeen":"2026-12-03","pay":{"min":90300,"max":189600,"per":"year"},"url":"https://searchcareers.caci.com/careers/job/1443154884016"},
  {"employer":"caci","title":"Chinese Operational Language Analyst","posted":"2026-05-28","firstSeen":"2026-12-01","pay":{"min":71500,"max":150200,"per":"year"},"url":"https://searchcareers.caci.com/careers/job/1443148808819"},
- {"employer":"caci","title":"Operational Language Analyst","posted":"2026-11-17","firstSeen":"2026-12-01","pay":{"min":75200,"max":158100,"per":"year"},"url":"https://searchcareers.caci.com/careers/job/1443148810181"},
  {"employer":"canvas","title":"Avionics Equipment Specialist Support - Senior-2","posted":"2026-12-15","firstSeen":"2026-12-15","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hill-AFB-UT/Avionics-Equipment-Specialist-Support---Senior-2_JR100989","new":true},
  {"employer":"canvas","title":"Logistics Technical Advisor, Senior","posted":"2026-12-15","firstSeen":"2026-12-15","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hill-AFB-UT/Logistics-Technical-Advisor--Senior_JR100988","new":true},
  {"employer":"canvas","title":"Senior ICBM Guidance, Navigation & Control (GN&C) Test & Evaluation Engineer","posted":"2026-12-14","firstSeen":"2026-12-14","url":"https://canvasinc.wd108.myworkdayjobs.com/Canvas/job/Hill-AFB-UT/Senior-ICBM-Guidance--Navigation---Control--GN-C--Test---Evaluation-Engineer_JR100980"},
@@ -446,6 +451,7 @@
  {"employer":"dark-wolf-solutions","title":"Test Planner and Manager","posted":"2026-12-09","firstSeen":"2026-12-20","pay":{"min":140000,"max":185000,"per":"year"},"url":"https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8229953003"},
  {"employer":"dark-wolf-solutions","title":"Tier 1 Help Desk Technician","posted":"2026-10-22","firstSeen":"2026-12-20","pay":{"min":60000,"max":90000,"per":"year"},"url":"https://job-boards.greenhouse.io/darkwolfsolutions/jobs/8041523003"},
  {"employer":"davidson-technologies","title":"Software Systems Engineer (MBSE) - Roy, UT","posted":"2026-11-01","firstSeen":"2026-12-16","url":"https://davidsontech.applicantpro.com/jobs/4262339"},
+ {"employer":"davidson-technologies","title":"Technical Expert (Architect) - Roy, UT","posted":"2026-11-17","firstSeen":"2026-12-16","pay":{"min":175000,"max":198000,"per":"year"},"url":"https://davidsontech.applicantpro.com/jobs/4277347"},
  {"employer":"deca-hill-commissary","title":"Sales Store Checker","posted":"2026-04-01","firstSeen":"2026-12-01","pay":{"min":17.47,"max":21.46,"per":"hour"},"url":"https://www.usajobs.gov/job/863402000"},
  {"employer":"deca-hill-commissary","title":"Store Associate","posted":"2026-05-01","firstSeen":"2026-12-01","pay":{"min":17.82,"max":23.28,"per":"hour"},"url":"https://www.usajobs.gov/job/867105800"},
  {"employer":"deca-hill-commissary","title":"Store Worker","posted":"2026-06-01","firstSeen":"2026-12-01","pay":{"min":20.58,"max":26.22,"per":"hour"},"url":"https://www.usajobs.gov/job/870928800"},
@@ -461,6 +467,8 @@
  {"employer":"dla-hill","title":"Contracting Officer Representative","posted":"2026-12-16","firstSeen":"2026-12-16","pay":{"min":89508,"max":116362,"per":"year"},"url":"https://www.usajobs.gov/job/896957800","new":true},
  {"employer":"dla-hill","title":"Data Scientist (AI)","posted":"2026-12-17","firstSeen":"2026-12-17","pay":{"min":106437,"max":158322,"per":"year"},"url":"https://www.usajobs.gov/job/897171300","new":true},
  {"employer":"dla-hill","title":"Supervisory IT Program Manager (PLCYPLN/SYSANALYSIS)","posted":"2026-12-18","firstSeen":"2026-12-18","pay":{"min":147945,"max":197200,"per":"year"},"url":"https://www.usajobs.gov/job/897267500","new":true},
+ {"employer":"dla-hill","title":"Inventory Management Specialist","posted":"2026-12-21","firstSeen":"2026-12-07","pay":{"min":74678,"max":97087,"per":"year"},"url":"https://www.usajobs.gov/job/897469300","new":true},
+ {"employer":"dla-hill","title":"Management Analyst","posted":"2026-12-21","firstSeen":"2026-12-21","pay":{"min":106437,"max":158322,"per":"year"},"url":"https://www.usajobs.gov/job/897495800","new":true},
  {"employer":"draper","title":"Principal Digital Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":95000,"max":237500,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Principal-Digital-Engineer_JR000964"},
  {"employer":"draper","title":"Senior Embedded Software Engineer","posted":"2026-12-15","firstSeen":"2026-12-02","pay":{"min":82300,"max":275000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Senior-Software-Engineer_JR002450","new":true},
  {"employer":"draper","title":"System Quality Engineer","firstSeen":"2026-12-02","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Principal-System-Quality-Engineer_JR002749"},
@@ -472,8 +480,8 @@
  {"employer":"draper","title":"Electronics Hardware Design Engineer","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":75000,"max":156000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Electronics-Hardware-Design-Engineer_JR002807"},
  {"employer":"draper","title":"Principal Hardware Instrument Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":95000,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Hardware-Instrument-Engineer_JR002813"},
  {"employer":"draper","title":"Senior Power Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Power-Electronics-Engineer_JR002799"},
- {"employer":"draper","title":"Sr. Program Finance Analyst","posted":"2026-12-04","firstSeen":"2026-12-05","pay":{"min":95000,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Sr-Program-Finance-Analyst_JR003213"},
- {"employer":"draper","title":"Principal Supply Chain Analyst","posted":"2026-12-04","firstSeen":"2026-12-04","pay":{"min":100000,"max":275000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Supply-Chain-Analyst_JR003123"},
+ {"employer":"draper","title":"Principal Power Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":82300,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Power-Electronics-Engineer_JR002800"},
+ {"employer":"draper","title":"Senior Mixed Signal Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Mixed-Signal-Electronics-Design-Engineer_JR002803"},
  {"employer":"draper","title":"Program Finance Analyst 2","posted":"2026-11-25","firstSeen":"2026-12-04","pay":{"min":75000,"max":156000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Program-Finance-Analyst-2_JR002889"},
  {"employer":"draper","title":"Sr. Supply Chain Specialist","firstSeen":"2026-12-04","pay":{"min":75000,"max":156000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Sr-Supply-Chain-Specialist_JR003142"},
  {"employer":"el-blake","title":"Technical Publications Specialist","posted":"2026-10-19","firstSeen":"2026-12-01","pay":{"min":55000,"max":75000,"per":"year"},"url":"https://elblakecorp.applicantpro.com/jobs/4247746"},
@@ -527,26 +535,25 @@
  {"employer":"leidos","title":"Unified Capabilities (UC) NOC Technician 2","posted":"2026-12-16","firstSeen":"2026-12-17","pay":{"min":41500,"max":75200,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Sunset-UT/Unified-Capabilities--UC--NOC-Technician-2_R-00199353","new":true},
  {"employer":"leidos","title":"Missile Defense Agency (MDA) NOC Technician III","posted":"2026-12-17","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Ogden-UT/Missile-Defense-Agency--MDA--NOC-Technician-III_R-00199483","new":true},
  {"employer":"leidos","title":"TS Mission Lead - SOC","posted":"2026-12-07","firstSeen":"2026-12-03","pay":{"min":89700,"max":162150,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Whitehall-OH/TS-Mission-Lead---SOC_R-00193519"},
- {"employer":"leidos","title":"Lead Cyber Security Trainer","posted":"2026-12-07","firstSeen":"2026-12-03","pay":{"min":111150,"max":200925,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Odenton-MD/Lead-Cyber-Security-Trainer_R-00191840"},
- {"employer":"lockheed-martin","title":"Software Engineer Staff - Level 4","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":120600,"max":224000,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477046804"},
- {"employer":"lockheed-martin","title":"F-22 Depot IMIS Administrator Lead","posted":"2026-11-23","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477969052"},
- {"employer":"lockheed-martin","title":"Systems Engineer Stf - E4","posted":"2026-11-25","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478037553"},
- {"employer":"lockheed-martin","title":"Project Engineering Asc Mgr - L4","posted":"2026-12-01","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477108478"},
- {"employer":"lockheed-martin","title":"Software Engineer - Level 2","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":81100,"max":150500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477030954"},
- {"employer":"lockheed-martin","title":"Systems Engineer, Staff","posted":"2026-11-17","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996476391297"},
+ {"employer":"lockheed-martin","title":"Electronics Engineer III, Interim Secret Clearance","posted":"2026-12-09","firstSeen":"2026-12-09","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478132945"},
+ {"employer":"lockheed-martin","title":"Systems Engineer Sr - E3","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478173331"},
+ {"employer":"lockheed-martin","title":"Systems Engineer III (Senior) - Secret clearance","posted":"2026-11-09","firstSeen":"2026-12-01","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477786259"},
  {"employer":"lockheed-martin","title":"Security Rep Stf - E4","posted":"2026-12-16","firstSeen":"2026-12-17","pay":{"min":89100,"max":165500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478308781","new":true},
- {"employer":"lockheed-martin","title":"Research Scientist Sr - E3","posted":"2026-12-15","firstSeen":"2026-12-01","pay":{"min":98100,"max":182100,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478495569","new":true},
+ {"employer":"lockheed-martin","title":"Cyber Systems Security Engineering Stf - E4","posted":"2026-12-08","firstSeen":"2026-12-09","pay":{"min":120600,"max":224000,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477969547"},
+ {"employer":"lockheed-martin","title":"Research Science Mgr - L5","posted":"2026-11-25","firstSeen":"2026-12-01","pay":{"min":148300,"max":275500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478015148"},
+ {"employer":"lockheed-martin","title":"Multi Functional Info Systems Analyst Sr - Database Admin Lvl 3","posted":"2026-08-31","firstSeen":"2026-12-01","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996476671814"},
+ {"employer":"lockheed-martin","title":"Structures Technician, F-35 - Level 4","posted":"2026-12-02","firstSeen":"2026-12-03","pay":{"min":33.37,"max":61.92,"per":"hour"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478259098"},
  {"employer":"lockheed-martin","title":"Stress Analyst - Clearance Required","posted":"2026-11-13","firstSeen":"2026-12-01","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477912566"},
  {"employer":"lockheed-martin","title":"Hardware Engineer Sr - E3","posted":"2026-11-18","firstSeen":"2026-12-01","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477990886"},
- {"employer":"lockheed-martin","title":"Field Sales Support Systems Engineer Sr - E3","posted":"2026-12-09","firstSeen":"2026-12-09","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478284859"},
- {"employer":"lockheed-martin","title":"Systems Engineer III (Senior) - Secret clearance","posted":"2026-11-09","firstSeen":"2026-12-01","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477786259"},
- {"employer":"lockheed-martin","title":"Systems Engineer Sr - E3","posted":"2026-10-14","firstSeen":"2026-12-01","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996476305432"},
- {"employer":"lockheed-martin","title":"Research Science Mgr - L5","posted":"2026-11-25","firstSeen":"2026-12-01","pay":{"min":148300,"max":275500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478015148"},
  {"employer":"lockheed-martin","title":"Quality Assurance Inspector - Level 4","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":33.37,"max":61.92,"per":"hour"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478307602"},
- {"employer":"lockheed-martin","title":"Structures Technician, F-35 - Level 4","posted":"2026-12-02","firstSeen":"2026-12-03","pay":{"min":33.37,"max":61.92,"per":"hour"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478259098"},
- {"employer":"lockheed-martin","title":"Electronics Engineer III, Interim Secret Clearance","posted":"2026-12-09","firstSeen":"2026-12-09","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478132945"},
- {"employer":"lockheed-martin","title":"Cyber Systems Security Engineering Stf - E4","posted":"2026-12-08","firstSeen":"2026-12-09","pay":{"min":120600,"max":224000,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477969547"},
- {"employer":"lockheed-martin","title":"Multi Functional Info Systems Analyst Sr - Database Admin Lvl 3","posted":"2026-08-31","firstSeen":"2026-12-01","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996476671814"},
+ {"employer":"lockheed-martin","title":"Research Scientist Sr - E3","posted":"2026-12-15","firstSeen":"2026-12-01","pay":{"min":98100,"max":182100,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478495569","new":true},
+ {"employer":"lockheed-martin","title":"Field Sales Support Systems Engineer Sr - E3","posted":"2026-12-09","firstSeen":"2026-12-09","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478284859"},
+ {"employer":"lockheed-martin","title":"F-22 Depot IMIS Administrator Lead","posted":"2026-11-23","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477969052"},
+ {"employer":"lockheed-martin","title":"Systems Engineer Stf - E4","posted":"2026-11-25","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478035762"},
+ {"employer":"lockheed-martin","title":"Project Engineering Asc Mgr - L4","posted":"2026-12-01","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477108478"},
+ {"employer":"lockheed-martin","title":"Software Engineer Staff - Level 4","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":120600,"max":224000,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477046804"},
+ {"employer":"lockheed-martin","title":"Software Engineer - Level 2","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":81100,"max":150500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477030954"},
+ {"employer":"lockheed-martin","title":"Systems Engineer, Staff","posted":"2026-11-17","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996476391297"},
  {"employer":"lockheed-martin","title":"ERP Business Analyst Sr Stf - E5","posted":"2026-08-20","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476350861"},
  {"employer":"mitre","title":"Cryptography and Nuclear Codes Engineer, Lead","posted":"2026-10-29","firstSeen":"2026-12-01","pay":{"min":158800,"max":198500,"per":"year"},"url":"https://careers.mitre.org/us/en/job/R117892/Cryptography-and-Nuclear-Codes-Engineer-Lead"},
  {"employer":"mtsi","title":"Senior Test Operations Engineer","posted":"2026-11-02","firstSeen":"2026-12-16","url":"https://talent.mtsi-va.com/careers/job/1133916684310"},
@@ -556,7 +563,6 @@
  {"employer":"nexone","title":"Contract Program Manager","posted":"2026-12-14","firstSeen":"2026-12-16","url":"https://nexone.applicantpro.com/jobs/4305507"},
  {"employer":"nexone","title":"Project Manager / Release Manager (Case Management & Government Reporting)","posted":"2026-12-17","firstSeen":"2026-12-18","url":"https://nexone.applicantpro.com/jobs/4311379","new":true},
  {"employer":"northrop-grumman","title":"Principal Field Engineer (Hill AFB)","posted":"2026-12-02","firstSeen":"2026-12-03","pay":{"min":81400,"max":122000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075690251"},
- {"employer":"northrop-grumman","title":"Industrial Security Analyst - Level 2/3","posted":"2026-11-11","firstSeen":"2026-12-01","pay":{"min":65500,"max":122000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075296306"},
  {"employer":"northrop-grumman","title":"Principal/Sr Principal Facilities Electrical Engineer","posted":"2026-11-11","firstSeen":"2026-12-01","pay":{"min":110000,"max":170000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075296621"},
  {"employer":"northrop-grumman","title":"Staff Engineer Structural","posted":"2026-12-01","firstSeen":"2026-12-03","pay":{"min":144000,"max":216000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075670589"},
  {"employer":"northrop-grumman","title":"Principal/Sr. Principal Manufacturing Engineer 3/4","posted":"2026-12-02","firstSeen":"2026-12-03","pay":{"min":92500,"max":173500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075670239"},
@@ -608,7 +614,6 @@
  {"employer":"northrop-grumman","title":"Aircraft Structures Mechanic 1/2 (Shift - B)","posted":"2026-10-11","firstSeen":"2026-12-01","pay":{"min":37400,"max":74000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074646231"},
  {"employer":"northrop-grumman","title":"Aircraft Structures Mechanic 3 (Shift - B)","posted":"2026-10-11","firstSeen":"2026-12-01","pay":{"min":52700,"max":87900,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074646351"},
  {"employer":"northrop-grumman","title":"Machinist 2/3 - B Shift","posted":"2026-12-12","firstSeen":"2026-12-07","pay":{"min":45700,"max":90600,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075738773"},
- {"employer":"northrop-grumman","title":"Maintenance Mechanic 3 / 4 (Millwright)","posted":"2026-11-16","firstSeen":"2026-12-01","url":"https://jobs.northropgrumman.com/careers/job/1340075374724"},
  {"employer":"northrop-grumman","title":"Supply Chain Technical Coordinator 2","posted":"2026-11-16","firstSeen":"2026-12-01","pay":{"min":42000,"max":69900,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075303034"},
  {"employer":"northrop-grumman","title":"Principal Compliance and Ethics Investigator","posted":"2026-11-22","firstSeen":"2026-12-01","pay":{"min":84000,"max":126000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075515186"},
  {"employer":"northrop-grumman","title":"Associate Quality Engineer","posted":"2026-11-16","firstSeen":"2026-12-01","pay":{"min":61500,"max":92500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075370655"},
@@ -648,17 +653,17 @@
  {"employer":"northrop-grumman","title":"Manager Business Management 1 - (20711)","posted":"2026-11-23","firstSeen":"2026-12-01","pay":{"min":97000,"max":145500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075405590"},
  {"employer":"northrop-grumman","title":"Principal Engineer Electrical - 20841","posted":"2026-12-10","firstSeen":"2026-12-12","pay":{"min":101500,"max":152500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075818731"},
  {"employer":"northrop-grumman","title":"Sr. Principal/ Principal Controls Engineer","posted":"2026-11-24","firstSeen":"2026-12-01","pay":{"min":110700,"max":168000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075534658"},
- {"employer":"northrop-grumman","title":"Sr. Principal Program Material Cost Control Analyst","posted":"2026-12-16","firstSeen":"2026-12-17","pay":{"min":105000,"max":182500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075985991","new":true},
+ {"employer":"northrop-grumman","title":"Manufacturing Technician Level 2 or 3","posted":"2026-12-20","firstSeen":"2026-12-21","pay":{"min":45700,"max":90600,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340076081670","new":true},
  {"employer":"northrop-grumman","title":"Tooling/ Principal Tooling Engineer Level 2/3","posted":"2026-11-22","firstSeen":"2026-12-01","pay":{"min":72100,"max":134200,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075167473"},
  {"employer":"northrop-grumman","title":"2027 Associate Tooling Engineer/Tooling Engineer","posted":"2026-12-01","firstSeen":"2026-12-03","pay":{"min":61500,"max":111000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075651461"},
  {"employer":"northrop-grumman","title":"Principal Project Management","posted":"2026-11-08","firstSeen":"2026-12-01","pay":{"min":81400,"max":122000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074995154"},
  {"employer":"northrop-grumman","title":"Manager Facilities Engineering 2","posted":"2026-12-08","firstSeen":"2026-12-09","pay":{"min":130000,"max":195000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075792601"},
  {"employer":"northrop-grumman","title":"Maintenance Technician Level 3 or Level 4 - (Nights)","posted":"2026-08-20","firstSeen":"2026-12-01","pay":{"min":52700,"max":104500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340073857552"},
+ {"employer":"northrop-grumman","title":"Sr. Principal Program Material Cost Control Analyst","posted":"2026-12-16","firstSeen":"2026-12-17","pay":{"min":105000,"max":182500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075985991","new":true},
  {"employer":"northrop-grumman","title":"Sentinel PLM Systems Engineering Manager 3- 20054","posted":"2026-11-04","firstSeen":"2026-12-01","pay":{"min":166700,"max":289600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075170275"},
  {"employer":"northrop-grumman","title":"Sentinel - Program Planning and Scheduling Analyst (All Levels)","posted":"2026-11-30","firstSeen":"2026-12-01","pay":{"min":89400,"max":167500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075555418"},
  {"employer":"northrop-grumman","title":"Sentinel Principal Software Quality Engineer - 17881 & 17883","posted":"2026-11-30","firstSeen":"2026-12-01","pay":{"min":89400,"max":134200,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075275751"},
  {"employer":"northrop-grumman","title":"Sentinel Weapon Systems Integration (WSI) Systems Engineering Section Manager 2-20568","posted":"2026-11-24","firstSeen":"2026-12-01","pay":{"min":143000,"max":248500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075553077"},
- {"employer":"northrop-grumman","title":"Sentinel - Program Cost and Schedule Control Analyst (19850 / 20607)","posted":"2026-12-01","firstSeen":"2026-12-03","pay":{"min":67500,"max":126000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075670934"},
  {"employer":"northrop-grumman","title":"Staff Systems Test Engineer - 20771","posted":"2026-11-23","firstSeen":"2026-12-01","pay":{"min":144000,"max":216000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075518024"},
  {"employer":"northrop-grumman","title":"SkillBridge EHS Engineer 2 / 3- 16432-1","posted":"2026-11-08","firstSeen":"2026-12-01","pay":{"min":72100,"max":134200,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075228806"},
  {"employer":"northrop-grumman","title":"Systems Test / Principal Systems Test Engineer - 20165","posted":"2026-11-24","firstSeen":"2026-12-01","pay":{"min":74000,"max":138500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075317022"},
@@ -670,12 +675,10 @@
  {"employer":"northrop-grumman","title":"Sentinel Staff Construction Engineer - 19935","posted":"2026-09-08","firstSeen":"2026-12-01","pay":{"min":139000,"max":208600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074222363"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal / Sr Principal Systems Engineer - 19306","posted":"2026-11-15","firstSeen":"2026-12-01","pay":{"min":98400,"max":184200,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075351923"},
  {"employer":"northrop-grumman","title":"Principal Computer Systems Analyst - Linux -Roy Utah","posted":"2026-12-09","firstSeen":"2026-12-11","pay":{"min":89400,"max":134200,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075673566"},
- {"employer":"northrop-grumman","title":"Principal Computer Systems Analyst - Linux - Roy Utah","posted":"2026-12-10","firstSeen":"2026-12-11","pay":{"min":92500,"max":138500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075532168"},
  {"employer":"northrop-grumman","title":"Computer Support 3 - Roy Utah","posted":"2026-12-08","firstSeen":"2026-12-09","pay":{"min":52700,"max":87900,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074338087"},
  {"employer":"northrop-grumman","title":"Sentinel Principal/ Sr. Principal Structural Analyst - 17589 & 17590","posted":"2026-09-13","firstSeen":"2026-12-01","pay":{"min":98400,"max":213400,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074286233"},
  {"employer":"northrop-grumman","title":"Sentinel- Principal/Sr. Principal Program Planning and Scheduling Analyst - (20609/20752/20753/20754)","posted":"2026-11-15","firstSeen":"2026-12-01","pay":{"min":89400,"max":167500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075141769"},
  {"employer":"northrop-grumman","title":"Sr Principal Engineer Mission Assurance - 9101-2","posted":"2026-12-08","firstSeen":"2026-12-09","pay":{"min":127000,"max":191000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075762765"},
- {"employer":"northrop-grumman","title":"Sentinel -Sr Staff Design Integration Lead Mechanical Engineer (Secret Clearance) 20807","posted":"2026-12-06","firstSeen":"2026-12-07","pay":{"min":155500,"max":233500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075688192"},
  {"employer":"northrop-grumman","title":"Principal/Sr. Principal Program Cost and Schedule Control Analyst (20767)","posted":"2026-11-23","firstSeen":"2026-12-01","pay":{"min":84000,"max":157500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075373622"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Systems Engineer - 18410","posted":"2026-07-19","firstSeen":"2026-12-01","pay":{"min":98400,"max":147600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340073064873"},
  {"employer":"northrop-grumman","title":"Sentinel - Nuclear Surety - Principal Systems Engineer - 18270","posted":"2026-10-05","firstSeen":"2026-12-01","pay":{"min":98400,"max":147600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074621213"},
@@ -746,12 +749,10 @@
  {"employer":"northrop-grumman","title":"Sentinel - Sr Principal Systems Engineer - 20178","posted":"2026-11-04","firstSeen":"2026-12-01","pay":{"min":122800,"max":184200,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075170976"},
  {"employer":"northrop-grumman","title":"Sentinel Systems Engineering Manager 2 TMRR- 17475-1","posted":"2026-12-07","firstSeen":"2026-12-09","pay":{"min":143000,"max":214500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075766382"},
  {"employer":"northrop-grumman","title":"AC2S Senior Program Manager 3- 20793","posted":"2026-12-07","firstSeen":"2026-12-09","pay":{"min":172500,"max":259000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075727887"},
- {"employer":"northrop-grumman","title":"OBTE Supplier Management Team Lead M3 - BOSS 18345-1","posted":"2026-12-07","firstSeen":"2026-12-08","pay":{"min":172500,"max":259000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075693242"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Engineer Mechanical - *20385","posted":"2026-12-07","firstSeen":"2026-12-08","pay":{"min":92500,"max":138500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075273028"},
  {"employer":"northrop-grumman","title":"Sentinel - Systems Engineer (20083)","posted":"2026-12-07","firstSeen":"2026-12-01","pay":{"min":81500,"max":122000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075766248"},
  {"employer":"northrop-grumman","title":"Sentinel Software Reliability Engineering Manager 2 -18052","posted":"2026-12-14","firstSeen":"2026-12-15","pay":{"min":139100,"max":208700,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340072288423"},
  {"employer":"northrop-grumman","title":"Sr Principal Electrical Engineer - 20879","posted":"2026-12-14","firstSeen":"2026-12-15","pay":{"min":127000,"max":191000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075818599"},
- {"employer":"northrop-grumman","title":"Sentinel - Staff Material Process Engineer - 17371 & 17372","posted":"2026-08-23","firstSeen":"2026-12-01","pay":{"min":139000,"max":208600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340073893844"},
  {"employer":"northrop-grumman","title":"Associate Electrical/Electrical Engineer - 20884 & 20885","posted":"2026-12-14","firstSeen":"2026-12-15","pay":{"min":68000,"max":141500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075819034"},
  {"employer":"northrop-grumman","title":"Principal/Sr. Principal LSS Electrical Design Engineer - 20789","posted":"2026-12-14","firstSeen":"2026-12-15","pay":{"min":101500,"max":191000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075653384"},
  {"employer":"northrop-grumman","title":"Sentinel - Systems Engineer - 20768","posted":"2026-12-14","firstSeen":"2026-12-15","pay":{"min":81500,"max":122000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075464833"},
@@ -793,7 +794,6 @@
  {"employer":"northrop-grumman","title":"Sentinel - Nuclear Hardness & Survivability Engineer (T03 / T04) - 20577","posted":"2026-12-16","firstSeen":"2026-12-01","pay":{"min":101500,"max":191000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075313135","new":true},
  {"employer":"northrop-grumman","title":"SDS- Systems Engineering Department Manager 3 - 9321-1","posted":"2026-12-16","firstSeen":"2026-12-17","pay":{"min":172500,"max":272500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075981405","new":true},
  {"employer":"northrop-grumman","title":"Sr Principal Budget Analyst","posted":"2026-12-16","firstSeen":"2026-12-09","pay":{"min":105000,"max":182500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075768400","new":true},
- {"employer":"northrop-grumman","title":"Sentinel Test and Training Qualification/Training Infrastructure SE Manager 3- 20658","posted":"2026-11-04","firstSeen":"2026-12-01","pay":{"min":166700,"max":289600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075058339"},
  {"employer":"northrop-grumman","title":"Sentinel - Staff Electrical Systems Design Integrator - 20553","posted":"2026-12-16","firstSeen":"2026-12-17","pay":{"min":158500,"max":275000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075982414","new":true},
  {"employer":"northrop-grumman","title":"Staff Software Quality Engineer - 17934","posted":"2026-10-05","firstSeen":"2026-12-01","pay":{"min":139000,"max":208600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340073793717"},
  {"employer":"northrop-grumman","title":"Principal/ Sr. Principal Construction Design Engineer - 17937*","posted":"2026-12-06","firstSeen":"2026-12-07","pay":{"min":89400,"max":167500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074424979"},
@@ -865,11 +865,9 @@
  {"employer":"northrop-grumman","title":"Sentinel - Nuclear Surety Systems Engineer 2/3 - 18404*","posted":"2026-04-05","firstSeen":"2026-12-01","pay":{"min":79300,"max":147600,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340071019232"},
  {"employer":"northrop-grumman","title":"Aerospace Vehicle Equipment Lead Systems Engineer (T3/4) - 19883","posted":"2026-09-30","firstSeen":"2026-12-01","pay":{"min":122800,"max":184200,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074537029"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Systems Engineer - 19597*","posted":"2026-10-05","firstSeen":"2026-12-01","pay":{"min":98400,"max":147600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340073758499"},
- {"employer":"northrop-grumman","title":"Sr Principal Contract Administrator (12908-1)","posted":"2026-11-23","firstSeen":"2026-12-01","pay":{"min":105000,"max":157500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075422839"},
  {"employer":"northrop-grumman","title":"Principal Computer Systems Analyst - Roy Utah","posted":"2026-12-08","firstSeen":"2026-12-09","pay":{"min":89400,"max":134200,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075632714"},
  {"employer":"northrop-grumman","title":"Sentinel - Sr Staff Systems Engineer (20504)","posted":"2026-12-08","firstSeen":"2026-12-09","pay":{"min":171000,"max":256500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075794083"},
  {"employer":"northrop-grumman","title":"Sentinel - Engineer Mechanical - *20383","posted":"2026-12-07","firstSeen":"2026-12-08","pay":{"min":74000,"max":111000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075258450"},
- {"employer":"northrop-grumman","title":"Engineer Technical Services/Instructional Systems Designer 2 / 3-20452","posted":"2026-12-07","firstSeen":"2026-12-09","pay":{"min":74000,"max":138500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075650954"},
  {"employer":"northrop-grumman","title":"Principal/Sr. Principal Mechanical Engineer - Hardware Design Integration","posted":"2026-12-07","firstSeen":"2026-12-01","pay":{"min":92500,"max":173500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074888538"},
  {"employer":"northrop-grumman","title":"Sentinel - Systems Support Engineer - 20172","posted":"2026-12-08","firstSeen":"2026-12-09","pay":{"min":81500,"max":122000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075514279"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal / Sr Principal Systems Engineer (19617*)","posted":"2026-12-08","firstSeen":"2026-12-09","pay":{"min":101500,"max":191000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075794768"},
@@ -905,7 +903,6 @@
  {"employer":"northrop-grumman","title":"Sentinel - Systems / Principal Systems Safety Engineer - 17900*","posted":"2026-10-29","firstSeen":"2026-12-01","pay":{"min":79300,"max":147600,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075072053"},
  {"employer":"northrop-grumman","title":"Sr Principal/Principal Cybersecurity Analyst - Roy UT","posted":"2026-12-08","firstSeen":"2026-12-09","pay":{"min":98400,"max":184200,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074647254"},
  {"employer":"northrop-grumman","title":"Sentinel Product Lead-Subcontract Single Board Computer (SBC) - (10118-1)","posted":"2026-11-09","firstSeen":"2026-12-01","pay":{"min":166700,"max":250100,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075234044"},
- {"employer":"northrop-grumman","title":"Staff Test Engineer - 18942","posted":"2026-11-02","firstSeen":"2026-12-01","pay":{"min":139000,"max":208600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074948870"},
  {"employer":"northrop-grumman","title":"Sentinel - Engineering Manager 2 (18536)","posted":"2026-11-10","firstSeen":"2026-12-01","pay":{"min":126600,"max":219800,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075272989"},
  {"employer":"northrop-grumman","title":"Sentinel Project Change Engineering Section Manager 2 - 14050-1","posted":"2026-11-09","firstSeen":"2026-12-01","pay":{"min":126600,"max":189800,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075188687"},
  {"employer":"northrop-grumman","title":"Sentinel System Safety Engineering Manager 2- 19252","posted":"2026-11-03","firstSeen":"2026-12-01","pay":{"min":139100,"max":208700,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075169175"},
@@ -975,7 +972,6 @@
  {"employer":"northrop-grumman","title":"Sentinel Structural/Principal Structural Analyst - *16989","posted":"2026-08-31","firstSeen":"2026-12-01","pay":{"min":77200,"max":142900,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340069508107"},
  {"employer":"northrop-grumman","title":"Principal Engineer Electrical - 16913","posted":"2026-02-02","firstSeen":"2026-12-01","pay":{"min":98400,"max":147600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340069549985"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal/Sr Principal Mechanical Engineer -Mechanisms (16934)","posted":"2026-12-02","firstSeen":"2026-12-03","pay":{"min":89400,"max":167500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340070440913"},
- {"employer":"northrop-grumman","title":"Sentinel - Systems / Principal Systems Test Engineer - 8119-1","posted":"2026-05-04","firstSeen":"2026-12-01","pay":{"min":72100,"max":134200,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340071584057"},
  {"employer":"northrop-grumman","title":"Principal Engineer Electrical/Sr. Pr. Engineer Electrical - 18639","posted":"2026-05-04","firstSeen":"2026-12-01","pay":{"min":98400,"max":184200,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340071584412"},
  {"employer":"northrop-grumman","title":"Sentinel Civil Design Engineer / Principal Civil Design Engineer - 17065*","posted":"2026-11-30","firstSeen":"2026-12-01","pay":{"min":72100,"max":134200,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340070949222"},
  {"employer":"northrop-grumman","title":"Principal/Sr. Principal Mechanical Engineer - Environmental Control Systems","posted":"2026-11-30","firstSeen":"2026-12-01","pay":{"min":89400,"max":167500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340070949531"},
@@ -1018,7 +1014,6 @@
  {"employer":"northrop-grumman","title":"Sentinel - Natural & Induced Environments Systems Engineer (T3) - 20774*","posted":"2026-12-07","firstSeen":"2026-12-09","pay":{"min":101500,"max":152500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075423810"},
  {"employer":"northrop-grumman","title":"Sentinel - Sr Principal MMV Mechanical Engineer (Secret Clearance) - 19064","posted":"2026-12-02","firstSeen":"2026-12-03","pay":{"min":115500,"max":173500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075684226"},
  {"employer":"northrop-grumman","title":"Sentinel - Sr. Principal Systems Engineer (20790)","posted":"2026-12-06","firstSeen":"2026-12-07","pay":{"min":127000,"max":191000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075743983"},
- {"employer":"northrop-grumman","title":"Contract Administrator/ Principal Contract Administrator - 20765","posted":"2026-12-02","firstSeen":"2026-12-03","pay":{"min":67500,"max":101000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075643357"},
  {"employer":"northrop-grumman","title":"SDS Director of Programs 1 – Production Master Planner","posted":"2026-10-26","firstSeen":"2026-12-01","pay":{"min":193800,"max":290600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074999044"},
  {"employer":"northrop-grumman","title":"Property and Asset Management Analyst - 20141","posted":"2026-12-02","firstSeen":"2026-12-03","pay":{"min":59600,"max":89400,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074844064"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal/Sr Principal System Engineer (16703)","posted":"2026-11-04","firstSeen":"2026-12-01","pay":{"min":98400,"max":184200,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074845328"},
@@ -1090,7 +1085,6 @@
  {"employer":"northrop-grumman","title":"Sentinel Principal / Sr. Principal Software Quality Assurance Engineer- 7887-1","posted":"2026-10-06","firstSeen":"2026-12-01","pay":{"min":89400,"max":167500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074624496"},
  {"employer":"northrop-grumman","title":"Sentinel Training Devices Systems Engineering Manager 2 - 19976","posted":"2026-10-06","firstSeen":"2026-12-01","pay":{"min":139100,"max":208700,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074629314"},
  {"employer":"northrop-grumman","title":"Sentinel CFD Staff Aeronautical Engineer - 20341","posted":"2026-10-04","firstSeen":"2026-12-01","pay":{"min":152900,"max":229300,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074573560"},
- {"employer":"northrop-grumman","title":"Principal / Senior Principal Test Engineer - 19795","posted":"2026-10-06","firstSeen":"2026-12-01","pay":{"min":89400,"max":167500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074557927"},
  {"employer":"northrop-grumman","title":"Technical Services Engineer 2 / 3","posted":"2026-10-20","firstSeen":"2026-12-01","pay":{"min":72100,"max":134200,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074846261"},
  {"employer":"northrop-grumman","title":"Flight Systems Sr Principal Mechanical Engineer (Secret Clearance) - 19027","posted":"2026-10-21","firstSeen":"2026-12-01","pay":{"min":111700,"max":167500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074890083"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Systems Engineer - 19830","posted":"2026-10-21","firstSeen":"2026-12-01","pay":{"min":98400,"max":147600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074892131"},
@@ -1100,7 +1094,6 @@
  {"employer":"northrop-grumman","title":"Sentinel Principal / Sr. Principal Supplier Manufacturing Engineer - 20396","posted":"2026-10-12","firstSeen":"2026-12-01","pay":{"min":89400,"max":167500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074651360"},
  {"employer":"northrop-grumman","title":"Principal Information Systems Project Manager - 16590-1","posted":"2026-12-09","firstSeen":"2026-12-11","pay":{"min":101500,"max":152500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075740951"},
  {"employer":"northrop-grumman","title":"Sentinel Sr Principal Structural Engineer - 20381","posted":"2026-12-09","firstSeen":"2026-12-11","pay":{"min":127000,"max":191000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075821849"},
- {"employer":"northrop-grumman","title":"PC Network Support Technician 1/2 - Roy Utah","posted":"2026-12-09","firstSeen":"2026-12-11","pay":{"min":38500,"max":76200,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075356770"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Systems Engineer - (MS&A) - 19879","posted":"2026-10-04","firstSeen":"2026-12-01","pay":{"min":98400,"max":147600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074359400"},
  {"employer":"northrop-grumman","title":"Principal / Cybersecurity Analyst - Roy Utah","posted":"2026-12-10","firstSeen":"2026-12-09","pay":{"min":79300,"max":147600,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340072707401"},
  {"employer":"northrop-grumman","title":"Sentinel - Principal Configuration Analyst - 17989*","posted":"2026-10-05","firstSeen":"2026-12-01","pay":{"min":81400,"max":122000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340072574762"},
@@ -1117,12 +1110,24 @@
  {"employer":"northrop-grumman","title":"Sentinel Sr Principal Software Systems Engineer - 19840","posted":"2026-09-02","firstSeen":"2026-12-01","pay":{"min":122800,"max":184200,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074159908"},
  {"employer":"northrop-grumman","title":"Sentinel Structural Engineer - 20377 & 20378","posted":"2026-12-10","firstSeen":"2026-12-12","pay":{"min":81500,"max":122000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075820918"},
  {"employer":"northrop-grumman","title":"Principal / Sr Principal - Nuclear Hardness (NH&S) Engineer - 20368","posted":"2026-11-22","firstSeen":"2026-12-01","pay":{"min":101500,"max":191000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075312718"},
- {"employer":"northrop-grumman","title":"Systems Test Engineer (EMI) - 20647","posted":"2026-11-03","firstSeen":"2026-12-01","pay":{"min":72100,"max":108100,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075167577"},
+ {"employer":"northrop-grumman","title":"Sentinel -Sr Staff Design Integration Lead Mechanical Engineer (Secret Clearance) 20807","posted":"2026-12-06","firstSeen":"2026-12-07","pay":{"min":155500,"max":233500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075688192"},
+ {"employer":"northrop-grumman","title":"Sr Principal Contract Administrator (12908-1)","posted":"2026-11-23","firstSeen":"2026-12-01","pay":{"min":105000,"max":157500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075422839"},
+ {"employer":"northrop-grumman","title":"Sentinel - Systems / Principal Systems Test Engineer - 8119-1","posted":"2026-05-04","firstSeen":"2026-12-01","pay":{"min":72100,"max":134200,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340071584057"},
+ {"employer":"northrop-grumman","title":"Sentinel - Principal/Sr Principal Systems Engineer (18667)","posted":"2026-12-20","firstSeen":"2026-12-21","pay":{"min":101500,"max":191000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075299753","new":true},
+ {"employer":"northrop-grumman","title":"Sentinel - Program Cost and Schedule Control Analyst (19850 / 20607/20846)","posted":"2026-12-20","firstSeen":"2026-12-21","pay":{"min":67500,"max":126000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075670934","new":true},
+ {"employer":"northrop-grumman","title":"Sentinel Principal/ Sr Principal Structural Analyst - 20347","posted":"2026-12-20","firstSeen":"2026-12-21","pay":{"min":101500,"max":191000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075817583","new":true},
+ {"employer":"northrop-grumman","title":"OBTE Supplier Management Team Lead M3 - BOSS 18345-1","posted":"2026-12-07","firstSeen":"2026-12-08","pay":{"min":172500,"max":259000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075693242"},
+ {"employer":"northrop-grumman","title":"Sentinel - Staff Material Process Engineer - 17371 & 17372","posted":"2026-08-23","firstSeen":"2026-12-01","pay":{"min":139000,"max":208600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340073893844"},
+ {"employer":"northrop-grumman","title":"Principal / Senior Principal Test Engineer - 19795","posted":"2026-10-06","firstSeen":"2026-12-01","pay":{"min":89400,"max":167500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074557927"},
+ {"employer":"northrop-grumman","title":"Sentinel - Principal/Sr Principal Systems Engineer (18666)","posted":"2026-12-20","firstSeen":"2026-12-21","pay":{"min":101500,"max":191000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075299759","new":true},
+ {"employer":"northrop-grumman","title":"Sentinel Test and Training Qualification/Training Infrastructure SE Manager 3- 20658","posted":"2026-11-04","firstSeen":"2026-12-01","pay":{"min":166700,"max":289600,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075058339"},
+ {"employer":"northrop-grumman","title":"Sr Principal Systems Engineer - Fulgurite Specialty Reliability(18527)","posted":"2026-12-20","firstSeen":"2026-12-21","pay":{"min":127000,"max":191000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075308336","new":true},
+ {"employer":"northrop-grumman","title":"Principal Engineer Material Process - 19248","posted":"2026-12-20","firstSeen":"2026-12-21","url":"https://jobs.northropgrumman.com/careers/job/1340075817966","new":true},
+ {"employer":"northrop-grumman","title":"Data Engineer / Principal Data Engineer *","posted":"2026-12-20","firstSeen":"2026-12-21","pay":{"min":81500,"max":152500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340076082160","new":true},
  {"employer":"northrop-grumman","title":"Sentinel Electronic Technician 3 - 20649","posted":"2026-11-30","firstSeen":"2026-12-01","pay":{"min":59200,"max":98700,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075555466"},
- {"employer":"northrop-grumman","title":"Analyst / Principal Logistics Management Analyst - 15529-1","posted":"2026-12-06","firstSeen":"2026-12-01","pay":{"min":59600,"max":110900,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074622869"},
  {"employer":"northrop-grumman","title":"Industrial Engineer - 19521","posted":"2026-08-17","firstSeen":"2026-12-01","pay":{"min":72100,"max":108100,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340073690647"},
  {"employer":"northrop-grumman","title":"Sentinel Electronic Technician 2/3 - 20650","posted":"2026-12-10","firstSeen":"2026-12-12","pay":{"min":49900,"max":98700,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075845762"},
- {"employer":"parc-hill","title":"Lead Janitor","firstSeen":"2026-12-01","url":"https://servicesourceinc.wd1.myworkdayjobs.com/ServiceSource_Staff/job/Hill-AFB-UT/Lead-Janitor_2026-9414"},
+ {"employer":"northrop-grumman","title":"Analyst / Principal Logistics Management Analyst - 15529-1","posted":"2026-12-06","firstSeen":"2026-12-01","pay":{"min":59600,"max":110900,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074622869"},
  {"employer":"parc-hill","title":"Swing Shift Supervisor - HAFB Custodial","posted":"2026-12-10","firstSeen":"2026-12-12","url":"https://servicesourceinc.wd1.myworkdayjobs.com/ServiceSource_Staff/job/Hill-AFB-UT/Swing-Shift-Supervisor---HAFB-Custodial_2026-9502"},
  {"employer":"parc-hill","title":"Janitor - HAFB","posted":"2026-12-15","firstSeen":"2026-12-03","url":"https://servicesourceinc.wd1.myworkdayjobs.com/ServiceSource_Staff/job/Hill-AFB-UT/Janitor---HAFB_2026-9511","new":true},
  {"employer":"torch-technologies","title":"Electrical Engineer, Senior","posted":"2026-11-30","firstSeen":"2026-12-01","url":"https://starfish.wd501.myworkdayjobs.com/Careers/job/Utah---Hill-AFB/Electrical-Engineer---Senior_R2235"},
