@@ -121,7 +121,9 @@ test('employer pages show the clearance share from titles and link their program
   const html = renderEmployerPage(lm, hill, data.employers, site, eTemplate, null, null, TODAY, jobTypes, jobs, STARTED, null, missions);
   assert.match(html, /1 of 3 current openings mentions a security clearance in the title/);
   assert.match(html, /href="\.\.\/\.\.\/openings\/\?employer=lockheed-martin&amp;clearance=1">See it/);
-  assert.match(html, /<p class="emp-browse-label">Programs at Hill<\/p><ul class="tags emp-cats" aria-label="Programs at Hill"><li><a href="\.\.\/\.\.\/programs\/f-35\/">F-35<span class="sr-only"> jobs<\/span><\/a>/);
+  assert.match(html, /<p class="emp-browse-label" id="h-related">Related jobs<\/p><ul class="tags emp-cats" aria-labelledby="h-related">[^]*?<li><a href="\.\.\/\.\.\/programs\/f-35\/">F-35<span class="sr-only"> jobs<\/span><\/a>/);
+  assert.equal((html.match(/class="emp-browse emp-related"/g) || []).length, 1, 'one Related jobs row, not three');
+  assert.ok(!html.includes('Browse by job type') && !html.includes('>Job categories<'));
   // No clearance titles: nothing is said (titles alone can't show a job needs none).
   const af = data.employers.find((e) => e.id === 'air-force-civilian-hill');
   const afHtml = renderEmployerPage(af, hill, data.employers, site, eTemplate, null, null, TODAY, jobTypes, jobs, STARTED, null, missions);
