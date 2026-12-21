@@ -342,6 +342,10 @@ button { font: inherit; }
   content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--b-prime); flex: none;
 }
 .badge-federal::before, .badge-free::before { background: var(--b-federal); }
+/* On the navy page header (employer pages) the badge uses light colors in both themes, so it stays readable. */
+.hero .badge { color: #d3dcea; }
+.hero .badge::before { background: #c4d7ff; }
+.hero .badge-federal::before, .hero .badge-free::before { background: #b5ebc8; }
 .card-top { align-items: center; flex-wrap: wrap; gap: 0 .5rem; }
 .card-top .badge + .kind::before, .card-top .badge + .news-date::before { content: "·"; margin-right: .5rem; color: var(--muted); }
 .card h2, .card h3 {
