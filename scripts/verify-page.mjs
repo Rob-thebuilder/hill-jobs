@@ -671,6 +671,14 @@ try {
     check('buttons read in Title Case on every main page', bad.length === 0, bad.slice(0, 12).join('; '));
   }
 
+  // 11a-3f. Openings: every filter button fits on a 375 px phone, none cut off at the edge.
+  {
+    const p = await openPage(`${ORIGIN}/openings/`, { width: 375 });
+    const r = await p.evaluate(`(() => { const row = document.querySelector('.chip-row'); const out = [...row.querySelectorAll('button')].filter(b => b.checkVisibility()).map(b => ({ t: b.textContent.trim(), r: Math.round(b.getBoundingClientRect().right) })); return { cut: out.filter(b => b.r > innerWidth), sw: row.scrollWidth, cw: row.clientWidth, n: out.length }; })()`);
+    await p.close();
+    check('openings: every filter button fits a 375 px phone (none cut off)', r.n > 0 && r.cut.length === 0 && r.sw <= r.cw + 1, JSON.stringify(r));
+  }
+
   // 11a-3d. Headlines are normal case, not ALL CAPS, and none runs off a phone screen.
   {
     const bad = [];
