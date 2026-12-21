@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { openingRows, renderOpenings, renderEmployerPage, renderJobType } from '../scripts/build.mjs';
+import { openingRows, openingId, renderOpenings, renderEmployerPage, renderJobType } from '../scripts/build.mjs';
 
 const read = async (rel) => readFile(new URL(`../${rel}`, import.meta.url), 'utf8');
 const data = JSON.parse(await read('data/employers.json'));
@@ -113,4 +113,22 @@ test('the Openings page tags and counts clearance titles, and the clearance page
   const none = renderCleared({}, data.employers, jobTypes, hill, site, await read('templates/cleared.html'), TODAY, null, programs);
   assert.match(none, /No opening titles mention a clearance today/);
   assert.ok(!none.includes('op-list'));
+});
+
+test('a posting read for two employers shows once, under the more specific employer', () => {
+  const employers = [
+    { id: 'air-force-civilian-hill', name: 'Air Force civilian jobs at Hill', type: 'federal', base: 'hill', jobsUrl: 'https://x' },
+    { id: '75th-force-support-squadron', name: '75th Force Support Squadron', type: 'federal', base: 'hill', jobsUrl: 'https://x' },
+  ];
+  const cy = { title: 'Child and youth program assistant', url: 'https://www.usajobs.gov/job/897496900', posted: '2026-12-21' };
+  const jobs = {
+    'air-force-civilian-hill': [cy, { title: 'Engineer', url: 'https://www.usajobs.gov/job/1', posted: '2026-12-20' }, { title: 'Nurse', url: 'https://www.usajobs.gov/job/2', posted: '2026-12-19' }],
+    '75th-force-support-squadron': [cy],
+  };
+  const rows = openingRows(jobs, employers, { types: [] }, '2026-12-21');
+  assert.equal(rows.length, 3);
+  const r = rows.filter((x) => x.job.url === cy.url);
+  assert.equal(r.length, 1);
+  assert.equal(r[0].e.id, '75th-force-support-squadron');
+  assert.equal(new Set(rows.map((x) => openingId(x.e, x.job))).size, rows.length, 'every row has its own id');
 });

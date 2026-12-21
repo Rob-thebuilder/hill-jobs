@@ -777,7 +777,18 @@ export function openingRows(jobsById, employers, jobTypes, today, historyStarted
       rows.push({ e, job, types: matchers.filter(([, ok]) => ok(job.title)).map(([tid]) => tid), isNew: isNew(job, today, historyStarted), date: job.posted || seen, cleared: mentionsClearance(job.title) });
     }
   }
-  return rows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.e.name.localeCompare(b.e.name) || a.job.title.localeCompare(b.job.title));
+  // One row per posting. A USAJOBS announcement can be read for two employers (e.g. a child and youth
+  // job under both the 75th Force Support Squadron and Air Force civilian jobs at Hill); it shows once,
+  // under the more specific employer: the one with fewer openings. Saved jobs key on the posting, so
+  // two rows with one id would break Save.
+  const size = (e) => (jobsById?.[e.id] || []).length;
+  const best = new Map();
+  for (const r of rows) {
+    const key = openingId(r.e, r.job);
+    const had = best.get(key);
+    if (!had || size(r.e) < size(had.e) || (size(r.e) === size(had.e) && r.e.name.localeCompare(had.e.name) < 0)) best.set(key, r);
+  }
+  return [...best.values()].sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.e.name.localeCompare(b.e.name) || a.job.title.localeCompare(b.job.title));
 }
 
 /** Yearly amounts in the Openings page's pay menu. */
