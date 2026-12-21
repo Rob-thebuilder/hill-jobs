@@ -280,6 +280,28 @@
       "training": "davis-pell-eligible",
       "building": [
         "f35-hangar-composite"
+      ],
+      "siteNews": [
+        {
+          "text": "Seven more employers with Hill jobs are on the list: NexOne, Dark Wolf Solutions, M.C. Dean, Peerless Technologies, Davidson Technologies, The JAAW Group and MTSI. That makes 79.",
+          "label": "Every Hill employer, A–Z",
+          "url": "https://workathill.com/employers/"
+        },
+        {
+          "text": "Openings now show the pay range when a contractor lists one in its posting, and you can filter by pay.",
+          "label": "Latest openings",
+          "url": "https://workathill.com/openings/"
+        },
+        {
+          "text": "Save a job or a search and it stays on your own phone or computer, no account needed. Once you save one, a link to your saved list shows up on Openings.",
+          "label": "Try it on Openings",
+          "url": "https://workathill.com/openings/"
+        },
+        {
+          "text": "Fake job offers go around every hiring season. Applying for a federal job is always free, and no honest employer asks you to pay to get a job.",
+          "label": "How to spot job scams",
+          "url": "https://workathill.com/how-hiring-works/#scams"
+        }
       ]
     },
     {
