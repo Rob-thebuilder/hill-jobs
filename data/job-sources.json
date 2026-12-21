@@ -72,6 +72,8 @@
     "i2x": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
     "axient": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
     "american-systems": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
-    "peraton": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read."
+    "peraton": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
+    "tac-integrated-solutions": "CATS (catsone.com) careers portal; no adapter.",
+    "ladgov": "JazzHR (applytojob.com) board; no adapter."
   }
 }
