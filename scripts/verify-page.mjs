@@ -671,6 +671,26 @@ try {
     check('buttons read in Title Case on every main page', bad.length === 0, bad.slice(0, 12).join('; '));
   }
 
+  // 11a-3e. The employer type in an employer page's navy header is readable (AA, 4.5:1) in both themes.
+  {
+    const bad = [];
+    for (const scheme of ['light', 'dark']) {
+      const p = await openPage(`${ORIGIN}/employers/${hill[0].id}/`, { width: 390, scheme });
+      const r = await p.evaluate(`(() => {
+        const rgb = (c) => c.match(/[\\d.]+/g).slice(0, 3).map(Number);
+        const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+        const el = document.querySelector('.hero .badge');
+        const fg = rgb(getComputedStyle(el).color);
+        const bg = [18, 48, 90]; // --navy-2 (#12305a), the lightest navy behind the badge
+        const a = lum(fg), b = lum(bg);
+        return { text: el.textContent.trim(), ratio: Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 10) / 10 };
+      })()`);
+      if (r.ratio < 4.5) bad.push(`${scheme}: ${JSON.stringify(r)}`);
+      await p.close();
+    }
+    check('employer page header: the employer type is readable (4.5:1) in light and dark', bad.length === 0, bad.join('; '));
+  }
+
   // 11a-3d. Headlines are normal case, not ALL CAPS, and none runs off a phone screen.
   {
     const bad = [];
