@@ -610,12 +610,26 @@ function analyze(postingText, resumeText, mode, now) {
 }
 
 /* ---------- page ---------- */
-const VERDICT = { ok: 'Strong match', warn: 'Fair match. Worth tightening', bad: 'Weak match. Likely filtered out' };
+const VERDICT = { ok: 'Strong Match', warn: 'Fair Match: Worth Tightening', bad: 'Weak Match: Likely Filtered Out' };
 const ICON = { ok: '✓', warn: '!', bad: '✕', info: 'i' };
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
 
+// Check titles in Title Case, the site's rule: a, an, and, but, or, nor, to, of, vs stay lowercase
+// unless first or last; numbers, acronyms and mixed-case words stay as written.
+const SMALL = new Set(['a', 'an', 'and', 'but', 'or', 'nor', 'to', 'of', 'vs']);
+const titleCase = (t) => {
+  const ws = String(t).split(' ');
+  return ws.map((w, i) => {
+    const core = w.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '');
+    const first = w.search(/[a-z]/i);
+    if (first < 0 || /^\W*\d/.test(w) || (/[A-Z]/.test(w.slice(first + 1)) && /[a-z]/.test(w.slice(first + 1)))) return w;
+    if (i > 0 && i < ws.length - 1 && SMALL.has(core) && !/[A-Z]{2}/.test(w)) return w.toLowerCase();
+    return w.slice(0, first) + w.charAt(first).toUpperCase() + w.slice(first + 1);
+  }).join(' ');
+};
+
 function checkItem(c) {
-  return `<li class="rc-check rc-${c.status}"><span class="rc-icon" aria-hidden="true">${ICON[c.status]}</span><div><strong>${h(c.title)}</strong><p>${h(c.detail)}</p></div></li>`;
+  return `<li class="rc-check rc-${c.status}"><span class="rc-icon" aria-hidden="true">${ICON[c.status]}</span><div><strong>${h(titleCase(c.title))}</strong><p>${h(c.detail)}</p></div></li>`;
 }
 
 /** Results as HTML. No style attributes or inline handlers: the site's CSP blocks both. */
@@ -623,7 +637,7 @@ function renderResults(r) {
   let html = '';
   const knockBad = r.knockouts.filter((c) => c.status === 'bad').length;
   if (r.total < 3) {
-    html += `<div class="rc-box"><h2>Not enough to compare</h2><p>We could only find ${plural(r.total, 'key term')} in this posting. Make sure you pasted the whole thing, including the qualifications.</p></div>`;
+    html += `<div class="rc-box"><h2>Not Enough to Compare</h2><p>We could only find ${plural(r.total, 'key term')} in this posting. Make sure you pasted the whole thing, including the qualifications.</p></div>`;
   } else {
     const dash = Math.max(0, Math.min(100, r.score));
     html += `<div class="rc-box rc-score">
@@ -632,19 +646,19 @@ function renderResults(r) {
 </div>`;
   }
 
-  html += `<div class="rc-box"><h2>Possible knockouts</h2><p class="rc-hint">These are the yes/no filters that remove applicants before anyone ranks them.</p><ul class="rc-checks">${r.knockouts.map(checkItem).join('')}</ul></div>`;
+  html += `<div class="rc-box"><h2>Possible Knockouts</h2><p class="rc-hint">These are the yes/no filters that remove applicants before anyone ranks them.</p><ul class="rc-checks">${r.knockouts.map(checkItem).join('')}</ul></div>`;
 
   if (r.mode === 'federal') {
     const sp = r.specialized;
     if (sp && !sp.missingParagraph) {
       const pct = sp.total ? Math.round(sp.hits / sp.total * 100) : 0;
       const body = sp.tokens.map((x) => (x.y === undefined ? h(x.t) : `<mark class="rc-${x.y ? 'y' : 'n'}">${h(x.t)}</mark>`)).join('');
-      html += `<div class="rc-box"><h2>Specialized experience: ${pct}% covered</h2>
+      html += `<div class="rc-box"><h2>Specialized Experience: ${pct}% Covered</h2>
 <p class="rc-hint">Federal HR compares your resume to this paragraph. Words marked "missing" don't appear anywhere in your resume. Where it's true for you, describe that work using the same words.</p>
 <div class="rc-spec">${body}</div>
 <p class="rc-legend"><mark class="rc-y">on your resume</mark> <mark class="rc-n">missing</mark></p></div>`;
     } else {
-      html += '<div class="rc-box"><h2>Specialized experience</h2><p class="rc-hint">We couldn\'t find a "specialized experience" paragraph in this posting. On USAJOBS it\'s under "Qualifications." Paste the full announcement to check it.</p></div>';
+      html += '<div class="rc-box"><h2>Specialized Experience</h2><p class="rc-hint">We couldn\'t find a "specialized experience" paragraph in this posting. On USAJOBS it\'s under "Qualifications." Paste the full announcement to check it.</p></div>';
     }
   }
 
@@ -654,7 +668,7 @@ function renderResults(r) {
 <div class="rc-row"><h3>Missing (${r.missing.length})</h3>${r.missing.length ? '<button type="button" class="rc-btn rc-small" id="rc-copy">Copy List</button>' : ''}</div>
 <p class="rc-hint">Most important first. Only add what you can honestly back up, and use the posting's exact wording.</p>
 ${r.missing.length ? `<ul class="rc-chips">${r.missing.map((k) => chip(k, 'miss')).join('')}</ul>` : '<p class="rc-empty">Nothing missing. Nice work.</p>'}
-<h3>Use the posting's wording (${r.near.length})</h3>
+<h3>Use The Posting's Wording (${r.near.length})</h3>
 ${r.near.length ? `<ul class="rc-near">${r.near.map((k) => (k.kind === 'phrase'
     ? `<li>Posting says <strong>“${h(k.display)}”</strong>. Your resume has both words, but not together.</li>`
     : `<li>Posting says <strong>“${h(k.display)}”</strong>. Your resume says <strong>“${h(k.resDisplay)}”</strong>.</li>`)).join('')}</ul>` : '<p class="rc-empty">No wording mismatches found.</p>'}
@@ -663,7 +677,7 @@ ${r.found.length ? `<ul class="rc-chips">${r.found.map((k) => chip(k, 'hit')).jo
 </div>`;
   }
 
-  html += `<div class="rc-box"><h2>Format checks</h2><p class="rc-hint">Problems that can make screening software misread your resume.</p><ul class="rc-checks">${r.format.map(checkItem).join('')}</ul></div>`;
+  html += `<div class="rc-box"><h2>Format Checks</h2><p class="rc-hint">Problems that can make screening software misread your resume.</p><ul class="rc-checks">${r.format.map(checkItem).join('')}</ul></div>`;
   html += `<p class="rc-honesty"><strong>Be accurate.</strong> Match the posting's words to work you've really done. Recruiters, hiring managers, and background checks verify what's on your resume${r.mode === 'federal' ? ', and federal HR checks it against your questionnaire answers' : ''}.</p>`;
   html += '<div class="rc-actions"><button type="button" class="rc-btn" id="rc-again">Check Another Posting</button></div>';
   return html;

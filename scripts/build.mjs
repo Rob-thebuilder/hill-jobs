@@ -191,11 +191,83 @@ export function worksiteText(w) {
   ].filter(Boolean).join(' · ');
 }
 
-/** Title Case for button text: "Prime contractor" → "Prime Contractor"; short joining words stay lowercase. */
-const SMALL_WORDS = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'in', 'nor', 'of', 'on', 'or', 'the', 'to', 'with']);
+/* ---- Title Case (Rob's rule, Dec 2026): buttons, page and section titles, menu items, breadcrumbs,
+   footer links and list titles. Following Rob's examples ("Leaving The Military, or a Veteran",
+   "Who's Hiring At Hill AFB, and Where to Apply"), only a, an, and, but, or, nor, to, of and vs stay
+   lowercase, unless first, last or after a colon; "The", "At", "For", "In" are capitalized.
+   Acronyms, mixed-case brands (iCIMS, beehiiv), web addresses and numbers are left as written. ---- */
+const SMALL_WORDS = new Set(['a', 'an', 'and', 'but', 'or', 'nor', 'to', 'of', 'vs']);
+const KEEP_WORDS = new Set(['beehiiv', 'icims', 'ebay', 'e.g.', 'i.e.']);
+
+function titleWord(w, force) {
+  const lower = w.toLowerCase();
+  const core = lower.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '');
+  if (!/[a-z]/i.test(w) || /^\W*\d/.test(w) || KEEP_WORDS.has(core) || KEEP_WORDS.has(lower) || /[@/]|\.[a-z]{2,}/i.test(w.replace(/[.,;:!?)]+$/, ''))) return w;
+  const first = w.search(/[a-z]/i);
+  // Leave words that are already mixed case past their first letter (iPhone, McDonald's, LaunchPad).
+  if (/[A-Z]/.test(w.slice(first + 1)) && /[a-z]/.test(w.slice(first + 1))) return w;
+  if (!force && SMALL_WORDS.has(core) && !/[A-Z]{2}/.test(w)) return w.toLowerCase();
+  // Capitalize the first letter, and each part after a hyphen ("Entry-Level", "Off-Base"); "F-35" is unchanged.
+  return w.slice(0, first) + w.charAt(first).toUpperCase() + w.slice(first + 1).replace(/([-–])([a-z])(?=[a-z])/g, (m, d, c) => `${d}${c.toUpperCase()}`);
+}
+
+/** Title Case for plain text: "send this page to a friend" -> "Send This Page to a Friend". */
 export function titleCase(s) {
-  const words = String(s).split(' ');
-  return words.map((w, i) => (i > 0 && i < words.length - 1 && SMALL_WORDS.has(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
+  return titleCaseParts([String(s)])[0];
+}
+
+/** Title Case across text pieces that belong together (the text between a heading's inner tags). */
+function titleCaseParts(parts) {
+  const toks = parts.map((p) => p.split(/(\s+)/));
+  const words = [];
+  toks.forEach((t, pi) => t.forEach((w, wi) => { if (w.trim() && /[a-z]/i.test(w)) words.push([pi, wi]); }));
+  words.forEach(([pi, wi], k) => {
+    const prev = k > 0 ? toks[words[k - 1][0]][words[k - 1][1]] : '';
+    const force = k === 0 || k === words.length - 1 || /[:—–?]$/.test(prev);
+    toks[pi][wi] = titleWord(toks[pi][wi], force);
+  });
+  // HTML entities stay lowercase ("&amp;", not "&Amp;").
+  return toks.map((t) => t.join('').replace(/&[a-z]+;|&#x?[0-9a-f]+;/gi, (e) => e.toLowerCase()));
+}
+
+/** Title Case the text of one element's inner HTML, leaving tags, scripts and SVG untouched.
+ *  A title doesn't end with a period ("Where to Apply", not "Where to Apply."), unless the last
+ *  word is an abbreviation ("Inc.", "U.S."). */
+function titleCaseInner(inner) {
+  const pieces = inner.split(/(<svg[\s\S]*?<\/svg>|<[^>]+>)/);
+  // Screen-reader-only text (" at Boeing", " (opens in new tab)") is left as written.
+  let hidden = false;
+  const textIdx = [];
+  pieces.forEach((p, i) => {
+    if (i % 2) { if (/^<span\b[^>]*class="sr-only"/.test(p)) hidden = true; else if (hidden && p === '</span>') hidden = false; return; }
+    if (!hidden) textIdx.push(i);
+  });
+  const fixed = titleCaseParts(textIdx.map((i) => pieces[i]));
+  textIdx.forEach((i, k) => { pieces[i] = fixed[k]; });
+  const lastText = [...textIdx].reverse().find((i) => pieces[i].trim());
+  if (lastText !== undefined) pieces[lastText] = pieces[lastText].replace(/(\s|^)([A-Za-z][a-z]{2,}[a-z0-9)]*)\.(\s*)$/, '$1$2$3');
+  return pieces.join('');
+}
+
+// Title-like lines that aren't headings: signup and empty-state titles, menu heads, labels.
+const TITLE_CLASSES = ['nu-title', 'empty-title', 'menu-head', 'path-title', 'way-name', 'emp-browse-label', 'job-tags-label', 'jt-label', 'page-hits-title', 'signup-card-head', 'foot-h', 'group-title', 'peek-label'];
+
+/**
+ * Title Case for a finished page: headings (h1–h4), the Start Here and Browse menus, breadcrumbs,
+ * footer links, the Start pages' step titles and "Other starting points". Running text, job titles
+ * on the Openings page and links inside sentences are left as written.
+ */
+export function titleCaseHtml(html) {
+  const each = (re) => { html = html.replace(re, (m, open, inner, close) => open + titleCaseInner(inner) + close); };
+  const inBlock = (blockRe, itemRe) => { html = html.replace(blockRe, (block) => block.replace(itemRe, (m, open, inner, close) => open + titleCaseInner(inner) + close)); };
+  each(/(<h[1-4]\b[^>]*>)([\s\S]*?)(<\/h[1-4]>)/g);
+  html = html.replace(new RegExp(`(<(p|span|div|strong|a)\\b[^>]*class="(?:[^"]* )?(?:${TITLE_CLASSES.join('|')})(?: [^"]*)?"[^>]*>)([\\s\\S]*?)(</\\2>)`, 'g'), (m, open, tag, inner, close) => open + titleCaseInner(inner) + close);
+  inBlock(/<nav class="crumbs"[\s\S]*?<\/nav>/g, /(<(?:a|span)\b[^>]*>)([^<]*)(<\/(?:a|span)>)/g);
+  inBlock(/<ul class="menu-list">[\s\S]*?<\/ul>/g, /(<a\b[^>]*>)([\s\S]*?)(<\/a>)/g);
+  inBlock(/<nav class="foot-nav"[\s\S]*?<\/nav>/g, /(<(?:a|p)\b[^>]*>)([^<]*)(<)/g);
+  inBlock(/<ul class="start-other">[\s\S]*?<\/ul>/g, /(<a\b[^>]*>)([\s\S]*?)(<\/a>)/g);
+  inBlock(/<ol class="start-list">[\s\S]*?<\/ol>/g, /(<li><a\b[^>]*>)([\s\S]*?)(<\/a>)/g);
+  return html;
 }
 
 function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
@@ -1079,7 +1151,7 @@ export function validatePaths(file, ctx) {
     const at = `path "${p?.id}"`;
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p?.id || '') || seen.has(p.id)) errors.push(`${at}: missing, bad or duplicate id`);
     seen.add(p?.id);
-    if (!isText(p?.label, 30)) errors.push(`${at}: label is required (30 characters max)`);
+    if (!isText(p?.label, 40)) errors.push(`${at}: label is required (40 characters max)`);
     if (p?.href !== undefined) {
       if (!/^[a-z-]+\/$/.test(p.href) || !Object.values(ctx.pages || START_PAGES).some((x) => x[0] === p.href)) errors.push(`${at}: href must be one of the site's pages, like "cleared/"`);
       continue;
@@ -1507,6 +1579,7 @@ export function cspPolicy(html) {
 
 /** Puts charset first, then the CSP and referrer tags, ahead of every script (including GA). */
 export function withSecurityMeta(html) {
+  html = titleCaseHtml(html); // every finished page: Title Case for titles, menus and nav links
   const head = html.match(/<head>\n([\s\S]*?)<meta charset="utf-8">\n/);
   if (!head) throw new Error('page has no <head> followed by <meta charset="utf-8">');
   const meta = `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${esc(cspPolicy(html))}">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n`;

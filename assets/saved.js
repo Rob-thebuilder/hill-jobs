@@ -313,7 +313,7 @@
       }
       const clearGone = app.querySelector('#saved-clear-gone');
       clearGone.hidden = !gone;
-      clearGone.textContent = `Remove the ${gone} No Longer Listed`;
+      clearGone.textContent = `Remove The ${gone} No Longer Listed`;
       app.querySelector('#saved-jobs-count').textContent = d.jobs.length ? ` (${d.jobs.length})` : '';
       app.querySelector('#saved-searches-count').textContent = d.searches.length ? ` (${d.searches.length})` : '';
       app.querySelector('[data-state="ready"]').hidden = false;
