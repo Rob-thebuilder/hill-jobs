@@ -1,0 +1,101 @@
+name: PR screenshots
+
+# Before/after pictures (phone and desktop) of the pages a pull request changes, linked from one
+# comment on the pull request. For looking only: don't make this a required check, because it runs
+# only when site files change and a hiccup here shouldn't block a merge.
+on:
+  pull_request:
+    paths:
+      - 'assets/**'
+      - 'data/*.json'
+      - 'templates/**'
+      - 'scripts/build.mjs'
+      - 'scripts/lib/**'
+      - 'scripts/pr-screenshots.mjs'
+      - '.github/workflows/pr-screenshots.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-screenshots-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      url: ${{ steps.upload.outputs.artifact-url }}
+      shown: ${{ steps.shoot.outputs.shown }}
+      changed: ${{ steps.shoot.outputs.changed }}
+    steps:
+      # The pull request merged into main, plus its parents: HEAD^1 is main without the change.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      # Both builds skip live openings and calendars, so the only differences are the pull request's own.
+      - name: Build before and after
+        run: |
+          git worktree add --quiet "$RUNNER_TEMP/main" HEAD^1
+          node "$RUNNER_TEMP/main/scripts/build.mjs" --no-careers --no-events --out "$RUNNER_TEMP/before"
+          node scripts/build.mjs --no-careers --no-events --out "$RUNNER_TEMP/after"
+      - name: Take the pictures
+        id: shoot
+        env:
+          CHROME: /usr/bin/google-chrome
+          CHROME_FLAGS: --no-sandbox
+        run: |
+          sample=()
+          # When this tool itself changes, picture the key pages so there's something to look at.
+          if ! git diff --quiet HEAD^1 HEAD -- scripts/pr-screenshots.mjs .github/workflows/pr-screenshots.yml; then sample=(--sample); fi
+          node scripts/pr-screenshots.mjs --before "$RUNNER_TEMP/before" --after "$RUNNER_TEMP/after" \
+            --out "$RUNNER_TEMP/before-and-after.html" --summary "$RUNNER_TEMP/summary.json" "${sample[@]}"
+          node -e 'const s = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); console.log(`shown=${Number(s.shown)}\nchanged=${Number(s.changed)}`)' "$RUNNER_TEMP/summary.json" >> "$GITHUB_OUTPUT"
+      # Not zipped, so the link opens the page itself (sign in to GitHub first).
+      - name: Upload the pictures
+        id: upload
+        if: steps.shoot.outputs.shown != '0'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/before-and-after.html
+          archive: false
+          retention-days: 14
+
+  # Separate job, so the one that runs the pull request's code can't write to GitHub. This one checks
+  # nothing out. Pull requests from forks and Dependabot get a read-only token, so they get no comment.
+  comment:
+    needs: pictures
+    if: needs.pictures.outputs.url != '' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Add or update the comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          URL: ${{ needs.pictures.outputs.url }}
+          SHOWN: ${{ needs.pictures.outputs.shown }}
+          CHANGED: ${{ needs.pictures.outputs.changed }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          marker='<!-- pr-screenshots -->'
+          body="$marker
+          **[Open the before and after pictures]($URL)** (phone and desktop)
+
+          Pages changed: $CHANGED. Pages pictured: $SHOWN. Commit ${SHA:0:7}. The link works for 14 days and needs a GitHub sign-in."
+          id=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- pr-screenshots -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -f body="$body" --silent
+          else
+            gh api "repos/$REPO/issues/$PR/comments" -f body="$body" --silent
+          fi

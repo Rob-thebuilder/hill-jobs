@@ -463,6 +463,7 @@ Everything runs in the browser, with no server.
 │   ├── check-links.mjs     link checker (Node built-ins only)
 │   ├── find-employers.mjs  weekly employer leads: Hill-area companies not on the site yet
 │   ├── verify-page.mjs     automated phone checks in headless Chrome
+│   ├── pr-screenshots.mjs  before and after pictures for pull requests
 │   ├── verify-usajobs.mjs  compares API counts with the live USAJOBS site (run by hand)
 │   ├── weekly-email.mjs    builds the Tuesday email and the beehiiv draft issue
 │   └── lib/                usajobs.mjs (USAJOBS counts/titles), careers.mjs (contractor titles), events.mjs (event calendars), newsletter.mjs (weekly email), chrome.mjs (headless Chrome)
@@ -471,6 +472,7 @@ Everything runs in the browser, with no server.
 └── .github/workflows/
     ├── deploy.yml
     ├── link-check.yml
+    ├── pr-screenshots.yml
     └── weekly-email.yml
 ```
 
@@ -586,6 +588,11 @@ A short form at the bottom of the home page (name, email, message) for questions
   - `www.workathill.com` redirects to the apex domain.
 - **Sitemap and robots.txt:** the build writes `sitemap.xml` (every base page, `/employers/`, each `/employers/<id>/`, `/jobs/`, each `/jobs/<id>/`, `/how-hiring-works/`, `/privacy/`; not the noindex `/thanks/`; `<lastmod>` = build date) and `robots.txt` (allow all, plus the sitemap URL), both from `siteUrl`.
 - **Validation on every push and PR:** schema check, duplicate-id check, all URLs must be `https://`, `node --test`, and the automated phone checks. Any failure blocks the deploy.
+- **Before and after pictures on pull requests** (`pr-screenshots.yml`, `scripts/pr-screenshots.mjs`): when a pull request changes site files, it builds `main` and the change the same way (no live openings or calendars), pictures up to 10 changed pages at phone and desktop size, and keeps one comment on the pull request with a link to the result.
+  - A change to a shared file (styles or scripts) also pictures the key pages. Other changed pages are listed by name.
+  - The link needs a GitHub sign-in and works for 14 days. Fork and Dependabot pull requests get the pictures but no comment.
+  - Don't make it a required check: it runs only when site files change, so other pull requests would wait forever.
+- **`CLAUDE.md`:** the short list of standing rules that Claude sessions working in this repo load first. Update it when a standing rule changes.
 - **Daily refreshes:** `deploy.yml` also runs three times a day (10:17, 12:17 and 19:17 UTC: about 3 am, 5 am and noon Mountain) to rebuild and redeploy with fresh openings and open-job counts. Three because GitHub starts scheduled runs hours late and skips some. A Claude scheduled task, "WorkAtHill morning rebuild check", starts the rebuild by hand if none has finished by about 6:40 am Mountain.
   - GitHub pauses scheduled workflows in a public repo after 60 days with no repo activity; re-enable it in the Actions tab if that happens.
 - **IndexNow (Bing and other engines):** after each successful deploy from `main`, the `indexnow` job runs `scripts/indexnow.mjs`, which posts changed URLs to `https://api.indexnow.org/indexnow` so Bing doesn't have to wait for its next crawl.
