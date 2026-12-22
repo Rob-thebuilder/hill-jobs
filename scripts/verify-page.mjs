@@ -275,7 +275,7 @@ try {
     let t = await p.evaluate(TABSTATE);
     check('tabs: Employers is the default tab, with ARIA tab roles', t.visible === 'employers' && t.selected === 'employers' && t.roles === 'tablist/tab/tabpanel', JSON.stringify(t));
     // Phones show the same counts as desktop (Rob, Dec 22), and all three tabs still fit on one line.
-    for (const w of [320, 360, 390, 1280]) {
+    for (const w of [320, 340, 375, 390, 1280]) {
       const tp = w === 390 ? p : await openPage(H, { width: w });
       const r = await tp.evaluate(`(() => { const row = document.querySelector('.tabs-row'); return {
         shown: [...document.querySelectorAll('.tab-n')].filter(n => n.getClientRects().length && /^\\d+$/.test(n.textContent.trim())).length,
