@@ -593,6 +593,7 @@ A short form at the bottom of the home page (name, email, message) for questions
   - The link needs a GitHub sign-in and works for 14 days. Fork and Dependabot pull requests get the pictures but no comment.
   - Don't make it a required check: it runs only when site files change, so other pull requests would wait forever.
 - **`CLAUDE.md`:** the short list of standing rules that Claude sessions working in this repo load first. Update it when a standing rule changes.
+- **`README.md`:** the repo's front page, for employers, partners and anyone else looking at the project. It carries no counts, so it doesn't go stale. Update it when a workflow is added or dropped, or when how the site is built changes.
 - **Daily refreshes:** `deploy.yml` also runs three times a day (10:17, 12:17 and 19:17 UTC: about 3 am, 5 am and noon Mountain) to rebuild and redeploy with fresh openings and open-job counts. Three because GitHub starts scheduled runs hours late and skips some. A Claude scheduled task, "WorkAtHill morning rebuild check", starts the rebuild by hand if none has finished by about 6:40 am Mountain.
   - GitHub pauses scheduled workflows in a public repo after 60 days with no repo activity; re-enable it in the Actions tab if that happens.
 - **IndexNow (Bing and other engines):** after each successful deploy from `main`, the `indexnow` job runs `scripts/indexnow.mjs`, which posts changed URLs to `https://api.indexnow.org/indexnow` so Bing doesn't have to wait for its next crawl.
