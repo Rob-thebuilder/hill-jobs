@@ -797,7 +797,24 @@ export function openingRows(jobsById, employers, jobTypes, today, historyStarted
 const PAY_STEPS = [40000, 60000, 80000, 100000, 125000, 150000];
 
 /** Lowercase words of a row, for the page's filter box. */
-const filterText = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// The search engine's own word rules (search.js), so "A&P" stays one word ("ap") and "F35" = "F-35".
+const filterText = (s) => Search.normalize(s);
+
+/** Hidden search words for a federal opening: grade ("gs 11 gs 12"), series ("2210" and its name),
+ *  pay-plan names ("general schedule", "wage grade"), schedule and appointment ("part time", "term"). */
+export function fedWords(fed) {
+  if (!fed) return '';
+  const out = [];
+  if (fed.plan && fed.low) for (let g = fed.low; g <= Math.min(fed.high, fed.low + 15); g++) out.push(`${fed.plan} ${g}`);
+  if (fed.plan === 'GS') out.push('general schedule');
+  if (/^W[GLS]$/.test(fed.plan || '')) out.push('wage grade');
+  for (const c of fed.series || []) out.push(`series ${c} ${fed.plan ? `${fed.plan} ${c}` : ''}`);
+  out.push(...(fed.names || []), fed.schedule || '', fed.type || '');
+  return out.filter(Boolean).join(' ');
+}
+
+/** "GS-11–12" (or "WG-10") for an opening's tag line, or ''. */
+export const gradeLabel = (fed) => (fed?.plan && fed.low ? `${fed.plan}-${fed.low}${fed.high > fed.low ? `–${fed.high}` : ''}` : '');
 
 /**
  * A short id for one opening that stays the same from build to build: from its posting link, or the
@@ -809,9 +826,14 @@ export const openingId = (e, job) => createHash('sha256').update(job.url || `${e
  * /openings/openings.json: today's openings for the Saved page, which counts what each saved search
  * finds. Short keys keep it small. No personal data: it's the same list the Openings page shows.
  */
-export function openingsData(rows, today) {
+/** The synonym groups for a page's filter box, as JSON that's safe inside <script>. */
+export const synonymsJson = (synonyms) => JSON.stringify({ groups: synonyms?.groups || [] }).replace(/</g, '\\u003c');
+
+export function openingsData(rows, today, synonyms = null) {
   return {
     checked: today,
+    // The Saved page counts each saved search with the Openings page's rules, synonyms included.
+    syn: { groups: synonyms?.groups || [] },
     openings: rows.map((r) => ({
       id: openingId(r.e, r.job),
       t: r.job.title,
@@ -819,7 +841,7 @@ export function openingsData(rows, today) {
       n: r.e.name,
       k: r.e.type === 'federal' ? 'federal' : 'contractor',
       ty: r.types,
-      x: filterText(`${r.job.title} ${r.e.name}`),
+      x: filterText(`${r.job.title} ${r.e.name} ${fedWords(r.job.fed)}`),
       ...(r.job.pay ? { p: payTop(r.job.pay) } : {}),
       ...(r.isNew ? { new: 1 } : {}),
       ...(r.cleared ? { c: 1 } : {}),
@@ -841,9 +863,13 @@ export function renderOpeningRow({ e, job, types, isNew: fresh, date, cleared },
     fresh ? '<span class="op-new">New</span>' : '',
     cleared ? '<span class="op-clear">Clearance in title</span>' : '',
     job.pay ? `<span class="op-pay">${esc(payLabel(job.pay))}</span>` : '',
+    // Federal: the grade, and the schedule or appointment when it isn't the usual full-time permanent job.
+    gradeLabel(job.fed) ? `<span class="op-grade">${esc(gradeLabel(job.fed))}</span>` : '',
+    job.fed?.schedule && !/^full/i.test(job.fed.schedule) ? `<span class="op-grade">${esc(job.fed.schedule)}</span>` : '',
+    job.fed?.type && !/^permanent/i.test(job.fed.type) ? `<span class="op-grade">${esc(job.fed.type)}</span>` : '',
     job.url ? '' : '<span class="op-board">Search their job board</span>',
   ].filter(Boolean).join(' ');
-  return `<li class="op" data-id="${openingId(e, job)}" data-types="${esc(types.join(' '))}" data-kind="${kind}" data-employer="${esc(e.id)}"${fresh ? ' data-new="1"' : ''}${cleared ? ' data-clearance="1"' : ''}${job.pay ? ` data-pay="${payTop(job.pay)}"` : ''} data-text="${esc(filterText(`${job.title} ${e.name}`))}">
+  return `<li class="op" data-id="${openingId(e, job)}" data-types="${esc(types.join(' '))}" data-kind="${kind}" data-employer="${esc(e.id)}"${fresh ? ' data-new="1"' : ''}${cleared ? ' data-clearance="1"' : ''}${job.pay ? ` data-pay="${payTop(job.pay)}"` : ''} data-text="${esc(filterText(`${job.title} ${e.name} ${fedWords(job.fed)}`))}">
 <a class="op-title" href="${esc(href)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="${job.url ? 'posting' : 'jobs'}">${esc(job.title)}<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 <p class="op-meta">${meta}</p>${tags ? `\n<p class="op-tags">${tags}</p>` : ''}
 </li>`;
@@ -865,7 +891,7 @@ export function reusedNote(rows, checked, today) {
   return ` Openings from ${esc(names)} are from ${list.every((x) => x.on === earliest) ? '' : 'as early as '}<time datetime="${esc(earliest)}">${dateLabel(earliest)}</time>, the last time ${one ? 'its site' : 'their sites'} could be read.`;
 }
 
-export function renderOpenings(jobsById, employers, jobTypes, base, site, template, today, historyStarted = null, checked = null) {
+export function renderOpenings(jobsById, employers, jobTypes, base, site, template, today, historyStarted = null, checked = null, synonyms = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
   const rows = openingRows(jobsById, employers, jobTypes, today, historyStarted);
@@ -912,6 +938,8 @@ ${payOptions}
     ],
   }).replace(/</g, '\\u003c');
   return fill(template, {
+    // The filter box uses the home page's search rules and synonyms (match.js + search.js).
+    synonymsJson: synonymsJson(synonyms),
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
     title: esc(`Job openings near ${base.name}, ${base.state} · ${site.siteName}`),
@@ -3154,8 +3182,8 @@ async function main() {
   // Openings: every current posting, newest first, with links straight to each posting.
   const openingsTemplate = await readFile(path.join(ROOT, 'templates/openings.html'), 'utf8');
   await mkdir(path.join(DIST, 'openings'), { recursive: true });
-  await writeFile(path.join(DIST, 'openings', 'index.html'), withSecurityMeta(renderOpenings(jobsById, data.employers, jobTypes, data.bases.hill, site, openingsTemplate, today, historyStarted, careers?.checked)));
-  await writeFile(path.join(DIST, 'openings', 'openings.json'), JSON.stringify(openingsData(openingRows(jobsById, data.employers, jobTypes, today, historyStarted), today)));
+  await writeFile(path.join(DIST, 'openings', 'index.html'), withSecurityMeta(renderOpenings(jobsById, data.employers, jobTypes, data.bases.hill, site, openingsTemplate, today, historyStarted, careers?.checked, synonyms)));
+  await writeFile(path.join(DIST, 'openings', 'openings.json'), JSON.stringify(openingsData(openingRows(jobsById, data.employers, jobTypes, today, historyStarted), today, synonyms)));
   // Saved jobs and searches: one page, filled in by assets/saved.js from this browser's own storage.
   await mkdir(path.join(DIST, 'saved'), { recursive: true });
   await writeFile(path.join(DIST, 'saved', 'index.html'), withSecurityMeta(renderSaved(site, await readFile(path.join(ROOT, 'templates/saved.html'), 'utf8'))));

@@ -31,6 +31,10 @@
     pay: Number(li.dataset.pay) || 0, // top of the posted range, as a yearly amount; 0 = none listed
     employerName: li.querySelector('.op-meta a')?.textContent || li.dataset.employer,
   }));
+  // The home page's search rules for the filter box, with the site's synonyms (from the page).
+  let synonyms = null;
+  try { synonyms = JSON.parse($('#osyn')?.textContent || 'null'); } catch { synonyms = null; }
+  const searcher = M.useSearch(rows, synonyms);
   const TYPES = new Set([...typeSel.options].map((o) => o.value).filter(Boolean));
   const PAYS = new Set(paySel ? [...paySel.options].map((o) => o.value).filter(Boolean) : []);
   const EMPLOYERS = new Map(rows.map((r) => [r.employer, r.employerName]));
@@ -84,7 +88,9 @@
       moreBtn.hidden = left <= 0;
       if (left > 0) moreBtn.textContent = `Show ${Math.min(PAGE, left)} More (${left} Left)`;
     }
-    countEl.textContent = `${shown} opening${shown === 1 ? '' : 's'}`;
+    // A typo fix ("northrup" -> "northrop") says which word it searched instead.
+    const fixed = searcher && shown ? searcher.corrected(state.q) : '';
+    countEl.textContent = `${shown} opening${shown === 1 ? '' : 's'}${fixed ? ` for “${fixed}”` : ''}`;
     list.hidden = shown === 0;
     emptyEl.hidden = shown !== 0;
     const any = !!(state.q.trim() || state.type || state.pay || state.fresh || state.cleared || state.kind || state.employer);

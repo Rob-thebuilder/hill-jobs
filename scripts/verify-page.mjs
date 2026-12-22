@@ -1376,8 +1376,20 @@ try {
       await p.evaluate(`(() => { const i = document.querySelector('#oq'); i.value = ${JSON.stringify(info.word)}; i.dispatchEvent(new Event('input')); })()`);
       await sleep(250);
       const c = await p.evaluate(`({ count: ${count}, shown: [...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).length, url: location.search })`);
-      check('openings: the filter box narrows the list and goes in the URL', c.shown === info.expect && c.count === `${info.expect} opening${info.expect === 1 ? '' : 's'}` && c.url.includes('q='), JSON.stringify({ ...c, ...info }));
+      check('openings: the filter box narrows the list and goes in the URL', c.shown >= 1 && c.shown >= info.expect && c.shown <= info.total && new RegExp(`^${c.shown} openings?( for “[^”]+”)?$`).test(c.count) && c.url.includes('q='), JSON.stringify({ ...c, ...info }));
       await p.evaluate(`document.querySelector('#oreset').click()`);
+      {
+        // The filter box uses the home page's search rules: endings ("mechanics" = "mechanic"),
+        // "F35" = "F-35", and short words as whole words ("it" never matches "item").
+        const n = async (q) => { await p.evaluate(`(() => { const i = document.querySelector('#oq'); i.value = ${JSON.stringify(q)}; i.dispatchEvent(new Event('input')); })()`); await sleep(250); return p.evaluate(`[...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).map(li => li.dataset.text)`); };
+        const mech = (await n('mechanic')).length, mechs = (await n('mechanics')).length;
+        const f = (await n('f-35')).length, f2 = (await n('f35')).length;
+        const it = await n('it');
+        // "it" is a whole word, or one of its synonyms (network, cyber, information technology), never "item".
+        const itOk = (t) => / (it|network\w*|cyber\w*|information technology) /.test(` ${t} `);
+        await p.evaluate(`document.querySelector('#oreset').click()`);
+        check('openings: filter box handles endings, "F35" and short words like the home search', mech === mechs && f === f2 && it.every(itOk), JSON.stringify({ mech, mechs, f, f2, it: it.length, itBad: it.filter((t) => !itOk(t)).slice(0, 3) }));
+      }
       if (info.type) {
         await p.evaluate(`(() => { const s = document.querySelector('#otype'); s.value = ${JSON.stringify(info.type)}; s.dispatchEvent(new Event('change')); })()`);
         const t = await p.evaluate(`({ shown: [...document.querySelectorAll('#olist > li')].filter(li => !li.hidden).map(li => li.dataset.types.split(' ').includes(${JSON.stringify(info.type)})), url: location.search })`);

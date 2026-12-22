@@ -212,3 +212,21 @@ test('titles come back per employer, cleaned and de-duplicated; failures give no
   assert.ok(!(failedId in r.titles) && !(failedId in r.counts));
   assert.deepEqual(r.titles[ids[1]], []);
 });
+
+test('federal details from a USAJOBS posting: series, grade, schedule, appointment', async () => {
+  const { fedInfo } = await import('../scripts/lib/jobs.mjs');
+  const { fedWords, gradeLabel } = await import('../scripts/build.mjs');
+  const fed = fedInfo({
+    JobCategory: [{ Name: 'Information Technology Management', Code: '2210' }],
+    JobGrade: [{ Code: 'GS' }], PositionSchedule: [{ Name: 'Part-time' }], PositionOfferingType: [{ Name: 'Permanent' }],
+    UserArea: { Details: { LowGrade: '09', HighGrade: '12' } },
+  });
+  assert.deepEqual(fed, { series: ['2210'], names: ['Information Technology Management'], plan: 'GS', low: 9, high: 12, schedule: 'Part-time', type: 'Permanent' });
+  assert.equal(gradeLabel(fed), 'GS-9–12');
+  const w = fedWords(fed);
+  for (const x of ['GS 9', 'GS 12', 'general schedule', 'series 2210', 'Information Technology Management', 'Part-time']) assert.ok(w.includes(x), x);
+  // Malformed or missing fields are dropped, never guessed.
+  assert.equal(fedInfo({ JobCategory: [{ Code: 'abc' }], JobGrade: [{ Code: '<b>' }], UserArea: { Details: { LowGrade: 'x' } } }), null);
+  assert.equal(fedInfo(null), null);
+  assert.equal(gradeLabel({ plan: 'WG', low: 10, high: 10 }), 'WG-10');
+});

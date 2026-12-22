@@ -10,7 +10,8 @@
  *   as one phrase. Parts are matched against the employer's name, description, researched roles
  *   and live job titles.
  * - A query word or phrase that belongs to a synonym group matches whole words only (a plural "s"
- *   is allowed for terms longer than 2 letters), and also matches the group's other terms, but only in roles and job titles, so
+ *   is allowed for terms longer than 2 letters; a phrase also matches its words in any order),
+ *   and also matches the group's other terms, but only in roles and job titles, so
  *   "admin" -> "office" doesn't hit "F-16 program office", and "office" doesn't hit "officer".
  * - Category words: synonyms.categories maps a category id to { label, terms }. An employer in that
  *   category also matches those terms, after its roles, titles, description and name ("entry level"
@@ -18,7 +19,8 @@
  * - Word endings: a last query word longer than 4 letters also tries its stem, so "mechanics",
  *   "contracts", "internship" and "welding" find "mechanic", "contract", "intern" and "weld".
  * - Typos: if nothing matches, a word of 5+ letters that isn't on the site is swapped for the
- *   closest word that is (same first letter, 1 edit, or 2 for 8+ letters) and the search runs
+ *   closest word that is (same first letter, 1 edit, or 2 for 8+ letters when the last two letters
+ *   agree, so "physician" never becomes "physical") and the search runs
  *   again; the result then says which word it used ("northrup" -> "northrop").
  * - Site pages (data/site-pages.json plus every training, resource, program and event) use the same
  *   rules through rank(): title = name, keywords = roles, details = description.
@@ -176,9 +178,20 @@
     return clauses;
   }
 
+  /** Every word appears somewhere in fieldWords, as a whole word (or plus "s"), in any order. */
+  function allWordsIn(fieldWords, ws) {
+    for (var i = 0; i < ws.length; i++) {
+      if (!matchWords(fieldWords, [ws[i]], true)) return false;
+    }
+    return true;
+  }
+
   /** The clause's words, or one of its stems, appear in fieldWords. */
   function clauseIn(fieldWords, clause) {
     if (matchWords(fieldWords, clause.words, clause.exact)) return true;
+    // A typed synonym phrase also matches when all its words are there, in any order:
+    // "aircraft mechanic" finds "Aircraft Structures Mechanic" and "Sheet metal mechanic (AIRCRAFT)".
+    if (clause.group && clause.words.length > 1 && allWordsIn(fieldWords, clause.words)) return true;
     var alts = clause.alts || [];
     for (var a = 0; a < alts.length; a++) {
       if (matchWords(fieldWords, alts[a], clause.exact)) return true;
@@ -192,7 +205,8 @@
       if (clauseIn(fw, clause)) return list[k].text;
       if (clause.group) {
         for (var t = 0; t < clause.group.terms.length; t++) {
-          if (matchWords(fw, clause.group.terms[t], true)) return list[k].text;
+          var gt = clause.group.terms[t];
+          if (matchWords(fw, gt, true) || (gt.length > 1 && allWordsIn(fw, gt))) return list[k].text;
         }
       }
     }
@@ -240,7 +254,11 @@
       var dd = distance(w, v, max);
       if (dd < bestD || (dd === bestD && best && index.vocab[v] > index.vocab[best])) { best = v; bestD = dd; }
     }
-    return bestD <= max ? best : null;
+    if (bestD > max) return null;
+    // Two-letter fixes keep the word's ending: typos land in the middle, while a different ending is
+    // usually a different word ("physician" isn't "physical", "electrician" isn't "electrical").
+    if (bestD === 2 && best.slice(-2) !== w.slice(-2)) return null;
+    return best;
   }
 
   /**
