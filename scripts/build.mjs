@@ -33,10 +33,10 @@ const Search = createRequire(import.meta.url)('../assets/search.js');
 // The single slug → label map. The schema enums must match these keys.
 export const LABELS = {
   types: {
-    prime: 'Prime contractor',
-    subcontractor: 'Subcontractor / supplier',
-    federal: 'Federal civilian',
-    services: 'Services / support',
+    prime: 'Prime Contractor',
+    subcontractor: 'Subcontractor / Supplier',
+    federal: 'Federal Civilian',
+    services: 'Services / Support',
   },
   categories: {
     'trades-maintenance': 'Trades & Maintenance',
@@ -44,8 +44,8 @@ export const LABELS = {
     'software-it': 'Software & IT',
     'logistics-supply': 'Logistics & Supply',
     'admin-business': 'Admin & Business',
-    'internships-entry': 'Internships & Entry-level',
-    'base-services': 'Base services',
+    'internships-entry': 'Internships & Entry-Level',
+    'base-services': 'Base Services',
   },
 };
 
@@ -254,7 +254,7 @@ const TITLE_CLASSES = ['nu-title', 'empty-title', 'menu-head', 'path-title', 'wa
 
 /**
  * Title Case for a finished page: headings (h1–h4), the Start Here and Browse menus, breadcrumbs,
- * footer links, the Start pages' step titles and "Other starting points". Running text, job titles
+ * footer links, the Start pages' step titles and "Other starting points", and small tags (ul.tags). Running text, job titles
  * on the Openings page and links inside sentences are left as written.
  */
 export function titleCaseHtml(html) {
@@ -267,6 +267,7 @@ export function titleCaseHtml(html) {
   inBlock(/<nav class="foot-nav"[\s\S]*?<\/nav>/g, /(<(?:a|p)\b[^>]*>)([^<]*)(<)/g);
   inBlock(/<ul class="start-other">[\s\S]*?<\/ul>/g, /(<a\b[^>]*>)([\s\S]*?)(<\/a>)/g);
   inBlock(/<ol class="start-list">[\s\S]*?<\/ol>/g, /(<li><a\b[^>]*>)([\s\S]*?)(<\/a>)/g);
+  inBlock(/<ul class="tags\b[^"]*"[^>]*>[\s\S]*?<\/ul>/g, /(<li>)([\s\S]*?)(<\/li>)/g);
   return html;
 }
 
@@ -567,8 +568,8 @@ ${shown.map(titleItem).join('\n')}
   const seen = new Set();
   const once = (label) => { const k = label.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; };
   const specific = [
-    ...types.filter((t) => once(t.name)).map((t) => `<li><a href="${prefix}jobs/${esc(t.id)}/">${esc(t.name)}<span class="sr-only"> jobs</span></a></li>`),
-    ...progs.filter((m) => once(m.short)).map((m) => `<li><a href="${prefix}programs/${esc(m.id)}/">${esc(m.short)}<span class="sr-only"> jobs</span></a></li>`),
+    ...types.filter((t) => once(t.name)).map((t) => `<li><a href="${prefix}jobs/${esc(t.id)}/">${esc(titleCase(t.name))}<span class="sr-only"> jobs</span></a></li>`),
+    ...progs.filter((m) => once(m.short)).map((m) => `<li><a href="${prefix}programs/${esc(m.id)}/">${esc(titleCase(m.short))}<span class="sr-only"> jobs</span></a></li>`),
   ];
   const related = specific.length ? specific
     : e.categories.map((c) => `<li><a href="${prefix}?cat=${encodeURIComponent(c)}">${esc(LABELS.categories[c])}<span class="sr-only">: more Hill employers</span></a></li>`);
@@ -927,7 +928,7 @@ export function renderOpeningRow({ e, job, types, isNew: fresh, date, cleared },
   const kind = e.type === 'federal' ? 'federal' : 'contractor';
   const meta = [
     `<a href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a>`,
-    esc(kind === 'federal' ? 'Federal civilian' : 'Contractor'),
+    esc(kind === 'federal' ? 'Federal Civilian' : 'Contractor'),
     job.posted ? `Posted <time datetime="${esc(job.posted)}">${shortDate(job.posted)}</time>` : date ? `First listed <time datetime="${esc(date)}">${shortDate(date)}</time>` : '',
     job.closes ? `<span class="op-closes">Closes <time datetime="${esc(job.closes)}">${shortDate(job.closes)}</time></span>` : '',
   ].filter(Boolean).join(' · ');
@@ -974,7 +975,7 @@ export function renderOpenings(jobsById, employers, jobTypes, base, site, templa
   for (const r of rows) for (const t of r.types) typeCounts.set(t, (typeCounts.get(t) || 0) + 1);
   const typeOptions = (jobTypes?.types || [])
     .filter((t) => typeCounts.get(t.id))
-    .map((t) => `        <option value="${esc(t.id)}">${esc(t.name)} (${typeCounts.get(t.id)})</option>`)
+    .map((t) => `        <option value="${esc(t.id)}">${esc(titleCase(t.name))} (${typeCounts.get(t.id)})</option>`)
     .join('\n');
   const n = rows.length;
   // Pay menu: how many openings list pay, then how many have a range that reaches each amount.
@@ -1232,7 +1233,7 @@ export function renderJobsIndex(jobTypes, base, allEmployers, site, template, jo
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
   const item = (t) => {
     const open = openingsText(jobTypeOpenings(t, allEmployers, jobs), today, historyStarted);
-    return `      <li><a href="./${esc(t.id)}/">${esc(t.name)}</a> <span class="jt-n">${countText(jobTypeEmployers(t, allEmployers).length)}${open ? ` · ${open}` : ''}</span></li>`;
+    return `      <li><a href="./${esc(t.id)}/">${esc(titleCase(t.name))}</a> <span class="jt-n">${countText(jobTypeEmployers(t, allEmployers).length)}${open ? ` · ${open}` : ''}</span></li>`;
   };
   const groups = Object.entries(jobTypes.groups)
     .map(([g, title]) => [g, title, jobTypes.types.filter((t) => t.group === g)])
@@ -1249,7 +1250,7 @@ ${list.map(item).join('\n')}
     <h2 id="jg-programs">Or browse by program</h2>
     <p>Looking for work on a certain aircraft or mission?</p>
     <ul class="jt-index">
-${missions.missions.map((m) => `      <li><a href="../programs/${esc(m.id)}/">${esc(m.name)}</a> <span class="jt-n">${countText(missionEmployers(m, allEmployers).length)}</span></li>`).join('\n')}
+${missions.missions.map((m) => `      <li><a href="../programs/${esc(m.id)}/">${esc(titleCase(m.name))}</a> <span class="jt-n">${countText(missionEmployers(m, allEmployers).length)}</span></li>`).join('\n')}
     </ul>
   </section>`
     : '';
@@ -1428,7 +1429,7 @@ export function renderMissionsIndex(file, base, allEmployers, site, template, jo
     const open = jobsById ? missionOpenings(m, jobsById, allEmployers, jobTypes, today, historyStarted) : [];
     const fresh = open.filter((r) => r.isNew).length;
     const extra = open.length ? ` · ${open.length} opening${open.length === 1 ? '' : 's'} name it${fresh ? `, ${fresh} new this week` : ''}` : '';
-    return `      <li><a href="./${esc(m.id)}/">${esc(m.name)}</a> <span class="jt-n">${countText(missionEmployers(m, allEmployers).length)}${extra}</span></li>`;
+    return `      <li><a href="./${esc(m.id)}/">${esc(titleCase(m.name))}</a> <span class="jt-n">${countText(missionEmployers(m, allEmployers).length)}${extra}</span></li>`;
   }).join('\n');
   return fill(template, {
     analytics: renderAnalytics(site),
@@ -2102,7 +2103,7 @@ ${keys.map((k) => section(k, 3, 4)).join('\n')}
 // ---------- Building at Hill (/building/) ----------
 
 /** Project status, in the order a project moves through: { slug: label }. */
-export const CONSTRUCTION_STATUS = { planned: 'Planned', design: 'In design', construction: 'Under construction', open: 'Up and running' };
+export const CONSTRUCTION_STATUS = { planned: 'Planned', design: 'In Design', construction: 'Under Construction', open: 'Up and Running' };
 export const CONSTRUCTION_WHERE = { 'on-base': 'On base', 'falcon-hill': 'Falcon Hill, on base', nearby: 'Next to the base' };
 const CONSTRUCTION_KEYS = ['id', 'name', 'where', 'city', 'status', 'what', 'jobs', 'opens', 'employers', 'program', 'url', 'sourceLabel', 'updated', 'verified', 'sourceUrl', 'timeline', 'next'];
 // The site never shows contract values (SPEC 4b-10, 4d-2): no dollar figures in any project text.
@@ -2164,7 +2165,7 @@ function renderProjectCard(p, employers, missions, prefix) {
     ...p.employers.map((eid) => employers.find((e) => e.id === eid)).filter(Boolean)
       .map((e) => `<li><a href="${prefix}employers/${esc(e.id)}/"><span>${esc(e.name)}</span></a></li>`),
     ...[missions?.missions?.find((m) => m.id === p.program)].filter(Boolean)
-      .map((m) => `<li><a href="${prefix}programs/${esc(m.id)}/"><span>${esc(m.name)}</span></a></li>`),
+      .map((m) => `<li><a href="${prefix}programs/${esc(m.id)}/"><span>${esc(titleCase(m.name))}</span></a></li>`),
   ];
   return `<li><article class="res-card build-card" id="${esc(id)}" aria-labelledby="h-${esc(id)}">
 <div class="card-top"><span class="badge badge-st-${esc(p.status)}">${esc(CONSTRUCTION_STATUS[p.status])}</span><span class="kind">${esc(CONSTRUCTION_WHERE[p.where])}</span></div>
@@ -2323,7 +2324,7 @@ ${older.map((o) => `      <tr><th scope="row">${monthName(o.month)}</th><td>${nu
 
 // ---------- News (/news/, the home page preview and /news/feed.xml) ----------
 
-export const NEWS_CATEGORIES = { construction: 'Construction', base: 'Base news', hiring: 'Hiring', site: 'Site news' };
+export const NEWS_CATEGORIES = { construction: 'Construction', base: 'Base News', hiring: 'Hiring', site: 'Site News' };
 const NEWS_KEYS = ['id', 'date', 'category', 'headline', 'summary', 'jobs', 'related', 'url', 'sourceLabel', 'sourceUrl'];
 const NEWS_PAGES = new Set(['building/', 'get-trained/', 'openings/', 'cleared/', 'how-hiring-works/', 'career-moves/', 'employers/', 'programs/', 'jobs/', 'hiring-report/']);
 

@@ -247,7 +247,7 @@ test('the page search data carries each employer\'s categories and the category 
   const { searchData } = await import('../scripts/build.mjs');
   const synonyms = JSON.parse(await read('data/synonyms.json'));
   const out = JSON.parse(searchData(data.employers, synonyms, null));
-  assert.equal(out.synonyms.categories['internships-entry'].label, 'Internships & Entry-level');
+  assert.equal(out.synonyms.categories['internships-entry'].label, 'Internships & Entry-Level');
   assert.ok(out.synonyms.categories['internships-entry'].terms.includes('entry level'));
   assert.deepEqual(out.employers[0].categories, data.employers[0].categories);
 });

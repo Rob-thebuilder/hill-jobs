@@ -3,7 +3,7 @@
   "programs": [
     {
       "id": "pathways-students",
-      "name": "Pathways jobs for students (USAJOBS)",
+      "name": "Pathways Jobs For Students (USAJOBS)",
       "kind": "program",
       "who": "Current students looking for paid federal internships and trainee jobs at Hill",
       "url": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&hp=student",
@@ -12,7 +12,7 @@
     },
     {
       "id": "pathways-recent-graduates",
-      "name": "Pathways jobs for recent graduates (USAJOBS)",
+      "name": "Pathways Jobs For Recent Graduates (USAJOBS)",
       "kind": "program",
       "who": "People who finished a degree or certificate in the last 2 years (6 for veterans)",
       "url": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&hp=graduates",
@@ -48,7 +48,7 @@
     },
     {
       "id": "otech-job-board",
-      "name": "Ogden-Weber Tech job board",
+      "name": "Ogden-Weber Tech Job Board",
       "kind": "college",
       "who": "OTECH students and grads; public listings include trades jobs near Hill",
       "url": "https://jobs.otech.edu/",
@@ -57,7 +57,7 @@
     },
     {
       "id": "usajobs-disability",
-      "name": "USAJOBS: Hill jobs open to people with disabilities",
+      "name": "USAJOBS: Hill Jobs Open to People With Disabilities",
       "kind": "program",
       "who": "Federal jobs at Hill that take Schedule A applicants (you need a proof-of-disability letter)",
       "url": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&hp=disability",

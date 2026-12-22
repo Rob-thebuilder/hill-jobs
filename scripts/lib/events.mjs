@@ -3,7 +3,7 @@
 import { makeClient, isNearby, decode } from './careers.mjs';
 
 export const EVENTS_USER_AGENT = 'WorkAtHill-Events/1.0 (+https://workathill.com)';
-export const EVENT_TYPES = { 'job-fair': 'Job fair', workshop: 'Workshop', 'meet-greet': 'Meet & greet', other: 'Event' };
+export const EVENT_TYPES = { 'job-fair': 'Job Fair', workshop: 'Workshop', 'meet-greet': 'Meet & Greet', other: 'Event' };
 const MAX_PAGES = 4;
 
 /** Guesses the event type from its title. */

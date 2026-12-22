@@ -159,7 +159,7 @@ test('a planned issue has all six sections in order, filled from the data files'
   assert.deepEqual(heads, [
     'Happy New Year: January hiring season is here',
     'New jobs near Hill this week',
-    'Employer spotlight: Air Force Civilian Career Training (PALACE Acquire, PCIP, interns)',
+    'Employer spotlight: Air Force Civilian Career Training (PALACE Acquire, PCIP, Interns)',
     'Get-hired tip: Let USAJOBS do the searching',
     'Trades &amp; training: Composites',
     'Upcoming events',
