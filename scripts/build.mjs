@@ -797,7 +797,8 @@ export function openingRows(jobsById, employers, jobTypes, today, historyStarted
 const PAY_STEPS = [40000, 60000, 80000, 100000, 125000, 150000];
 
 /** Lowercase words of a row, for the page's filter box. */
-const filterText = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// The search engine's own word rules (search.js), so "A&P" stays one word ("ap") and "F35" = "F-35".
+const filterText = (s) => Search.normalize(s);
 
 /**
  * A short id for one opening that stays the same from build to build: from its posting link, or the
@@ -809,9 +810,14 @@ export const openingId = (e, job) => createHash('sha256').update(job.url || `${e
  * /openings/openings.json: today's openings for the Saved page, which counts what each saved search
  * finds. Short keys keep it small. No personal data: it's the same list the Openings page shows.
  */
-export function openingsData(rows, today) {
+/** The synonym groups for a page's filter box, as JSON that's safe inside <script>. */
+export const synonymsJson = (synonyms) => JSON.stringify({ groups: synonyms?.groups || [] }).replace(/</g, '\\u003c');
+
+export function openingsData(rows, today, synonyms = null) {
   return {
     checked: today,
+    // The Saved page counts each saved search with the Openings page's rules, synonyms included.
+    syn: { groups: synonyms?.groups || [] },
     openings: rows.map((r) => ({
       id: openingId(r.e, r.job),
       t: r.job.title,
@@ -865,7 +871,7 @@ export function reusedNote(rows, checked, today) {
   return ` Openings from ${esc(names)} are from ${list.every((x) => x.on === earliest) ? '' : 'as early as '}<time datetime="${esc(earliest)}">${dateLabel(earliest)}</time>, the last time ${one ? 'its site' : 'their sites'} could be read.`;
 }
 
-export function renderOpenings(jobsById, employers, jobTypes, base, site, template, today, historyStarted = null, checked = null) {
+export function renderOpenings(jobsById, employers, jobTypes, base, site, template, today, historyStarted = null, checked = null, synonyms = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
   const rows = openingRows(jobsById, employers, jobTypes, today, historyStarted);
@@ -912,6 +918,8 @@ ${payOptions}
     ],
   }).replace(/</g, '\\u003c');
   return fill(template, {
+    // The filter box uses the home page's search rules and synonyms (match.js + search.js).
+    synonymsJson: synonymsJson(synonyms),
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
     title: esc(`Job openings near ${base.name}, ${base.state} · ${site.siteName}`),
@@ -3154,8 +3162,8 @@ async function main() {
   // Openings: every current posting, newest first, with links straight to each posting.
   const openingsTemplate = await readFile(path.join(ROOT, 'templates/openings.html'), 'utf8');
   await mkdir(path.join(DIST, 'openings'), { recursive: true });
-  await writeFile(path.join(DIST, 'openings', 'index.html'), withSecurityMeta(renderOpenings(jobsById, data.employers, jobTypes, data.bases.hill, site, openingsTemplate, today, historyStarted, careers?.checked)));
-  await writeFile(path.join(DIST, 'openings', 'openings.json'), JSON.stringify(openingsData(openingRows(jobsById, data.employers, jobTypes, today, historyStarted), today)));
+  await writeFile(path.join(DIST, 'openings', 'index.html'), withSecurityMeta(renderOpenings(jobsById, data.employers, jobTypes, data.bases.hill, site, openingsTemplate, today, historyStarted, careers?.checked, synonyms)));
+  await writeFile(path.join(DIST, 'openings', 'openings.json'), JSON.stringify(openingsData(openingRows(jobsById, data.employers, jobTypes, today, historyStarted), today, synonyms)));
   // Saved jobs and searches: one page, filled in by assets/saved.js from this browser's own storage.
   await mkdir(path.join(DIST, 'saved'), { recursive: true });
   await writeFile(path.join(DIST, 'saved', 'index.html'), withSecurityMeta(renderSaved(site, await readFile(path.join(ROOT, 'templates/saved.html'), 'utf8'))));

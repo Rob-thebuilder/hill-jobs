@@ -141,6 +141,8 @@
       cleared: li.dataset.clearance === '1',
       pay: Number(li.dataset.pay) || 0,
     }));
+    // Same search rules and synonyms as the filter box (openings.js).
+    try { M.useSearch(rows, JSON.parse(document.querySelector('#osyn')?.textContent || 'null')); } catch { /* plain word starts */ }
     const optionText = (sel, v) => [...(document.querySelector(sel)?.options || [])].find((o) => o.value === v)?.textContent.replace(/\s*\(\d+\)\s*$/, '') || '';
     const label = (s) => [
       s.q.trim() ? `“${s.q.trim()}”` : '',
@@ -237,6 +239,7 @@
       return b;
     };
     let openings = null; // null until loaded; false if it couldn't be
+    let synonymsData = null; // the site's synonym groups, from openings.json
     const draw = () => {
       const d = load();
       const searchList = app.querySelector('#saved-searches');
@@ -248,6 +251,7 @@
       app.querySelector('[data-state="offline"]').hidden = openings !== false;
 
       const rows = openings ? openings.map((o) => ({ id: o.id, text: o.x, types: o.ty, kind: o.k, employer: o.e, fresh: !!o.new, cleared: !!o.c, pay: o.p || 0 })) : [];
+      if (openings) M.useSearch(rows, synonymsData); // the Openings page's search rules, so counts match
       for (const s of d.searches) {
         const li = el('li', 'saved-item');
         li.append(el('p', 'saved-title', s.label));
@@ -329,7 +333,7 @@
     draw();
     fetch(`${root}openings/openings.json`, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((data) => { openings = Array.isArray(data?.openings) ? data.openings : false; })
+      .then((data) => { openings = Array.isArray(data?.openings) ? data.openings : false; synonymsData = data?.syn || null; })
       .catch(() => { openings = false; })
       .then(draw);
   }
