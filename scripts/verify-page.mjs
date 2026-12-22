@@ -274,6 +274,15 @@ try {
     const p = await openPage(H, { width: 390 });
     let t = await p.evaluate(TABSTATE);
     check('tabs: Employers is the default tab, with ARIA tab roles', t.visible === 'employers' && t.selected === 'employers' && t.roles === 'tablist/tab/tabpanel', JSON.stringify(t));
+    // Phones show the same counts as desktop (Rob, Dec 22), and all three tabs still fit on one line.
+    for (const w of [320, 360, 390, 1280]) {
+      const tp = w === 390 ? p : await openPage(H, { width: w });
+      const r = await tp.evaluate(`(() => { const row = document.querySelector('.tabs-row'); return {
+        shown: [...document.querySelectorAll('.tab-n')].filter(n => n.getClientRects().length && /^\\d+$/.test(n.textContent.trim())).length,
+        fits: row.scrollWidth <= row.clientWidth, page: document.documentElement.scrollWidth <= innerWidth }; })()`);
+      check(`tabs: the employer, resume and event counts show and all three tabs fit at ${w}px`, r.shown === 3 && r.fits && r.page, JSON.stringify(r));
+      if (tp !== p) await tp.close();
+    }
     await p.evaluate(click('#tab-resume'));
     t = await p.evaluate(TABSTATE);
     check('tabs: Resume help shows only its panel and goes in the URL', t.visible === 'resume-help' && t.selected === 'resume' && t.search === '?tab=resume', JSON.stringify(t));

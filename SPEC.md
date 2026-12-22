@@ -144,7 +144,7 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
   - With JavaScript, they're ARIA tabs: arrow keys move between them, and the open tab goes in the URL (`?tab=resume`, `?tab=events`), so Back works and a tab can be shared.
   - Old `#resume-help` / `#events` links open the right tab.
   - The hero search searches employers (and site pages, §5), so typing in it switches to Employers.
-  - On phones under 400 px the count badges are hidden, so all three tabs fit.
+  - The count badges (employers, resume resources, events) show at every width, the same as desktop. Under 540 px the tabs and badges get tighter, and under 390 px and 360 px a little smaller again, so all three tabs fit on one line down to 320 px.
 
 ### Resume help (`data/resources.json`)
 - **Who is listed:**
