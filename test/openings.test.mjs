@@ -104,7 +104,7 @@ test('the Openings page tags and counts clearance titles, and the clearance page
   const programs = JSON.parse(await read('data/programs.json')).programs;
   const c = renderCleared(withClear, data.employers, jobTypes, hill, site, await read('templates/cleared.html'), TODAY, '2026-11-01', programs);
   assert.match(c, /3 openings near Hill AFB, Utah mention a clearance in the title, from 2 employers\./);
-  assert.match(c, /href="\.\.\/openings\/\?clearance=1">See all 3/);
+  assert.match(c, /href="\.\.\/openings\/\?clearance=1">See All 3 On The Openings Page/);
   // Most first (Lockheed 2), then BAE 1.
   assert.ok(c.indexOf('employer=lockheed-martin&amp;clearance=1') < c.indexOf('employer=bae-systems&amp;clearance=1'));
   assert.match(c, /href="https:\/\/www\.clearancejobs\.com\/jobs\/hill-afb-ut"/);
