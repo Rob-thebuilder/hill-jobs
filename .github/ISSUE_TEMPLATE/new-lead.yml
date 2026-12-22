@@ -1,0 +1,40 @@
+name: New Lead
+description: An employer, job fair, news story or problem to look into
+title: "Lead: "
+labels: [new-lead]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is public.** Use only information anyone can find: no names of private people, nothing learned at work, no contract values.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What Is It?
+      options:
+        - Employer hiring at or near Hill
+        - Job fair or hiring event
+        - News story
+        - Training program
+        - Broken link or wrong information on the site
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: The company, event or page
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: If you have one
+      placeholder: https://
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Where you saw it, dates, anything worth checking
