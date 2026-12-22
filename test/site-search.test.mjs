@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import {
   renderBase, renderDirectory, renderOpenings, renderCleared, renderCareerMoves, renderTraining, renderGuide, renderAbout, renderEventsPanel, renderJobFairsPage, renderResourcesPanel,
-  pageEntries, validateSitePages, renderJobType, renderBuilding, renderNewsPage,
+  pageEntries, validateSitePages, renderJobType, renderBuilding, renderNewsPage, searchPagesData,
 } from '../scripts/build.mjs';
 
 const Search = createRequire(import.meta.url)('../assets/search.js');
@@ -111,17 +111,34 @@ test('the best page ranks first', () => {
   assert.ok(Search.rank(index, 'apprentice', 5).total > 5, 'total counts the rest');
 });
 
-test('the homepage marks in-page links; the directory page links back with ../', () => {
+test('site pages load from search-pages.json: the page points to it, and links resolve from the site root', () => {
+  // The pages are not inlined: each page's search data carries only the file's address.
   const dataOf = (html) => JSON.parse(html.match(/id="search-data">([\s\S]*?)<\/script>/)[1]);
-  const home = dataOf(renderBase('hill', data.bases.hill, data.employers, site, renderHomeTemplate, null, synonyms, null, extras));
-  const resume = home.pages.find((p) => p.id === 's-resume-help');
-  assert.equal(resume.url, './?tab=resume');
+  const home = dataOf(renderBase('hill', data.bases.hill, data.employers, site, renderHomeTemplate, null, synonyms, null, { ...extras, pagesFile: 'search-pages.json?v=abc' }));
+  assert.equal(home.pages, undefined);
+  assert.equal(home.pagesUrl, './search-pages.json?v=abc');
+  const dir = dataOf(renderDirectory('hill', data.bases.hill, data.employers, site, renderDirTemplate, null, synonyms, null, 'search-pages.json?v=abc'));
+  assert.equal(dir.pages, undefined);
+  assert.equal(dir.pagesUrl, '../search-pages.json?v=abc');
+
+  // The file: internal pages keep a path from the site root; outside pages keep their url.
+  const file = JSON.parse(searchPagesData(pages));
+  assert.equal(file.pages.length, pages.length);
+  assert.equal(file.pages.find((p) => p.id === 's-resume-help').path, '?tab=resume');
+  assert.ok(/^https:/.test(file.pages.find((p) => p.id === 'p-dod-skillbridge').url));
+
+  // search.js turns paths into links; the homepage marks its own ?tab= and # links to switch tabs in place.
+  const root = 'https://workathill.com/';
+  const onHome = Search.resolvePages(file.pages, root, true);
+  const resume = onHome.find((p) => p.id === 's-resume-help');
+  assert.equal(resume.url, 'https://workathill.com/?tab=resume');
   assert.equal(resume.here, true);
-  assert.equal(home.pages.find((p) => p.id === 's-get-trained').here, false);
-  assert.equal(home.pages.find((p) => p.id === 'p-dod-skillbridge').ext, true);
-  const dir = dataOf(renderDirectory('hill', data.bases.hill, data.employers, site, renderDirTemplate, null, synonyms, null, pages));
-  assert.equal(dir.pages.find((p) => p.id === 's-resume-help').url, '../?tab=resume');
-  assert.ok(dir.pages.every((p) => !p.here));
+  assert.equal(onHome.find((p) => p.id === 's-get-trained').url, 'https://workathill.com/get-trained/#trades');
+  assert.equal(onHome.find((p) => p.id === 's-get-trained').here, false);
+  assert.equal(onHome.find((p) => p.id === 'p-dod-skillbridge').ext, true);
+  const onDir = Search.resolvePages(file.pages, root, false);
+  assert.equal(onDir.find((p) => p.id === 's-resume-help').url, 'https://workathill.com/?tab=resume');
+  assert.ok(onDir.every((p) => !p.here));
 });
 
 test('free resume help always comes before paid resume writers', () => {

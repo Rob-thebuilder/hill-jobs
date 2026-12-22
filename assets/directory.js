@@ -28,20 +28,20 @@
   const pagesBox = $('#page-hits');
   const pagesList = $('#page-hits-list');
   const pagesMore = $('#page-hits-more');
-  const pageById = {};
+  // The site pages live in search-pages.json, loaded the first time someone uses the search box, so the
+  // page itself stays light. Until it arrives (or if it can't be read), search shows employers only.
+  let pageById = {};
   let pageIndex = null;
-  try {
-    const data = JSON.parse($('#search-data').textContent);
-    if (Array.isArray(data.pages) && data.pages.length) {
-      for (const p of data.pages) pageById[p.id] = p;
-      pageIndex = Search.createIndex(
-        data.pages.map((p) => ({ id: p.id, name: p.title, description: p.text, roles: p.keywords, titles: [], last: p.last })),
-        data.synonyms,
-      );
-    }
-  } catch {
-    pageIndex = null;
-  }
+  let onPagesReady = () => {};
+  const wantPages = () => {
+    if (pageIndex || !Search.loadPages) return;
+    let data;
+    try { data = JSON.parse($('#search-data').textContent); } catch { return; }
+    if (!data.pagesUrl) return;
+    Search.loadPages(data.pagesUrl, data.synonyms, false)
+      .then((r) => { pageIndex = r.index; pageById = r.byId; onPagesReady(); })
+      .catch(() => {});
+  };
   const pageItem = (p) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
@@ -84,6 +84,10 @@
 
   const p = new URLSearchParams(location.search);
   let state = { q: p.get('q') || '', type: TYPES.has(p.get('type')) ? p.get('type') : '' };
+  onPagesReady = () => renderPages(state.q.trim());
+  if (state.q.trim()) wantPages();
+  input.addEventListener('focus', wantPages, { once: true });
+  input.addEventListener('pointerenter', wantPages, { once: true });
 
   let wasFiltering = false;
   const render = () => {
@@ -128,7 +132,7 @@
     history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : ''));
   };
 
-  input.addEventListener('input', () => { state.q = input.value; render(); saveUrl(); });
+  input.addEventListener('input', () => { wantPages(); state.q = input.value; render(); saveUrl(); });
   input.form.addEventListener('submit', (e) => { e.preventDefault(); input.blur(); });
   for (const c of chips) {
     c.addEventListener('click', () => { state.type = c.dataset.type; if (typeMenu) typeMenu.open = false; render(); saveUrl(); });
