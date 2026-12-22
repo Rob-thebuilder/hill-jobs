@@ -123,6 +123,7 @@ test('employer pages show the clearance share from titles and link their program
   assert.match(html, /href="\.\.\/\.\.\/openings\/\?employer=lockheed-martin&amp;clearance=1">See it/);
   assert.match(html, /<p class="emp-browse-label" id="h-related">Related jobs<\/p><ul class="tags emp-cats" aria-labelledby="h-related">[^]*?<li><a href="\.\.\/\.\.\/programs\/f-35\/">F-35<span class="sr-only"> jobs<\/span><\/a>/);
   assert.equal((html.match(/class="emp-browse emp-related"/g) || []).length, 1, 'one Related jobs row, not three');
+  assert.ok(!/emp-related[^]*?href="\.\.\/\.\.\/\?cat=/.test(html.slice(html.indexOf('emp-related'), html.indexOf('</ul>', html.indexOf('emp-related')))), 'no broad categories when job types or programs exist');
   assert.ok(!html.includes('Browse by job type') && !html.includes('>Job categories<'));
   // No clearance titles: nothing is said (titles alone can't show a job needs none).
   const af = data.employers.find((e) => e.id === 'air-force-civilian-hill');
