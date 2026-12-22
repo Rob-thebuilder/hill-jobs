@@ -191,6 +191,11 @@ export function worksiteText(w) {
   ].filter(Boolean).join(' · ');
 }
 
+/** The card's place line: worksiteText(), or '' when the employer is only on base. */
+export function cardWhereText(w) {
+  return w && (w.falconHill || w.offBase?.length) ? worksiteText(w) : '';
+}
+
 /* ---- Title Case (Rob's rule, Dec 2026): buttons, page and section titles, menu items, breadcrumbs,
    footer links and list titles. Following Rob's examples ("Leaving The Military, or a Veteran",
    "Who's Hiring At Hill AFB, and Where to Apply"), only a, an, and, but, or, nor, to, of and vs stay
@@ -274,7 +279,9 @@ function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
   const typeLabel = LABELS.types[e.type];
   // No category pills on the card: the Category filter does that job, and the employer's own page lists them.
   const suggest = listingLink(site, prefix, 'fix', e.name);
-  const where = worksiteText(e.worksite);
+  // Most Hill employers work on base, so a card names the place only when there's more to it: an office
+  // in town or Falcon Hill. On-base-only cards skip the line; the employer page still says "On base".
+  const where = cardWhereText(e.worksite);
   return `<li><article class="card" data-type="${esc(e.type)}" data-cats="${esc(e.categories.join(' '))}" data-id="${esc(e.id)}"${e.worksite?.offBase?.length ? ' data-off="1"' : ''} aria-labelledby="e-${esc(e.id)}">
 <div class="card-top"><span class="badge badge-${esc(e.type)}">${esc(typeLabel)}</span></div>
 <${h} id="e-${esc(e.id)}"><a class="card-name" href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a></${h}>

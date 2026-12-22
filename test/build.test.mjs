@@ -253,7 +253,7 @@ test('the page search data carries each employer\'s categories and the category 
 });
 
 test('worksite: schema checks the format; cards and pages say where; the off-base pill only counts offices in town', async () => {
-  const { validateData, worksiteText, renderBase } = await import('../scripts/build.mjs');
+  const { validateData, worksiteText, cardWhereText, renderBase } = await import('../scripts/build.mjs');
   const schema = JSON.parse(await read('data/employers.schema.json'));
   const bad = structuredClone(data);
   bad.employers[0].worksite = {};
@@ -266,13 +266,19 @@ test('worksite: schema checks the format; cards and pages say where; the off-bas
   assert.equal(worksiteText({ onBase: true, offBase: ['Roy', 'Clearfield', 'Ogden'] }), 'On base at Hill AFB · Offices in Roy, Clearfield and Ogden');
   assert.equal(worksiteText({ falconHill: true, offBase: ['Clearfield'] }), 'Falcon Hill research park · Office in Clearfield');
   assert.equal(worksiteText(undefined), '');
+  // Cards skip the line when the employer is only on base; the employer page still shows it.
+  assert.equal(cardWhereText({ onBase: true }), '');
+  assert.equal(cardWhereText(undefined), '');
+  assert.equal(cardWhereText({ onBase: true, offBase: ['Roy'] }), 'On base at Hill AFB · Office in Roy');
+  assert.equal(cardWhereText({ falconHill: true }), 'Falcon Hill research park');
 
   const site = JSON.parse(await read('data/site.json'));
   const html = renderBase('hill', data.bases.hill, data.employers, site, await read('templates/base.html'), null, null, null, {});
   const withOffice = data.employers.filter((e) => e.worksite?.offBase?.length).length;
   assert.ok(withOffice >= 5);
   assert.equal((html.match(/data-off="1"/g) || []).length, withOffice);
-  assert.equal((html.match(/<p class="where">/g) || []).length, data.employers.filter((e) => e.worksite).length);
+  assert.equal((html.match(/<p class="where">/g) || []).length, data.employers.filter((e) => cardWhereText(e.worksite)).length);
+  assert.ok(data.employers.some((e) => e.worksite && !cardWhereText(e.worksite)), 'some on-base-only cards skip the line');
   assert.match(html, /<details class="menu filter-menu" id="where-menu">[\s\S]*data-where="off" aria-pressed="false">Has an Off-Base Office</);
   assert.ok(!/gate access/i.test(html), 'never promises no base visits');
 });

@@ -270,7 +270,7 @@ For people who already hold a clearance and want a better job.
 
 - **Data:** optional `worksite` on each employer: `onBase: true`, `falconHill: true` and/or `offBase: ["Clearfield", …]`. Recorded only where the employer's researched description (and source) says so; "at Hill AFB" alone isn't enough. Evidence and the open list are in `data/WORKSITE-REVIEW.md`.
 - **Falcon Hill** has buildings inside and outside the base fence, so it's its own value, never counted as off base. Employer pages add "ask whether you'll need base access".
-- **Shown:** a line on cards ("On base at Hill AFB · Offices in Roy and Clearfield") and on employer pages (under "What they do at Hill").
+- **Shown:** on employer pages (under "What they do at Hill"), always. On cards, only when there's more than "on base" to say ("On base at Hill AFB · Offices in Roy and Clearfield", "Falcon Hill research park"); a card for an employer that is only on base skips the line (Dec 22, 2026), since most Hill employers are and the line repeated on almost every card.
 - **Home pill "Has an off-base office"** (`?where=off`): employers with an `offBase` city. Deliberately not "no gate access needed": contractors with offices in town may still send people onto the base.
 
 ## 4b-8. Start here (`/start/<id>/`)
