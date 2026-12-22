@@ -380,7 +380,7 @@ date,kind,id,openings,new
 2026-12-22,job-type,avionics-electronics,4,1
 2026-12-22,job-type,business-finance,17,6
 2026-12-22,job-type,custodial-facilities,7,0
-2026-12-22,job-type,engineering,476,35
+2026-12-22,job-type,engineering,477,36
 2026-12-22,job-type,environmental,2,0
 2026-12-22,job-type,fire-police-security,2,1
 2026-12-22,job-type,healthcare,1,0
@@ -391,9 +391,9 @@ date,kind,id,openings,new
 2026-12-22,job-type,retail-food,4,0
 2026-12-22,job-type,science,7,0
 2026-12-22,job-type,sheet-metal-machinist,20,1
-2026-12-22,job-type,software,32,5
+2026-12-22,job-type,software,31,5
 2026-12-22,program,depot,1,0
 2026-12-22,program,f-16,3,0
 2026-12-22,program,f-35,1,0
-2026-12-22,program,icbm-sentinel,282,18
-2026-12-22,program,networks-data-centers,9,2
+2026-12-22,program,icbm-sentinel,285,21
+2026-12-22,program,networks-data-centers,8,2
