@@ -489,15 +489,17 @@ ${shown.map(titleItem).join('\n')}
 
   const types = jobTypesFor(e, jobTypes);
   const progs = missionsFor(e, missions);
-  // One "Related jobs" row of small tags: job types, then programs, then the broad categories
-  // (each a link). A category with the same name as a job type shows once, as the job type.
+  // One "Related jobs" row of small tags: job types, then programs. The broad categories (Trades &
+  // Maintenance, Software & IT…) are left off: they repeat the job types, and the home page's
+  // Job Category filter covers them. An employer with no job type or program falls back to its categories.
   const seen = new Set();
   const once = (label) => { const k = label.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; };
-  const related = [
+  const specific = [
     ...types.filter((t) => once(t.name)).map((t) => `<li><a href="${prefix}jobs/${esc(t.id)}/">${esc(t.name)}<span class="sr-only"> jobs</span></a></li>`),
     ...progs.filter((m) => once(m.short)).map((m) => `<li><a href="${prefix}programs/${esc(m.id)}/">${esc(m.short)}<span class="sr-only"> jobs</span></a></li>`),
-    ...e.categories.filter((c) => once(LABELS.categories[c])).map((c) => `<li><a href="${prefix}?cat=${encodeURIComponent(c)}">${esc(LABELS.categories[c])}<span class="sr-only">: more Hill employers</span></a></li>`),
   ];
+  const related = specific.length ? specific
+    : e.categories.map((c) => `<li><a href="${prefix}?cat=${encodeURIComponent(c)}">${esc(LABELS.categories[c])}<span class="sr-only">: more Hill employers</span></a></li>`);
   const jobTypeLinks = related.length
     ? `    <div class="emp-browse emp-related"><p class="emp-browse-label" id="h-related">Related jobs</p><ul class="tags emp-cats" aria-labelledby="h-related">${related.join('')}</ul></div>\n`
     : '';
