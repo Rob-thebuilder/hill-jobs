@@ -11,8 +11,8 @@
     ["admin", "administrative", "clerk", "office", "secretary"],
     ["ap", "a&p", "airframe and powerplant", "aircraft mechanic"],
     ["sheet metal", "sheetmetal"],
-    ["developer", "programmer", "software developer", "programming"],
-    ["help desk", "service desk", "desktop support", "it support", "tech support", "computer user support"],
+    ["developer", "programmer", "software developer", "programming", "software engineer", "coder"],
+    ["help desk", "service desk", "desktop support", "it support", "tech support", "computer user support", "helpdesk"],
     ["hr", "human resources"],
     ["accounting", "accountant", "finance", "financial", "budget"],
     ["contracting", "contracts", "contract specialist", "procurement", "purchasing"],
@@ -27,6 +27,14 @@
     ["firefighter", "fire fighter", "firefighting", "fire protection"],
     ["police", "police officer", "civilian police", "law enforcement", "security guard", "guard", "security police"],
     ["hvac", "hvacr", "heating", "air conditioning", "refrigeration"],
-    ["teacher", "child care", "childcare", "child and youth", "daycare", "day care", "preschool"]
+    ["teacher", "child care", "childcare", "child and youth", "daycare", "day care", "preschool"],
+    ["sysadmin", "sys admin", "systems admin", "systems administrator", "system administrator"],
+    ["dba", "database administrator", "database admin"],
+    ["isso", "information system security officer", "information systems security officer"],
+    ["issm", "information system security manager", "information systems security manager"],
+    ["sr", "senior"],
+    ["jr", "junior"],
+    ["janitor", "custodian", "custodial", "cleaner", "housekeeping", "housekeeper"],
+    ["cook", "chef", "culinary", "food service"]
   ]
 }

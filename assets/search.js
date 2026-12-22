@@ -192,6 +192,9 @@
     // A typed synonym phrase also matches when all its words are there, in any order:
     // "aircraft mechanic" finds "Aircraft Structures Mechanic" and "Sheet metal mechanic (AIRCRAFT)".
     if (clause.group && clause.words.length > 1 && allWordsIn(fieldWords, clause.words)) return true;
+    // ...and its last word may start a longer word, like any typed phrase: "software engineer" finds
+    // "Software Engineering Manager". (One-word synonyms stay whole words: "office" isn't "officer".)
+    if (clause.group && clause.words.length > 1 && matchWords(fieldWords, clause.words, false)) return true;
     var alts = clause.alts || [];
     for (var a = 0; a < alts.length; a++) {
       if (matchWords(fieldWords, alts[a], clause.exact)) return true;
