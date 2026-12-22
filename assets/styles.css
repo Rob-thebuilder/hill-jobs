@@ -453,9 +453,11 @@ button { font: inherit; }
   touch-action: manipulation;
 }
 @media (min-width: 480px) { .tab { padding: 0 .9rem; gap: .45rem; font-size: 1rem; } }
-/* All three tabs fit on phones: no count badges below 480px, and tighter tabs on the smallest screens. */
-@media (max-width: 539px) { .tab-n { display: none; } }
-@media (max-width: 359px) { .tab { font-size: .85rem; padding: 0 .25rem; } }
+/* The counts show at every width, like desktop. Phones get tighter tabs and smaller badges so all three fit on one line. */
+@media (max-width: 539px) { .tab { padding: 0 .3rem; gap: .25rem; } .tab-n { font-size: .7rem; padding: .2rem .35rem; } }
+@media (max-width: 429px) { .tabs .tabs-row { gap: 0; padding-right: .25rem; } .tab { font-size: .88rem; gap: .2rem; padding: 0 .25rem; } .tab-n { font-size: .65rem; padding: .18rem .25rem; } }
+@media (max-width: 374px) { .tabs .tabs-row { padding-left: .6rem; } .tab { font-size: .8rem; padding: 0 .2rem; gap: .15rem; } .tab-n { font-size: .62rem; padding: .16rem .22rem; } }
+@media (max-width: 339px) { .tab { font-size: .76rem; padding: 0 .15rem; } .tab-n { font-size: .6rem; padding: .15rem .2rem; } }
 .tab:hover { color: var(--text); }
 .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--amber); }
 .tab-n {
