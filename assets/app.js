@@ -261,7 +261,7 @@
     emptyEl.hidden = shown !== 0;
     list.hidden = shown === 0;
     if (shown === 0) {
-      emptyTitle.textContent = q ? `No employers list “${q}” yet.` : 'No employers match these filters.';
+      emptyTitle.textContent = q ? `No Employers List “${q}” Yet` : 'No Employers Match These Filters';
       // Would the search find anything without the chips?
       const withoutChips = q ? cards.filter((c) => results[c.id]).length : 0;
       emptyFiltered.textContent = withoutChips

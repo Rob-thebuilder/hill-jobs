@@ -97,14 +97,14 @@ test('the Openings page tags and counts clearance titles, and the clearance page
   const withClear = { ...jobs, 'bae-systems': [{ title: 'Cybersecurity Analyst - TS/SCI', url: 'https://jobs.baesystems.com/global/en/job/1/x', posted: '2026-11-29' }],
     'lockheed-martin': [...jobs['lockheed-martin'], { title: 'Stress Analyst - Clearance Required', url: 'https://lockheedmartin.eightfold.ai/careers/job/2' }, { title: 'Systems Engineer III - Secret clearance', url: 'https://lockheedmartin.eightfold.ai/careers/job/3' }] };
   const o = renderOpenings(withClear, data.employers, jobTypes, hill, site, template, TODAY, '2026-11-01');
-  assert.match(o, /Clearance in Title <span class="chip-n">3<\/span>/);
+  assert.match(o, /Clearance In Title <span class="chip-n">3<\/span>/);
   assert.equal((o.match(/data-clearance="1"/g) || []).length, 3);
   assert.equal((o.match(/<span class="op-clear">Clearance in title<\/span>/g) || []).length, 3);
   const { renderCleared } = await import('../scripts/build.mjs');
   const programs = JSON.parse(await read('data/programs.json')).programs;
   const c = renderCleared(withClear, data.employers, jobTypes, hill, site, await read('templates/cleared.html'), TODAY, '2026-11-01', programs);
   assert.match(c, /3 openings near Hill AFB, Utah mention a clearance in the title, from 2 employers\./);
-  assert.match(c, /href="\.\.\/openings\/\?clearance=1">See all 3/);
+  assert.match(c, /href="\.\.\/openings\/\?clearance=1">See All 3 On The Openings Page/);
   // Most first (Lockheed 2), then BAE 1.
   assert.ok(c.indexOf('employer=lockheed-martin&amp;clearance=1') < c.indexOf('employer=bae-systems&amp;clearance=1'));
   assert.match(c, /href="https:\/\/www\.clearancejobs\.com\/jobs\/hill-afb-ut"/);

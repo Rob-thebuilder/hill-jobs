@@ -285,11 +285,24 @@ test('employer cards carry no category pills (the Category filter covers that)',
   assert.ok(cards.every((c) => /data-cats="[^"]+"/.test(c)), 'filtering still reads data-cats');
 });
 
-test('titleCase: buttons read in Title Case, short joining words stay lowercase', async () => {
-  const { titleCase } = await import('../scripts/build.mjs');
+test('titleCase: Rob\'s rule, e.g. "Leaving The Military, or a Veteran"', async () => {
+  const { titleCase, titleCaseHtml } = await import('../scripts/build.mjs');
+  assert.equal(titleCase('Leaving the military, or a veteran'), 'Leaving The Military, or a Veteran');
+  assert.equal(titleCase("Who's hiring at Hill AFB, and where to apply"), "Who's Hiring At Hill AFB, and Where to Apply");
+  assert.equal(titleCase('Get the Tuesday email'), 'Get The Tuesday Email');
+  assert.equal(titleCase('Veterans and military spouses'), 'Veterans and Military Spouses');
   assert.equal(titleCase('Prime contractor'), 'Prime Contractor');
-  assert.equal(titleCase('Subcontractor / supplier'), 'Subcontractor / Supplier');
-  assert.equal(titleCase('Internships & Entry-level'), 'Internships & Entry-level');
+  assert.equal(titleCase('Internships & Entry-level'), 'Internships & Entry-Level');
   assert.equal(titleCase('send this page to a friend'), 'Send This Page to a Friend');
   assert.equal(titleCase('things to watch for'), 'Things to Watch For');
+  // Numbers, acronyms, brands and web addresses stay as written.
+  assert.equal(titleCase('75th Force Support Squadron (ISSO) at workathill.com via iCIMS'), '75th Force Support Squadron (ISSO) At workathill.com Via iCIMS');
+  // A finished page: headings, title lines, crumbs and menus; a title loses its last period.
+  const html = titleCaseHtml('<h2 class="signup-title">Get the Tuesday email</h2><p class="menu-head">Where are you starting from?</p><nav class="crumbs"><ol><li><span>Start here</span></li></ol></nav><p class="tagline">Who\'s hiring.</p><h3>How it works.</h3><p>Plain text stays as written.</p>');
+  assert.match(html, /<h2 class="signup-title">Get The Tuesday Email<\/h2>/);
+  assert.match(html, /<p class="menu-head">Where Are You Starting From\?<\/p>/);
+  assert.match(html, /<span>Start Here<\/span>/);
+  assert.match(html, /<h3>How It Works<\/h3>/);
+  assert.match(html, /<p>Plain text stays as written\.<\/p>/);
+  assert.equal(titleCaseHtml('<h2>Internships &amp; entry-level jobs at Hill</h2>'), '<h2>Internships &amp; Entry-Level Jobs At Hill</h2>');
 });

@@ -460,7 +460,7 @@ try {
       emptyShown: !document.querySelector('#empty').hidden,
     })`);
     const u = new URL(r.usajobs);
-    check('empty state names the search and offers suggestions', r.emptyShown && r.title === 'No employers list “zzqqxx” yet.' && r.suggestions.length >= 3, `${r.title} | ${r.suggestions.join(', ')}`);
+    check('empty state names the search and offers suggestions', r.emptyShown && r.title === 'No Employers List “zzqqxx” Yet' && r.suggestions.length >= 3, `${r.title} | ${r.suggestions.join(', ')}`);
     check('empty state links to the same search on USAJOBS at Hill', r.usajobsShown && u.hostname === 'www.usajobs.gov' && u.searchParams.get('k') === 'zzqqxx' && u.searchParams.get('l') === 'Hill AFB, Utah', r.usajobs);
     await p.evaluate(click('.suggest[data-q="mechanic"]'));
     const s = await p.evaluate(STATE);
@@ -643,12 +643,12 @@ try {
 
   // 11a-3b. Buttons read in Title Case ("Sign Up Free", "View Jobs", "Show 12 More (67 Left)"); short joining words stay lowercase.
   {
-    const SEL = '.btn-jobs, .btn-signup, .btn-share, .btn-more, .btn-outline, .btn-clear, .btn-save-search, .btn-contact, .menu-btn, .fm-btn .fm-label, .peek-label, [role=tab], .rc-btn, button.reset, .card-more-btn, .chip';
+    const SEL = '.btn-jobs, .btn-signup, .btn-share, .btn-more, .btn-outline, .btn-clear, .btn-save-search, .btn-contact, .menu-btn, .fm-btn .fm-label, .peek-label, [role=tab], .rc-btn, button.reset, .card-more-btn, .chip, h1, h2, h3, h4, .crumbs a, .crumbs span, .menu-list a, .menu-head, .foot-nav a, .foot-h, .start-other a, .start-list > li > a, .nu-title, .empty-title, .path-title, .way-name, .emp-browse-label, .job-tags-label, .jt-label, .signup-card-head';
     const bad = [];
-    for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/admin-hr/', 'openings/', 'job-fairs/', 'news/', 'about/', 'resume-check/', 'get-trained/', 'saved/']) {
+    for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/admin-hr/', 'programs/', 'programs/f-35/', 'openings/', 'cleared/', 'job-fairs/', 'news/', 'building/', 'how-hiring-works/', 'career-moves/', 'start/veteran/', 'start/trades/', 'about/', 'privacy/', 'resume-check/', 'get-trained/', 'saved/']) {
       const p = await openPage(`${ORIGIN}/${rel}`, { width: 1280 });
       const found = await p.evaluate(`(() => {
-        const small = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'in', 'nor', 'of', 'on', 'or', 'the', 'to', 'with']);
+        const small = new Set(['a', 'an', 'and', 'but', 'or', 'nor', 'to', 'of', 'vs']); // Rob's rule: "Leaving The Military, or a Veteran"
         const out = [];
         for (const el of document.querySelectorAll('${SEL}')) {
           const c = el.cloneNode(true);
@@ -657,18 +657,20 @@ try {
           if (!text) continue;
           const words = text.split(' ').filter((w) => /[A-Za-z]/.test(w));
           const ok = words.every((w, i) => {
-            const bare = w.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
+            const bare = w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '');
             if (i > 0 && i < words.length - 1 && small.has(bare.toLowerCase())) return bare === bare.toLowerCase();
             return /^[^a-z]/.test(bare);
           });
-          if (!ok) out.push(text);
+          // A title doesn't end with a period (abbreviations like "Inc." are fine).
+          const period = !el.matches('.btn-jobs, .btn-signup, .btn-share, .btn-more, .chip') && /(^|\\s)[A-Za-z][a-z]{2,}[a-z0-9)]*\\.$/.test(text);
+          if (!ok || period) out.push(text);
         }
         return [...new Set(out)];
       })()`);
       for (const t of found) bad.push(`/${rel}: "${t}"`);
       await p.close();
     }
-    check('buttons read in Title Case on every main page', bad.length === 0, bad.slice(0, 12).join('; '));
+    check('buttons, titles, menus, breadcrumbs and footer links read in Title Case on every main page', bad.length === 0, bad.slice(0, 12).join('; '));
   }
 
   // 11a-3e. The employer type in an employer page's navy header is readable (AA, 4.5:1) in both themes.
@@ -1447,7 +1449,7 @@ try {
     for (const [w, h] of [[320, 640], [390, 844]]) {
       const c = await openPage(`${ORIGIN}/cleared/`, { width: w, height: h });
       const r = await c.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelector('h1')?.textContent, small: [...document.querySelectorAll('.op-title, .btn-jobs, .cl-employers a, .crumbs a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
-      check(`cleared page: fits ${w} px, with 44 px links`, r.sw <= w && r.h1 === 'Have a security clearance?' && r.small.length === 0, JSON.stringify(r).slice(0, 300));
+      check(`cleared page: fits ${w} px, with 44 px links`, r.sw <= w && r.h1 === 'Have a Security Clearance?' && r.small.length === 0, JSON.stringify(r).slice(0, 300));
       await c.close();
     }
     const home = await openPage(H, { width: 390 });
@@ -1540,7 +1542,7 @@ try {
         const q = await openPage(`${ORIGIN}/saved/`, { width: w, height: h });
         await sleep(400);
         const r2 = await q.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelector('h1').textContent, small: [...document.querySelectorAll('#saved-app button, .saved-open, .saved-job, .crumbs a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44), noindex: !!document.querySelector('meta[name="robots"][content="noindex"]') })`);
-        check(`saved page: fits ${w} px with 44 px buttons, and stays out of search engines`, r2.sw <= w && r2.h1 === 'Your saved jobs and searches' && r2.small.length === 0 && r2.noindex, JSON.stringify(r2).slice(0, 300));
+        check(`saved page: fits ${w} px with 44 px buttons, and stays out of search engines`, r2.sw <= w && r2.h1 === 'Your Saved Jobs and Searches' && r2.small.length === 0 && r2.noindex, JSON.stringify(r2).slice(0, 300));
         await q.close();
       }
       const rm = await openPage(`${ORIGIN}/saved/`, { width: 390 });
