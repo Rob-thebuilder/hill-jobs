@@ -358,6 +358,10 @@ button { font: inherit; }
   padding: .2rem .55rem; border-radius: 999px;
 }
 .card-actions { margin-top: auto; padding-top: 1rem; display: flex; flex-direction: column; gap: .25rem; }
+/* Employer cards: "View Jobs" and "More" share one row, so cards are shorter; the open-jobs count sits above them. */
+.card .card-actions:has(> .card-more) { flex-flow: row wrap; align-items: center; column-gap: .75rem; }
+.card .card-actions:has(> .card-more) > .open-jobs { flex-basis: 100%; }
+.card-actions > .card-more { margin-top: 0; }
 .why {
   margin-top: .6rem;
   padding: .35rem .6rem;

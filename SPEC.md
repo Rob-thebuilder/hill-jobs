@@ -63,7 +63,7 @@ All four groups are first-class users. Copy and categories should serve each of 
 | Primary link | "View jobs →" pointing to the careers page. If possible, the link is pre-filtered to Utah/Hill. |
 | Secondary link (optional) | "Agency hiring page" (federal) or "More openings", in the card's **More** menu |
 | Open jobs (USAJOBS entries only) | "23 open jobs · checked Nov 6, 2026" ("1 open job", or "No open jobs right now" at 0), shown above "View jobs". It's fetched at build time and refreshed daily (see §4 *Open-job counts*). |
-| More menu | A small "More ▾" under View jobs (a `<details>`), opening upward over the card: "About this employer" (the employer page), the secondary link if any, "Suggest a change" (the recruiter feedback form, prefilled with the employer name, see §7), and the verified date ("Link verified Nov 2026"). One card menu open at a time; Escape or a click outside closes it. |
+| More menu | A small "More ▾" beside View Jobs, on the same row so cards stay short (a `<details>` inside `.card-actions`), opening upward over the card: "About this employer" (the employer page), the secondary link if any, "Suggest a change" (the recruiter feedback form, prefilled with the employer name, see §7), and the verified date ("Link verified Nov 2026"). One card menu open at a time; Escape or a click outside closes it. |
 
 **Not shown in v1:** logos, clearance requirements, veteran/SkillBridge flags, and headcount (see §10).
 

@@ -283,13 +283,13 @@ function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
 ${where ? `<p class="where"><span class="sr-only">Where they work: </span>${esc(where)}</p>\n` : ''}<p class="why" hidden></p>
 <div class="card-actions">
 ${openJobsLine(e.id, jobCounts)}<a class="btn-jobs btn-quiet" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
-</div>
 <details class="card-more"><summary class="card-more-btn">More<span class="sr-only"> about ${esc(e.name)}</span>${CHEVRON}</summary>
 <div class="card-more-panel"><ul class="card-more-list">
 <li><a href="${prefix}employers/${esc(e.id)}/">About this employer</a></li>
 ${e.secondaryUrl ? `<li><a class="link-secondary" href="${esc(e.secondaryUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="secondary">${e.type === 'federal' ? 'Agency hiring page' : 'More openings'}<span class="sr-only"> for ${esc(e.name)}</span>${NEW_TAB}</a></li>\n` : ''}${suggest ? `<li><a href="${esc(suggest.href)}"${suggest.newTab ? ' target="_blank" rel="noopener"' : ''}>Suggest a change<span class="sr-only"> for ${esc(e.name)}</span>${suggest.newTab ? NEW_TAB : ''}</a></li>\n` : ''}</ul>
 <p class="meta">Link verified ${verifiedLabel(e.verified)}</p></div>
 </details>
+</div>
 </article></li>`;
 }
 
