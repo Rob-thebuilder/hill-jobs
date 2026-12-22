@@ -691,6 +691,34 @@ try {
     check('employer page header: the employer type is readable (4.5:1) in light and dark', bad.length === 0, bad.join('; '));
   }
 
+  // 11a-3h. A search that finds nothing is reported to Google Analytics once (words only; never an
+  // email address or a long number), so missing jobs and words can be added.
+  {
+    const stub = `window.__ev = []; window.gtag = (...a) => window.__ev.push(a);`;
+    const h = await openPage(`${ORIGIN}/`, { width: 390 });
+    await h.evaluate(stub);
+    await h.type('zqxwv');
+    await sleep(300);
+    await h.evaluate(`document.querySelector('#q').blur()`);
+    await sleep(100);
+    const home = await h.evaluate(`JSON.stringify(window.__ev)`);
+    await h.evaluate(`(() => { const i = document.querySelector('#q'); i.focus(); i.value = 'me@example.com'; i.dispatchEvent(new Event('input')); })()`);
+    await sleep(300);
+    await h.evaluate(`document.querySelector('#q').blur()`);
+    await sleep(100);
+    const home2 = await h.evaluate(`JSON.stringify(window.__ev)`);
+    await h.close();
+    const o = await openPage(`${ORIGIN}/openings/`, { width: 390 });
+    await o.evaluate(stub);
+    await o.evaluate(`(() => { const i = document.querySelector('#oq'); i.value = 'zqxwv'; i.dispatchEvent(new Event('input')); })()`);
+    await sleep(1900);
+    const op = await o.evaluate(`JSON.stringify(window.__ev)`);
+    const hasList = await o.evaluate(`!!document.querySelector('#olist > li')`); // a build with no openings has no list
+    await o.close();
+    const want = (page) => JSON.stringify([['event', 'search_no_results', { search_term: 'zqxwv', page }]]);
+    check('a search with no results is reported once with its words, never an email address', home === want('home') && home2 === home && op === (hasList ? want('openings') : '[]'), JSON.stringify({ home, home2, op, hasList }));
+  }
+
   // 11a-3d. Headlines are normal case, not ALL CAPS, and none runs off a phone screen.
   {
     const bad = [];
@@ -720,34 +748,6 @@ try {
     const r = await p.evaluate(`(() => { const row = document.querySelector('.chip-row'); const out = [...row.querySelectorAll('button')].filter(b => b.checkVisibility()).map(b => ({ t: b.textContent.trim(), r: Math.round(b.getBoundingClientRect().right) })); return { cut: out.filter(b => b.r > innerWidth), sw: row.scrollWidth, cw: row.clientWidth, n: out.length }; })()`);
     await p.close();
     check('openings: every filter button fits a 375 px phone (none cut off)', r.n > 0 && r.cut.length === 0 && r.sw <= r.cw + 1, JSON.stringify(r));
-  }
-
-  // 11a-3h. A search that finds nothing is reported to Google Analytics once (words only; never an
-  // email address or a long number), so missing jobs and words can be added.
-  {
-    const stub = `window.__ev = []; window.gtag = (...a) => window.__ev.push(a);`;
-    const h = await openPage(`${ORIGIN}/`, { width: 390 });
-    await h.evaluate(stub);
-    await h.type('zqxwv');
-    await sleep(300);
-    await h.evaluate(`document.querySelector('#q').blur()`);
-    await sleep(100);
-    const home = await h.evaluate(`JSON.stringify(window.__ev)`);
-    await h.evaluate(`(() => { const i = document.querySelector('#q'); i.focus(); i.value = 'me@example.com'; i.dispatchEvent(new Event('input')); })()`);
-    await sleep(300);
-    await h.evaluate(`document.querySelector('#q').blur()`);
-    await sleep(100);
-    const home2 = await h.evaluate(`JSON.stringify(window.__ev)`);
-    await h.close();
-    const o = await openPage(`${ORIGIN}/openings/`, { width: 390 });
-    await o.evaluate(stub);
-    await o.evaluate(`(() => { const i = document.querySelector('#oq'); i.value = 'zqxwv'; i.dispatchEvent(new Event('input')); })()`);
-    await sleep(1900);
-    const op = await o.evaluate(`JSON.stringify(window.__ev)`);
-    const hasList = await o.evaluate(`!!document.querySelector('#olist > li')`); // a build with no openings has no list
-    await o.close();
-    const want = (page) => JSON.stringify([['event', 'search_no_results', { search_term: 'zqxwv', page }]]);
-    check('a search with no results is reported once with its words, never an email address', home === want('home') && home2 === home && op === (hasList ? want('openings') : '[]'), JSON.stringify({ home, home2, op, hasList }));
   }
 
   // 11a-4. News stories show their first sentence with the rest a tap away; Building cards fold "So far".
