@@ -178,6 +178,9 @@ test('build with a working API: counts on the USAJOBS cards, sent with the right
     res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ SearchResult: { SearchResultCountAll: 6, SearchResultItems: [{ MatchedObjectDescriptor: {
       PositionTitle: 'ELECTRONICS MECHANIC', PositionURI: 'https://www.usajobs.gov:443/job/857441800',
       PositionRemuneration: [{ MinimumRange: '30.63', MaximumRange: '35.74', RateIntervalCode: 'Per Hour' }], PublicationStartDate: '2026-02-12T00:00:00.0000',
+      JobCategory: [{ Name: 'Electronics Mechanic', Code: '2604' }], JobGrade: [{ Code: 'WG' }],
+      PositionSchedule: [{ Name: 'Full-time', Code: '1' }], PositionOfferingType: [{ Name: 'Term', Code: '15318' }],
+      UserArea: { Details: { LowGrade: '11', HighGrade: '11' } },
     } }] } }));
   }, async (apiUrl) => {
     apiHost = new URL(apiUrl).host;
@@ -190,6 +193,9 @@ test('build with a working API: counts on the USAJOBS cards, sent with the right
     // (one row per posting, so Save has one id per row), with its announcement link and pay.
     assert.equal((r.openings.match(/href="https:\/\/www\.usajobs\.gov\/job\/857441800"/g) || []).length, 1);
     assert.match(r.openings, /\$30\.63–\$35\.74 an hour/);
+    // Grade and appointment from the posting show on the row, and its series and grade are search words.
+    assert.match(r.openings, /<span class="op-grade">WG-11<\/span> <span class="op-grade">Term<\/span>/);
+    assert.match(r.openings, /data-text="[^"]*\bwg 11\b[^"]*\bwage grade\b[^"]*\bseries 2604\b[^"]*"/);
     // The hiring record: every federal source read, one opening each, counted by job type the same way as the pages.
     assert.equal(r.record.reads.read, FED_COUNT);
     assert.equal(r.record.totals.openings, FED_COUNT);

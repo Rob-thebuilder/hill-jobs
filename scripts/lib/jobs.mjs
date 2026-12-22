@@ -159,7 +159,39 @@ export function usajobsJob(item, cleanTitle) {
     posted: parseDate(d?.PublicationStartDate),
     closes: parseDate(d?.ApplicationCloseDate),
     pay: rem ? makePay(rem.MinimumRange, rem.MaximumRange, rem.RateIntervalCode) : null,
+    fed: fedInfo(d),
   });
+}
+
+/**
+ * The federal details a job seeker searches by, from documented USAJOBS fields: occupational series
+ * (JobCategory: "2210", "Information Technology Management"), pay plan and grade range (JobGrade,
+ * UserArea.Details.LowGrade/HighGrade: GS 11–12), schedule ("Full-time") and appointment ("Permanent").
+ * Anything malformed is dropped. Returns null when nothing is usable.
+ */
+export function fedInfo(d) {
+  const str = (v, max) => (typeof v === 'string' && v.trim() && v.length <= max ? v.trim() : '');
+  const cats = Array.isArray(d?.JobCategory) ? d.JobCategory : [];
+  const series = cats.map((c) => String(c?.Code ?? '').trim()).filter((c) => /^\d{4}$/.test(c));
+  const names = cats.map((c) => str(c?.Name, 80)).filter(Boolean);
+  const planRaw = Array.isArray(d?.JobGrade) ? str(d.JobGrade[0]?.Code, 4).toUpperCase() : '';
+  const plan = /^[A-Z]{2}$/.test(planRaw) ? planRaw : '';
+  const grade = (v) => { const g = String(v ?? '').trim(); return /^\d{1,2}$/.test(g) && Number(g) > 0 ? Number(g) : 0; };
+  const det = d?.UserArea?.Details || {};
+  let low = grade(det.LowGrade);
+  let high = grade(det.HighGrade) || low;
+  if (!low) low = high;
+  if (low > high) [low, high] = [high, low];
+  const schedule = Array.isArray(d?.PositionSchedule) ? str(d.PositionSchedule[0]?.Name, 30) : '';
+  const type = Array.isArray(d?.PositionOfferingType) ? str(d.PositionOfferingType[0]?.Name, 30) : '';
+  const out = {};
+  if (series.length) out.series = [...new Set(series)];
+  if (names.length) out.names = [...new Set(names)];
+  if (plan) out.plan = plan;
+  if (plan && low) { out.low = low; out.high = high; }
+  if (schedule) out.schedule = schedule;
+  if (type) out.type = type;
+  return Object.keys(out).length ? out : null;
 }
 
 /** The posting's close date (USAJOBS gives one) is before today (YYYY-MM-DD, Mountain). */
@@ -170,7 +202,7 @@ export function isClosed(job, today) {
 /** Drops empty fields so the JSON stays small. */
 export function tidy(job) {
   const out = { title: job.title };
-  for (const k of ['url', 'posted', 'closes', 'pay', 'firstSeen']) if (job[k]) out[k] = job[k];
+  for (const k of ['url', 'posted', 'closes', 'pay', 'fed', 'firstSeen']) if (job[k]) out[k] = job[k];
   return out;
 }
 

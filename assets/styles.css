@@ -924,6 +924,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .op-tags { margin: .35rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .85rem; }
 .op-new { padding: .15rem .55rem; border-radius: 999px; background: var(--amber); color: var(--on-amber); font-weight: 900; }
 .op-pay { font-weight: 800; color: var(--text); }
+.op-grade { color: var(--muted); font-weight: 700; } /* GS-11–12, Part-time, Term */
 .op-board { color: var(--muted); font-style: italic; }
 .no-js .op-filters, .no-js .op-search { display: none; }
 /* Live titles on employer and job-type pages link to the posting. */
