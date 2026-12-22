@@ -96,20 +96,20 @@
   const pagesBox = $('#page-hits');
   const pagesList = $('#page-hits-list');
   const pagesMore = $('#page-hits-more');
-  const pageById = {};
+  // The site pages live in search-pages.json, loaded the first time someone uses the search box, so the
+  // page itself stays light. Until it arrives (or if it can't be read), search shows employers only.
+  let pageById = {};
   let pageIndex = null;
-  try {
-    const data = JSON.parse($('#search-data').textContent);
-    if (Array.isArray(data.pages) && data.pages.length) {
-      for (const p of data.pages) pageById[p.id] = p;
-      pageIndex = Search.createIndex(
-        data.pages.map((p) => ({ id: p.id, name: p.title, description: p.text, roles: p.keywords, titles: [], last: p.last })),
-        data.synonyms,
-      );
-    }
-  } catch {
-    pageIndex = null;
-  }
+  let onPagesReady = () => {};
+  const wantPages = () => {
+    if (pageIndex || !Search.loadPages) return;
+    let data;
+    try { data = JSON.parse($('#search-data').textContent); } catch { return; }
+    if (!data.pagesUrl) return;
+    Search.loadPages(data.pagesUrl, data.synonyms, true)
+      .then((r) => { pageIndex = r.index; pageById = r.byId; onPagesReady(); })
+      .catch(() => {});
+  };
   const pageItem = (p) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
@@ -149,6 +149,10 @@
     pagesMore.textContent = more > 0 ? `${more} more. Add a word to narrow it down.` : '';
     pagesMore.hidden = more <= 0;
   };
+  onPagesReady = () => renderPages(state.q.trim());
+  // Load the site pages when someone heads for the search box, so they're ready by the first word.
+  input.addEventListener('focus', wantPages, { once: true });
+  input.addEventListener('pointerenter', wantPages, { once: true });
 
   // ---- state <-> URL ----
   const fromUrl = () => {
@@ -173,6 +177,7 @@
   const current = () => location.pathname + location.search;
 
   let state = fromUrl();
+  if (state.q.trim()) wantPages(); // a shared ?q= link shows page hits too
 
   // ---- render ----
   const passesChips = (c) => (!state.type || c.type === state.type) && (!state.cats.size || c.cats.some((cat) => state.cats.has(cat))) && (!state.off || c.off);
@@ -324,6 +329,7 @@
     if (state.q.trim() && lastShown === 0) reportEmpty(state.q, { page: 'home' });
   };
   input.addEventListener('input', () => {
+    wantPages();
     clearTimeout(debounce);
     debounce = setTimeout(() => {
       state.q = input.value;

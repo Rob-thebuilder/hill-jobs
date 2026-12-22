@@ -1206,15 +1206,17 @@ try {
         overflow: document.documentElement.scrollWidth > innerWidth,
       };
     })()`;
+    // Site pages come from search-pages.json, loaded when search is used: wait for it (up to 3 s).
+    const hitsWhenReady = async (pg) => { let x; for (let i = 0; i < 30; i++) { x = await pg.evaluate(HITS); if (x.shown) break; await sleep(100); } return x; };
     let p = await openPage(`${H}?q=welder`, { width: 320 });
-    let r = await p.evaluate(HITS);
+    let r = await hitsWhenReady(p);
     check('site search: "welder" (no employer) shows Get Trained welding schools', r.shown && r.links.some((h) => h.includes('get-trained/#t-') && h.includes('welding')), r.links.join(' '));
     check('site search: result links are 44 px tall and the page never scrolls sideways at 320 px', r.small === 0 && !r.overflow, JSON.stringify(r));
     await p.close();
 
     p = await openPage(H, { width: 390 });
     await p.type('federal resume');
-    r = await p.evaluate(HITS);
+    r = await hitsWhenReady(p);
     check('site search: typing "federal resume" shows resume help', r.shown && r.links.some((h) => h.includes('?tab=resume')), r.links.join(' '));
     await p.evaluate(`document.querySelector('#page-hits a[href*="#r-"]').click()`);
     // Smooth scrolling takes longer the further down the card is, so wait for it to stop (up to 4 s), not a fixed time.
@@ -1240,8 +1242,9 @@ try {
     await p.close();
 
     p = await openPage(`${ORIGIN}/employers/?q=apprentice`, { width: 390 });
-    r = await p.evaluate(HITS);
-    check('site search: the Employer Directory shows page results too, linking back with ../', r.shown && r.links.every((h) => h.startsWith('../')), r.links.join(' '));
+    r = await hitsWhenReady(p);
+    // Links resolve from the site root (search-pages.json), so none point inside /employers/.
+    check('site search: the Employer Directory shows page results too, linking back to the site\'s pages', r.shown && r.links.length && r.links.every((h) => { const u = new URL(h, `${ORIGIN}/employers/`); return u.origin !== ORIGIN || !u.pathname.startsWith('/employers/'); }), r.links.join(' '));
     await p.close();
 
     p = await openPage(`${H}?q=boeing`, { width: 390 });

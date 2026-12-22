@@ -191,6 +191,26 @@ export function worksiteText(w) {
   ].filter(Boolean).join(' · ');
 }
 
+/**
+ * search-pages.json: the site pages that search can find. Internal pages carry a path relative to the
+ * site root ("job-fairs/#ev-x", "?tab=resume"); outside pages carry their url. search.js resolvePages()
+ * turns paths into links for the page that loaded the file.
+ */
+export function searchPagesData(pages) {
+  return JSON.stringify({
+    pages: (pages || []).map((p) => ({
+      id: p.id,
+      kind: p.kind,
+      title: p.title,
+      context: p.context || '',
+      keywords: p.keywords,
+      text: p.text || '',
+      ...(p.url ? { url: p.url } : { path: p.path }),
+      ...(p.last ? { last: true } : {}),
+    })),
+  });
+}
+
 /* ---- Title Case (Rob's rule, Dec 2026): buttons, page and section titles, menu items, breadcrumbs,
    footer links and list titles. Following Rob's examples ("Leaving The Military, or a Veteran",
    "Who's Hiring At Hill AFB, and Where to Apply"), only a, an, and, but, or, nor, to, of and vs stay
@@ -334,8 +354,12 @@ export function validateCategoryTerms(synonyms) {
   return errors;
 }
 
-/** JSON for the page's search: synonyms plus each employer's searchable text. Safe inside <script>. */
-export function searchData(employers, synonyms, jobCounts, careerTitles = null, pages = null, prefix = './', home = false) {
+/**
+ * JSON for the page's search: synonyms plus each employer's searchable text. Safe inside <script>.
+ * The site pages (guides, events, training…) are not inlined: they live in search-pages.json, which the
+ * page loads the first time someone uses the search box (pagesUrl), to keep the home page light.
+ */
+export function searchData(employers, synonyms, jobCounts, careerTitles = null, pagesUrl = '') {
   const data = {
     synonyms: {
       groups: synonyms?.groups || [],
@@ -352,21 +376,7 @@ export function searchData(employers, synonyms, jobCounts, careerTitles = null, 
       titles: jobCounts?.titles?.[e.id] || careerTitles?.[e.id] || [],
     })),
   };
-  if (pages?.length) {
-    data.pages = pages.map((p) => ({
-      id: p.id,
-      kind: p.kind,
-      title: p.title,
-      context: p.context || '',
-      keywords: p.keywords,
-      text: p.text || '',
-      url: p.url || prefix + p.path,
-      ext: !!p.url,
-      // On the homepage, "?tab=…" and "#…" links switch tabs in place instead of reloading.
-      here: home && !p.url && /^[?#]/.test(p.path),
-      ...(p.last ? { last: true } : {}),
-    }));
-  }
+  if (pagesUrl) data.pagesUrl = pagesUrl;
   return JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 }
 
@@ -426,7 +436,7 @@ ${items}
 }
 
 /** All employers for a base on one page, grouped by type, A–Z within each group. Built at deploy time. */
-export function renderDirectory(baseId, base, allEmployers, site, template, jobCounts = null, synonyms = null, careerTitles = null, pages = null, nearby = null) {
+export function renderDirectory(baseId, base, allEmployers, site, template, jobCounts = null, synonyms = null, careerTitles = null, pagesFile = '', nearby = null) {
   const employers = allEmployers
     .filter((e) => e.base === baseId)
     .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true }));
@@ -460,7 +470,7 @@ ${list.map((e) => renderCard(e, site, jobCounts, 'h3', '../')).join('\n')}
     typeChips: renderChips(employers).typeChips,
     groups,
     nearby: renderNearby(nearby),
-    searchData: searchData(employers, synonyms, jobCounts, careerTitles, pages, '../'),
+    searchData: searchData(employers, synonyms, jobCounts, careerTitles, pagesFile ? `../${pagesFile}` : ''),
   });
 }
 
@@ -2905,7 +2915,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     catChips,
     whereChip,
     cards: employers.map((e) => renderCard(e, site, jobCounts, 'h2', prefix)).join('\n'),
-    searchData: searchData(employers, synonyms, jobCounts, careerTitles, extras.pages, prefix, true),
+    searchData: searchData(employers, synonyms, jobCounts, careerTitles, extras.pagesFile ? prefix + extras.pagesFile : ''),
     resourceCount: String((extras.resources || []).length),
     eventCount: String((extras.events || []).length),
     nextUp: renderNextUp(extras.events || []),
@@ -3179,6 +3189,10 @@ async function main() {
   extras.sponsor = siteSponsor;
   if (siteSponsor) console.log(`✓ sponsor box: ${siteSponsor.name} (labeled Sponsored)`);
   extras.pages = pageEntries(sitePagesFile.pages, { ...extras, jobTypes, missions, employers: data.employers }, trainingFile.training);
+  // The pages list goes in its own file, named with a hash of its contents so a new build is never
+  // served an old cached copy; the home and directory pages point to it (see searchData).
+  const pagesJson = searchPagesData(extras.pages);
+  extras.pagesFile = `search-pages.json?v=${createHash('sha256').update(pagesJson).digest('hex').slice(0, 10)}`;
 
   if (!contactReady(site) && !site.form) console.warn('WARN: no contact.web3formsKey or "form" config in data/site.json; "Suggest a change" and recruiter links are left out.');
   if (!contactReady(site)) console.warn('WARN: data/site.json has no contact.web3formsKey; the Let\'s Connect form is left out.');
@@ -3189,6 +3203,7 @@ async function main() {
   await cp(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), { recursive: true });
   await cp(path.join(ROOT, 'CNAME'), path.join(DIST, 'CNAME'));
   await writeFile(path.join(DIST, '.nojekyll'), '');
+  await writeFile(path.join(DIST, 'search-pages.json'), pagesJson);
 
   const gz = async (rel) => gzipSync(await readFile(path.join(DIST, rel))).length;
   const sharedAssets = ['assets/styles.css', 'assets/search.js', 'assets/app.js', 'assets/favicon.svg'];
@@ -3217,7 +3232,7 @@ async function main() {
   // Contractors and Employers: every Hill employer on one page, grouped by type.
   const dirTemplate = await readFile(path.join(ROOT, 'templates/employers.html'), 'utf8');
   await mkdir(path.join(DIST, 'employers'), { recursive: true });
-  await writeFile(path.join(DIST, 'employers', 'index.html'), withSecurityMeta(renderDirectory('hill', data.bases.hill, data.employers, site, dirTemplate, jobCounts, synonyms, careerTitles, extras.pages, nearbyFile.employers)));
+  await writeFile(path.join(DIST, 'employers', 'index.html'), withSecurityMeta(renderDirectory('hill', data.bases.hill, data.employers, site, dirTemplate, jobCounts, synonyms, careerTitles, extras.pagesFile, nearbyFile.employers)));
 
   // One page per Hill employer, linked from every card.
   const empTemplate = await readFile(path.join(ROOT, 'templates/employer.html'), 'utf8');

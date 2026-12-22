@@ -404,7 +404,48 @@
     return errors;
   }
 
+  /**
+   * Site pages for search (search-pages.json): turn each internal page's path, which is relative to the
+   * site root, into a link from the page that loaded the file. rootHref is the site root ("https://…/").
+   * On the homepage, "?tab=…" and "#…" links are marked here: they switch tabs in place.
+   */
+  function resolvePages(pages, rootHref, home) {
+    return (pages || []).map(function (p) {
+      var out = {};
+      for (var k in p) out[k] = p[k];
+      out.ext = !!p.url;
+      out.url = p.url || new URL(p.path, rootHref).href;
+      out.here = !!home && !p.url && /^[?#]/.test(p.path);
+      return out;
+    });
+  }
+
+  /**
+   * Load search-pages.json once, the first time a page needs it (someone uses the search box).
+   * Resolves to { index, byId }, or rejects if the file can't be read; then search shows employers only.
+   */
+  var pagesLoad = null;
+  function loadPages(pagesUrl, synonyms, home) {
+    if (!pagesLoad) {
+      var file = new URL(pagesUrl, location.href);
+      pagesLoad = fetch(file.href, { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('search-pages ' + r.status); return r.json(); })
+        .then(function (d) {
+          var pages = resolvePages(d.pages, new URL('./', file).href, home);
+          var byId = {};
+          pages.forEach(function (p) { byId[p.id] = p; });
+          var index = createIndex(pages.map(function (p) {
+            return { id: p.id, name: p.title, description: p.text, roles: p.keywords, titles: [], last: p.last };
+          }), synonyms);
+          return { index: index, byId: byId };
+        });
+    }
+    return pagesLoad;
+  }
+
   return {
+    resolvePages: resolvePages,
+    loadPages: loadPages,
     normalize: normalize,
     words: words,
     matchWords: matchWords,
