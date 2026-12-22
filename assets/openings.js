@@ -55,6 +55,17 @@
   let limit = PAGE;
   let listKey = null;
 
+  // A search that finds nothing tells us what's missing: Google Analytics gets the words (once per
+  // page view), never anything that looks like an email address or a long number. See /privacy/.
+  const reported = new Set();
+  const reportEmpty = (q, extra) => {
+    const term = q.trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 50);
+    if (!term || reported.has(term) || /@|\d{5,}/.test(term) || typeof gtag !== 'function') return;
+    reported.add(term);
+    gtag('event', 'search_no_results', { search_term: term, ...extra });
+  };
+  let emptyTimer = 0;
+
   const render = () => {
     let shown = 0;
     let unlisted = 0; // match the other filters, but list no pay
@@ -84,6 +95,9 @@
     emptyEl.hidden = shown !== 0;
     const any = !!(state.q.trim() || state.type || state.pay || state.fresh || state.cleared || state.kind || state.employer);
     resetBtn.hidden = !any;
+    // Reported once the box has been still for 1.5 seconds with no openings found.
+    clearTimeout(emptyTimer);
+    if (state.q.trim() && shown === 0) { const q = state.q; emptyTimer = setTimeout(() => reportEmpty(q, { page: 'openings' }), 1500); }
     if (typeSel.value !== state.type) typeSel.value = state.type;
     if (paySel && paySel.value !== state.pay) paySel.value = state.pay;
     if (payNote) {

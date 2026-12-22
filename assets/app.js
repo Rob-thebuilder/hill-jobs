@@ -224,6 +224,7 @@
     // Unfiltered, the tab already shows the total, so the count line is kept for screen readers only.
     countEl.classList.toggle('sr-only', !(q || state.type || state.cats.size || state.off));
     // A typo fix ("northrup" -> "northrop") says which word it searched instead.
+    lastShown = shown;
     const text = `${shown} employer${shown === 1 ? '' : 's'}${corrected && shown ? ` · showing results for “${corrected}”` : ''}`;
     if (countEl.textContent !== text) countEl.textContent = text;
     // While searching, hide the events strip so results sit closer to the search box, and show a
@@ -307,7 +308,21 @@
   let debounce = 0;
   let burstTimer = 0;
   let inBurst = false;
-  const endBurst = () => { inBurst = false; };
+  // A search that finds nothing tells us what's missing: Google Analytics gets the words (once per
+  // page view), never anything that looks like an email address or a long number. See /privacy/.
+  const reported = new Set();
+  const reportEmpty = (q, extra) => {
+    const term = q.trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 50);
+    if (!term || reported.has(term) || /@|\d{5,}/.test(term) || typeof gtag !== 'function') return;
+    reported.add(term);
+    gtag('event', 'search_no_results', { search_term: term, ...extra });
+  };
+  // When a typing burst ends, a search that found no employers is reported.
+  let lastShown = null;
+  const endBurst = () => {
+    inBurst = false;
+    if (state.q.trim() && lastShown === 0) reportEmpty(state.q, { page: 'home' });
+  };
   input.addEventListener('input', () => {
     clearTimeout(debounce);
     debounce = setTimeout(() => {
