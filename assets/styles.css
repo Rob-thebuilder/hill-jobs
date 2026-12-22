@@ -686,6 +686,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
   color: var(--amber); font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 4px;
 }
 .jump[hidden] { display: none; }
+#jump + #jump-openings { margin-top: 0; }
 
 /* ---------- "How hiring at Hill works" guide ---------- */
 .guide-lead { margin-top: .75rem; color: var(--muted); }

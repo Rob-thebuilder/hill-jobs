@@ -19,6 +19,25 @@
   const resetBtn = $('#reset');
   const resultsEl = $('#results');
   const jump = $('#jump');
+  // "N openings match “welder” →": the same search, run on today's openings (openings.json, loaded on
+  // the first search) with the Openings page's rules (match.js), so the number matches that page.
+  const jumpOpenings = $('#jump-openings');
+  const Match = window.WorkAtHillMatch;
+  let openingRows = null; // null: not loaded yet; false: couldn't load
+  let openingsLoading = false;
+  const loadOpenings = () => {
+    if (openingsLoading || !jumpOpenings || !Match) return;
+    openingsLoading = true;
+    fetch(new URL('openings.json', jumpOpenings.href), { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((data) => {
+        const rows = Array.isArray(data?.openings) ? data.openings.map((o) => ({ text: o.x || '', types: o.ty || [], kind: o.k, employer: o.e, fresh: !!o.new, cleared: !!o.c, pay: o.p || 0 })) : [];
+        Match.useSearch(rows, data?.syn || null);
+        openingRows = rows;
+      })
+      .catch(() => { openingRows = false; })
+      .then(() => render());
+  };
   const tabLinks = $$('.tab[data-tab]');
   const panels = $$('.panel[data-panel]');
   const tabsRow = $('.tabs-row');
@@ -219,6 +238,22 @@
         jump.replaceChildren(jumpText, arrow);
       }
       jump.hidden = !q || state.tab !== 'employers';
+    }
+    if (jumpOpenings) {
+      if (q && openingRows === null) loadOpenings();
+      const n = q && openingRows ? openingRows.filter((r) => Match.matches(r, { ...Match.empty(), q })).length : 0;
+      jumpOpenings.hidden = !n;
+      if (n) {
+        const href = `${new URL('./', jumpOpenings.href).pathname}?q=${encodeURIComponent(q)}`;
+        if (jumpOpenings.getAttribute('href') !== href) jumpOpenings.setAttribute('href', href);
+        const t = `${n} opening${n === 1 ? ' matches' : 's match'} “${q}”`;
+        if (jumpOpenings.firstChild?.textContent !== t) {
+          const arrow = document.createElement('span');
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.textContent = '→';
+          jumpOpenings.replaceChildren(t, arrow);
+        }
+      }
     }
 
     const filtersOn = !!(state.type || state.cats.size || state.off);

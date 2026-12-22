@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="{{prefix}}assets/styles.css">
 <script>document.documentElement.className = 'js';</script>
 <script src="{{prefix}}assets/search.js" defer></script>
+<script src="{{prefix}}assets/match.js" defer></script>
 <script src="{{prefix}}assets/app.js" defer></script>
 <script src="{{prefix}}assets/menus.js" defer></script>
 </head>
@@ -45,7 +46,8 @@
         <kbd class="slash" aria-hidden="true">/</kbd>
       </div>
       <a class="jump" id="jump" href="#results" hidden></a>
-      <p id="q-hint" class="sr-only">Search by employer or by job, like painter, LO, networking or admin. Training, resume help, events and hiring tips that match show above the employers. Results update as you type.</p>
+      <a class="jump" id="jump-openings" href="{{prefix}}openings/" hidden></a>
+      <p id="q-hint" class="sr-only">Search by employer or by job, like painter, LO, networking or admin. Training, resume help, events and hiring tips that match show above the employers, with a link to matching openings. Results update as you type.</p>
     </form>
     <div class="hero-actions">
       {{startRow}}

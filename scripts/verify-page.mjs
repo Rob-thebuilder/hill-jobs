@@ -722,6 +722,21 @@ try {
     check('openings: every filter button fits a 375 px phone (none cut off)', r.n > 0 && r.cut.length === 0 && r.sw <= r.cw + 1, JSON.stringify(r));
   }
 
+  // 11a-3g. Home search also links to matching openings, with the same count the Openings page shows.
+  {
+    const p = await openPage(`${ORIGIN}/`, { width: 390 });
+    await p.type('engineer');
+    await sleep(900);
+    const h = await p.evaluate(`(() => { const a = document.getElementById('jump-openings'); return { hidden: a.hidden, text: a.textContent, href: a.getAttribute('href'), h: Math.round(a.getBoundingClientRect().height) }; })()`);
+    await p.close();
+    const o = await openPage(`${ORIGIN}/openings/?q=engineer`, { width: 390 });
+    await sleep(300);
+    const c = await o.evaluate(`({ count: document.querySelector('#ocount').textContent, rows: document.querySelectorAll('#olist > li').length })`);
+    await o.close();
+    const n = Number((h.text.match(/^(\d+)/) || [])[1] || 0);
+    check('home search: "N openings match" links to the Openings page with the same count', c.rows === 0 ? h.hidden : (!h.hidden && n > 0 && c.count.startsWith(`${n} opening`) && /\/openings\/\?q=engineer$/.test(h.href) && h.h >= 44), JSON.stringify({ h, c }));
+  }
+
   // 11a-4. News stories show their first sentence with the rest a tap away; Building cards fold "So far".
   {
     const n = await openPage(`${ORIGIN}/news/`, { width: 390 });
