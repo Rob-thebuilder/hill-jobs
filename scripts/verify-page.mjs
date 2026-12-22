@@ -1542,7 +1542,7 @@ try {
         const q = await openPage(`${ORIGIN}/saved/`, { width: w, height: h });
         await sleep(400);
         const r2 = await q.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelector('h1').textContent, small: [...document.querySelectorAll('#saved-app button, .saved-open, .saved-job, .crumbs a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44), noindex: !!document.querySelector('meta[name="robots"][content="noindex"]') })`);
-        check(`saved page: fits ${w} px with 44 px buttons, and stays out of search engines`, r2.sw <= w && r2.h1 === 'Your saved jobs and searches' && r2.small.length === 0 && r2.noindex, JSON.stringify(r2).slice(0, 300));
+        check(`saved page: fits ${w} px with 44 px buttons, and stays out of search engines`, r2.sw <= w && r2.h1 === 'Your Saved Jobs and Searches' && r2.small.length === 0 && r2.noindex, JSON.stringify(r2).slice(0, 300));
         await q.close();
       }
       const rm = await openPage(`${ORIGIN}/saved/`, { width: 390 });

@@ -1054,7 +1054,7 @@ export function renderCleared(jobsById, employers, jobTypes, base, site, templat
     ? `${n} opening${n === 1 ? '' : 's'} near ${esc(label)} mention a clearance in the title, from ${countText(ranked.length)}. Checked <time datetime="${esc(today)}">${dateLabel(today)}</time>.`
     : `No opening titles mention a clearance today. The places below list many more cleared jobs.`;
   const cta = n
-    ? `    <p class="cl-cta"><a class="btn-jobs" href="../openings/?clearance=1">See all ${n} on the Openings page <span aria-hidden="true">→</span></a></p>\n`
+    ? `    <p class="cl-cta"><a class="btn-jobs" href="../openings/?clearance=1">See All ${n} On The Openings Page <span aria-hidden="true">→</span></a></p>\n`
     : '';
   const newest = n
     ? `  <section aria-labelledby="h-newest">
