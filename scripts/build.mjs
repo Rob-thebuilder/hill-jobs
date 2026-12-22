@@ -191,26 +191,6 @@ export function worksiteText(w) {
   ].filter(Boolean).join(' · ');
 }
 
-/**
- * search-pages.json: the site pages that search can find. Internal pages carry a path relative to the
- * site root ("job-fairs/#ev-x", "?tab=resume"); outside pages carry their url. search.js resolvePages()
- * turns paths into links for the page that loaded the file.
- */
-export function searchPagesData(pages) {
-  return JSON.stringify({
-    pages: (pages || []).map((p) => ({
-      id: p.id,
-      kind: p.kind,
-      title: p.title,
-      context: p.context || '',
-      keywords: p.keywords,
-      text: p.text || '',
-      ...(p.url ? { url: p.url } : { path: p.path }),
-      ...(p.last ? { last: true } : {}),
-    })),
-  });
-}
-
 /* ---- Title Case (Rob's rule, Dec 2026): buttons, page and section titles, menu items, breadcrumbs,
    footer links and list titles. Following Rob's examples ("Leaving The Military, or a Veteran",
    "Who's Hiring At Hill AFB, and Where to Apply"), only a, an, and, but, or, nor, to, of and vs stay
@@ -352,6 +332,26 @@ export function validateCategoryTerms(synonyms) {
     }
   }
   return errors;
+}
+
+/**
+ * search-pages.json: the site pages that search can find. Internal pages carry a path relative to the
+ * site root ("job-fairs/#ev-x", "?tab=resume"); outside pages carry their url. search.js resolvePages()
+ * turns paths into links for the page that loaded the file.
+ */
+export function searchPagesData(pages) {
+  return JSON.stringify({
+    pages: (pages || []).map((p) => ({
+      id: p.id,
+      kind: p.kind,
+      title: p.title,
+      context: p.context || '',
+      keywords: p.keywords,
+      text: p.text || '',
+      ...(p.url ? { url: p.url } : { path: p.path }),
+      ...(p.last ? { last: true } : {}),
+    })),
+  });
 }
 
 /**
