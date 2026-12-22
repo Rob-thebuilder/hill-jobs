@@ -212,15 +212,10 @@ button { font: inherit; }
 }
 .chip-label .hint { text-transform: none; letter-spacing: 0; font-weight: 600; }
 .chip-row {
-  display: flex; gap: .5rem;
-  overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch;
-  /* room for focus rings inside the scroller */
-  padding: 5px; margin: -5px;
-  scrollbar-width: thin;
+  /* Wraps onto a second line on a phone instead of scrolling sideways, so no button is cut off
+     at the screen edge ("Clearance in Title 24" was, after the Title Case change). */
+  display: flex; flex-wrap: wrap; gap: .5rem;
 }
-@media (min-width: 900px) { .chip-row { flex-wrap: wrap; overflow-x: visible; } }
 .chip {
   flex: 0 0 auto;
   scroll-snap-align: start;

@@ -714,6 +714,14 @@ try {
     check('about: "Link to Work At Hill" starts closed; #link-to-us opens it with both copy buttons', !a.open && !a.blurb && a.h >= 44 && a.after && b.open && b.blurb && b.copy === 2, JSON.stringify({ a, b }));
   }
 
+  // 11a-3f. Openings: every filter button fits on a 375 px phone, none cut off at the edge.
+  {
+    const p = await openPage(`${ORIGIN}/openings/`, { width: 375 });
+    const r = await p.evaluate(`(() => { const row = document.querySelector('.chip-row'); const out = [...row.querySelectorAll('button')].filter(b => b.checkVisibility()).map(b => ({ t: b.textContent.trim(), r: Math.round(b.getBoundingClientRect().right) })); return { cut: out.filter(b => b.r > innerWidth), sw: row.scrollWidth, cw: row.clientWidth, n: out.length }; })()`);
+    await p.close();
+    check('openings: every filter button fits a 375 px phone (none cut off)', r.n > 0 && r.cut.length === 0 && r.sw <= r.cw + 1, JSON.stringify(r));
+  }
+
   // 11a-4. News stories show their first sentence with the rest a tap away; Building cards fold "So far".
   {
     const n = await openPage(`${ORIGIN}/news/`, { width: 390 });
