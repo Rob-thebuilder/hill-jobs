@@ -344,9 +344,11 @@ button { font: inherit; }
 .badge-federal::before, .badge-free::before { background: var(--b-federal); }
 .card-top { align-items: center; flex-wrap: wrap; gap: 0 .5rem; }
 .card-top .badge + .kind::before, .card-top .badge + .news-date::before { content: "·"; margin-right: .5rem; color: var(--muted); }
+/* Titles and section headings are bold (700), not black (900): one step lighter reads calmer.
+   The page headline (.hero h1) stays black. */
 .card h2, .card h3 {
   margin-top: .6rem;
-  font-size: 1.35rem; line-height: 1.15; font-weight: 900; letter-spacing: -0.01em;
+  font-size: 1.35rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 .desc { margin-top: .4rem; color: var(--muted); }
@@ -515,9 +517,9 @@ button { font: inherit; }
 
 /* ---------- resume help + events panels ---------- */
 .panel.wrap { padding-top: 1.5rem; padding-bottom: 3rem; }
-.panel-intro h2 { font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; }
+.panel-intro h2 { font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
 .panel-intro p { margin-top: .5rem; color: var(--muted); max-width: 65ch; }
-.group-title { margin: 1.75rem 0 .75rem; font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: .5rem; }
+.group-title { margin: 1.75rem 0 .75rem; font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: .5rem; }
 .group-n { font-size: .8rem; padding: .2rem .5rem; border-radius: 999px; background: var(--tag-bg); color: var(--tag-text); }
 .note { margin: -.25rem 0 .9rem; color: var(--muted); font-size: .9rem; max-width: 70ch; }
 .res-grid, .annual-grid, .event-list, .more-cal { list-style: none; margin: 0; padding: 0; }
@@ -533,7 +535,7 @@ button { font: inherit; }
 .res-card { display: flex; flex-direction: column; padding: 1.1rem 1.1rem .5rem; }
 .card-top { gap: .5rem; align-items: center; flex-wrap: wrap; }
 .kind { font-size: .8rem; font-weight: 700; color: var(--muted); }
-.res-card h3, .train-card h4, .annual-card h3, .event-card h3 { margin: .5rem 0 0; font-size: 1.2rem; line-height: 1.2; font-weight: 900; overflow-wrap: anywhere; }
+.res-card h3, .train-card h4, .annual-card h3, .event-card h3 { margin: .5rem 0 0; font-size: 1.2rem; line-height: 1.2; font-weight: 700; overflow-wrap: anywhere; }
 .res-facts { margin: .75rem 0 0; display: grid; gap: .25rem; font-size: .9rem; }
 .res-facts div { display: flex; gap: .4rem; }
 .res-facts dt { font-weight: 800; }
@@ -630,7 +632,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
 /* Small "Privacy" links still get a full 44px tap target. */
 .signup-fine a, .fine a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; vertical-align: middle; }
 .signup { margin-bottom: 1.75rem; max-width: 640px; }
-.signup-title { font-size: 1.3rem; font-weight: 900; color: #fff; }
+.signup-title { font-size: 1.3rem; font-weight: 700; color: #fff; }
 .signup-lead { margin-top: .25rem; }
 .site-footer .signup-row input { background: #fff; color: #0f1b2d; border-color: #b8c1cf; }
 .site-footer .signup-fine, .site-footer .signup-fine a { color: #b4c0d3; }
@@ -724,13 +726,13 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .path-cards { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .75rem; }
 @media (min-width: 640px) { .path-cards { grid-template-columns: 1fr 1fr; } }
 .path-card { padding: .75rem 1rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
-.training .path-link { font-size: 1.2rem; font-weight: 900; }
+.training .path-link { font-size: 1.2rem; font-weight: 700; }
 .path-card p { margin: .25rem 0 .25rem; color: var(--muted); font-size: .95rem; }
 .path-card ul { margin: 0; padding-left: 1.25rem; }
 .path-also { margin: .75rem 0 0; }
 .path-also a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .train-path { margin-top: 2rem; padding-top: 1rem; border-top: 3px solid var(--line); }
-.path-title { margin: 0; font-size: 1.6rem; font-weight: 900; scroll-margin-top: 4.5rem; }
+.path-title { margin: 0; font-size: 1.6rem; font-weight: 700; scroll-margin-top: 4.5rem; }
 .path-intro { margin: .5rem 0 0; max-width: 70ch; }
 .section-checked { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
 .train-checked { margin-top: 1rem; max-width: 70ch; color: var(--muted); font-size: .95rem; }
@@ -777,7 +779,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .hero-small h1 { font-size: clamp(2rem, 8vw, 3rem); }
 .back-home { display: inline-flex; align-items: center; min-height: 44px; color: var(--amber); text-decoration: none; }
 .prose { padding-top: 1.5rem; padding-bottom: 3rem; max-width: 760px; }
-.prose h2 { margin-top: 1.75rem; font-size: 1.25rem; font-weight: 900; }
+.prose h2 { margin-top: 1.75rem; font-size: 1.25rem; font-weight: 700; }
 .prose p, .prose ul { margin-top: .6rem; }
 .prose li { margin-top: .35rem; }
 .prose .updated { margin-top: 0; font-size: .9rem; color: var(--muted); }
@@ -1037,7 +1039,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
 }
 .news-item:target { outline: 3px solid var(--amber); outline-offset: 2px; }
 .news-date { font-size: .85rem; font-weight: 700; color: var(--muted); }
-.news-item h3 { margin: .5rem 0 0; font-size: 1.2rem; line-height: 1.25; font-weight: 900; overflow-wrap: anywhere; }
+.news-item h3 { margin: .5rem 0 0; font-size: 1.2rem; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
 .news-summary { margin-top: .4rem; color: var(--text); }
 .news-links { padding-top: .35rem; }
 .news-item .meta { justify-content: flex-start; gap: 0 .5rem; }
@@ -1050,7 +1052,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
   background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--amber);
   border-radius: 14px; box-shadow: var(--shadow);
 }
-.signup-card h2 { font-size: 1.3rem; line-height: 1.2; font-weight: 900; }
+.signup-card h2 { font-size: 1.3rem; line-height: 1.2; font-weight: 700; }
 .signup-card-list { margin: .6rem 0 0; padding: 0; list-style: none; display: grid; gap: .3rem; }
 .signup-card-list li { position: relative; padding-left: 1.6rem; }
 .signup-card-list li::before {
@@ -1082,7 +1084,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
     --rc-ring-ok: #4ade80; --rc-ring-warn: #facc15; --rc-ring-bad: #f87171;
   }
 }
-.rc-page h2 { font-size: 1.25rem; font-weight: 900; line-height: 1.2; }
+.rc-page h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
 .rc-page h3 { margin: 1.25rem 0 .25rem; font-size: 1rem; font-weight: 800; }
 .rc-preview {
   margin-bottom: 1rem; padding: .75rem 1rem; border-radius: 10px;
@@ -1227,7 +1229,7 @@ mark.rc-n { background: var(--rc-bad-bg); color: var(--rc-bad); text-decoration:
 .btn-share:hover { border-color: var(--link); color: var(--link); }
 .share-row { margin-top: 1.5rem; }
 .got-hired { margin-top: 2rem; max-width: 760px; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
-.got-hired h2 { margin: 0; font-size: 1.2rem; line-height: 1.25; font-weight: 900; }
+.got-hired h2 { margin: 0; font-size: 1.2rem; line-height: 1.25; font-weight: 700; }
 .got-hired p { margin: .5rem 0 0; }
 .got-hired a { font-weight: 700; }
 
