@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
+  titleCase,
   validateMissions, missionEmployers, missionsFor, missionOpenings, missionPath, renderMission, renderMissionsIndex,
   renderJobsIndex, renderEmployerPage, jobTypeOpenings, pageEntries,
 } from '../scripts/build.mjs';
@@ -108,7 +109,7 @@ test('/jobs/ index shows live openings per type and links to programs', () => {
   const coat = jobTypes.types.find((t) => t.id === 'painting-coatings');
   const n = jobTypeOpenings(coat, data.employers, jobs).length;
   assert.ok(n >= 1);
-  assert.match(html, new RegExp(`${coat.name.replace(/[&]/g, '&amp;').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</a> <span class="jt-n">\\d+ employers · ${n} opening`));
+  assert.match(html, new RegExp(`${titleCase(coat.name).replace(/[&]/g, '&amp;').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</a> <span class="jt-n">\\d+ employers · ${n} opening`));
   assert.match(html, /id="jg-programs"/);
   for (const x of missions.missions) assert.ok(html.includes(`href="../programs/${x.id}/"`), x.id);
   // Without openings data it still renders, with employer counts only.

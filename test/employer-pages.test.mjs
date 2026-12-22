@@ -17,7 +17,7 @@ test('every Hill employer gets a page with one h1, its name, a canonical URL and
     const name = e.name.replace(/&/g, '&amp;');
     assert.equal((html.match(/<h1>/g) || []).length, 1, e.id);
     assert.ok(html.includes(`<h1>${employerHeading(e, data.bases.hill).replace(/&/g, '&amp;')}</h1>`), e.id);
-    assert.equal((employerHeading(e, data.bases.hill).match(/\bjobs\b/g) || []).length, 1, e.id);
+    assert.equal((employerHeading(e, data.bases.hill).match(/\bjobs\b/gi) || []).length, 1, e.id);
     assert.equal((employerHeading(e, data.bases.hill).match(/\bHill\b/g) || []).length, 1, e.id);
     assert.ok(html.includes(`<link rel="canonical" href="https://workathill.com${employerPath(e)}">`), e.id);
     assert.ok(html.includes(`href="${e.jobsUrl.replace(/&/g, '&amp;')}" target="_blank" rel="noopener"`), e.id);

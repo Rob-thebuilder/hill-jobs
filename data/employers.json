@@ -215,7 +215,7 @@
     {
       "id": "air-force-civilian-hill",
       "base": "hill",
-      "name": "Air Force civilian jobs at Hill",
+      "name": "Air Force Civilian Jobs At Hill",
       "type": "federal",
       "description": "Ogden Air Logistics Complex depot, 75th Air Base Wing, and Hill's aircraft and ICBM program offices",
       "categories": [
@@ -296,7 +296,7 @@
     {
       "id": "af-civilian-career-training",
       "base": "hill",
-      "name": "Air Force Civilian Career Training (PALACE Acquire, PCIP, interns)",
+      "name": "Air Force Civilian Career Training (PALACE Acquire, PCIP, Interns)",
       "type": "federal",
       "description": "Paid Air Force intern and trainee programs (PALACE Acquire, Copper Cap, PCIP) with positions at Hill",
       "categories": [
@@ -447,7 +447,7 @@
     {
       "id": "419th-fighter-wing",
       "base": "hill",
-      "name": "419th Fighter Wing (Air Force Reserve technicians)",
+      "name": "419th Fighter Wing (Air Force Reserve Technicians)",
       "type": "federal",
       "description": "Reserve F-35 wing hiring civil-service Air Reserve Technicians for aircraft maintenance. Reserve membership required",
       "categories": [

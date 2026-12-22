@@ -221,7 +221,7 @@ test('who an event is for: shown when the host states it, on that date only', as
   const list = upcoming(events, '2026-12-17');
   assert.match(renderEventsPanel(list, [], ''), /<p class="ev-audience"><strong>Veteran only<\/strong>, per Warrior Revival<\/p>/);
   const strip3 = renderNextUp(list);
-  assert.match(strip3, /Ogden · Meet &amp; greet · Veteran only/);
+  assert.match(strip3, /Ogden · Meet &amp; Greet · Veteran only/);
   assert.match(strip3, /<span class="nu-title">Veteran only: Military Networking/);
   assert.ok(!renderEventsPanel(upcoming(events, '2026-12-28'), [], '').includes('Veteran only'), 'later dates are not labeled until the host says so');
 });
