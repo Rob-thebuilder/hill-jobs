@@ -304,7 +304,7 @@ export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, 
   parts.push(`<p>Work At Hill is an independent directory and is not affiliated with or endorsed by the U.S. Air Force, the Department of Defense, or any listed employer. <a href="${root}/privacy/">Privacy</a></p>`);
 
   const [, m, d] = sendDate.split('-').map(Number);
-  const subject = `Hill jobs this week (${MONTHS[m - 1]} ${d}): ${fresh ? `${newCount} new job${newCount === 1 ? '' : 's'}` : 'new jobs'} and ${events.length} event${events.length === 1 ? '' : 's'}`;
+  const subject = `Hill Jobs This Week (${MONTHS[m - 1]} ${d}): ${fresh ? `${newCount} New Job${newCount === 1 ? '' : 's'}` : 'New Jobs'} and ${events.length} Event${events.length === 1 ? '' : 's'}`;
   const preview = issue ? issue.headline : 'New jobs and job fairs around Hill AFB';
   return { subject, preview, body: parts.join('\n'), newCount, eventCount: events.length, warnings };
 }

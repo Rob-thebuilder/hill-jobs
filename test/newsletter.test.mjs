@@ -171,7 +171,7 @@ test('a planned issue has all six sections in order, filled from the data files'
   assert.match(e.body, /Thu, Jan 14<\/strong>: <a href="https:\/\/jobs\.utah\.gov\/">Utah Statewide Virtual Job Fair<\/a> · Online \(statewide\)/);
   assert.ok(!e.body.includes('Far Future Fair') && !e.body.includes('Last Week'));
   assert.match(e.body, /not affiliated with or endorsed by/);
-  assert.equal(e.subject, 'Hill jobs this week (Jan 5): 2 new jobs and 1 event');
+  assert.equal(e.subject, 'Hill Jobs This Week (Jan 5): 2 New Jobs and 1 Event');
   assert.equal(e.preview, issue1.headline);
   assert.deepEqual(e.warnings, []);
 });
@@ -202,12 +202,12 @@ test('job titles from careers sites cannot inject template code or HTML', () => 
 test('first run says the new-jobs list starts next week', () => {
   const e = build({ current: snapshot({ kihomac: ['Machinist'] }), previous: null });
   assert.match(e.body, /Starting next week, this section lists the jobs posted since the last email/);
-  assert.match(e.subject, /new jobs and 0 events/);
+  assert.match(e.subject, /: New Jobs and 0 Events/);
 });
 
 test('the draft issue has the paste checklist, warnings, and stays under GitHub\'s size limit', () => {
   const md = renderDraftIssue({ email: build(), sendDate: '2027-01-05', previewUrl: 'https://github.com/x/y/actions/runs/1' });
-  assert.match(md, /post title: `Hill jobs this week \(Jan 5\)/);
+  assert.match(md, /post title: `Hill Jobs This Week \(Jan 5\)/);
   assert.match(md, /schedule it for \*\*Tue, Jan 5, 6:00 a\.m\.\*\* Mountain/);
   assert.match(md, /\[this run\]\(https:\/\/github\.com\/x\/y\/actions\/runs\/1\)/);
   assert.match(md, /---\n\n<h2>Happy New Year/);
@@ -243,7 +243,7 @@ test('weekly-email.mjs writes the planned preview, and no draft issue before bee
     assert.match(r.text, /Send date: 2027-01-05 \(plan: "Happy New Year/);
     assert.match(r.text, /1 new job titles since last week/);
     const html = await readFile(out, 'utf8');
-    assert.match(html, /^<!-- Subject: Hill jobs this week \(Jan 5\): 1 new job and 0 events -->/);
+    assert.match(html, /^<!-- Subject: Hill Jobs This Week \(Jan 5\): 1 New Job and 0 Events -->/);
     assert.match(html, /Aerospace Coater/);
     assert.match(html, /Employer spotlight: Air Force Civilian Career Training/);
     if (!newsletterReady(baseSite)) {
