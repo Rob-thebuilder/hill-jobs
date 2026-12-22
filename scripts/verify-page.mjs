@@ -275,13 +275,18 @@ try {
     let t = await p.evaluate(TABSTATE);
     check('tabs: Employers is the default tab, with ARIA tab roles', t.visible === 'employers' && t.selected === 'employers' && t.roles === 'tablist/tab/tabpanel', JSON.stringify(t));
     // Phones show the same counts as desktop (Rob, Dec 22), and all three tabs still fit on one line.
+    // Measured in Arial (Liberation Sans on Linux, which Chrome always installs): phones use San Francisco or
+    // Roboto, which are as narrow or narrower, while a bare Linux machine falls back to the much wider DejaVu Sans.
+    // The badges are also set to a three-digit employer count and two-digit resume and event counts, for headroom.
     for (const w of [320, 340, 375, 390, 1280]) {
-      const tp = w === 390 ? p : await openPage(H, { width: w });
-      const r = await tp.evaluate(`(() => { const row = document.querySelector('.tabs-row'); return {
+      const tp = await openPage(H, { width: w });
+      const r = await tp.evaluate(`(() => { document.documentElement.style.setProperty('--font', 'Arial, "Liberation Sans"');
+        const ns = [...document.querySelectorAll('.tab-n')]; ['123', '17', '24'].forEach((v, i) => { if (ns[i]) ns[i].textContent = v; });
+        const row = document.querySelector('.tabs-row'); return {
         shown: [...document.querySelectorAll('.tab-n')].filter(n => n.getClientRects().length && /^\\d+$/.test(n.textContent.trim())).length,
         fits: row.scrollWidth <= row.clientWidth, page: document.documentElement.scrollWidth <= innerWidth }; })()`);
       check(`tabs: the employer, resume and event counts show and all three tabs fit at ${w}px`, r.shown === 3 && r.fits && r.page, JSON.stringify(r));
-      if (tp !== p) await tp.close();
+      await tp.close();
     }
     await p.evaluate(click('#tab-resume'));
     t = await p.evaluate(TABSTATE);
