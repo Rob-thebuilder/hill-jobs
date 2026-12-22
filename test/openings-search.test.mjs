@@ -54,3 +54,18 @@ test('without useSearch, the filter box falls back to word starts', () => {
   const rs = rows();
   assert.equal(find(rs, 'mech').length, 3);
 });
+
+test('everyday words reach the words titles use (data/synonyms.json)', () => {
+  const t = ['Senior Software Engineer Draper', 'Manager Software Engineering 3 Northrop Grumman', 'Systems Administrator DLA', 'Database Administrator Lockheed Martin',
+    'Sr Principal Systems Engineer Northrop Grumman', 'Custodian 75th Force Support Squadron', 'Information System Security Officer (ISSO) BAE Systems', 'Security Officer Hill AFB'];
+  const rs = t.map((x, i) => ({ id: String(i), text: S.normalize(x), types: [], kind: '', employer: '', fresh: false, cleared: false, pay: 0 }));
+  M.useSearch(rs, synonyms);
+  const f = (q) => rs.filter((r) => M.matches(r, { ...M.empty(), q })).map((r) => t[Number(r.id)]);
+  assert.deepEqual(f('developer'), ['Senior Software Engineer Draper']);
+  assert.deepEqual(f('software engineer'), ['Senior Software Engineer Draper', 'Manager Software Engineering 3 Northrop Grumman']);
+  assert.deepEqual(f('sysadmin'), ['Systems Administrator DLA']);
+  assert.deepEqual(f('dba'), ['Database Administrator Lockheed Martin']);
+  assert.deepEqual(f('senior engineer'), ['Senior Software Engineer Draper', 'Sr Principal Systems Engineer Northrop Grumman']);
+  assert.deepEqual(f('janitor'), ['Custodian 75th Force Support Squadron']);
+  assert.deepEqual(f('isso'), ['Information System Security Officer (ISSO) BAE Systems']);
+});
