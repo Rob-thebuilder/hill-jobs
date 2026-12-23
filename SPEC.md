@@ -178,8 +178,8 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
 - **Phone search:** while a search is active, a "See N employers ↓" link appears under the search box. Pressing Search (Enter) closes the keyboard and scrolls the result count into view, below the sticky tabs. A search for "remote" or "telework" that finds nothing says that Hill jobs are rarely remote and points to USAJOBS' remote filter.
 
 ## 4b. More ways to find Hill jobs (`data/programs.json`)
-- **What's listed:** programs and job boards that cover many employers, for example Pathways searches at Hill on USAJOBS, DoD SkillBridge, the Utah Aerospace Pathway, ClearanceJobs' Hill AFB search, and Ogden-Weber Tech's public job board.
-- **Where:** a one-line bar at the bottom of the Employers tab, after the employer grid ("More ways to find Hill jobs · 8 programs and job boards: …"). It opens (a `<details>`) to the grouped cards. That keeps three tabs, which all fit at 320 px.
+- **What's listed:** programs and job boards that cover many employers, for example Pathways searches at Hill on USAJOBS, DoD SkillBridge, the Utah Aerospace Pathway, ClearanceJobs' Hill AFB search, and Ogden-Weber Tech's public job board. Also volunteering at the Hill Aerospace Museum (Dec 23, 2026): on base, beside active-duty Airmen, and federal postings credit volunteer work; it's on the veteran Start page too.
+- **Where:** a one-line bar at the bottom of the Employers tab, after the employer grid ("More ways to find Hill jobs · 9 programs and job boards: …"). It opens (a `<details>`) to the grouped cards. That keeps three tabs, which all fit at 320 px.
   - It's linked from the search empty state ("More ways to find Hill jobs ↓") and from the footer; both links open the Employers tab at the bar and open it.
   - Without JavaScript, it shows as part of the Employers section.
 - **Each entry:** grouped by kind (Programs, Job boards, State services, On-base help, College job boards), A–Z, with a name link (new tab), a one-line "who it's for" (≤100 characters) and the month it was checked.

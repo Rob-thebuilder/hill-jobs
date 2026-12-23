@@ -12,6 +12,7 @@
         { "ref": "resource:va-vre", "note": "VA help with training, school and finding work for veterans with a VA disability rating of 10% or more." },
         { "ref": "resource:hill-mfrc" },
         { "ref": "resource:dws-veterans" },
+        { "ref": "program:hill-museum-volunteer", "note": "Volunteer on base and meet people who already work at Hill. Federal postings count volunteer work as experience if your resume lists hours per week." },
         { "ref": "guide:applying", "note": "What a federal announcement asks of you, step by step." },
         { "ref": "guide:interviews", "note": "What federal panel interviews look like, how to answer, and where to practice for free." },
         { "ref": "guide:commute", "note": "FrontRunner, vanpools, and the transit benefit that helps pay for them if you work for the Defense Department." },

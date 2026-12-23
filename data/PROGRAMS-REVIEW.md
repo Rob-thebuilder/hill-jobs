@@ -29,3 +29,9 @@ Checked 2026-11-09. Every listed link returned HTTP 200 in the link check. **On 
 |---|---|---|
 | USAJOBS: Hill jobs open to people with disabilities (`hp=disability`) | Same URL pattern as the Pathways entries; DISABILITY is the hiring-path code in the [USAJOBS code list](https://developer.usajobs.gov/api-reference/get-codelist-hiringpaths) | Results load by script, so a non-browser fetch shows "0". Open it in a browser to see the current count. |
 | Workforce Recruitment Program (WRP) | [DOL WRP students page](https://www.dol.gov/agencies/odep/wrp/students): fall 2026 cycle; [eligibility](https://www.dol.gov/agencies/odep/wrp/resources/WRP-Applicant-Eligibility) requires Schedule A eligibility | National, not Hill-specific (the Nov 9 rule skipped national programs). Included because it feeds federal internships and hires, Air Force included, and is the main path for students with disabilities. Drop it if you'd rather keep the list Hill-only. |
+
+## Added 2026-12-23 (veterans: volunteer on base)
+
+| Listed | Why it's current | Note |
+|---|---|---|
+| Volunteer At Hill Aerospace Museum (aerospaceutah.org/museum/volunteers/) | Opened 2026-12-23: "Third Quarter 2026" Volunteer of the Quarter; application packet dated Mar 2026 (00_Vol-Packet_Mar26_v6.pdf); 150+ active volunteers including active-duty Air Force; roles: docent, tour guide, facilities, gift shop, education, restoration | Rob's idea (Dec 23), after a talk about veteran volunteering. On the veteran Start page, with the hiring reason: meet people who work at Hill, and federal postings credit volunteer work. Volunteer coordinator Phil Butler, 801-777-2468, as listed on the museum's own page (not shown on the site). The page lists no requirements beyond age; base access isn't mentioned, so the site doesn't claim any. National veteran volunteer groups (Team Rubicon, Team RWB) left off: nothing Hill-specific, and no Davis/Ogden chapter confirmed on their own sites. |
