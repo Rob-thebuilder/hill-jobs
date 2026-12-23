@@ -48,5 +48,5 @@ Each card now shows "So far" and "Next". Every step reuses a fact already in the
 
 - **T-7A hangar and egress shop:** "Design under way" (Nov 10, 2026) comes from the same USACE Nov 10 statement as the East Campus card, so `updated` moved to 2026-11-10 for both.
 - **"Builder chosen"** is as far as the page goes. No company name, contract number or value.
-- **Draper:** "We found no announcement as of December 15, 2026." Recheck in January, then change the text or the date.
+- **Draper:** "We found no announcement as of December 15, 2026." Recheck in January, then change the text or the date. **Dec 23, 2026 (news task):** still no opening found. Draper's Apr 22, 2025 release (opened today) still says "scheduled for completion in Fall of 2026"; its Aug 8, 2025 release repeats that; web searches found no ribbon cutting. The news item `draper-groundbreaking` now says no opening had been announced as of Dec 23, 2026. The card is unchanged.
 - **Northrop Legacy Building:** the Davis Journal's "construction from Aug 2026" is left out, because no source confirms that it started on time.
