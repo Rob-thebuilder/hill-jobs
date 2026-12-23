@@ -407,7 +407,7 @@ date,kind,id,openings,new
 2026-12-23,job-type,fire-police-security,2,1
 2026-12-23,job-type,healthcare,1,0
 2026-12-23,job-type,internships-entry,7,1
-2026-12-23,job-type,it-cybersecurity,39,4
+2026-12-23,job-type,it-cybersecurity,38,3
 2026-12-23,job-type,logistics-supply,10,5
 2026-12-23,job-type,ndi-quality,3,0
 2026-12-23,job-type,retail-food,4,0
@@ -417,5 +417,5 @@ date,kind,id,openings,new
 2026-12-23,program,depot,1,0
 2026-12-23,program,f-16,3,0
 2026-12-23,program,f-35,1,0
-2026-12-23,program,icbm-sentinel,289,20
-2026-12-23,program,networks-data-centers,8,2
+2026-12-23,program,icbm-sentinel,291,22
+2026-12-23,program,networks-data-centers,7,1
