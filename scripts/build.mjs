@@ -2578,7 +2578,7 @@ function renderEvent(e, anchor = '') {
 ${e.type === 'job-fair' ? '' : `<span class="badge badge-ev badge-ev-${esc(e.type)}">${esc(EVENT_TYPES[e.type] || 'Event')}</span>\n`}<h3 id="${esc(id)}">${esc(e.title)}</h3>
 <p class="ev-when"><time datetime="${esc(e.start)}">${eventWhen(e)}</time>${repeats}</p>
 ${where ? `<p class="ev-where">${esc(where)}</p>` : ''}
-${e.audience ? `<p class="ev-audience"><strong>${esc(e.audience)}</strong>, per ${esc(e.audienceBy)}</p>\n` : ''}<p class="ev-host">Listed by ${esc(e.host)}</p>
+${e.audience ? `<p class="ev-audience"><strong>${esc(e.audience)}</strong>, per ${esc(e.audienceBy)}</p>\n` : ''}${e.details ? `<p class="ev-details">${esc(e.details)}</p>\n` : ''}<p class="ev-host">Listed by ${esc(e.host)}</p>
 <a class="ev-link" href="${esc(e.url)}" target="_blank" rel="noopener">Event details<span class="sr-only"> for ${esc(e.title)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
@@ -2777,6 +2777,7 @@ export function validateEvents(file, sourcesFile) {
     if (!isText(e?.city, 60) || !isText(e?.host, 80)) errors.push(`${at}: city and host are required`);
     if (!isHttps(e?.url) || !isHttps(e?.sourceUrl)) errors.push(`${at}: url and sourceUrl must be https`);
     if (!isHttps(e?.hostUrl)) errors.push(`${at}: hostUrl (the host's own home page) is required and must be https`);
+    if (e?.details != null && !isText(e.details, 200)) errors.push(`${at}: details must be text (≤200)`);
   }
   for (const h of sourcesFile?.hosts || []) {
     if (!isText(h?.name, 80) || !isHttps(h?.url)) errors.push(`event-sources.json: host "${h?.name}" needs a name and an https url`);
@@ -2884,7 +2885,7 @@ export function pageEntries(sitePages, extras = {}, training = []) {
   for (const e of extras.events || []) {
     out.push({
       id: `ev-${e.id}`, kind: 'Event', title: e.title, context: [eventWhen(e).split(' · ')[0], e.city].filter(Boolean).join(' · '),
-      path: `job-fairs/#ev-${encodeURIComponent(e.id)}`, keywords: [EVENT_TYPES[e.type]].filter(Boolean), text: [e.host, e.audience].filter(Boolean).join('. '),
+      path: `job-fairs/#ev-${encodeURIComponent(e.id)}`, keywords: [EVENT_TYPES[e.type]].filter(Boolean), text: [e.host, e.audience, e.details].filter(Boolean).join('. '),
     });
   }
   return out;

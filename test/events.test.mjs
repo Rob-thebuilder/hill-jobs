@@ -226,6 +226,17 @@ test('who an event is for: shown when the host states it, on that date only', as
   assert.ok(!renderEventsPanel(upcoming(events, '2026-12-28'), [], '').includes('Veteran only'), 'later dates are not labeled until the host says so');
 });
 
+test('a curated event can carry a short details line, escaped and checked', () => {
+  const base = { id: 'x-fair', title: 'X Fair', type: 'job-fair', start: '2027-01-07T10:00', city: 'Ogden, UT', host: 'Host', hostUrl: 'https://h.example/', url: 'https://h.example/e', sourceUrl: 'https://h.example/e' };
+  assert.deepEqual(validateEvents({ events: [{ ...base, details: 'Prep workshop the day before.' }], annual: [] }, eventSources), []);
+  assert.match(validateEvents({ events: [{ ...base, details: 'x'.repeat(201) }], annual: [] }, eventSources).join(), /details must be text/);
+  const html = renderEventsPanel(upcoming([{ ...base, details: 'Bring <3 resumes' }], '2027-01-01'), [], '');
+  assert.match(html, /<p class="ev-details">Bring &lt;3 resumes<\/p>/);
+  assert.ok(!renderEventsPanel(upcoming([base], '2027-01-01'), [], '').includes('ev-details'), 'no empty line without details');
+  const fair = eventsFile.events.find((e) => e.id === 'utah-virtual-job-fair-2027-01');
+  assert.match(fair.details, /Prep workshop the day before/);
+});
+
 test('the page has three tabs and three panels, with counts', async () => {
   const data = await read('data/employers.json');
   const site = await read('data/site.json');
