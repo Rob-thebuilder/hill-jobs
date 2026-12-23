@@ -72,6 +72,15 @@
       "url": "https://www.dol.gov/agencies/odep/wrp/students",
       "verified": "2026-12",
       "sourceUrl": "https://www.dol.gov/agencies/odep/wrp/resources/WRP-Applicant-Eligibility"
+    },
+    {
+      "id": "hill-museum-volunteer",
+      "name": "Volunteer At Hill Aerospace Museum",
+      "kind": "program",
+      "who": "On-base volunteer work beside active-duty Airmen: tours, education, facilities, aircraft restoration",
+      "url": "https://www.aerospaceutah.org/museum/volunteers/",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.aerospaceutah.org/museum/volunteers/"
     }
   ]
 }
