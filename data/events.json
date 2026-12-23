@@ -15,6 +15,18 @@
       "sourceUrl": "https://calendar.time.ly/m8f731qv/stream;event=78530265;instance=20270107100000?lang=en-US"
     },
     {
+      "id": "dws-ai-literacy-2026-12",
+      "title": "AI Literacy for Job Seekers",
+      "type": "workshop",
+      "start": "2026-12-29T10:00",
+      "city": "Online (statewide)",
+      "host": "Utah Department of Workforce Services",
+      "hostUrl": "https://jobs.utah.gov/",
+      "details": "Session 1: using AI tools to target jobs, research employers, build a resume and prepare for interviews. Register in My Job Search at jobs.utah.gov; Session 2 follows.",
+      "url": "https://calendar.time.ly/m8f731qv/stream;event=78545806;instance=20261229100000?lang=en-US",
+      "sourceUrl": "https://calendar.time.ly/m8f731qv/stream;event=78545806;instance=20261229100000?lang=en-US"
+    },
+    {
       "id": "weber-spring-fair-2027-01",
       "title": "Weber State Spring Career & Internship Fair",
       "type": "job-fair",
@@ -164,7 +176,7 @@
       "id": "dws-online-workshops",
       "title": "Free online job-search workshops",
       "type": "workshop",
-      "timing": "Every Tuesday at 1 p.m. (\"Find a Job You Love\"), plus a live resume critique the first Tuesday of each month at noon. Register at jobs.utah.gov",
+      "timing": "Online, statewide: \"AI Literacy for Job Seekers\" and other job-skills classes. Register in My Job Search at jobs.utah.gov",
       "host": "Utah Department of Workforce Services",
       "url": "https://jobs.utah.gov/department/events.html",
       "sourceUrl": "https://calendar.time.ly/m8f731qv/stream"
