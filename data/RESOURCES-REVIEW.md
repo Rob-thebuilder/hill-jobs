@@ -133,3 +133,6 @@ Found in the Dec 7 job-search leads sweep (Reddit couldn't be read, so city, cou
 
 ## Dec 20, 2026: Hill hiring event card
 - The OO-ALC held a skilled-trades hiring event on Apr 7, 2026 at the Davis Conference Center (walk-ins welcome; electronic mechanic, electrical equipment repairer, sheet metal, electroplating, aircraft painter, composites). Two sources agree on the date: Layton City Economic Development (lcecon.laytoncityutah.gov/career-opportunities-await-at-the-ogden-air-logistics-complex/, read in a browser Dec 20) and OTECH's job board listing (jobs.otech.edu, posted Mar 11, 2026). The card said "last held Jan 16, 2025"; it now names both events. Layton's page says "Monday, April 7", but Apr 7, 2026 was a Tuesday, so the card gives no weekday. The card's sourceUrl now points to the Layton page.
+
+## Dec 23, 2026: Job Fairs resume line
+- "Before You Go" on /job-fairs/ said a federal resume is longer and more detailed than a contractor one, which is out of date. It now says to keep it to two pages because USAJOBS won't accept a longer one. Source: [USAJOBS help](https://usajobshelp.opm.gov/hc/en-us/articles/52879511643411-How-to-add-a-resume-to-your-profile): a resume must be "two pages or less", and a built one that runs longer can't be saved to the profile.
