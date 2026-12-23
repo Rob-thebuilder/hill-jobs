@@ -160,7 +160,7 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
 ### Events (`data/events.json`, `data/event-sources.json`)
 - **Covers:** job fairs, resume workshops and meet-and-greets at Hill AFB or in Northern Utah (the same `data/locations.json` rule as §6). Types: Job fair, Workshop, Meet & greet.
 - **Where events come from:**
-  - **Curated events** in `data/events.json`, with `start` as `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM` Mountain Time.
+  - **Curated events** in `data/events.json`, with `start` as `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM` Mountain Time. An optional `details` line (≤200 characters) shows on the card under the place, for what the host's own page or flyer adds: who can come, how to register, a prep session. Search finds it too.
   - **Calendars read at every build:** public calendars using The Events Calendar REST API (Ogden-Weber Tech, Utah Veterans and Military Affairs, Air Force Civilian Service). An event is kept only if its title or category is job-related (`keywords`) and it's nearby, or its title names Hill AFB.
   - **The same polite reading rules as §6:** robots.txt first, a named user agent, timeouts. A failure only drops that calendar.
 - **What shows:**

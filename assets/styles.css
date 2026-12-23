@@ -569,7 +569,7 @@ button { font: inherit; }
 .ev-body { min-width: 0; flex: 1; }
 .ev-when { margin-top: .35rem; font-weight: 700; }
 .ev-repeats { font-weight: 600; color: var(--muted); }
-.ev-audience { margin-top: .15rem; }
+.ev-audience, .ev-details { margin-top: .15rem; }
 .ev-where, .ev-host, .annual-timing { margin-top: .15rem; color: var(--muted); }
 /* Who listed it: small print. Cards label the kind of event only when it isn't a job fair. */
 .ev-host { font-size: .85rem; }
