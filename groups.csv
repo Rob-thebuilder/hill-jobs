@@ -402,7 +402,7 @@ date,kind,id,openings,new
 2026-12-23,job-type,avionics-electronics,3,0
 2026-12-23,job-type,business-finance,16,4
 2026-12-23,job-type,custodial-facilities,7,0
-2026-12-23,job-type,engineering,478,28
+2026-12-23,job-type,engineering,480,30
 2026-12-23,job-type,environmental,2,0
 2026-12-23,job-type,fire-police-security,2,1
 2026-12-23,job-type,healthcare,1,0
@@ -417,5 +417,5 @@ date,kind,id,openings,new
 2026-12-23,program,depot,1,0
 2026-12-23,program,f-16,3,0
 2026-12-23,program,f-35,1,0
-2026-12-23,program,icbm-sentinel,291,22
+2026-12-23,program,icbm-sentinel,292,24
 2026-12-23,program,networks-data-centers,7,1
