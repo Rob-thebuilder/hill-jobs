@@ -8,6 +8,7 @@
 //   --site F     use site settings from F instead of data/site.json (previews)
 //   --out DIR    write the site somewhere other than dist/
 // Env (from .env locally, Actions secrets in CI): USAJOBS_API_KEY, USAJOBS_EMAIL
+import { readEmployerRecords, employerRecord } from './lib/employer-record.mjs';
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -178,6 +179,29 @@ export function openJobsLine(id, jobCounts) {
   if (!Number.isInteger(n)) return '';
   const what = n === 0 ? 'No open jobs right now' : `<strong>${n}</strong> open job${n === 1 ? '' : 's'}`;
   return `<p class="open-jobs">${what} <span class="checked">· checked <time datetime="${esc(jobCounts.checkedAt)}">${dateLabel(jobCounts.checkedAt)}</time></span></p>\n`;
+}
+
+/** "Dec 4–24, 2026", "Nov 28 – Dec 5, 2026" or "Dec 28, 2026 – Jan 5, 2027". */
+export function dayRangeLabel(a, b) {
+  if (a === b) return dateLabel(a);
+  const [ay, am, ad] = a.split('-').map(Number);
+  const [by, bm, bd] = b.split('-').map(Number);
+  if (ay !== by) return `${dateLabel(a)} – ${dateLabel(b)}`;
+  if (am !== bm) return `${MONTHS[am - 1]} ${ad} – ${MONTHS[bm - 1]} ${bd}, ${by}`;
+  return `${MONTHS[am - 1]} ${ad}–${bd}, ${by}`;
+}
+
+/**
+ * The employer page's "Hiring record" line (SPEC §4b-3): different Hill-area job titles the daily
+ * hiring record saw from this employer over the last 90 days, counting only days its site was read.
+ * '' when the employer isn't in the record or was read on too few days (lib/employer-record.mjs).
+ */
+export function recordLine(e, rec) {
+  if (!rec) return '';
+  const where = e.type === 'federal' ? 'on USAJOBS' : 'on their careers site';
+  const what = rec.titles === 0 ? 'no Hill-area openings' : `<strong>${rec.titles}</strong> different Hill-area job title${rec.titles === 1 ? '' : 's'}`;
+  const checked = rec.readDays < rec.days ? ` Checked on ${rec.readDays} of those ${rec.days} days.` : '';
+  return `    <p class="emp-fine emp-record">Hiring record: ${what} ${where}, ${esc(dayRangeLabel(rec.from, rec.to))}.${checked}</p>\n`;
 }
 
 /** "On base at Hill AFB · Offices in Roy and Clearfield", from the employer's worksite, or ''. */
@@ -514,7 +538,7 @@ export function employerHeading(e, base) {
 }
 
 /** One employer's own page: what they do at Hill, kinds of work, live job titles, similar employers. */
-export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null, careerChecked = null, missions = null) {
+export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null, careerChecked = null, missions = null, record = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
   const canonical = `${root}${employerPath(e)}`;
@@ -645,6 +669,7 @@ ${sim.map((o) => `      <li><a href="../${esc(o.id)}/"><span class="emp-sim-name
     baseLabel: esc(label),
     heading: esc(employerHeading(e, base)),
     openJobs: openJobsLine(e.id, jobCounts) ? `    ${openJobsLine(e.id, jobCounts)}` : '',
+    record: recordLine(e, record),
     jobsUrl: esc(e.jobsUrl),
     id: esc(e.id),
     secondary,
@@ -3267,11 +3292,16 @@ async function main() {
 
   // One page per Hill employer, linked from every card.
   const empTemplate = await readFile(path.join(ROOT, 'templates/employer.html'), 'utf8');
+  // --hiring-days DIR: a checkout of the public hiring-history branch, for each page's "Hiring record"
+  // line (SPEC §4b-3). Without it, or if it can't be read, the pages are built without that line.
+  const recordDir = argv.includes('--hiring-days') ? path.resolve(argv[argv.indexOf('--hiring-days') + 1]) : null;
+  const employerRecords = recordDir ? await readEmployerRecords(recordDir, today) : null;
+  if (recordDir) console.log(employerRecords ? `✓ hiring record: ${employerRecords.days} days (${employerRecords.from} to ${employerRecords.to})` : `WARN: no hiring record in ${recordDir}; employer pages built without the Hiring record line`);
   const hillEmployers = data.employers.filter((e) => e.base === 'hill');
   for (const e of hillEmployers) {
     const dir = path.join(DIST, 'employers', e.id);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderEmployerPage(e, data.bases.hill, data.employers, site, empTemplate, jobCounts, careerTitles, today, jobTypes, jobsById, historyStarted, careers?.checked?.[e.id], missions)));
+    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderEmployerPage(e, data.bases.hill, data.employers, site, empTemplate, jobCounts, careerTitles, today, jobTypes, jobsById, historyStarted, careers?.checked?.[e.id], missions, employerRecord(employerRecords, e.id))));
   }
   console.log(`✓ wrote ${hillEmployers.length} employer pages`);
 

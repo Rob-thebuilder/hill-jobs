@@ -44,13 +44,19 @@ jobs:
           path: .cache
           key: build-cache-${{ github.run_id }}
           restore-keys: build-cache-
+      - name: Get the hiring record (read-only copy)
+        # The public hiring-history branch, for each employer page's "Hiring record" line (SPEC §4b-3).
+        # Cloned without credentials. If it can't be read, the build leaves that line off.
+        env:
+          REPO: ${{ github.repository }}
+        run: git clone --quiet --depth 1 --branch hiring-history "https://github.com/$REPO.git" .hiring-days || echo "::warning::Couldn't read the hiring-history branch; employer pages are built without the Hiring record line."
       - name: Build
         # Secrets go only to trusted runs, never to pull requests. If they're missing or the
         # API fails, the build still succeeds, just without open-job counts.
         env:
           USAJOBS_API_KEY: ${{ github.event_name != 'pull_request' && secrets.USAJOBS_API_KEY || '' }}
           USAJOBS_EMAIL: ${{ github.event_name != 'pull_request' && secrets.USAJOBS_EMAIL || '' }}
-        run: node scripts/build.mjs --history .cache/title-history.json --hiring-record .record/snapshot.json
+        run: node scripts/build.mjs --history .cache/title-history.json --hiring-record .record/snapshot.json --hiring-days .hiring-days
       # Today's openings for the permanent hiring record (job "record" below). Uploaded before the
       # phone checks, so a flaky Chrome run doesn't lose the day.
       - name: Upload hiring record snapshot
