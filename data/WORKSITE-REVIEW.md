@@ -86,6 +86,7 @@ Rob decided Dec 19 that a worksite with no public source stays blank. These were
 | KBR (Trinzic) | postings show no location text |
 | HX5 | postings say "at Hill AFB, Ogden, Utah" only |
 | TAC Integrated Solutions | own board says only "Location: Hill AFB, Utah" (scan, Dec 21, 2026) |
+| RedTrace Technologies | own board says only "Location: Hill AFB, UT" (backlog check, Dec 24, 2026) |
 | ASRC Federal (NetCentric Technologies) | "Ogden, UT (On-Site/Office)" is ClearanceJobs' generic tag |
 | Astrion | "Hill AFB, UT Or Remote" |
 | Axient | "located at Hill Air Force Base (HAFB), as part of the ICBM Lead Developmental Test & Evaluation Organization", with no on-site wording; close call |
