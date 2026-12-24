@@ -1,6 +1,7 @@
 {
-  "_note": "Where to read live job titles for contractors (federal entries use USAJOBS). Titles are read once per build, filtered to data/locations.json, and used only to make search find them. Every request first checks the site's robots.txt. Entries in 'skipped' are not read, with the reason.",
+  "_note": "Where to read live job titles for contractors (federal entries use USAJOBS; air-force-civilian-hill also reads Air Force Civilian Service's Direct Hire job map, added Dec 24, 2026: that day it listed 21 Direct Hire jobs in Layton and 1 in Ogden, most not in USAJOBS' Hill search; they're added to its USAJOBS openings, never instead of them). Titles are read once per build, filtered to data/locations.json, and used only to make search find them. Every request first checks the site's robots.txt. Entries in 'skipped' are not read, with the reason.",
   "sources": {
+    "air-force-civilian-hill": { "type": "afcs", "host": "afciviliancareers.com" },
     "northrop-grumman": { "type": "eightfold", "host": "jobs.northropgrumman.com", "domain": "ngc.com" },
     "lockheed-martin": { "type": "eightfold", "host": "lockheedmartin.eightfold.ai", "domain": "lockheedmartin.com" },
     "caci": { "type": "eightfold", "host": "searchcareers.caci.com", "domain": "caci.com" },

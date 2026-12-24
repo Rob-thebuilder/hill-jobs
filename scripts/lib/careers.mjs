@@ -217,6 +217,36 @@ async function pageOrStop(page, out, fetchPage) {
 }
 
 const adapters = {
+  // Air Force Civilian Service's job map (afciviliancareers.com/find-a-job/): its public list of
+  // Direct Hire ("Hot") jobs, the same file the page itself loads. Many Hill Direct Hire jobs are
+  // posted here and not on USAJOBS. The list has no per-job link (the page's detail lookup is locked
+  // to the page itself, so it isn't used): every row links to the job map. Pay and grade come from the list.
+  async afcs(src, get) {
+    const host = src.host;
+    const mapUrl = `https://${host}/find-a-job/`;
+    const data = await get(`https://${host}/wp-json/jobs/v1/hot`, { json: true });
+    const rows = Array.isArray(data?.data) ? data.data : [];
+    return rows.map((j) => {
+      const plan = /^[A-Z]{2}$/.test(String(j?.Pay_Plan || '').trim()) ? String(j.Pay_Plan).trim() : '';
+      const g = Number(String(j?.Job_Grade_Code ?? '').trim());
+      const series = (Array.isArray(j?.SeriesCodes) ? j.SeriesCodes : []).map((c) => String(c).trim()).filter((c) => /^\d{4}$/.test(c));
+      const names = (Array.isArray(j?.SeriesLabels) ? j.SeriesLabels : []).map((n) => String(n).trim()).filter((n) => n && n.length <= 80);
+      const fed = {};
+      if (series.length) fed.series = [...new Set(series)];
+      if (names.length) fed.names = [...new Set(names)];
+      if (plan) fed.plan = plan;
+      if (plan && Number.isInteger(g) && g > 0 && g < 30) { fed.low = g; fed.high = g; }
+      return {
+        title: String(j?.Name || '').replace(/^\(\d+\)\s*/, ''),
+        locations: [j?.location_name, j?.city_location_name].filter((l) => typeof l === 'string'),
+        url: mapUrl,
+        posted: parseDate(j?.Publication_Start_Date),
+        pay: makePay(j?.Pay_Min_Range, j?.Pay_Max_Range, 'year'),
+        fed: Object.keys(fed).length ? fed : null,
+      };
+    });
+  },
+
   // Eightfold (Northrop Grumman, Lockheed Martin, CACI): results come sorted by distance from Hill,
   // so stop at the first page with no nearby jobs.
   async eightfold(src, get, places) {

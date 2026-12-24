@@ -2943,7 +2943,10 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
   });
 }
 
-const SOURCE_TYPES = ['eightfold', 'workday', 'phenom', 'workable', 'applicantpro', 'es3', 'radancy-sitemap', 'greenhouse'];
+const SOURCE_TYPES = ['eightfold', 'workday', 'phenom', 'workable', 'applicantpro', 'es3', 'radancy-sitemap', 'greenhouse', 'afcs'];
+// Federal employers get their titles from USAJOBS. The one extra source a federal card may have is
+// Air Force Civilian Service's Direct Hire list, which is added to its USAJOBS openings (jobsByEmployer).
+const FEDERAL_SOURCE_TYPES = ['afcs'];
 
 export function validateJobSources(cfg, data) {
   const errors = [];
@@ -2952,7 +2955,8 @@ export function validateJobSources(cfg, data) {
     if (!ids.has(id)) errors.push(`"${id}" is not an employer id`);
     if (!SOURCE_TYPES.includes(src?.type)) errors.push(`"${id}": unknown type "${src?.type}"`);
     const fed = data.employers.find((e) => e.id === id)?.type === 'federal';
-    if (fed) errors.push(`"${id}" is federal; federal titles come from USAJOBS`);
+    if (fed && !FEDERAL_SOURCE_TYPES.includes(src?.type)) errors.push(`"${id}" is federal; federal titles come from USAJOBS`);
+    if (!fed && FEDERAL_SOURCE_TYPES.includes(src?.type)) errors.push(`"${id}": type "${src.type}" is only for federal employers`);
   }
   for (const id of Object.keys(cfg?.skipped || {})) {
     if (!ids.has(id)) errors.push(`skipped "${id}" is not an employer id`);

@@ -213,15 +213,22 @@ export function uniqueByTitle(jobs) {
   return [...seen.values()];
 }
 
+/** Two job titles name the same job when they match ignoring case, spacing and punctuation. */
+export const sameTitle = (a, b) => String(a || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() === String(b || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
 /**
  * Every employer's current jobs: USAJOBS for federal cards when it has any, else the careers site,
- * the same rule the pages already use for titles. Returns { id: [job, …] }.
+ * the same rule the pages already use for titles. A federal card with both gets USAJOBS plus the
+ * careers source's other titles. Returns { id: [job, …] }.
  */
 export function jobsByEmployer(employers, jobCounts, careers, today = null) {
   const out = {};
   for (const e of employers) {
     const usa = jobCounts?.jobs?.[e.id];
-    const raw = usa?.length ? usa : careers?.jobs?.[e.id] || [];
+    const site = careers?.jobs?.[e.id] || [];
+    // A federal employer with a careers source too (Air Force Civilian Service's Direct Hire list) gets
+    // both: USAJOBS first, then the other source's titles that USAJOBS doesn't already have.
+    const raw = usa?.length ? (site.length ? [...usa, ...site.filter((j) => !usa.some((u) => sameTitle(u.title, j.title)))] : usa) : site;
     // A posting whose close date has passed never shows, even if a source still lists it.
     const list = today ? raw.filter((j) => !isClosed(j, today)) : raw;
     if (list.length) out[e.id] = uniqueByTitle(list);
