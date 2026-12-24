@@ -296,8 +296,8 @@
           {
             "name": "Air Force Civilian Service (recruiting)",
             "what": "Not a unit at Hill: the Air Force's civilian recruiting office. Its site explains the ways to get hired and the student programs, and its recruiters run hiring events.",
-            "how": "Search Air Force civilian jobs everywhere, Hill included.",
-            "label": "afciviliancareers.com",
+            "how": "Its job map lists Direct Hire jobs, which can close at any time. On Dec 24, 2026 it showed 21 in Layton and 1 in Ogden; most weren't in USAJOBS' Hill search.",
+            "label": "AFCS job map (Direct Hire jobs)",
             "url": "https://afciviliancareers.com/find-a-job/"
           }
         ],
