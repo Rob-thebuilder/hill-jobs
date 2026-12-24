@@ -25,6 +25,7 @@ export function collectLinks({ employers = [], resources = [], programs = [], ev
     ...employers.flatMap((e) => [
       { id: e.id, name: e.name, field: 'jobsUrl', url: e.jobsUrl },
       ...(e.secondaryUrl ? [{ id: e.id, name: e.name, field: 'secondaryUrl', url: e.secondaryUrl }] : []),
+      ...(e.page?.orgs || []).map((o) => ({ id: e.id, name: `${e.name}: ${o.name}`, field: 'page org', url: o.url })),
     ]),
     ...resources.map((r) => ({ id: r.id, name: r.name, field: 'resume help', url: r.url })),
     ...programs.map((p) => ({ id: p.id, name: p.name, field: 'more ways', url: p.url })),

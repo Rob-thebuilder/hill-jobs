@@ -537,6 +537,17 @@ export function employerHeading(e, base) {
   return /\bHill\b/.test(e.name) ? `${e.name} jobs` : `${e.name} jobs at ${base.name}`;
 }
 
+/**
+ * "Who hires at Hill" on an employer page with page.orgs (e.g. each Air Force organization): the name,
+ * what it does, how it posts jobs, and a link to where it posts. '' without orgs.
+ */
+export function orgsList(e) {
+  const orgs = e.page?.orgs || [];
+  if (!orgs.length) return '';
+  const items = orgs.map((o) => `      <li><strong>${esc(o.name)}</strong><br>${esc(o.what)} ${esc(o.how)} <a href="${esc(o.url)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="org">${esc(o.label)}${NEW_TAB}</a></li>`);
+  return `    <h3 id="who-hires">Who Hires at Hill</h3>\n    <ul class="emp-orgs">\n${items.join('\n')}\n    </ul>\n`;
+}
+
 /** One employer's own page: what they do at Hill, kinds of work, live job titles, similar employers. */
 export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null, careerChecked = null, missions = null, record = null) {
   const root = site.siteUrl.replace(/\/$/, '');
@@ -650,7 +661,7 @@ ${sim.map((o) => `      <li><a href="../${esc(o.id)}/"><span class="emp-sim-name
   // Hand-checked detail for this page only (data/EMPLOYER-PAGES-REVIEW.md has the evidence).
   const relatedTo = (e.page?.related?.ids || []).map((id) => allEmployers.find((o) => o.id === id)).filter(Boolean);
   const more = e.page
-    ? `${e.page.more.map((t) => `    <p>${esc(t)}</p>`).join('\n')}\n${relatedTo.length ? `    <p>${esc(e.page.related.text)} ${relatedTo.map((o) => `<a href="../${esc(o.id)}/">${esc(o.name)}</a>`).join(' · ')}</p>\n` : ''}`
+    ? `${e.page.more.map((t) => `    <p>${esc(t)}</p>`).join('\n')}\n${orgsList(e)}${relatedTo.length ? `    <p>${esc(e.page.related.text)} ${relatedTo.map((o) => `<a href="../${esc(o.id)}/">${esc(o.name)}</a>`).join(' · ')}</p>\n` : ''}`
     : '';
   const moreChecked = e.page ? `    <p class="note">Details checked ${verifiedLabel(e.page.checked)}. Each posting is different, so go by the one you're applying to.</p>\n` : '';
   return fill(template, {
