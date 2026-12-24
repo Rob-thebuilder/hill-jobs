@@ -89,7 +89,7 @@ test('each card shows status, where, when, the jobs it means, links to employers
     const card = html.slice(html.indexOf(`id="b-${p.id}"`), html.indexOf('</article>', html.indexOf(`id="b-${p.id}"`)));
     assert.match(card, new RegExp(`class="badge badge-st-${p.status}">${CONSTRUCTION_STATUS[p.status]}<`), p.id);
     assert.match(card, /<dt>When<\/dt>/, p.id);
-    assert.match(card, /Jobs it means:/, p.id);
+    assert.match(card, /What it means for jobs:/, p.id);
     for (const id of p.employers) assert.ok(card.includes(`href="../employers/${id}/"`), `${p.id} → ${id}`);
     if (p.program) assert.ok(card.includes(`href="../programs/${p.program}/"`), `${p.id} → ${p.program}`);
     assert.ok(card.includes(`href="${p.url.replace(/&/g, '&amp;')}" target="_blank" rel="noopener"`), `${p.id}: source opens in a new tab`);
@@ -139,7 +139,8 @@ test('a building card shows its first sentence; the rest and "So far" fold toget
     const [first, rest] = splitFirstSentence(p.what);
     const shown = card.slice(0, card.indexOf('<details class="build-sofar">'));
     assert.ok(!rest || !shown.includes(rest.slice(0, 30).replace(/&/g, '&amp;')), `${p.id}: the rest is folded`);
-    assert.match(card, rest ? /<summary class="build-sofar-btn">Read the rest/ : /<summary class="build-sofar-btn"><h4 class="build-steps-title">So far<\/h4>/, p.id);
+    // One label on Building and News: "Read the rest", with "So far" as the heading inside the fold.
+    assert.match(card, /<summary class="build-sofar-btn">Read the rest[\s\S]*<h4 class="build-steps-title">So far<\/h4>/, p.id);
     assert.ok(first.length > 0);
   }
 });

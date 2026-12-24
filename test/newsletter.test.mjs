@@ -268,7 +268,7 @@ test('Building at Hill: one project in turn by default, placed before events, wi
   const heads = [...e.body.matchAll(/<h2>([^<]*)<\/h2>/g)].map((m) => m[1]);
   const at = heads.findIndex((h) => h.startsWith('Building at Hill: '));
   assert.ok(at > -1 && heads[at + 1] === 'Upcoming events', heads.join(' | '));
-  assert.match(e.body, /Jobs it means:<\/strong>/);
+  assert.match(e.body, /What it means for jobs:<\/strong>/);
   assert.match(e.body, /href="https:\/\/workathill\.com\/building\/#b-[a-z0-9-]+">Every new project near Hill/);
   const section = e.body.slice(e.body.indexOf('<h2>Building at Hill'), e.body.indexOf('<h2>Upcoming events'));
   assert.ok(!/\$|\bbillion\b|\bmillion\b(?!\s+square)/i.test(section), section);
