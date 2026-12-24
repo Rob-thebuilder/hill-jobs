@@ -1,6 +1,6 @@
 # Employer page details: review sheet
 
-Evidence for the `page` blocks in `data/employers.json` (extra content on ten employer pages). First six researched 2026-12-16; four more 2026-12-20 (see the last section). **Nothing here is approved until you've checked it.**
+Evidence for the `page` blocks in `data/employers.json` (extra content on eleven employer pages). First six researched 2026-12-16; four more 2026-12-20; the Air Force organizations 2026-12-24 (see the last two sections). **Nothing here is approved until you've checked it.**
 
 - **high:** read on the organization's own page, a .gov/.mil page, or our own daily record of openings.
 - **medium:** read on a site that republished the posting, because the original couldn't be opened in full.
@@ -52,3 +52,35 @@ Picked by the Dec 20 SEO audit (`seo-audits.md` in the project): employer pages 
 | Peerless | All F-22 depot maintenance consolidated at the Ogden ALC, Hill AFB | [af.mil](https://www.af.mil/News/Article-Display/Article/109120/air-force-to-consolidate-f-22-depot-maintenance-at-hill-afb/) |
 
 **Left out on purpose:** Guidehouse's expected headcount and Clearfield office (only seen in a republished press release, not on Guidehouse's own page); STS Systems Defense (the only detail found was a republished Dice posting, medium confidence; F-16 avionics modification design work) and Illumination Works (posting couldn't be opened). Both stay as they are until a first-party source turns up.
+
+## Batch 3: Air Force organizations at Hill (2026-12-24)
+
+For the "Who Hires at Hill" list on `/employers/air-force-civilian-hill/`. Idea from the weekly competitor review: Weber State's Hill AFB page explains Air Force hiring organization by organization. Same rules: no pay, no contract values, no job requirements. **Nothing here is approved until you've checked it.**
+
+**Open these four in a browser first.** The automated reader only got stored copies of them (date unknown), and hill.af.mil blocks automated reading:
+1. [OO-ALC fact sheet](https://www.hill.af.mil/About-Us/Fact-Sheets/Display/Article/397018/ogden-air-logistics-complex/): still says "current as of 20 January 2021", 8,100+ staff, 155 job series?
+2. [75th ABW fact sheet](https://www.hill.af.mil/About-Us/Fact-Sheets/Display/Article/397046/75th-air-base-wing): the groups and "two fighter wings, and 50 associate units".
+3. [AFLCMC hiring page](https://www.aflcmc.af.mil/careers/aflcmc-hiring): the stored copy showed a past event (registration closed July 13, 2026). Is a new one posted?
+4. [AFNWC Jobs page](https://www.afnwc.af.mil/About-Us/Jobs/): the stored copy listed Hill openings from March to April 2026. Are newer ones up?
+
+| Organization | Fact on the page | Source | Confidence |
+|---|---|---|---|
+| OO-ALC | Hill's largest tenant | [hill.af.mil, OO-ALC home](https://www.hill.af.mil/Home/Ogden-ALC/) | high |
+| OO-ALC | 309th groups: aircraft (F-35, F-16, F-22, C-130, T-38, A-10), commodities (landing gear, wheels, brakes, hydraulics, composites, engines), electronics, maintenance support, missiles (Minuteman III), software | [OO-ALC fact sheet](https://www.hill.af.mil/About-Us/Fact-Sheets/Display/Article/397018/ogden-air-logistics-complex/), "current as of 20 January 2021" (stored copy) | high, but dated 2021 |
+| OO-ALC | More than 8,100 military, civilian and contract staff at Hill, 155 job series | Same fact sheet; also the [OO-ALC fact sheet PDF](https://www.hill.af.mil//Portals/58/documents/OO-ALC%20Fact%20Sheet.pdf) | high, dated 2021 (the page says so) |
+| OO-ALC | F-35, F-22, F-16, A-10, C-130, T-38, Minuteman III | [af.mil, AFSC fact sheet](https://www.af.mil/About-Us/Fact-Sheets/Display/Article/2821220/air-force-sustainment-center/) | high |
+| OO-ALC | Some Direct Hire jobs also take a resume by email | Already on How hiring works (#applying), sourced in `GUIDE-SOURCES.md`; the email itself is watched in `freshness.json` | high |
+| 75th ABW | Host unit; civil engineering, fire protection, housing, security, logistics, communications, personnel, clinic, Force Support Squadron; supports the depot, two fighter wings and 50 associate units | [75th ABW fact sheet](https://www.hill.af.mil/About-Us/Fact-Sheets/Display/Article/397046/75th-air-base-wing) (stored copy, no date) | high |
+| AFLCMC | Hill site divisions: F-16, A-10, F-22, F-35 depot maintenance planning, munitions, mature and proven aircraft (T-38), product data (technical orders) | [AFLCMC Hill site fact sheet](https://www.hill.af.mil/About-Us/Fact-Sheets/Display/Article/1583368/air-force-life-cycle-management-hill-afb-site/) (stored copy, no date) | high |
+| AFLCMC | Hires acquisition program managers (1101 trainees), logisticians (19 logistics series) and engineers | Same fact sheet (AQ-ACE, LG-OL, Advanced Composites Office) | high for the first two; engineers is from the Advanced Composites Office and engineering divisions, **check it** |
+| AFLCMC | Invitation-only hiring events; resume through its hiring page | [aflcmc.af.mil/careers/aflcmc-hiring](https://www.aflcmc.af.mil/careers/aflcmc-hiring) (stored copy: Hill event, registration closed July 13, 2026) | high that it holds them; whether one is open now, **check it** |
+| AFNWC | ICBM Systems Directorate at Hill runs Minuteman III and Sentinel | AFNWC job announcements, e.g. [Digital Capabilities Division Chief](https://www.afnwc.af.mil/About-Us/Jobs/Article/4525477/digital-capabilities-division-chief/) | high |
+| AFNWC | Hires engineers, computer scientists, program managers, logisticians, security and intelligence specialists at Hill | AFNWC job announcements: [general engineers](https://www.afnwc.af.mil/About-Us/Jobs/Article/4577664/general-engineers/), [computer scientists](https://www.afnwc.af.mil/About-Us/Jobs/Article/4225057/computer-scientists-and-engineers), [program management](https://www.afnwc.af.mil/About-Us/Jobs/Article/4486915/supervisory-acquisition-program-management-specialist/), [logistics](https://www.afnwc.af.mil/About-Us/Jobs/Article/4505273/supervisory-logistics-management-specialist/), [industrial security](https://www.afnwc.af.mil/About-Us/Jobs/Article/4556048/supervisory-industrial-security-specialist/), [intelligence](https://www.afnwc.af.mil/About-Us/Jobs/Article/4197665/supervisory-intelligence-specialist-director-of-intelligence) | high |
+| AFNWC | Many take a resume by email or through an Air Force Civilian Service link instead of USAJOBS | [Director of Staff (resume by email)](https://www.afnwc.af.mil/About-Us/Jobs/Article/4271184/director-of-staff-icbm-systems-directorate); [logistics (afcs.experience.crmforce.mil link)](https://www.afnwc.af.mil/About-Us/Jobs/Article/4505273/supervisory-logistics-management-specialist/) | high |
+| AFNWC | Invitation-only hiring events | [AFNWC Hiring Events, March 17–18, 2026](https://www.afnwc.af.mil/About-Us/Jobs/Article/4419313/lead-general-engineers) | high |
+| AFCS | The Air Force's civilian recruiting office; site explains hiring paths and student programs; recruiters run hiring events | [afciviliancareers.com](https://afciviliancareers.com/?p=437); [AFCS brochure](https://Afciviliancareers.com/brochures/AFCS_General_Brochure.pdf); [hiring event page](https://afciviliancareers.com/?p=3369); [afpc.af.mil](https://www.afpc.af.mil/News/Article/2445503/civilian-talent-acquisition-essential-to-accelerate-change-for-air-space-forces/) | high |
+
+**Left out on purpose:**
+- **AFRL (Air Force Research Laboratory).** Weber State lists it, but no AFRL office or Hill posting turned up: only AFRL work done with Hill teams (e.g. a fusion-splice repair test, a 2017 visit). Its directorates are at Wright-Patterson, Kirtland and Eglin (af.mil AFMC fact sheet). Add it if you know of AFRL civilians at Hill.
+- **Job alert sign-up on afciviliancareers.com.** An afpc.af.mil article (about 2020) says you can opt in for job emails, but the sign-up page didn't open for us.
+- **Email addresses** for AFNWC and AFLCMC resumes: they change with each posting, so the page links to the posting pages instead.

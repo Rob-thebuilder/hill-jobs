@@ -258,6 +258,64 @@
       "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=AF1M",
       "secondaryUrl": "https://afciviliancareers.com/find-a-job/",
       "verified": "2026-11",
+      "page": {
+        "title": "Air Force civilian jobs at Hill AFB: who hires, where",
+        "description": "Which Air Force organizations hire civilians at Hill AFB, what each one does, and where each posts its jobs: USAJOBS, its own job page or hiring events.",
+        "more": [
+          "Air Force civilian jobs at Hill come from several organizations, not one office. Each hires for its own work, and they don't all post in the same place. Most use USAJOBS, but two also post on their own websites or hold hiring events, so check those too."
+        ],
+        "orgs": [
+          {
+            "name": "Ogden Air Logistics Complex (the depot)",
+            "what": "Hill's largest tenant. Its 309th groups repair and upgrade F-35, F-22, F-16, A-10, C-130 and T-38 aircraft and the Minuteman III missile, and repair parts, electronics and software. Its 2021 fact sheet counts more than 8,100 military, civilian and contract staff at Hill in 155 job series.",
+            "how": "Posts on USAJOBS. Some Direct Hire jobs also take a resume by email: see How hiring at Hill works.",
+            "label": "Air Force jobs at Hill on USAJOBS",
+            "url": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=AF1M"
+          },
+          {
+            "name": "75th Air Base Wing (runs the base)",
+            "what": "The host unit. Its groups handle civil engineering, fire protection, housing, security, logistics, communications and personnel, plus the clinic and the Force Support Squadron, for the depot, two fighter wings and about 50 other units.",
+            "how": "Posts on USAJOBS.",
+            "label": "Air Force jobs at Hill on USAJOBS",
+            "url": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=AF1M"
+          },
+          {
+            "name": "Air Force Life Cycle Management Center (program offices)",
+            "what": "Offices at Hill that manage weapon systems for their whole life: the F-16, A-10 and F-22 divisions, F-35 depot planning, munitions, the T-38 and other older aircraft, and technical data. It hires acquisition program managers, logisticians and engineers.",
+            "how": "Holds invitation-only hiring events. You get invited by sending a resume through its hiring page.",
+            "label": "AFLCMC hiring page",
+            "url": "https://www.aflcmc.af.mil/careers/aflcmc-hiring"
+          },
+          {
+            "name": "Air Force Nuclear Weapons Center (ICBM Systems Directorate)",
+            "what": "Runs the Minuteman III missile and the new Sentinel missile programs from Hill. It hires engineers, computer scientists, program managers, logisticians, and security and intelligence specialists.",
+            "how": "Lists its Hill openings on its own Jobs page. Many take a resume by email or through an Air Force Civilian Service link instead of USAJOBS, and it holds invitation-only hiring events.",
+            "label": "AFNWC Jobs page",
+            "url": "https://www.afnwc.af.mil/About-Us/Jobs/"
+          },
+          {
+            "name": "Air Force Civilian Service (recruiting)",
+            "what": "Not a unit at Hill: the Air Force's civilian recruiting office. Its site explains the ways to get hired and the student programs, and its recruiters run hiring events.",
+            "how": "Search Air Force civilian jobs everywhere, Hill included.",
+            "label": "afciviliancareers.com",
+            "url": "https://afciviliancareers.com/find-a-job/"
+          }
+        ],
+        "tips": [
+          "Search USAJOBS for Hill AFB, Utah to find depot, base and program office jobs. Then check the Nuclear Weapons Center's Jobs page too: some of its Hill openings take a resume by email, not a USAJOBS application.",
+          "AFLCMC and the Nuclear Weapons Center hold invitation-only hiring events for Hill jobs. The invitation starts with a resume sent through their own pages."
+        ],
+        "related": {
+          "text": "Other federal employers at Hill with their own page here:",
+          "ids": [
+            "75th-force-support-squadron",
+            "75th-medical-group",
+            "af-civilian-career-training",
+            "419th-fighter-wing"
+          ]
+        },
+        "checked": "2026-12"
+      },
       "sourceUrl": "https://www.dvidshub.net/video/696371/309th-aircraft-maintenance-group-amxg-app-promo-1-b"
     },
     {

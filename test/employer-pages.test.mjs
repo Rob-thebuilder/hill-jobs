@@ -109,7 +109,7 @@ test('hand-checked page details show on that page only, escaped, with the month 
   const schema = JSON.parse(await read('data/employers.schema.json'));
   const { validateData } = await import('../scripts/build.mjs');
   const detailed = hill.filter((e) => e.page);
-  assert.deepEqual(detailed.map((e) => e.id).sort(), ['75th-medical-group', 'amentum', 'american-systems', 'dcs-corp', 'disa', 'dla-hill', 'es3', 'guidehouse', 'hgl', 'peerless-technologies']);
+  assert.deepEqual(detailed.map((e) => e.id).sort(), ['75th-medical-group', 'air-force-civilian-hill', 'amentum', 'american-systems', 'dcs-corp', 'disa', 'dla-hill', 'es3', 'guidehouse', 'hgl', 'peerless-technologies']);
   for (const e of detailed) {
     const html = page(e);
     const plain = html.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
