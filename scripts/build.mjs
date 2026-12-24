@@ -692,6 +692,15 @@ export function validateJobTypes(file, employers = []) {
       }
     }
     if (!t?.category && !t?.match?.length) errors.push(`${at}: needs at least one match pattern (or a category)`);
+    if (t?.programs !== undefined) {
+      if (!Array.isArray(t.programs) || t.programs.length < 2 || t.programs.length > 8) errors.push(`${at}: programs must list 2 to 8 items`);
+      else for (const [j, p] of t.programs.entries()) {
+        for (const [k, max] of [['name', 80], ['what', 330], ['how', 220], ['label', 60]]) if (!isText(p?.[k], max)) errors.push(`${at}: programs[${j}].${k} is required (${max} characters max)`);
+        if (!/^https:\/\/[^\s]+$/.test(p?.url || '')) errors.push(`${at}: programs[${j}].url must be an https link`);
+        if (MONEY.test(JSON.stringify(p))) errors.push(`${at}: programs[${j}] has a dollar figure`);
+      }
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(t.programsChecked || '')) errors.push(`${at}: programsChecked (YYYY-MM) is required with programs`);
+    }
   }
   for (const t of types) {
     for (const r of t.related || []) if (!ids.has(r)) errors.push(`${t.id}: related "${r}" is not a job type`);
@@ -742,6 +751,24 @@ function typicalText(jobs) {
 }
 
 /** One job type's page: who hires for it at Hill, the matching roles, and live matching openings. */
+/**
+ * "Student Programs at Hill" (or any type's programs): who each program is for and where to apply,
+ * from job-types.json "programs". '' without them.
+ */
+export function jobTypePrograms(t) {
+  const list = t.programs || [];
+  if (!list.length) return '';
+  const items = list.map((p) => `      <li><strong>${esc(p.name)}</strong><br>${esc(p.what)} ${esc(p.how)} <a href="${esc(p.url)}" target="_blank" rel="noopener" data-link="program">${esc(p.label)}${NEW_TAB}</a></li>`);
+  return `  <section aria-labelledby="h-programs">
+    <h2 id="h-programs">Student Programs at Hill</h2>
+    <ul class="jt-programs">
+${items.join('\n')}
+    </ul>
+    <p class="note">Checked ${verifiedLabel(t.programsChecked)}. Dates and rules change each year, so read the program's own page before you apply.</p>
+  </section>
+`;
+}
+
 export function renderJobType(t, jobTypes, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobs = null, sponsor = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
@@ -836,6 +863,7 @@ ${related.map((r) => `      <li><a href="../${esc(r.id)}/">${esc(r.name)} jobs</
     baseLabel: esc(label),
     count: countText(rows.length),
     intro: esc(t.intro),
+    programs: jobTypePrograms(t),
     openLine,
     cards: cards.join('\n'),
     tips,

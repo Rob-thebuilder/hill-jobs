@@ -197,13 +197,51 @@
       "id": "internships-entry",
       "name": "Internships & entry-level",
       "group": "support",
-      "intro": "These employers have internships, student programs or entry-level jobs that don't need years of experience. Federal student and graduate programs are also listed under USAJOBS Pathways in the More ways to find jobs section.",
+      "intro": "These employers have internships, student programs or entry-level jobs that don't need years of experience. The Air Force's student and new-graduate programs at Hill are explained below the list.",
       "category": "internships-entry",
       "match": ["\\binterns?(hips?)?\\b", "early career", "junior", "trainee", "apprentice", "\\bentry", "palace acquire"],
       "exclude": [],
       "pay": "mixed",
       "trades": false,
-      "related": ["aircraft-mechanic", "engineering", "retail-food"]
+      "related": ["aircraft-mechanic", "engineering", "retail-food"],
+      "programs": [
+        {
+          "name": "Summer internships (PCIP)",
+          "what": "Paid 10 to 12 week summer internships for college students, working beside Air Force civilians at Hill in engineering, IT, contracting, logistics and other fields. Hill's science and engineering flyer says interns are mostly juniors and are usually picked in the fall.",
+          "how": "Applications open each year from September 1 to mid-December. On Dec 24, 2026 the page still said it was taking Summer 2027 applications.",
+          "label": "PCIP on afciviliancareers.com",
+          "url": "https://afciviliancareers.com/currentstudents/"
+        },
+        {
+          "name": "PALACE Acquire and Copper Cap (new graduates)",
+          "what": "Paid trainee jobs that end in a permanent job: a three-year training plan with yearly raises. PALACE Acquire covers fields like engineering, cyber and IT; Copper Cap trains contract specialists. Many Hill interns move into PALACE Acquire after graduating.",
+          "how": "Posted on USAJOBS as Air Force Civilian Career Training. Most postings list Hill among many bases.",
+          "label": "Air Force trainee jobs at Hill on USAJOBS",
+          "url": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=AF1Y"
+        },
+        {
+          "name": "SMART Scholarship (STEM degrees)",
+          "what": "Pays tuition and a stipend for bachelor's, master's or PhD students in STEM, with summer internships and a Defense Department civilian job after graduation: one year of work for each year funded. Hill's depot has hosted scholars.",
+          "how": "Apply on the SMART site.",
+          "label": "SMART Scholarship",
+          "url": "https://www.smartscholarship.org/smart"
+        },
+        {
+          "name": "Pathways (students and recent graduates)",
+          "what": "Federal jobs set aside for current students and for people who finished a degree or certificate in the last 2 years (6 for veterans).",
+          "how": "Search USAJOBS for Hill with the student filter; there's a matching recent-graduate filter.",
+          "label": "Pathways student jobs at Hill on USAJOBS",
+          "url": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&hp=student"
+        },
+        {
+          "name": "Workforce Recruitment Program (students with disabilities)",
+          "what": "A Labor Department program that connects college students and recent graduates with disabilities with federal employers for temporary jobs that can become permanent. The Air Force hires through it.",
+          "how": "Apply through the Department of Labor.",
+          "label": "WRP for students",
+          "url": "https://www.dol.gov/agencies/odep/wrp/students"
+        }
+      ],
+      "programsChecked": "2026-12"
     }
   ]
 }

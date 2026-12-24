@@ -98,6 +98,14 @@
       "_added": "2026-12-07: page read in a browser said \"THE RESUME DROPBOXES WILL RETURN IN JANUARY OF 2027\"."
     },
     {
+      "id": "student-programs",
+      "what": "Student Programs at Hill on /jobs/internships-entry/ (PCIP dates, PALACE Acquire, SMART, Pathways, WRP)",
+      "next": "2027-08-15",
+      "everyMonths": 12,
+      "how": "Before PCIP opens (September 1), open each link in data/job-types.json internships-entry \"programs\" in a browser (afciviliancareers.com and hill.af.mil read badly by machine). Update the PCIP application window and the 'On Dec 24, 2026 the page still said...' sentence to the new year, fix anything else that changed, set programsChecked, and record it in data/PROGRAMS-REVIEW.md.",
+      "_added": "2026-12-24: Rob asked for more on the internships page; AFCS's PCIP page said applications run September 1 to mid-December."
+    },
+    {
       "id": "transit-benefit-limit",
       "what": "Next year's federal transit benefit limit (TRANServe bulletin, usually in November)",
       "next": "2027-11-15",

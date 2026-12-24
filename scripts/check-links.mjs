@@ -20,7 +20,7 @@ const MAX_HOPS = 10;
 const CONCURRENCY = 5;
 
 /** Every outbound link shown on the site, as [{ id, name, field, url }]. Missing files are skipped. */
-export function collectLinks({ employers = [], resources = [], programs = [], events = [], annual = [], guide = [], training = [], construction = [], news = [], nearby = [] }) {
+export function collectLinks({ employers = [], resources = [], programs = [], events = [], annual = [], guide = [], training = [], construction = [], news = [], nearby = [], jobTypes = [] }) {
   return [
     ...employers.flatMap((e) => [
       { id: e.id, name: e.name, field: 'jobsUrl', url: e.jobsUrl },
@@ -35,6 +35,7 @@ export function collectLinks({ employers = [], resources = [], programs = [], ev
     ...construction.map((p) => ({ id: p.id, name: p.name, field: 'building source', url: p.url })),
     ...news.filter((n) => n.url).map((n) => ({ id: n.id, name: n.headline, field: 'news source', url: n.url })),
     ...nearby.map((n) => ({ id: n.id, name: n.name, field: 'off-base employer', url: n.url })),
+    ...jobTypes.flatMap((t) => (t.programs || []).map((p) => ({ id: t.id, name: `${t.name}: ${p.name}`, field: 'job-type program', url: p.url }))),
   ].filter((l) => typeof l.url === 'string' && l.url);
 }
 
@@ -59,6 +60,7 @@ async function loadSiteLinks(employersPath) {
       construction: await read('data/construction.json', 'projects'),
       news: await read('data/news.json', 'items'),
       nearby: await read('data/nearby.json', 'employers'),
+      jobTypes: await read('data/job-types.json', 'types'),
     }),
   };
 }

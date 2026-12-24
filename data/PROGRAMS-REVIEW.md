@@ -15,7 +15,7 @@ Checked 2026-11-09. Every listed link returned HTTP 200 in the link check. **On 
 - **Davis Tech Handshake** and **Weber State Handshake**: login-only job boards, reached from offices already on the Resume help tab. Better as a line on those cards than as new entries.
 - **Hiring Our Heroes fellowships**: current (2026 cohorts) but national. No Utah or Hill cohort found, and its Hill job board shows mostly generic Ogden and SLC jobs.
 - **Military Spouse Employment Partnership (SpouseWorks)**: the page loads but is script-only, so its content and any Utah filter couldn't be checked.
-- **Air Force Civilian Service: Students & Graduates** ("Now accepting PCIP Summer 2027"): not Hill-specific, overlaps Pathways, and is already the Air Force card's secondary link.
+- **Air Force Civilian Service: Students & Graduates** ("Now accepting PCIP Summer 2027"): not Hill-specific, overlaps Pathways, and is already the Air Force card's secondary link. **Rob, 2026-12-24:** worth building into the internships page anyway, national page or not. Done as "Student Programs at Hill" (below).
 
 ## Skipped
 - **jobs.utah.gov/hillafb**: still advertises a "Thurs. January 16" hiring event, which was in 2025, and its HillJobs link now goes to a generic page.
@@ -35,3 +35,23 @@ Checked 2026-11-09. Every listed link returned HTTP 200 in the link check. **On 
 | Listed | Why it's current | Note |
 |---|---|---|
 | Volunteer At Hill Aerospace Museum (aerospaceutah.org/museum/volunteers/) | Opened 2026-12-23: "Third Quarter 2026" Volunteer of the Quarter; application packet dated Mar 2026 (00_Vol-Packet_Mar26_v6.pdf); 150+ active volunteers including active-duty Air Force; roles: docent, tour guide, facilities, gift shop, education, restoration | Rob's idea (Dec 23), after a talk about veteran volunteering. On the veteran Start page, with the hiring reason: meet people who work at Hill, and federal postings credit volunteer work. Volunteer coordinator Phil Butler, 801-777-2468, as listed on the museum's own page (not shown on the site). The page lists no requirements beyond age; base access isn't mentioned, so the site doesn't claim any. National veteran volunteer groups (Team Rubicon, Team RWB) left off: nothing Hill-specific, and no Davis/Ogden chapter confirmed on their own sites. |
+
+
+## Student Programs at Hill (`/jobs/internships-entry/`, 2026-12-24)
+
+Rob asked for more on the internships page (Dec 24, 2026), after the weekly competitor review found Weber State's Hill page explains PCIP and SMART. Data: `data/job-types.json` internships-entry `programs`. No pay, stipend or bonus figures (the money rule), and no GPA or other requirements (they vary by posting). **Nothing here is approved until you've checked it.**
+
+| Program | Fact on the page | Source | Confidence |
+|---|---|---|---|
+| PCIP | Paid 10 to 12 week summer internship; work beside Air Force civilians; fields include science and engineering, cyber and IT, acquisition, contracting, logistics; applications September 1 through mid-December; "Now Accepting PCIP Summer 2027 Applications" | [afciviliancareers.com/currentstudents](https://afciviliancareers.com/currentstudents/), read live in the built-in browser 2026-12-24 | high |
+| PCIP | At Hill: Hill hosts PCIP interns and the PCIP symposium | [hill.af.mil: Air Force interns tour Hill](https://www.hill.af.mil/News/Article-Display/Article/1868698/air-force-interns-tour-hill-air-force-base/); [hill.af.mil: PCIP symposium](https://www.hill.af.mil/News/Article-Display/Article/3450629/pcip-symposium-gives-students-valuable-experience/) | high |
+| PCIP | Hill's internships are aimed at juniors; summer interns are usually selected in the fall; many interns move into PALACE Acquire after graduating | [Hill STEM Recruiting flyer (PDF)](https://www.hill.af.mil/Portals/58/documents/STEM%20Recruiting.pdf), read in the built-in browser 2026-12-24 (no date on it) | high, undated |
+| PALACE Acquire, Copper Cap | Paid trainee programs ending in a permanent job; three-year formal training plan with yearly raises; PAQ covers science and engineering to cyber and IT, Copper Cap trains contract (procurement) specialists | [afciviliancareers.com/currentstudents](https://afciviliancareers.com/currentstudents/); USAJOBS PAQ postings [580014800](https://www.usajobs.gov/job/580014800), [581736000](https://www.usajobs.gov/job/581736000); current Hill PAQ posting [885616700](https://www.usajobs.gov/job/885616700) | high |
+| PALACE Acquire | Posted on USAJOBS as Air Force Civilian Career Training; most postings list Hill among many bases | `data/employers.json` af-civilian-career-training (jobsUrl `a=AF1Y`) and the Pathways row above (18 of 20 student postings including Hill, most Air Force-wide) | high |
+| SMART | Tuition and a stipend for BS, MS or PhD STEM students; summer internships; DoD civilian job after; one year of work per year funded; Hill's depot has hosted scholars | [afciviliancareers.com/currentstudents](https://afciviliancareers.com/currentstudents/); Hill STEM Recruiting flyer; `data/training.json` smart-scholarship (verified 2026-12) | high |
+| Pathways | Jobs for current students and for people who finished a degree or certificate in the last 2 years (6 for veterans) | `data/programs.json` pathways rows; [USAJOBS posting](https://www.usajobs.gov:443/GetJob/PrintPreview/814237400) | high |
+| WRP | Labor Department program connecting students and recent graduates with disabilities with federal employers, for temporary jobs that can become permanent; the Air Force takes part | [afciviliancareers.com/currentstudents](https://afciviliancareers.com/currentstudents/); `data/programs.json` workforce-recruitment-program | high |
+
+**Left out on purpose:** stipend, bonus and loan-repayment amounts (money rule); GPA minimums; the Hill STEM flyer's recruiting email and sign-up event link (they change; the PCIP page is the stable entry); Presidential Management Fellows (advanced-degree, nothing Hill-specific found).
+
+**Kept current:** reminder `student-programs` in `data/freshness.json`, each August before PCIP opens.
