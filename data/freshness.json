@@ -109,7 +109,7 @@
       "what": "Student Programs at Hill on /jobs/internships-entry/ (PCIP dates, PALACE Acquire, SMART, Pathways, WRP)",
       "next": "2027-08-15",
       "everyMonths": 12,
-      "how": "Before PCIP opens (September 1), open each link in data/job-types.json internships-entry \"programs\" in a browser (afciviliancareers.com and hill.af.mil read badly by machine). Check the PCIP and PAQ/COP application windows against AFCS's FAQ (afciviliancareers.com/studentsandgraduates/AFIntern_FAQ.pdf), fix anything that changed, set programsChecked, and record it in data/PROGRAMS-REVIEW.md.",
+      "how": "Before PCIP opens (September 1), open each link in data/job-types.json internships-entry \"programs\" in a browser (afciviliancareers.com and hill.af.mil read badly by machine). Check the PCIP and PAQ/COP application windows against AFCS's FAQ (afciviliancareers.com/studentsandgraduates/AFIntern_FAQ.pdf), check SMART's window (August 1 to the first Friday in December) and its Hill sponsoring facilities on smartscholarship.org, fix anything that changed, set programsChecked, and record it in data/PROGRAMS-REVIEW.md.",
       "_added": "2026-12-24: Rob asked for more on the internships page; AFCS's PCIP page said applications run September 1 to mid-December."
     },
     {

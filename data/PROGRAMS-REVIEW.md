@@ -56,6 +56,8 @@ Rob asked for more on the internships page (Dec 24, 2026), after the weekly comp
 
 The FAQ replaced two earlier lines: "a three-year training plan with yearly raises" (from older USAJOBS postings) is now "two- to three-year", and the PCIP link now goes to the Students and Graduates page, where afintern.com leads. GPA, citizenship and credit-hour minimums are in the FAQ but left off the page (requirements vary; people read the program page).
 
+| SMART | Full tuition, annual stipend, summer internships, guaranteed employment after graduation; applications "open annually from August 1 to the first Friday in December"; Hill sponsoring facilities: Air Force Life Cycle Management Center-Hill AFB, Air Force Nuclear Weapons Center-Hill AFB, Air Force Sustainment Center-Hill AFB | Rob pointed to [smartscholarship.org/smart/en](https://www.smartscholarship.org/smart/en); its [Sponsoring Facilities page](https://www.smartscholarship.org/smart/en?id=sponsoring_facilities), both read in the built-in browser 2026-12-24 | high |
+
 **Left out on purpose:** stipend, bonus and loan-repayment amounts (money rule); GPA minimums; the Hill STEM flyer's recruiting email and sign-up event link (they change; the PCIP page is the stable entry); Presidential Management Fellows (advanced-degree, nothing Hill-specific found).
 
 **Kept current:** reminder `student-programs` in `data/freshness.json`, each August before PCIP opens.
