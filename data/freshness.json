@@ -98,6 +98,14 @@
       "_added": "2026-12-07: page read in a browser said \"THE RESUME DROPBOXES WILL RETURN IN JANUARY OF 2027\"."
     },
     {
+      "id": "aflcmc-hill-hiring",
+      "what": "AFLCMC's hiring page: is an event or are interviews open for Hill AFB jobs?",
+      "next": "2027-01-15",
+      "everyMonths": 1,
+      "how": "Open https://www.aflcmc.af.mil/careers/aflcmc-hiring in a browser (automated reads get an old stored copy). If it shows an open hiring event, interviews or positions for Hill AFB, update the AFLCMC entry in data/employers.json (air-force-civilian-hill, page.orgs) and add a dated event to data/events.json with its hostUrl. If not, move next forward.",
+      "_added": "2026-12-24: Rob read the page in a browser: interviews are open, but not at Hill, and no Hill positions are posted. AFLCMC does hire at Hill."
+    },
+    {
       "id": "transit-benefit-limit",
       "what": "Next year's federal transit benefit limit (TRANServe bulletin, usually in November)",
       "next": "2027-11-15",
