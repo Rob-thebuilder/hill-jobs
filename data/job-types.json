@@ -207,15 +207,15 @@
       "programs": [
         {
           "name": "Summer internships (PCIP)",
-          "what": "Paid 10 to 12 week summer internships for college students, working beside Air Force civilians at Hill in engineering, IT, contracting, logistics and other fields. Hill's science and engineering flyer says interns are mostly juniors and are usually picked in the fall.",
-          "how": "Applications open each year from September 1 to mid-December. On Dec 24, 2026 the page still said it was taking Summer 2027 applications.",
-          "label": "PCIP on afciviliancareers.com",
-          "url": "https://afciviliancareers.com/currentstudents/"
+          "what": "Paid, in-person 10 to 12 week summer internships, usually the summer before senior year, working beside Air Force civilians at Hill in engineering, IT, contracting, logistics and other fields. Finishing one can lead straight into PALACE Acquire or Copper Cap without competing again.",
+          "how": "Apply from September 1 to mid-December with a resume and unofficial transcript; no cover letter. Hill's flyer says interns are usually picked in the fall.",
+          "label": "AFCS student programs (afintern.com)",
+          "url": "https://afciviliancareers.com/students-and-graduates/"
         },
         {
           "name": "PALACE Acquire and Copper Cap (new graduates)",
-          "what": "Paid trainee jobs that end in a permanent job: a three-year training plan with yearly raises. PALACE Acquire covers fields like engineering, cyber and IT; Copper Cap trains contract specialists. Many Hill interns move into PALACE Acquire after graduating.",
-          "how": "Posted on USAJOBS as Air Force Civilian Career Training. Most postings list Hill among many bases.",
+          "what": "Paid two- to three-year trainee programs for people who finished a bachelor's or master's in the last 2 years (6 for veterans), ending in a permanent job. Copper Cap is for contracting; PALACE Acquire covers the other fields, from engineering to cyber and IT. Many Hill interns move into it.",
+          "how": "Apply any time of year through AFCS, or on USAJOBS, where postings say Air Force Civilian Career Training and most include Hill.",
           "label": "Air Force trainee jobs at Hill on USAJOBS",
           "url": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=AF1Y"
         },
