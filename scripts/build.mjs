@@ -1370,13 +1370,22 @@ ${list.map(item).join('\n')}
     </ul>
   </section>`)
     .join('\n');
+  // Programs live here too (Dec 24, 2026): /programs/ forwards to this section, so it carries that
+  // page's opening counts and its note on how employers are matched to a program.
+  const programItem = (m) => {
+    const open = jobs ? missionOpenings(m, jobs, allEmployers, jobTypes, today, historyStarted) : [];
+    const fresh = open.filter((r) => r.isNew).length;
+    const extra = open.length ? ` · ${open.length} opening${open.length === 1 ? '' : 's'} name it${fresh ? `, ${fresh} new this week` : ''}` : '';
+    return `      <li><a href="../programs/${esc(m.id)}/">${esc(titleCase(m.name))}</a> <span class="jt-n">${countText(missionEmployers(m, allEmployers).length)}${extra}</span></li>`;
+  };
   const programs = missions?.missions?.length
-    ? `\n  <section aria-labelledby="jg-programs">
+    ? `\n  <section id="programs" aria-labelledby="jg-programs">
     <h2 id="jg-programs">Or browse by program</h2>
     <p>Looking for work on a certain aircraft or mission?</p>
     <ul class="jt-index">
-${missions.missions.map((m) => `      <li><a href="../programs/${esc(m.id)}/">${esc(titleCase(m.name))}</a> <span class="jt-n">${countText(missionEmployers(m, allEmployers).length)}</span></li>`).join('\n')}
+${missions.missions.map(programItem).join('\n')}
     </ul>
+    <p class="note">An employer is listed under a program when its own public description or job roles name it. Opening counts only include titles that name the program; many program jobs don't, so check each employer too.</p>
   </section>`
     : '';
   const checked = jobs && today
@@ -1388,7 +1397,7 @@ ${missions.missions.map((m) => `      <li><a href="../programs/${esc(m.id)}/">${
     baseLabel: esc(label),
     canonical: esc(`${root}/jobs/`),
     ogImage: esc(`${root}/assets/og.png`),
-    description: esc(`Jobs at ${label} by type: aircraft mechanic, painting and LO coatings, engineering, IT and cyber, logistics and more, with every employer that hires for each.`),
+    description: esc(clip(`Jobs at ${label} by type (aircraft mechanic, LO coatings, engineering, IT and cyber, logistics) or by program (Sentinel, F-35, F-16, A-10), with every employer for each.`, 160)),
     groups: groups + programs + checked,
   });
 }
@@ -1521,7 +1530,7 @@ ${related.map((r) => `      <li><a href="../${esc(r.id)}/">${esc(r.short)} jobs<
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: site.siteName, item: `${root}/` },
-      { '@type': 'ListItem', position: 2, name: 'Jobs by program', item: `${root}/programs/` },
+      { '@type': 'ListItem', position: 2, name: 'Jobs by type or program', item: `${root}/jobs/` },
       { '@type': 'ListItem', position: 3, name: `${m.short} jobs`, item: canonical },
     ],
   }).replace(/</g, '\\u003c');
@@ -1547,24 +1556,34 @@ ${related.map((r) => `      <li><a href="../${esc(r.id)}/">${esc(r.short)} jobs<
 }
 
 /** The /programs/ index: every program with its employer count and openings that name it. */
-export function renderMissionsIndex(file, base, allEmployers, site, template, jobsById = null, jobTypes = null, today = null, historyStarted = null) {
+/**
+ * /programs/ forwards to the program list on /jobs/ (Dec 24, 2026): the two lists were the same, so the
+ * program pages (/programs/<id>/) stay and the index became one section of Jobs by type or program.
+ * Not indexed, no analytics, and the visible link works without the refresh.
+ */
+export function renderProgramsForward(site) {
   const root = site.siteUrl.replace(/\/$/, '');
-  const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
-  const items = file.missions.map((m) => {
-    const open = jobsById ? missionOpenings(m, jobsById, allEmployers, jobTypes, today, historyStarted) : [];
-    const fresh = open.filter((r) => r.isNew).length;
-    const extra = open.length ? ` · ${open.length} opening${open.length === 1 ? '' : 's'} name it${fresh ? `, ${fresh} new this week` : ''}` : '';
-    return `      <li><a href="./${esc(m.id)}/">${esc(titleCase(m.name))}</a> <span class="jt-n">${countText(missionEmployers(m, allEmployers).length)}${extra}</span></li>`;
-  }).join('\n');
-  return fill(template, {
-    analytics: renderAnalytics(site),
-    siteName: esc(site.siteName),
-    baseLabel: esc(label),
-    canonical: esc(`${root}/programs/`),
-    ogImage: esc(`${root}/assets/og.png`),
-    description: esc(clip(`Jobs at ${label} by program: Sentinel and Minuteman III ICBM, F-35, F-16, A-10, the Ogden ALC depot and base networks, with every employer that works on each.`, 160)),
-    items,
-  });
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs by program · ${esc(site.siteName)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${esc(root)}/jobs/">
+<meta http-equiv="refresh" content="0; url=../jobs/#programs">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<main id="main" class="wrap prose">
+  <h1>Jobs by program</h1>
+  <p>Programs are now listed with jobs by type: <a href="../jobs/#programs">Jobs by type or program</a>.</p>
+</main>
+</body>
+</html>
+`;
 }
 
 // ---------- email signup (beehiiv) ----------
@@ -2030,7 +2049,7 @@ export function renderGuide(site, template, employers = []) {
 /** Every indexable page the build writes. /thanks/ is left out: it's noindex. */
 export function sitemapPaths(bases, employers = [], jobTypes = null, startIds = [], missions = null, extra = []) {
   const jobs = jobTypes?.types?.length ? ['/jobs/', ...jobTypes.types.map(jobTypePath)] : [];
-  const progs = missions?.missions?.length ? ['/programs/', ...missions.missions.map(missionPath)] : [];
+  const progs = missions?.missions?.length ? missions.missions.map(missionPath) : []; // /programs/ forwards to /jobs/#programs
   return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/news/', '/job-fairs/', '/how-hiring-works/', ...extra, '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
 }
 
@@ -3411,11 +3430,10 @@ async function main() {
   }
   console.log(`✓ wrote ${jobTypes.types.length} job-type pages and /jobs/`);
 
-  // Jobs by program: an index at /programs/ and one page per aircraft or mission (data/missions.json).
-  const programsIndexTemplate = await readFile(path.join(ROOT, 'templates/programs.html'), 'utf8');
+  // Jobs by program: one page per aircraft or mission (data/missions.json); /programs/ forwards to /jobs/#programs.
   const programTemplate = await readFile(path.join(ROOT, 'templates/program.html'), 'utf8');
   await mkdir(path.join(DIST, 'programs'), { recursive: true });
-  await writeFile(path.join(DIST, 'programs', 'index.html'), withSecurityMeta(renderMissionsIndex(missions, data.bases.hill, data.employers, site, programsIndexTemplate, jobsById, jobTypes, today, historyStarted)));
+  await writeFile(path.join(DIST, 'programs', 'index.html'), withSecurityMeta(renderProgramsForward(site)));
   for (const m of missions.missions) {
     await mkdir(path.join(DIST, 'programs', m.id), { recursive: true });
     await writeFile(path.join(DIST, 'programs', m.id, 'index.html'), withSecurityMeta(renderMission(m, missions, data.bases.hill, data.employers, site, programTemplate, jobsById, jobTypes, today, historyStarted)));
