@@ -21,6 +21,11 @@ Rob asked Dec 24 to work through the 14 leads Round 17 didn't reach. Each board 
 | Strategic Technology Institute (STi) | Four jobs, each "Hill AFB area, UT · Full-time · Active contract": site supervisor, aircraft mechanic II (landing gear and components), maintenance machinist, material expediter (aircraft component depot) | Own jobs page, read live: [sti-inc.com/jobs](https://www.sti-inc.com/jobs/). The JSfirm copies are mirrors; the listing links STi's own page. |
 | ManTech | Government SAP Security Officer (TS/SCI), UT-Hill AFB, onsite, posted 12/23/2026 | Own careers site, read live: [search](https://careers.mantech.com/en_US/careers?query=Hill%20AFB), [posting](https://careers.mantech.com/en_US/careers/JobDetail/Government-SAP-Security-Officer/67735). No award-contingent wording. ⚑ For Rob: the to-do says "SAP program-security jobs: wait for the contract award". If this posting belongs to that pending contract, drop ManTech from this PR. |
 
+### Added later the same day (1)
+| Employer | Hill opening today | Evidence |
+|---|---|---|
+| Textron Systems | At least 10 engineering jobs at "Hill Afb, UT" (13 in its Utah search): systems, mechanical, electrical, firmware, components and tooling engineers, a structural analyst and a senior mechanical designer. Recruiting company Textron Systems, Weapon Systems business area. | Own careers site, read live after Round 17's load failure: [Utah search](https://careers.textron.com/jobs/?location=Utah), [posting](https://careers.textron.com/hill-afb-ut/systems-engineer-iiiii/CAC9231606804F56951C20CCCAE01385/job/). jobs.textron.com (Round 17) now sends you to careers.textron.com. |
+
 ### Close call: Rob decides (1)
 | Employer | Why |
 |---|---|

@@ -79,6 +79,7 @@
     "ladgov": "JazzHR (applytojob.com) board; no adapter.",
     "solidus-technical-solutions": "SmartSearch (smartsearch.jobs) board; no adapter.",
     "sti-strategic-technology-institute": "Job list on its own WordPress page (sti-inc.com/jobs), mirrored to JSfirm; no adapter.",
-    "mantech": "Its own careers site (careers.mantech.com) builds the job list in the browser; no adapter yet."
+    "mantech": "Its own careers site (careers.mantech.com) builds the job list in the browser; no adapter yet.",
+    "textron-systems": "careers.textron.com (a DirectEmployers-style site); no adapter yet."
   }
 }

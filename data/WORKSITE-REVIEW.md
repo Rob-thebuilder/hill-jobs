@@ -90,6 +90,7 @@ Rob decided Dec 19 that a worksite with no public source stays blank. These were
 | TAC Integrated Solutions | own board says only "Location: Hill AFB, Utah" (scan, Dec 21, 2026) |
 | RedTrace Technologies | own board says only "Location: Hill AFB, UT" (backlog check, Dec 24, 2026) |
 | Strategic Technology Institute (STi) | own board says "Hill AFB area, UT" (backlog check, Dec 24, 2026); aggregator copies name the 309th CMXG, not used |
+| Textron Systems | own board says only "Hill Afb, UT" (backlog check, Dec 24, 2026) |
 | ASRC Federal (NetCentric Technologies) | "Ogden, UT (On-Site/Office)" is ClearanceJobs' generic tag |
 | Astrion | "Hill AFB, UT Or Remote" |
 | Axient | "located at Hill Air Force Base (HAFB), as part of the ICBM Lead Developmental Test & Evaluation Organization", with no on-site wording; close call |
