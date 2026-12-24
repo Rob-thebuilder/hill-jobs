@@ -224,9 +224,9 @@ export function cardWhereText(w) {
    footer links and list titles. Following Rob's examples ("Leaving The Military, or a Veteran",
    "Who's Hiring At Hill AFB, and Where to Apply"), only a, an, and, but, or, nor, to, of and vs stay
    lowercase, unless first, last or after a colon; "The", "At", "For", "In" are capitalized.
-   Acronyms, mixed-case brands (iCIMS, beehiiv), web addresses and numbers are left as written. ---- */
+   Acronyms, mixed-case brands (iCIMS, beehiiv), proper names with a set spelling (Latter-day), web addresses and numbers are left as written. ---- */
 const SMALL_WORDS = new Set(['a', 'an', 'and', 'but', 'or', 'nor', 'to', 'of', 'vs']);
-const KEEP_WORDS = new Set(['beehiiv', 'icims', 'ebay', 'e.g.', 'i.e.']);
+const KEEP_WORDS = new Set(['beehiiv', 'icims', 'ebay', 'e.g.', 'i.e.', 'latter-day']);
 
 function titleWord(w, force) {
   const lower = w.toLowerCase();
@@ -2593,6 +2593,7 @@ export const RESOURCE_KINDS = {
   builder: 'Online resume builder',
   disability: 'Disability services',
   library: 'Public library',
+  community: 'Community job center',
 };
 
 function renderResource(r) {

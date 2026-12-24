@@ -162,7 +162,7 @@
       "name": "Utah Vocational Rehabilitation (Davis and Ogden offices)",
       "cost": "free",
       "kind": "disability",
-      "description": "Utah's job program for people with disabilities: counseling, training and job placement. There's a waitlist for most applicants right now.",
+      "description": "Utah's disability job program: counseling, training, placement and job coaches such as Beautiful Ability in Clearfield. Most applicants are on a waitlist.",
       "services": ["Vocational counseling", "Job placement (Choose to Work)", "Resume and interview coaching", "Assistive technology", "Information and referral"],
       "who": "People whose disability makes it hard to get or keep a job",
       "city": "Farmington and Ogden",
@@ -195,6 +195,19 @@
       "url": "https://resumeengine.org",
       "verified": "2026-12",
       "sourceUrl": "https://news.va.gov/150284/turn-military-experience-civilian-ready-resume/"
+    },
+    {
+      "id": "church-employment-centers",
+      "name": "Latter-day Saint Employment Centers (Layton and Centerville)",
+      "cost": "free",
+      "kind": "community",
+      "description": "Free one-on-one job search help from The Church of Jesus Christ of Latter-day Saints. Open to everyone; you don't need to be a member.",
+      "services": ["Resume writing", "Interview practice", "One-on-one coaching", "Coaching by phone or video", "LinkedIn profile help", "Computers and printers"],
+      "who": "Anyone looking for work",
+      "city": "Layton and Centerville",
+      "url": "https://local.churchofjesuschrist.org/en/employment-services/us/ut/layton/930-w-hill-field-rd",
+      "verified": "2026-12",
+      "sourceUrl": "https://mihp.utah.gov/maternal-resource-guide-utah/employment-financial-assistance"
     },
     {
       "id": "davis-county-library",
