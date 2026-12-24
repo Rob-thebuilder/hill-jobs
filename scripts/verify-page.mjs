@@ -901,7 +901,7 @@ try {
     {
       const p = await openPage(H, { width: 390 });
       const loaded = p.nextLoad();
-      await p.evaluate(click('.guide-link[href$="get-trained/#trades"]'));
+      await p.evaluate(click('.guide-link[href$="get-trained/"]'));
       await loaded;
       const path = await p.evaluate('location.pathname');
       check('the hero "Get trained" link opens the page', path === '/get-trained/', path);
@@ -1296,7 +1296,8 @@ try {
       await p.close();
     }
     const home = await openPage(`${ORIGIN}/`, { width: 390 });
-    check('home hero links to Jobs by program', await home.evaluate(`!!document.querySelector('.hero a.guide-link[href$="programs/"]')`));
+    // One Browse item, "Jobs By Type or Program", leads to /jobs/, which lists the programs too.
+    check('home hero links to Jobs by type or program', await home.evaluate(`[...document.querySelectorAll('.hero a.guide-link[href$="jobs/"]')].some((a) => /Program/.test(a.textContent))`));
     await home.close();
   }
 
