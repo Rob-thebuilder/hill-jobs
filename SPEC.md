@@ -213,6 +213,12 @@ One page per Hill employer, so each one can be found in search ("Boeing jobs Hil
 - **Still no `JobPosting` data:** titles are shown as plain text, never as job postings.
 - **Clearance share:** when some current titles mention a clearance (`mentionsClearance()`), the openings section says "N of M current openings mention a security clearance in the title" and links to `/openings/?employer=<id>&clearance=1`. With none, nothing is said: titles alone can't show a job needs no clearance. No hand-entered "typical clearance" labels.
 - **Programs:** "Programs at Hill: F-35 jobs · F-16 jobs" links to the program pages that list the employer (§4b-10).
+- **Hiring record line** (added Dec 24, 2026): in the "View open jobs" box, e.g. "Hiring record: **24** different Hill-area job titles on their careers site, Dec 4–24, 2026." (federal employers: "on USAJOBS"). Counted from the daily hiring record (§6b) by `scripts/lib/employer-record.mjs`:
+  - Window: the last 90 days the record has, up to today. The same title at the same employer counts once.
+  - Only days the employer was actually `read` count; `reused` and `failed` days add no titles. When it wasn't read every day, the line adds "Checked on N of those M days."
+  - Shown only for employers read on at least 7 days in the window; an employer read every day with nothing listed says "no Hill-area openings".
+  - Employers whose boards the build doesn't read (`job-sources.json` "skipped") get no line. That's 44 of 71 contractors on Dec 24, 2026, including most of the thin pages; reading more boards is what would reach them.
+  - Data: the deploy's build job clones the public `hiring-history` branch read-only (no credentials) into `.hiring-days/` and passes `--hiring-days .hiring-days`. If the clone fails, the build warns and the pages go out without the line. Local builds have no line unless given a checkout (`git worktree add ../history origin/hiring-history`).
 
 ## 4b-4. Jobs by type (`/jobs/` and `/jobs/<id>/`)
 
@@ -324,7 +330,7 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 - **Home search links to openings:** while searching, a second link under the search box says "N openings match “welder” →" and opens the Openings page with that search. The count comes from `openings/openings.json` (loaded on the first search) with the Openings page's rules, so both pages agree. It hides when no opening matches.
 - **Openings page:** with JavaScript it shows the first 25 matching openings and "Show 25 more (N left)"; changing the search or any filter starts over at 25, and the count above the list always gives the full number of matches. A link to one opening opens the list down to it. Without JavaScript every opening shows. Each posting shows once: when one USAJOBS announcement is read for two employers, its row goes under the more specific one (the employer with fewer openings), so every row has its own Save id.
 - **Jobs by type / Jobs by program:** one row per item, name left and employer count right, the whole row a link (at least 44 px tall).
-- **Employer pages:** the "View open jobs" box says only "Link verified …"; the apply-on-their-site policy lives on About and in the footer.
+- **Employer pages:** the "View open jobs" box says only "Link verified …", plus the Hiring record line where there is one (§4b-3); the apply-on-their-site policy lives on About and in the footer.
 - **Official sources only:**
   - Every fact links to a .gov or .mil page, and a test fails if any source link is on another domain.
   - `data/GUIDE-SOURCES.md` records each claim with its source URL and a short quote.
