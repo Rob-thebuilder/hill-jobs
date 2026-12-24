@@ -411,7 +411,6 @@
         "Supply technician",
         "Supply systems analyst",
         "Distribution process worker",
-        "Materials handler (forklift operator)",
         "Materials expediter",
         "Contract specialist",
         "Environmental protection specialist",
@@ -551,7 +550,8 @@
         "Clinical psychologist",
         "Medical support assistant (office automation)",
         "Industrial hygienist",
-        "Social worker (mental health)"
+        "Social worker (mental health)",
+        "IT specialist (policy and planning, infosec)"
       ],
       "worksite": { "onBase": true },
       "jobsUrl": "https://www.usajobs.gov/search/results/?l=Hill%20AFB%2C%20Utah&a=DD83",

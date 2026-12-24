@@ -87,7 +87,7 @@ Dec 19, 2026: welder, aircraft electrician and HVAC were removed until the histo
 
 ### DLA (DD07): 692 Hill postings
 - **Roles, all high:** IT specialist (network/infosec, application software, systems administration; ×200+ IT postings in total), IT project manager, telecommunications specialist, program analyst (×79), inventory management specialist, general supply specialist, supply technician, supply systems analyst, distribution process worker, materials expediter, contract specialist, environmental protection specialist, data scientist.
-- **Materials handler (forklift operator):** medium. It's a [USAJOBS listing](https://www.usajobs.gov/job/875064700) found in search, but it isn't in the 24-month pull.
+- ~~Materials handler (forklift operator)~~: **dropped Dec 24, 2026 (Rob's call on the sign-off sheet).** It was one older [USAJOBS listing](https://www.usajobs.gov/job/875064700), not in the 24-month pull, and not in the daily hiring record Dec 4–24 (only "Materials Expediter" was).
 
 ### DeCA Commissary (DD34): 64 Hill postings
 - **Roles, all high:** store associate, sales store checker, store worker, meatcutter, grocery/meat/produce department manager, store manager, commissary officer, secretary, student trainee.
@@ -102,7 +102,7 @@ Dec 19, 2026: welder, aircraft electrician and HVAC were removed until the histo
 
 ### 75th Medical Group (DD83)
 - **Roles, all high:** medical technician, nurse (clinical), pharmacy technician, physical therapist, diagnostic radiologic technologist, clinical psychologist, medical support assistant (office automation).
-- Dec 24, 2026: the DD83 historic pull hit a server error partway, but the daily hiring record (Dec 4–24) now covers it: clinical psychologist (listed), plus social worker (mental health consultant), industrial hygienist and IT specialist (policy and planning / infosec). The last three are on Rob's sign-off sheet to add.
+- Dec 24, 2026: the DD83 historic pull hit a server error partway, but the daily hiring record (Dec 4–24) covers it. Industrial hygienist and social worker (mental health) were already listed (high, below). Added **IT specialist (policy and planning, infosec)**: high, from the 75th Medical Group's own USAJOBS posting [897266200](https://www.usajobs.gov/job/897266200), duty location Hill AFB, opened Dec 24, 2026 (closes Jan 6, 2027). Rob approved it on the sign-off sheet.
 
 ## Contractors
 
