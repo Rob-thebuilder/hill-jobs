@@ -73,6 +73,8 @@
 | System High Corporation | on base | Security staff for classified programs | high (Dec 19, 2026): "Hill AFB, UT", work arrangement onsite ([Teal copy](https://www.tealhq.com/job/program-security-representative-i_7ea1a6617ae236498c71812b12c8a14687f97)) |
 | Koniag Integration Solutions | on base | Technical order library for F-16 and F-35 | high (Dec 24, 2026): Koniag's own Dayforce board, Req #1785 TO Librarian Jr.: "This position is in office at Hill Air Force Base." Rob signed off. Earlier (Dec 19): "This position is in office at Hill Air Force Base", "an in-office position located at Hill AFB" ([ClearanceJobs copy](https://www.clearancejobs.com/jobs/9138988/to-librarian-jr-swing-shift)). Close call: "in office at" rather than "on base" |
 | Ladgov | on base | Hill AFB chapel musicians (scan, Dec 21, 2026) | high: own JazzHR posting: "provide musical accompaniment and lead worship services at Hill Air Force Base Chapel, Utah" ([posting](https://httpsladgovcomjobopenings.applytojob.com/apply/jobs/details/1mdgOSOyGI)) |
+| Solidus Technical Solutions | on base | System safety engineer for ICBM nuclear safety (backlog check, Dec 24, 2026) | high: own SmartSearch posting: "This position is onsite at Hill Air Force Base in UT" ([posting](https://solidus.smartsearch.jobs/jobdetails.asp?jo_num=5413&apply=yes&)) |
+| ManTech | on base | Government SAP security officer (backlog check, Dec 24, 2026) | high: own posting: Location "UT-Hill AFB", Remote Type "Onsite", duties "within the USG facility" ([posting](https://careers.mantech.com/en_US/careers/JobDetail/Government-SAP-Security-Officer/67735)) |
 
 ## No public source (checked Dec 19, 2026)
 
@@ -87,6 +89,7 @@ Rob decided Dec 19 that a worksite with no public source stays blank. These were
 | HX5 | postings say "at Hill AFB, Ogden, Utah" only |
 | TAC Integrated Solutions | own board says only "Location: Hill AFB, Utah" (scan, Dec 21, 2026) |
 | RedTrace Technologies | own board says only "Location: Hill AFB, UT" (backlog check, Dec 24, 2026) |
+| Strategic Technology Institute (STi) | own board says "Hill AFB area, UT" (backlog check, Dec 24, 2026); aggregator copies name the 309th CMXG, not used |
 | ASRC Federal (NetCentric Technologies) | "Ogden, UT (On-Site/Office)" is ClearanceJobs' generic tag |
 | Astrion | "Hill AFB, UT Or Remote" |
 | Axient | "located at Hill Air Force Base (HAFB), as part of the ICBM Lead Developmental Test & Evaluation Organization", with no on-site wording; close call |

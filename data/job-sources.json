@@ -76,6 +76,9 @@
     "peraton": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
     "tac-integrated-solutions": "CATS (catsone.com) careers portal; no adapter.",
     "redtrace-technologies": "JazzHR (applytojob.com) board; no adapter.",
-    "ladgov": "JazzHR (applytojob.com) board; no adapter."
+    "ladgov": "JazzHR (applytojob.com) board; no adapter.",
+    "solidus-technical-solutions": "SmartSearch (smartsearch.jobs) board; no adapter.",
+    "sti-strategic-technology-institute": "Job list on its own WordPress page (sti-inc.com/jobs), mirrored to JSfirm; no adapter.",
+    "mantech": "Its own careers site (careers.mantech.com) builds the job list in the browser; no adapter yet."
   }
 }
