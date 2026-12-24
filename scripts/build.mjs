@@ -2306,7 +2306,8 @@ export const constructionOrder = (projects) => [...projects].sort((a, b) => b.up
 
 function renderProjectCard(p, employers, missions, prefix) {
   const id = `b-${p.id}`;
-  // First sentence shows; the rest of the description and the "So far" timeline open together.
+  // In view: where, when, the first sentence, "Jobs it means" and the Jobs at links (one wrapped line).
+  // The rest of the description, the "So far" timeline and the source open together (Dec 24, 2026: shorter cards).
   const [first, rest] = splitFirstSentence(p.what);
   const links = [
     ...p.employers.map((eid) => employers.find((e) => e.id === eid)).filter(Boolean)
@@ -2319,14 +2320,14 @@ function renderProjectCard(p, employers, missions, prefix) {
 <h3 id="h-${esc(id)}">${esc(p.name)}</h3>
 <dl class="res-facts"><div><dt>Where</dt><dd>${esc(p.city)}</dd></div><div><dt>When</dt><dd>${esc(p.opens)}</dd></div></dl>
 <p class="desc">${esc(first)}</p>
-<details class="build-sofar">${rest
+<p class="build-jobs"><strong>Jobs it means:</strong> ${esc(p.jobs)}</p>
+${links.length ? `<div class="job-tags"><span class="job-tags-label" id="jt-${esc(id)}">Jobs at</span><ul aria-labelledby="jt-${esc(id)}">${links.join('')}</ul></div>\n` : ''}<details class="build-sofar">${rest
     ? `<summary class="build-sofar-btn">Read the rest${CHEVRON}</summary>
 <p class="desc">${esc(rest)}</p>
 <h4 class="build-steps-title">So far</h4>`
     : `<summary class="build-sofar-btn"><h4 class="build-steps-title">So far</h4>${CHEVRON}</summary>`}
-<ol class="build-steps">${p.timeline.map((s) => `<li><time datetime="${esc(s.date)}">${s.date.length === 7 ? verifiedLabel(s.date) : dateLabel(s.date)}</time> ${esc(s.text)}</li>`).join('')}${p.next ? `<li class="build-next"><strong>Next:</strong> ${esc(p.next)}</li>` : ''}</ol></details>
-<p class="build-jobs"><strong>Jobs it means:</strong> ${esc(p.jobs)}</p>
-${links.length ? `<div class="job-tags"><span class="job-tags-label" id="jt-${esc(id)}">Jobs at</span><ul aria-labelledby="jt-${esc(id)}">${links.join('')}</ul></div>\n` : ''}<p class="meta"><span>Latest news <time datetime="${esc(p.updated)}">${dateLabel(p.updated)}</time></span><a href="${esc(p.url)}" target="_blank" rel="noopener">Source: ${esc(p.sourceLabel)}<span class="sr-only"> for ${esc(p.name)}</span>${NEW_TAB}</a></p>
+<ol class="build-steps">${p.timeline.map((s) => `<li><time datetime="${esc(s.date)}">${s.date.length === 7 ? verifiedLabel(s.date) : dateLabel(s.date)}</time> ${esc(s.text)}</li>`).join('')}${p.next ? `<li class="build-next"><strong>Next:</strong> ${esc(p.next)}</li>` : ''}</ol>
+<p class="meta"><span>Latest news <time datetime="${esc(p.updated)}">${dateLabel(p.updated)}</time></span><a href="${esc(p.url)}" target="_blank" rel="noopener">Source: ${esc(p.sourceLabel)}<span class="sr-only"> for ${esc(p.name)}</span>${NEW_TAB}</a></p></details>
 </article></li>`;
 }
 

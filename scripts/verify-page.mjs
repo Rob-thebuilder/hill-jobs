@@ -939,8 +939,13 @@ try {
     }
     {
       const p = await openPage(B, { width: 390 });
-      const small = await p.evaluate(`[...document.querySelectorAll('.back-home, .train-jobs, .job-tags a, .build-card .meta a, .signup-card a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44)`);
+      // "Jobs at" on Building cards is a line of text links (Dec 24, 2026), which the inline-link rule lets be text height.
+      const small = await p.evaluate(`[...document.querySelectorAll('.back-home, .train-jobs, .job-tags a:not(.build-card .job-tags a), .build-card .meta a, .signup-card a, .site-footer a')].filter(a => a.getClientRects().length).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44)`);
       check('building page: links are at least 44px tap targets', small.length === 0, small.map((x) => `${x.t} ${x.w}×${x.h}`).join('; '));
+      const tags = await p.evaluate(`[...document.querySelectorAll('.build-card .job-tags')].map((t) => Math.round(t.getBoundingClientRect().height))`);
+      check('building cards: "Jobs at" is one wrapped line of links, at most three lines tall at 390px', tags.length > 0 && tags.every((h) => h <= 80), tags.join(','));
+      const folded = await p.evaluate(`[...document.querySelectorAll('.build-card')].every((c) => c.querySelector('.build-sofar .meta a[href^="https://"]') && !c.querySelector(':scope > .meta'))`);
+      check('building cards: the source and latest-news date fold into the card\'s Read the rest / So far', folded);
       await p.close();
     }
     {
