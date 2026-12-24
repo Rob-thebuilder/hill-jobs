@@ -60,6 +60,8 @@ The FAQ replaced two earlier lines: "a three-year training plan with yearly rais
 
 | Pathways | Internship Program: paid work for high school, undergraduate and graduate students, and interns "may be converted to a permanent position"; Recent Graduates: "one- to two-year developmental experiences", within 2 years of graduating, up to 6 for veterans kept from applying by their service | [OPM: Students & Recent Graduates](https://www.opm.gov/policy-data-oversight/hiring-information/students-recent-graduates/), 2026-12-24 (stored copy). Rob also sent the State Department's [Pathways internship page](https://careers.state.gov/interns-fellows/pathways-programs/pathways-internship-programs/): it covers State's own internships (D.C. and overseas), not Hill, so it's not linked | high |
 
+| WRP | Run by the Labor Department's ODEP; college, graduate and recent-graduate candidates with disabilities who "represent all majors"; "temporary and permanent employment opportunities"; candidates apply "each fall with support from participating colleges and universities"; the Air Force takes part (afciviliancareers.com/currentstudents) | Rob pointed to [dol.gov/agencies/odep/wrp](https://www.dol.gov/agencies/odep/wrp), read 2026-12-24 | high |
+
 **Left out on purpose:** stipend, bonus and loan-repayment amounts (money rule); GPA minimums; the Hill STEM flyer's recruiting email and sign-up event link (they change; the PCIP page is the stable entry); Presidential Management Fellows (advanced-degree, nothing Hill-specific found).
 
 **Kept current:** reminder `student-programs` in `data/freshness.json`, each August before PCIP opens.

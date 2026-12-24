@@ -235,10 +235,10 @@
         },
         {
           "name": "Workforce Recruitment Program (students with disabilities)",
-          "what": "A Labor Department program that connects college students and recent graduates with disabilities with federal employers for temporary jobs that can become permanent. The Air Force hires through it.",
-          "how": "Apply through the Department of Labor.",
-          "label": "WRP for students",
-          "url": "https://www.dol.gov/agencies/odep/wrp/students"
+          "what": "A Labor Department program for college and graduate students and recent graduates with disabilities, in any major, that connects them with federal employers for temporary and permanent jobs. The Air Force hires through it.",
+          "how": "Apply each fall with help from your college, if it takes part.",
+          "label": "Workforce Recruitment Program",
+          "url": "https://www.dol.gov/agencies/odep/wrp"
         }
       ],
       "programsChecked": "2026-12"
