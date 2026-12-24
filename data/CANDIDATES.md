@@ -10,6 +10,30 @@ Add a company when **both** hold:
 
 Rounds 1-13 also asked for 3+ kinds of Hill roles. That part is gone, so companies held back only for having one or two kinds can be rechecked. Still skipped: staffing agencies recruiting for a client, construction crews, one-off equipment or service visits, supply-only firms, and postings that depend on a contract the company hasn't won.
 
+## Round 17 (2026-12-24): backlog check in the built-in browser
+
+Rob asked Dec 24 to clear the review backlog. Open leads from Rounds 15–16 whose boards need a real browser were opened in the built-in browser on Rob's Mac. Same add rule (a real Hill-area workforce and a Hill-area job open today on the company's own board).
+
+### Added (1)
+| Employer | Hill opening today | Evidence |
+|---|---|---|
+| RedTrace Technologies | Activity Security Representative I (ASR I), Hill AFB, UT, full time, Secret | Own JazzHR board, read live: [board](https://redtracetechnologiesinc.applytojob.com/apply), [posting](https://redtracetechnologiesinc.applytojob.com/apply/QHUavuCdBM/Activity-Security-Representative-I-ASR-I-Interim-Secret-Or-Higher). The only Utah job of its list. |
+
+### Closed (2)
+| Employer | Why |
+|---|---|
+| D2DInc (Design To Delivery) | Its JazzHR board now reads "Inactive Career Page": no own board, so it fails the rule. Reopen if a board comes back. |
+| CALIBRE Systems | Its own board (careers.calibresys.com, read live) lists no Utah job; the "page 2" with the VA Benefits Advisor - Hill AFB no longer exists (404). |
+
+### Couldn't confirm, even in a browser (2)
+| Employer | Why |
+|---|---|
+| PeopleTec | Its iCIMS board refused to load in the built-in browser too. Left for a person to open. |
+| Textron Systems | jobs.textron.com didn't finish loading in 50 seconds. |
+
+### Not reached yet
+Solidus Technical Solutions, Strategic Technology Institute (STi), CGI Federal, Goldbelt Frontier, Chickasaw Business Solutions, Parsons, Leader Communications, Nelson Enterprise Technology Services, DecisionPoint, AllSource Global Management, Woodbury Technologies, Tactical Air Support, ManTech, HQE Systems.
+
 ## Round 16 (2026-12-21): weekly scan
 
 Sources: no `employer-leads` issue was open (the Monday leads Action didn't run this week; its last run was Dec 14). Instead: the three Round 15 companies marked "add at the Monday scan", 12 rechecks from Rounds 13–15, the [ClearanceJobs Hill AFB list](https://api.clearancejobs.com/jobs/hill-afb-ut) (read live Dec 21), DoD contract announcements, Hill news and GovConWire/Washington Technology. Rule: a real Hill-area workforce and at least one Hill-area job open today on the company's own board.

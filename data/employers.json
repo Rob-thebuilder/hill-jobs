@@ -2224,6 +2224,23 @@
       "sourceUrl": "https://talent.mtsi-va.com/careers?location=Ogden%2C%20UT%2C%20United%20States&domain=mtsi-va.com"
     },
     {
+      "id": "redtrace-technologies",
+      "base": "hill",
+      "name": "RedTrace Technologies",
+      "type": "services",
+      "description": "Activity security representatives for classified Air Force program offices at Hill AFB",
+      "categories": [
+        "admin-business"
+      ],
+      "roles": [
+        "Activity security representative"
+      ],
+      "jobsUrl": "https://redtracetechnologiesinc.applytojob.com/apply",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://redtracetechnologiesinc.applytojob.com/apply/QHUavuCdBM/Activity-Security-Representative-I-ASR-I-Interim-Secret-Or-Higher"
+    },
+    {
       "id": "tac-integrated-solutions",
       "base": "hill",
       "name": "TAC Integrated Solutions",
