@@ -313,7 +313,7 @@ function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
 <p class="desc">${esc(e.description)}</p>
 ${where ? `<p class="where"><span class="sr-only">Where they work: </span>${esc(where)}</p>\n` : ''}<p class="why" hidden></p>
 <div class="card-actions">
-${openJobsLine(e.id, jobCounts)}<a class="btn-jobs btn-quiet" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+${boardNoticeLine(e)}${openJobsLine(e.id, jobCounts)}<a class="btn-jobs btn-quiet" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 <details class="card-more"><summary class="card-more-btn">More<span class="sr-only"> about ${esc(e.name)}</span>${CHEVRON}</summary>
 <div class="card-more-panel"><ul class="card-more-list">
 <li><a href="${prefix}employers/${esc(e.id)}/">About this employer</a></li>
@@ -426,6 +426,49 @@ export const GROUP_TITLES = {
 // ---------- Aerospace employers near Hill, off base (data/nearby.json) ----------
 // Plants in Davis and Weber counties that make or repair aerospace parts but don't staff Hill itself
 // (SPEC 4b-2a). Kept apart from the directory: no cards, no job counts, not in search.
+
+const NOTICE_KEYS = ['id', 'text', 'linkText', 'employers', 'sourceUrl', 'checked', 'until'];
+
+/** Checks data/notices.json: each notice covers known employers, cites an https page and ends on a set date. */
+export function validateNotices(file, employers = []) {
+  const errors = [];
+  if (!Array.isArray(file?.notices)) return ['"notices" must be a list'];
+  const ids = new Set(employers.map((e) => e.id));
+  const seen = new Set();
+  const day = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+  for (const n of file.notices) {
+    const at = `notice "${n?.id}"`;
+    for (const k of NOTICE_KEYS) if (!(k in (n || {}))) errors.push(`${at}: missing "${k}"`);
+    for (const k of Object.keys(n || {})) if (!NOTICE_KEYS.includes(k)) errors.push(`${at}: unknown field "${k}"`);
+    if (seen.has(n?.id)) errors.push(`${at}: duplicate id`);
+    seen.add(n?.id);
+    if (!isText(n?.text, 200)) errors.push(`${at}: text must be 1–200 characters`);
+    if (!isText(n?.linkText, 40)) errors.push(`${at}: linkText must be 1–40 characters`);
+    if (!isHttps(n?.sourceUrl)) errors.push(`${at}: sourceUrl must be https`);
+    if (!day.test(n?.checked || '') || !day.test(n?.until || '')) errors.push(`${at}: checked and until must be YYYY-MM-DD`);
+    else if (n.until < n.checked) errors.push(`${at}: until is before checked`);
+    if (!Array.isArray(n?.employers) || !n.employers.length) errors.push(`${at}: employers must be a non-empty list`);
+    else for (const id of n.employers) if (!ids.has(id)) errors.push(`${at}: unknown employer "${id}"`);
+  }
+  return errors;
+}
+
+/** The notice to show per employer id today (the first one that still applies), or an empty map. */
+export function activeNotices(file, today) {
+  const out = new Map();
+  for (const n of file?.notices || []) {
+    if (!today || n.until < today || n.checked > today) continue;
+    for (const id of n.employers) if (!out.has(id)) out.set(id, n);
+  }
+  return out;
+}
+
+/** The line shown above an employer's View Jobs button while its board is down (empty when none). */
+export function boardNoticeLine(e) {
+  const n = e?.boardNotice;
+  if (!n) return '';
+  return `<p class="board-notice" role="note">${esc(n.text)} <a href="${esc(n.sourceUrl)}" target="_blank" rel="noopener">${esc(n.linkText)}${NEW_TAB}</a></p>\n`;
+}
 
 const NEARBY_KEYS = ['id', 'name', 'city', 'what', 'url', 'verified', 'sourceUrl'];
 
@@ -681,6 +724,7 @@ ${sim.map((o) => `      <li><a href="../${esc(o.id)}/"><span class="emp-sim-name
     heading: esc(employerHeading(e, base)),
     openJobs: openJobsLine(e.id, jobCounts) ? `    ${openJobsLine(e.id, jobCounts)}` : '',
     record: recordLine(e, record),
+    boardNotice: boardNoticeLine(e) ? `    ${boardNoticeLine(e)}` : '',
     jobsUrl: esc(e.jobsUrl),
     id: esc(e.id),
     secondary,
@@ -835,7 +879,7 @@ export function renderJobType(t, jobTypes, base, allEmployers, site, template, j
 <h2 id="jt-${esc(e.id)}"><a class="card-name" href="../../employers/${esc(e.id)}/">${esc(e.name)}</a></h2>
 ${what}${open}
 <div class="card-actions">
-<a class="btn-jobs btn-quiet" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+${boardNoticeLine(e)}<a class="btn-jobs btn-quiet" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
   });
@@ -1452,7 +1496,7 @@ ${savedLink(prefix)}
 <h2 id="pg-${esc(e.id)}"><a class="card-name" href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a></h2>
 ${what}${open}
 <div class="card-actions">
-<a class="btn-jobs btn-quiet" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
+${boardNoticeLine(e)}<a class="btn-jobs btn-quiet" href="${esc(e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}">View Jobs<span class="sr-only"> at ${esc(e.name)}</span>${NEW_TAB}</a>
 </div>
 </article></li>`;
   });
@@ -3090,6 +3134,7 @@ async function main() {
   const newsFile = await readJson('data/news.json');
   const hiringReportFile = await readJson('data/hiring-report.json');
   const nearbyFile = await readJson('data/nearby.json');
+  const noticesFile = await readJson('data/notices.json');
   const sponsorsFile = await readJson('data/sponsors.json');
   const startCtx = {
     programs: programsFile.programs, resources: resourcesFile.resources, training: trainingFile.training, jobTypes, employers: data.employers,
@@ -3127,12 +3172,17 @@ async function main() {
     ...validateConstruction(constructionFile, data.employers, missions).map((e) => `construction.json: ${e}`),
     ...validateNews(newsFile, { projects: constructionFile.projects, employers: data.employers, missions, jobTypes }).map((e) => `news.json: ${e}`),
     ...validateNearby(nearbyFile, data.employers).map((e) => `nearby.json: ${e}`),
+    ...validateNotices(noticesFile, data.employers).map((e) => `notices.json: ${e}`),
   ];
   if (errors.length) {
     console.error(`✗ ${errors.length} data error(s):\n  - ${errors.join('\n  - ')}`);
     process.exit(1);
   }
   console.log(`✓ data valid: ${data.employers.length} employers, ${Object.keys(data.bases).length} base(s)`);
+  // Board notices (data/notices.json): attach today's to each employer it covers; expired ones drop out.
+  const notices = activeNotices(noticesFile, mountainDate(new Date()));
+  for (const e of data.employers) if (notices.has(e.id)) e.boardNotice = notices.get(e.id);
+  if (notices.size) console.log(`  board notices: ${[...new Set(notices.values())].map((n) => `${n.id} (${n.employers.length} employers, until ${n.until})`).join(', ')}`);
   if (checkOnly) return;
 
   const template = await readFile(path.join(ROOT, 'templates/base.html'), 'utf8');

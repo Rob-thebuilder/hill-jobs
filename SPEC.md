@@ -202,6 +202,12 @@ One shareable page listing every Hill employer, grouped by type (Prime contracto
 - **Fields:** `id`, `name`, `city`, `what`, `url`, `verified` (YYYY-MM) and `sourceUrl` (internal). The build rejects an id that is also in `employers.json`, so a company is listed in one place only. If one later shows a real Hill workforce, it moves to the directory through `CANDIDATES.md` as usual.
 - **Kept current:** the weekly link check covers every link, and the freshness check flags entries not re-checked in 12 months. Evidence lives in `CANDIDATES.md` under "Off-base aerospace list".
 
+## 4b-2b. Board notices (`data/notices.json`)
+- **What it is:** a short, dated line above an employer's View Jobs button when its job board is down for everyone, so people know the problem isn't on their end. Added Dec 24, 2026 for the iCIMS outage (iCIMS took all its products offline on Dec 17).
+- **Where it shows:** every place with that employer's View Jobs button: directory and home cards, job-type and program cards, and the employer page. The line links the page that says the board is down.
+- **Fields:** `id`, `text` (≤200), `linkText` (≤40), `employers` (ids in `employers.json`), `sourceUrl` (https, link-checked weekly), `checked` and `until` (YYYY-MM-DD). The build validates them.
+- **Ends by itself:** a notice shows from `checked` through `until` (Mountain time) and drops out of the next build after that. Remove it as soon as the boards load again. Evidence goes in `data/NOTICES-REVIEW.md`.
+
 ## 4b-3. Employer pages (`/employers/<id>/`)
 
 One page per Hill employer, so each one can be found in search ("Boeing jobs Hill AFB") and shared on its own.
