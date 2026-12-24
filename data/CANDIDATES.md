@@ -38,11 +38,13 @@ Rob asked Dec 24 to work through the 14 leads Round 17 didn't reach. Each board 
 | AllSource Global Management | agmaz.com/careers has no job list (EEO text and an HR phone only). |
 
 ### Couldn't load, even in a browser (3)
+**Likely cause for the iCIMS boards (found Dec 24):** iCIMS has taken its whole platform offline (DecisionPoint's careers page, below). That also explains PeopleTec's "technical difficulties" page (Round 17). Goldbelt's talent site runs on Jibe (goldbelt.jibeapply.com), which may share the outage. Recheck all iCIMS and Jibe boards after the outage, before closing any of them.
+
 | Employer | Why |
 |---|---|
 | CGI Federal | Its job search (cgi.njoyn.com) wouldn't load in the built-in browser, even after access was allowed. |
 | Goldbelt Frontier | talent.goldbelt.com didn't finish loading (50-second limit, twice). |
-| DecisionPoint | Its iCIMS board refused the built-in browser (like PeopleTec). ClearanceJobs shows two Ogden jobs (Technical Lead and Program Manager; JWICS ISSO/ISSM SME), which don't count under the rule. Left for a person to open. |
+| DecisionPoint | Its careers page (decisionpointcorp.com/careers, read Dec 24 after Rob sent it) explains why: "Our applicant tracking system provider, iCIMS, has taken its entire platform offline", with service "not expected to be restored until December 24 (Christmas Eve) at the earliest". Until then it asks people to write to Recruiting@decisionpointcorp.com. ClearanceJobs shows two Ogden jobs (Technical Lead and Program Manager; JWICS ISSO/ISSM SME), which don't count under the rule. **Recheck once iCIMS is back.** |
 
 ## Round 17 (2026-12-24): backlog check in the built-in browser
 
