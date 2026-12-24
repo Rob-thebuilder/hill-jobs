@@ -2348,6 +2348,33 @@
       "secondaryUrl": null,
       "verified": "2026-12",
       "sourceUrl": "https://careers.mantech.com/en_US/careers/JobDetail/Government-SAP-Security-Officer/67735"
+    },
+    {
+      "id": "textron-systems",
+      "base": "hill",
+      "name": "Textron Systems",
+      "type": "subcontractor",
+      "description": "Engineers and designers at Hill AFB for Textron Systems' Weapon Systems business",
+      "categories": [
+        "engineering"
+      ],
+      "roles": [
+        "Systems engineer",
+        "Mechanical engineer",
+        "Electrical engineer",
+        "Firmware systems engineer",
+        "Structural analyst",
+        "Components engineer",
+        "Tooling engineer",
+        "Mechanical designer"
+      ],
+      "aliases": [
+        "Textron"
+      ],
+      "jobsUrl": "https://careers.textron.com/jobs/?location=Utah",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://careers.textron.com/hill-afb-ut/systems-engineer-iiiii/CAC9231606804F56951C20CCCAE01385/job/"
     }
   ]
 }
