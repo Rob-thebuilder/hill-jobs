@@ -10,6 +10,40 @@ Add a company when **both** hold:
 
 Rounds 1-13 also asked for 3+ kinds of Hill roles. That part is gone, so companies held back only for having one or two kinds can be rechecked. Still skipped: staffing agencies recruiting for a client, construction crews, one-off equipment or service visits, supply-only firms, and postings that depend on a contract the company hasn't won.
 
+## Round 18 (2026-12-24): the 14 "not reached" leads, in the built-in browser
+
+Rob asked Dec 24 to work through the 14 leads Round 17 didn't reach. Each board was opened in the built-in browser on Rob's Mac. Same add rule.
+
+### Added (3)
+| Employer | Hill opening today | Evidence |
+|---|---|---|
+| Solidus Technical Solutions | System Safety Engineer (Secret), onsite at Hill AFB, ICBM nuclear safety, posted 12/17/2026 | Own SmartSearch board, read live: [board](https://solidus.smartsearch.jobs/), [posting](https://solidus.smartsearch.jobs/jobdetails.asp?jo_num=5413&apply=yes&). |
+| Strategic Technology Institute (STi) | Four jobs, each "Hill AFB area, UT · Full-time · Active contract": site supervisor, aircraft mechanic II (landing gear and components), maintenance machinist, material expediter (aircraft component depot) | Own jobs page, read live: [sti-inc.com/jobs](https://www.sti-inc.com/jobs/). The JSfirm copies are mirrors; the listing links STi's own page. |
+| ManTech | Government SAP Security Officer (TS/SCI), UT-Hill AFB, onsite, posted 12/23/2026 | Own careers site, read live: [search](https://careers.mantech.com/en_US/careers?query=Hill%20AFB), [posting](https://careers.mantech.com/en_US/careers/JobDetail/Government-SAP-Security-Officer/67735). No award-contingent wording. ⚑ For Rob: the to-do says "SAP program-security jobs: wait for the contract award". If this posting belongs to that pending contract, drop ManTech from this PR. |
+
+### Close call: Rob decides (1)
+| Employer | Why |
+|---|---|
+| Parsons | Its own board (jobs.parsons.com, search "Hill AFB") shows 2 jobs, Senior Project Manager (R187708) and Project Manager (R187718), based in Colorado Springs with Hill Air Force Base as one of five "additional locations" (with F.E. Warren, Malmstrom, Denver, Minot). A real Hill seat is possible but not certain, so not added. |
+
+### Closed: no Hill job on the own board today (7)
+| Employer | What the board shows |
+|---|---|
+| Chickasaw Nation Industries | Workday board (cni.wd503.myworkdayjobs.com/CNI): 60 jobs, none in Utah. The Ogden OMS-clinic postings (medical records clerk, LPN lead) are closed. |
+| Leader Communications (LCI) | ADP board linked from lcibest.com: 23 jobs, none in Utah. (leadercommunications.com is a parked domain.) |
+| Nelson Enterprise Technology Services | Paylocity board linked from nets-us.com: 3 jobs (TSO, PRN nurse), none in Utah. |
+| Tactical Air Support | isolvedhire board: 9 jobs (Eglin, Reno, Oman, nationwide analysts), none at Hill. |
+| HQE Systems | hqesystems.com/careers: 11 roles at 7 sites, none in Utah. |
+| Woodbury Technologies | Clearfield company with no job board: its careers page has only an "RMF Experts" page and career@woodburytech.com. Reopen if it posts a Hill job. |
+| AllSource Global Management | agmaz.com/careers has no job list (EEO text and an HR phone only). |
+
+### Couldn't load, even in a browser (3)
+| Employer | Why |
+|---|---|
+| CGI Federal | Its job search (cgi.njoyn.com) wouldn't load in the built-in browser, even after access was allowed. |
+| Goldbelt Frontier | talent.goldbelt.com didn't finish loading (50-second limit, twice). |
+| DecisionPoint | Its iCIMS board refused the built-in browser (like PeopleTec). ClearanceJobs shows two Ogden jobs (Technical Lead and Program Manager; JWICS ISSO/ISSM SME), which don't count under the rule. Left for a person to open. |
+
 ## Round 17 (2026-12-24): backlog check in the built-in browser
 
 Rob asked Dec 24 to clear the review backlog. Open leads from Rounds 15–16 whose boards need a real browser were opened in the built-in browser on Rob's Mac. Same add rule (a real Hill-area workforce and a Hill-area job open today on the company's own board).

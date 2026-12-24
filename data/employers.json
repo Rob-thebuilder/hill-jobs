@@ -2280,6 +2280,74 @@
       "secondaryUrl": null,
       "verified": "2026-12",
       "sourceUrl": "https://httpsladgovcomjobopenings.applytojob.com/apply/jobs/details/1mdgOSOyGI"
+    },
+    {
+      "id": "solidus-technical-solutions",
+      "base": "hill",
+      "name": "Solidus Technical Solutions",
+      "type": "services",
+      "description": "System safety engineers on site at Hill AFB evaluating the nuclear safety of the Air Force's ICBMs",
+      "categories": [
+        "engineering"
+      ],
+      "roles": [
+        "System safety engineer"
+      ],
+      "worksite": { "onBase": true },
+      "aliases": [
+        "Solidus"
+      ],
+      "jobsUrl": "https://solidus.smartsearch.jobs/",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://solidus.smartsearch.jobs/jobdetails.asp?jo_num=5413&apply=yes&"
+    },
+    {
+      "id": "sti-strategic-technology-institute",
+      "base": "hill",
+      "name": "Strategic Technology Institute (STi)",
+      "type": "services",
+      "description": "Aircraft mechanics, machinists and material expediters for aircraft component depot work at Hill AFB",
+      "categories": [
+        "trades-maintenance",
+        "logistics-supply"
+      ],
+      "roles": [
+        "Aircraft mechanic II (landing gear and components)",
+        "Maintenance machinist",
+        "Material expediter",
+        "Site supervisor"
+      ],
+      "aliases": [
+        "STi",
+        "Strategic Technology Institute"
+      ],
+      "jobsUrl": "https://www.sti-inc.com/jobs/",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://www.sti-inc.com/jobs/"
+    },
+    {
+      "id": "mantech",
+      "base": "hill",
+      "name": "ManTech",
+      "type": "services",
+      "description": "Security officers for Air Force special access programs at Hill AFB",
+      "categories": [
+        "admin-business"
+      ],
+      "roles": [
+        "Government SAP security officer"
+      ],
+      "worksite": { "onBase": true },
+      "aliases": [
+        "MANTECH",
+        "ManTech International"
+      ],
+      "jobsUrl": "https://careers.mantech.com/en_US/careers?query=Hill%20AFB",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://careers.mantech.com/en_US/careers/JobDetail/Government-SAP-Security-Officer/67735"
     }
   ]
 }

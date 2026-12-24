@@ -151,17 +151,17 @@ test('leads are grouped by company and sorted into new, reviewed before, on the 
   const leads = [
     { name: 'Acme Aero LLC', source: 'Hiring Our Heroes', date: '2026-11-20', evidence: 'Mechanic', url: 'https://x' },
     { name: 'ACME AERO', source: 'USAspending: contract at Hill', date: '2026-11-25', evidence: 'Repair', url: 'https://y' },
-    { name: 'ManTech International Corporation', source: 'Hiring Our Heroes', date: '2026-11-10', evidence: 'QA' },
+    { name: 'Woodbury Technologies Utah Office', source: 'Hiring Our Heroes', date: '2026-11-10', evidence: 'QA' },
     { name: 'Lockheed Martin Corporation', source: 'Hiring Our Heroes', date: '2026-11-10', evidence: 'Engineer' },
     { name: 'OGDEN AIR LOGISTICS CENTER', source: 'USAspending: Hill-area subcontractor', date: '2026-11-01', evidence: 'x' },
     { name: 'Old Contract Co', source: 'USAspending: contract at Hill', date: '2026-09-01', evidence: 'Grounds' },
   ];
-  const c = classifyLeads(leads, { employers, reviewed: ['ManTech', 'Old Contract Co'], aliases: cfg.aliases, ignore: cfg.ignore });
+  const c = classifyLeads(leads, { employers, reviewed: ['Woodbury Technologies', 'Old Contract Co'], aliases: cfg.aliases, ignore: cfg.ignore });
   assert.equal(c.new.length, 1);
   assert.equal(c.new[0].count, 2);
   assert.equal(c.new[0].latest, '2026-11-25');
   assert.deepEqual(c.new[0].sources.sort(), ['Hiring Our Heroes', 'USAspending: contract at Hill']);
-  assert.deepEqual(c.returning.map((r) => r.reviewedAs), ['ManTech']);
+  assert.deepEqual(c.returning.map((r) => r.reviewedAs), ['Woodbury Technologies']);
   assert.deepEqual(c.reviewedQuiet.map((r) => r.name), ['Old Contract Co'], 'reviewed + contract only is not re-listed');
   assert.deepEqual(c.onSite.map((r) => r.employerId), ['lockheed-martin']);
   assert.equal(c.ignored.length, 1);
@@ -170,7 +170,7 @@ test('leads are grouped by company and sorted into new, reviewed before, on the 
   assert.match(md, /## New this week \(1\)/);
   assert.match(md, /\| Acme Aero LLC \|/);
   assert.match(md, /## Reviewed before, hiring again \(1\)/);
-  assert.match(md, /ManTech International Corporation \(as "ManTech"\)/);
+  assert.match(md, /Woodbury Technologies Utah Office \(as "Woodbury Technologies"\)/);
   assert.match(md, /- USAspending: HTTP 500/);
   assert.ok(!/\| [^|]*\n[^|]/.test(md.split('## Reviewed')[0].split('|---|')[1] || ''), 'table rows stay on one line');
 });
@@ -243,10 +243,10 @@ test('contract dollar amounts never reach the report, even cut off mid-number', 
 test('annual sweep: lists never-reviewed, hiring-again and contract-only companies, with no weekly memory', () => {
   const leads = [
     { name: 'Acme Aero LLC', source: 'USAspending: contract at Hill', date: '2024-03-01', evidence: 'Repair', url: 'https://y' },
-    { name: 'ManTech International Corporation', source: 'Hiring Our Heroes', date: '2026-11-10', evidence: 'QA' },
+    { name: 'Woodbury Technologies Utah Office', source: 'Hiring Our Heroes', date: '2026-11-10', evidence: 'QA' },
     { name: 'Old Contract Co', source: 'USAspending: contract at Hill', date: '2025-09-01', evidence: 'Grounds' },
   ];
-  const c = classifyLeads(leads, { employers, reviewed: ['ManTech', 'Old Contract Co'], aliases: cfg.aliases, ignore: cfg.ignore });
+  const c = classifyLeads(leads, { employers, reviewed: ['Woodbury Technologies', 'Old Contract Co'], aliases: cfg.aliases, ignore: cfg.ignore });
   const md = renderReport(c, { date: '2027-01-04', sweep: true, state: { x: '2027-01-04' } });
   assert.match(md, /^Annual employer sweep for 2027-01-04/);
   assert.match(md, /## Never reviewed \(1\)\n\| Company/);
