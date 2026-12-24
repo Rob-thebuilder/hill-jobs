@@ -113,6 +113,14 @@
       "how": "Update the limit sentence in the #commute section of templates/guide.html and GUIDE-SOURCES.md section 4b with the new TRANServe bulletin from transportation.gov."
     },
     {
+      "id": "student-programs",
+      "what": "Student Programs at Hill on /jobs/internships-entry/ (PCIP dates, PALACE Acquire, SMART, Pathways, WRP)",
+      "next": "2027-08-15",
+      "everyMonths": 12,
+      "how": "Before PCIP opens (September 1), open each link in data/job-types.json internships-entry \"programs\" in a browser (afciviliancareers.com and hill.af.mil read badly by machine). Update the PCIP application window and the 'On Dec 24, 2026 the page still said...' sentence to the new year, fix anything else that changed, set programsChecked, and record it in data/PROGRAMS-REVIEW.md.",
+      "_added": "2026-12-24: Rob asked for more on the internships page; AFCS's PCIP page said applications run September 1 to mid-December."
+    },
+    {
       "id": "pay-tables",
       "what": "New year's GS pay tables (Salt Lake City locality) and Utah WG wage schedules",
       "next": "2027-01-15",
