@@ -10,8 +10,8 @@ Evidence for the `page` blocks in `data/employers.json` (extra content on eleven
 
 | Employer | What the page says | Source |
 |---|---|---|
-| HGL | A normal day: checking equipment, fixing mechanical parts, sampling, field logs | Republished copy on freehire.me of HGL's ADP posting (November 2026). An [older Hill posting](https://www.thejobnetwork.com/job/9542230c-d439-4bdb-b7e6-5ef5c5c5b463/environmental-field-technician-ii) describes the same work |
-| HGL | "Another contractor on cleanup work at Hill": APTIM | [APTIM posting at Hill](https://easterseals.dejobs.org/hill-afb-ut/environmental-technician/F272E395685247F6A363015B8A8D5775/job) |
+| HGL | A normal day: checking equipment, fixing mechanical parts, sampling, field logs | Republished copy on freehire.me of HGL's ADP posting (November 2026). An [older Hill posting](https://www.thejobnetwork.com/job/9542230c-d439-4bdb-b7e6-5ef5c5c5b463/environmental-field-technician-ii) describes the same work Rob signed off Dec 24, 2026. |
+| HGL | "Another contractor on cleanup work at Hill": APTIM | [APTIM posting at Hill](https://easterseals.dejobs.org/hill-afb-ut/environmental-technician/F272E395685247F6A363015B8A8D5775/job) Rob signed off Dec 24, 2026. |
 
 **Job requirements: left off all six pages (Rob, 2026-12-16).** They vary too much by position, so the pages send people to the posting.
 

@@ -110,12 +110,12 @@
       "name": "Notus Human Capital",
       "cost": "paid",
       "kind": "private",
-      "description": "Davis County career management and outplacement firm offering resume services and career counseling.",
-      "services": ["Resume services", "Career counseling", "Outplacement"],
-      "who": "Anyone",
+      "description": "Farmington career management firm: resume, LinkedIn and interview coaching for professionals and executives, plus outplacement for companies.",
+      "services": ["Resume and LinkedIn writing", "Interview coaching", "Outplacement"],
+      "who": "Professionals and executives",
       "city": "Farmington",
       "url": "https://getnotus.com/",
-      "verified": "2026-11",
+      "verified": "2026-12",
       "sourceUrl": "https://www.bbb.org/us/ut/farmington/category/recruitment-services"
     },
     {
