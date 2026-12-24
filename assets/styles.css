@@ -954,6 +954,10 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .cl-employers a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .cl-n { color: var(--muted); font-size: .9rem; }
 /* Where they work (cards and employer pages) */
+/* Board notice: a dated, sourced line above View Jobs while an employer's job board is down (data/notices.json). */
+.board-notice { margin: 0 0 .5rem; padding: .4rem .6rem; border-left: 3px solid var(--line); font-size: .9rem; line-height: 1.4; color: var(--text); }
+.board-notice a { display: inline-flex; align-items: center; min-height: 44px; }
+.card .card-actions:has(> .card-more) > .board-notice { flex-basis: 100%; }
 .where { margin-top: .35rem; font-size: .9rem; font-weight: 700; color: var(--text); }
 /* Numbered steps in the hiring guide */
 .guide .steps { padding-left: 1.4rem; }
