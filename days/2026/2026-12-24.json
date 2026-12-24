@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "date": "2026-12-24",
- "builtAt": "2026-12-24T18:36:26.419Z",
+ "builtAt": "2026-12-24T18:57:54.580Z",
  "historyStarted": "2026-12-01",
  "totals": {
-  "openings": 828,
+  "openings": 831,
   "new": 79,
   "employersWithOpenings": 33,
-  "withPay": 772,
+  "withPay": 775,
   "clearanceInTitle": 24
  },
  "reads": {
@@ -69,7 +69,7 @@
   "booz-allen": {
    "careers": "read",
    "status": "read",
-   "openings": 9,
+   "openings": 8,
    "new": 1
   },
   "c3el": {
@@ -129,7 +129,7 @@
   "draper": {
    "careers": "read",
    "status": "read",
-   "openings": 13,
+   "openings": 17,
    "new": 0
   },
   "el-blake": {
@@ -177,7 +177,7 @@
   "leidos": {
    "careers": "read",
    "status": "read",
-   "openings": 8,
+   "openings": 9,
    "new": 1
   },
   "lockheed-martin": {
@@ -207,7 +207,7 @@
   "northrop-grumman": {
    "careers": "read",
    "status": "read",
-   "openings": 580,
+   "openings": 579,
    "new": 52
   },
   "parc-hill": {
@@ -257,7 +257,7 @@
    "new": 1
   },
   "engineering": {
-   "openings": 493,
+   "openings": 496,
    "new": 34
   },
   "environmental": {
@@ -431,10 +431,9 @@
  {"employer":"booz-allen","title":"Network Infrastructure Engineer","posted":"2026-12-15","firstSeen":"2026-12-15","pay":{"min":61900,"max":141000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Network-Infrastructure-Engineer_R0255346"},
  {"employer":"booz-allen","title":"Network Engineer","posted":"2026-12-15","firstSeen":"2026-12-03","pay":{"min":61900,"max":141000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Network-Engineer_R0255335"},
  {"employer":"booz-allen","title":"Cryptography Engineer & Analyst","posted":"2026-12-18","firstSeen":"2026-12-18","pay":{"min":86800,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Cryptography-Engineer---Analyst_R0255609-1","new":true},
- {"employer":"booz-allen","title":"DevOps Platform Engineer","firstSeen":"2026-12-03","pay":{"min":77600,"max":176000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Arlington-VA/DevOps-Platform-Engineer_R0253441"},
- {"employer":"booz-allen","title":"DevOps Engineer","posted":"2026-12-17","firstSeen":"2026-12-18","pay":{"min":61900,"max":141000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Eglin-AFB-FL/DevOps-Engineer_R0255604"},
- {"employer":"booz-allen","title":"Cybersecurity PKI Engineer","posted":"2026-12-10","firstSeen":"2026-12-03","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Cybersecurity-PKI-Engineer_R0247051"},
- {"employer":"booz-allen","title":"Application Security Engineer","posted":"2026-12-16","firstSeen":"2026-12-03","pay":{"min":99000,"max":225000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Application-Security-Engineer_R0251884"},
+ {"employer":"booz-allen","title":"Network Engineer, Senior","firstSeen":"2026-12-03","pay":{"min":77600,"max":176000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Network-Engineer--Senior_R0252507"},
+ {"employer":"booz-allen","title":"Kubernetes Infrastructure Engineer","firstSeen":"2026-12-03","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Kubernetes-Infrastructure-Engineer_R0253680"},
+ {"employer":"booz-allen","title":"PKI Engineer","firstSeen":"2026-12-04","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/PKI-Engineer_R0251907"},
  {"employer":"c3el","title":"AISR NOC Technician","posted":"2026-02-20","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/5058073007"},
  {"employer":"c3el","title":"JRSS Network Technician","posted":"2025-10-13","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/4944302007"},
  {"employer":"c3el","title":"Missile Defense Agency (MDA) NOC Technician","posted":"2026-04-01","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/5096784007"},
@@ -493,6 +492,10 @@
  {"employer":"draper","title":"Senior Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Electronics-Design-Engineer_JR002806"},
  {"employer":"draper","title":"Electronics Hardware Design Engineer","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":75000,"max":156000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Electronics-Hardware-Design-Engineer_JR002807"},
  {"employer":"draper","title":"Principal Hardware Instrument Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":95000,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Hardware-Instrument-Engineer_JR002813"},
+ {"employer":"draper","title":"Senior Power Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Power-Electronics-Engineer_JR002799"},
+ {"employer":"draper","title":"Principal Power Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":82300,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Power-Electronics-Engineer_JR002800"},
+ {"employer":"draper","title":"Senior Mixed Signal Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Mixed-Signal-Electronics-Design-Engineer_JR002803"},
+ {"employer":"draper","title":"Senior Digital Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","pay":{"min":82300,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Digital-Electronics-Design-Engineer_JR002811"},
  {"employer":"draper","title":"ECAD Layout Designer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":38,"max":66.59,"per":"hour"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/ECAD-Layout-Design-Engineer_JR002976"},
  {"employer":"draper","title":"Sr. Program Finance Analyst","posted":"2026-12-04","firstSeen":"2026-12-05","pay":{"min":95000,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Sr-Program-Finance-Analyst_JR003213"},
  {"employer":"draper","title":"Principal Supply Chain Analyst","posted":"2026-12-04","firstSeen":"2026-12-04","pay":{"min":100000,"max":275000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Supply-Chain-Analyst_JR003123"},
@@ -545,6 +548,7 @@
  {"employer":"leidos","title":"Missile Defense Agency (MDA) NOC Technician IV","posted":"2026-12-15","firstSeen":"2026-12-15","pay":{"min":52200,"max":94000,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Sunset-UT/Missile-Defense-Agency--MDA--NOC-Technician-IV_R-00199214"},
  {"employer":"leidos","title":"Missile Defense Agency (MDA) NOC Technician III","posted":"2026-12-17","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Ogden-UT/Missile-Defense-Agency--MDA--NOC-Technician-III_R-00199483"},
  {"employer":"leidos","title":"TS Mission Lead - SOC","posted":"2026-12-07","firstSeen":"2026-12-03","pay":{"min":89700,"max":162150,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Whitehall-OH/TS-Mission-Lead---SOC_R-00193519"},
+ {"employer":"leidos","title":"Lead Cyber Security Trainer","posted":"2026-12-07","firstSeen":"2026-12-03","pay":{"min":111150,"max":200925,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Odenton-MD/Lead-Cyber-Security-Trainer_R-00191840"},
  {"employer":"lockheed-martin","title":"Project Engineering Asc Mgr - L4","posted":"2026-12-01","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477108478"},
  {"employer":"lockheed-martin","title":"Software Engineer Staff - Level 4","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":120600,"max":224000,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477046804"},
  {"employer":"lockheed-martin","title":"Software Engineer - Level 2","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":81100,"max":150500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477030954"},
@@ -582,7 +586,6 @@
  {"employer":"northrop-grumman","title":"Principal Structural Engineer - 20810","posted":"2026-12-13","firstSeen":"2026-12-14","pay":{"min":101500,"max":152500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075819988"},
  {"employer":"northrop-grumman","title":"Aircraft Inspector 2/3","posted":"2026-09-16","firstSeen":"2026-12-01","pay":{"min":52700,"max":104500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074241053"},
  {"employer":"northrop-grumman","title":"Manager Research Development 2","posted":"2026-12-13","firstSeen":"2026-12-14","pay":{"min":143000,"max":214500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075884502"},
- {"employer":"northrop-grumman","title":"Manufacturing/Principal Manufacturing Analyst 2/3","posted":"2026-11-04","firstSeen":"2026-12-01","pay":{"min":65500,"max":122000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075188536"},
  {"employer":"northrop-grumman","title":"Manager Programs 3","posted":"2026-12-13","firstSeen":"2026-12-14","pay":{"min":172500,"max":259000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075878407"},
  {"employer":"northrop-grumman","title":"Quality Analyst/ Principal Quality Analyst","posted":"2026-12-10","firstSeen":"2026-12-12","pay":{"min":67500,"max":126000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075848865"},
  {"employer":"northrop-grumman","title":"Manufacturing Technician – Level 2","posted":"2026-08-18","firstSeen":"2026-12-01","pay":{"min":44400,"max":74000,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340073740624"},
@@ -648,7 +651,6 @@
  {"employer":"northrop-grumman","title":"Contract Administrator (Level 2 or Level 3)","posted":"2026-10-29","firstSeen":"2026-12-01","pay":{"min":65500,"max":122000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074569691"},
  {"employer":"northrop-grumman","title":"FAI Quality Analyst 2 or 3","posted":"2026-10-04","firstSeen":"2026-12-01","pay":{"min":65500,"max":122100,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074460123"},
  {"employer":"northrop-grumman","title":"Principal / Sr. Principal Facilities Engineer (Level 3 or 4)","posted":"2026-10-06","firstSeen":"2026-12-01","pay":{"min":89400,"max":167500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074650726"},
- {"employer":"northrop-grumman","title":"Sr Principal Cyber Architect - 17854","posted":"2026-11-17","firstSeen":"2026-12-01","pay":{"min":122800,"max":184200,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074622077"},
  {"employer":"northrop-grumman","title":"Dimension Control Technician Level 3/4","posted":"2026-11-17","firstSeen":"2026-12-01","pay":{"min":62700,"max":124100,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340074770479"},
  {"employer":"northrop-grumman","title":"Composite Bonder Technician 3","posted":"2026-06-07","firstSeen":"2026-12-01","pay":{"min":52700,"max":87900,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340072087603"},
  {"employer":"northrop-grumman","title":"Aircraft Structures Mechanic 3","posted":"2026-06-07","firstSeen":"2026-12-01","pay":{"min":52700,"max":87900,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340072087661"},
@@ -663,6 +665,7 @@
  {"employer":"northrop-grumman","title":"Composite Bonder Technician 1","posted":"2026-06-02","firstSeen":"2026-12-01","pay":{"min":37400,"max":62400,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340072019636"},
  {"employer":"northrop-grumman","title":"Aircraft Structures Mechanic - Entry Level (Shift - B)","posted":"2026-10-11","firstSeen":"2026-12-01","pay":{"min":34300,"max":57100,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340074645510"},
  {"employer":"northrop-grumman","title":"Principal / Senior Principal Supply Chain Procurement Specialist","posted":"2026-12-22","firstSeen":"2026-12-23","pay":{"min":76500,"max":166000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075259046","new":true},
+ {"employer":"northrop-grumman","title":"Manufacturing/Principal Manufacturing Analyst 2/3","posted":"2026-11-04","firstSeen":"2026-12-01","pay":{"min":65500,"max":122000,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075188536"},
  {"employer":"northrop-grumman","title":"Sr. Principal Program Material Cost Control Analyst","posted":"2026-12-16","firstSeen":"2026-12-17","pay":{"min":105000,"max":182500,"per":"year"},"url":"https://jobs.northropgrumman.com/careers/job/1340075985991"},
  {"employer":"northrop-grumman","title":"Principal or Sr. Principal Program Cost and Schedule Control Analyst","posted":"2026-12-20","firstSeen":"2026-12-01","pay":{"min":84000,"max":157500,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340076084774","new":true},
  {"employer":"northrop-grumman","title":"Tooling/ Principal Tooling Engineer Level 2/3","posted":"2026-11-22","firstSeen":"2026-12-01","pay":{"min":72100,"max":134200,"per":"year","levels":2},"url":"https://jobs.northropgrumman.com/careers/job/1340075167473"},
