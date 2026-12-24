@@ -1887,9 +1887,31 @@ export function renderResumeCheck(site, template) {
   });
 }
 
-export function renderGuide(site, template) {
+/**
+ * "Who hires on the federal side at Hill": one line per federal employer on the site, each linked
+ * to its own page, with its one-line description. Built from employers.json, so it stays in step
+ * with the employer scans. Empty when there are none.
+ */
+export function renderFederalEmployers(employers = []) {
+  const fed = employers.filter((e) => e.base === 'hill' && e.type === 'federal');
+  if (!fed.length) return '';
+  const items = fed.map((e) => {
+    const d = String(e.description || '').trim();
+    const line = d ? `<br>${esc(/[.!?]$/.test(d) ? d : `${d}.`)}` : '';
+    return `      <li><a href="..${esc(employerPath(e))}">${esc(e.name)}</a>${line}</li>`;
+  });
+  return `    <h3 id="who-hires-federal">Who Hires on the Federal Side at Hill</h3>
+    <p>These ${fed.length} federal employers hire for jobs at Hill. Each page says what they do and where to apply.</p>
+    <ul class="fed-list">
+${items.join('\n')}
+    </ul>
+`;
+}
+
+export function renderGuide(site, template, employers = []) {
   const root = site.siteUrl.replace(/\/$/, '');
   return fill(template, {
+    federalEmployers: renderFederalEmployers(employers),
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
     canonical: esc(`${root}/how-hiring-works/`),
@@ -3332,7 +3354,7 @@ async function main() {
   // "How hiring at Hill works" guide (every fact sourced; see data/GUIDE-SOURCES.md).
   const guideTemplate = await readFile(path.join(ROOT, 'templates/guide.html'), 'utf8');
   await mkdir(path.join(DIST, 'how-hiring-works'), { recursive: true });
-  await writeFile(path.join(DIST, 'how-hiring-works', 'index.html'), withSecurityMeta(renderGuide(site, guideTemplate)));
+  await writeFile(path.join(DIST, 'how-hiring-works', 'index.html'), withSecurityMeta(renderGuide(site, guideTemplate, data.employers)));
 
   // Get Trained: schools, apprenticeships and funding for trades jobs (evidence in data/TRAINING-REVIEW.md).
   const trainingTemplate = await readFile(path.join(ROOT, 'templates/training.html'), 'utf8');
