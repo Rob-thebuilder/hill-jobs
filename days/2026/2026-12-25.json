@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "date": "2026-12-25",
- "builtAt": "2026-12-25T22:04:25.946Z",
+ "builtAt": "2026-12-25T22:35:41.653Z",
  "historyStarted": "2026-12-01",
  "totals": {
-  "openings": 834,
+  "openings": 833,
   "new": 78,
   "employersWithOpenings": 33,
   "withPay": 777,
@@ -159,7 +159,7 @@
   "kbr": {
    "careers": "read",
    "status": "read",
-   "openings": 5,
+   "openings": 4,
    "new": 0
   },
   "kihomac": {
@@ -416,9 +416,9 @@
  {"employer":"bae-systems","title":"ICBM Futures - Sr Mechanical Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132665BR/ICBM-Futures-Sr-Mechanical-Engineer"},
  {"employer":"bae-systems","title":"Senior ICBM GN&C Engineer","posted":"2026-12-23","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132128BR/Senior-ICBM-GN-C-Engineer","new":true},
  {"employer":"bae-systems","title":"Nuclear Environments Section Manager","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133178BR/Nuclear-Environments-Section-Manager"},
- {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":59023,"max":100339,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician"},
  {"employer":"bae-systems","title":"Supervisory Acquisition Program Manager","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":136000,"max":174550,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132463BR/Supervisory-Acquisition-Program-Manager"},
  {"employer":"bae-systems","title":"Future Payload Capabilities Lead Test PM","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":136000,"max":231200,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132466BR/Future-Payload-Capabilities-Lead-Test-PM"},
+ {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":59023,"max":100339,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician"},
  {"employer":"bae-systems","title":"ICBM Futures - Program Manager","posted":"2026-12-11","firstSeen":"2026-12-03","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133897BR/ICBM-Futures-Program-Manager"},
  {"employer":"bae-systems","title":"Associate Project Manager (SAP IT Infrastructure)","posted":"2026-12-16","firstSeen":"2026-12-17","url":"https://jobs.baesystems.com/global/en/job/133724BR/Associate-Project-Manager-SAP-IT-Infrastructure"},
  {"employer":"boeing","title":"Retrofit & Repair Tech Spec (Retrofit & Repair)","firstSeen":"2026-12-22","url":"https://jobs.boeing.com/job/hill-air-force-base/retrofit-and-repair-tech-spec-retrofit-and-repair/185/104940320384","new":true},
@@ -522,7 +522,6 @@
  {"employer":"kbr","title":"JR Electrical & Computer Engineer","firstSeen":"2026-12-01","pay":{"min":76100,"max":93000,"per":"year"},"url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Electrical---Computer-Engineer_R2128746"},
  {"employer":"kbr","title":"JR Software Engineer","firstSeen":"2026-12-01","pay":{"min":77900,"max":95200,"per":"year"},"url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Software-Engineer_R2128745"},
  {"employer":"kbr","title":"JR Signal Processing Engineer","firstSeen":"2026-12-01","pay":{"min":76100,"max":93000,"per":"year"},"url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Signal-Processing-Engineer_R2128869"},
- {"employer":"kbr","title":"Air Force Division Growth Lead","posted":"2026-12-02","firstSeen":"2026-12-03","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/Air-Force-Division-Growth-Lead_R3001850"},
  {"employer":"kihomac","title":"Aircraft Electrical System Technician","posted":"2025-08-24","firstSeen":"2026-12-01","pay":{"min":30,"max":38,"per":"hour"},"url":"https://apply.workable.com/j/12EC1B36EF"},
  {"employer":"kihomac","title":"Airframe and Powerplant Specialist","posted":"2026-06-16","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/929228C242"},
  {"employer":"kihomac","title":"Cleared Electrical Engineer","posted":"2026-06-18","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/B03D633EBB"},
