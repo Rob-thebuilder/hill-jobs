@@ -17,8 +17,8 @@ test('guide: a "Job seekers with disabilities" section with federal, applying an
   assert.ok(section, 'section missing');
   assert.equal(guideSections(template).disability, 'Job seekers with disabilities');
   assert.deepEqual([...section.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), [
-    'Federal jobs: Schedule A',
-    'Applying anywhere: accommodations and disability questions',
+    'Federal hiring under Schedule A',
+    'Asking for accommodations when you apply',
     'Free help in Utah',
   ]);
   assert.match(html, /<section id="disability"[^>]*>\s*<details class="guide-sec">\s*<summary class="guide-bar"><h2 id="h-disability">Job seekers with disabilities<\/h2>/);

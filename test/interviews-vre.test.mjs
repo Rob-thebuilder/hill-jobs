@@ -21,7 +21,7 @@ test('guide: a "Job interviews" section before "Getting on base for an interview
   assert.ok(interviews, 'section missing');
   assert.equal(guideSections(template).interviews, 'Job interviews');
   assert.ok(html.indexOf('<section id="interviews"') < html.indexOf('<section id="getting-on-base"'));
-  assert.deepEqual([...interviews.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), ['Federal jobs: structured and panel interviews', 'Contractor jobs', 'Practice for free']);
+  assert.deepEqual([...interviews.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), ['How federal panel interviews work', 'Contractor jobs', 'Practice for free']);
   assert.match(html, /<section id="interviews"[\s\S]*?<\/section>\s*<section id="getting-on-base"/);
 });
 
@@ -36,7 +36,7 @@ test('interviews: OPM structured and panel interviews, behavioral and situationa
 
 test('guide: VR&E under Veterans and military spouses, with the VA rules', () => {
   assert.match(prefs, /<h2 id="h-preferences">Veterans and military spouses<\/h2>/);
-  assert.match(prefs, /<h3>Veterans with a service-connected disability: VR&amp;E<\/h3>/);
+  assert.match(prefs, /<h3>VR&amp;E for veterans with a service-connected disability<\/h3>/);
   assert.match(prefs, /VA disability rating of at least 10%/);
   assert.match(prefs, /didn't receive a dishonorable discharge/);
   assert.match(prefs, /on or after January 1, 2013, there's no time limit/);
