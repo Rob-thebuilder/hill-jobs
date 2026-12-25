@@ -27,9 +27,13 @@ Rob asked Dec 24 to work through the 14 leads Round 17 didn't reach. Each board 
 | Textron Systems | At least 10 engineering jobs at "Hill Afb, UT" (13 in its Utah search): systems, mechanical, electrical, firmware, components and tooling engineers, a structural analyst and a senior mechanical designer. Recruiting company Textron Systems, Weapon Systems business area. | Own careers site, read live after Round 17's load failure: [Utah search](https://careers.textron.com/jobs/?location=Utah), [posting](https://careers.textron.com/hill-afb-ut/systems-engineer-iiiii/CAC9231606804F56951C20CCCAE01385/job/). jobs.textron.com (Round 17) now sends you to careers.textron.com. |
 
 ### Recheck at the Monday scan (Rob, Dec 24)
+GovernmentBidders was sampled Dec 24 (3 of 100 pages; 13,995 Utah profiles, unsorted, many years old) and dropped as a source: SAM.gov entity search (needs `SAM_API_KEY`) covers active registrations by city and NAICS.
+
 | Employer | Why |
 |---|---|
 | Filius Corporation | Closed in Round 15 (no own board; the one Ogden posting closed May 4, 2026). New since then: the Hill AFB contracting office gave Filius the "Ops Aircraft Asset Management (AAM) Task Order for Hill Air Force Base, 2026-2027" in June 2026 ([HigherGov record](https://www.highergov.com/contract/FA822423D0002-FA822426F0032/); no dollar figures on the site). Look for its own careers board and a Hill job open today; add it if both. |
+| BBH Consulting (Clearfield) | From a GovernmentBidders profile (Dec 24): technical and analytical staffing, program management, IT, engineering and logistics support for an Air Force (ALC) depot. No own website or current posting found. Find its own site and careers board; add only if it has a Hill job open today and isn't a staffing agency. |
+| Subminiature Instrument Corp (Ogden) | From a GovernmentBidders profile (Dec 24): custom precision potentiometers and assemblies for military and aerospace use, 2147 Rulon White Blvd Ste 106, Ogden. The profile is old (contracts from 2002). Find its own website; if it's still in business, it's an off-base list candidate (aircraft parts). |
 | PeopleTec, DecisionPoint, Goldbelt Frontier | iCIMS outage (Dec 17 to no earlier than Tue Dec 29, per statuspage.icims.com). Recheck once their boards load. |
 
 ### Close call: Rob decides (1)
