@@ -36,7 +36,9 @@ jobs:
       - name: Post what's due
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: node scripts/instagram-post.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then node scripts/instagram-post.mjs --dry-run; else node scripts/instagram-post.mjs; fi
 
   # Instagram tokens last 60 days. With a SECRETS_ADMIN_TOKEN (a fine-grained token for this repo
   # with "Secrets: read and write"), this saves a fresh one every Monday. Without it, the step

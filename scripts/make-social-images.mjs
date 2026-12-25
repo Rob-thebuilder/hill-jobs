@@ -2,7 +2,7 @@
 // plus the profile picture assets/social/profile.jpg (1080×1080), using headless Chrome.
 // Instagram's publishing API takes JPEG only. Run after adding or editing a post's card:
 //   node scripts/make-social-images.mjs            (all images)
-//   node scripts/make-social-images.mjs <post-id>  (one post)
+//   node scripts/make-social-images.mjs <id> [<id>...]  (just those posts, no profile picture)
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -15,8 +15,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 export function cardHtml(card, logoSvg) {
   const logo = `data:image/svg+xml;base64,${Buffer.from(logoSvg).toString('base64')}`;
-  const titleSize = card.title.length > 34 ? 92 : card.title.length > 22 ? 104 : 120;
-  const lineSize = card.lines.some((l) => l.length > 40) ? 42 : 48;
+  const titleSize = card.title.length > 48 ? 80 : card.title.length > 34 ? 92 : card.title.length > 22 ? 104 : 120;
+  const lineSize = card.lines.some((l) => l.length > 56) ? 38 : card.lines.some((l) => l.length > 40) ? 42 : 48;
   const gap = card.lines.length > 6 ? 20 : 30;
   const numbered = card.lines.every((l) => /^\d+\. /.test(l));
   return `<!doctype html><meta charset="utf-8"><style>
@@ -62,17 +62,19 @@ async function shoot(chrome, html, width, height, file) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const only = process.argv[2];
+  const only = process.argv.slice(2);
   const { posts } = JSON.parse(await readFile(path.join(ROOT, 'social/posts.json'), 'utf8'));
   const logoSvg = await readFile(path.join(ROOT, 'assets/favicon.svg'), 'utf8');
   await mkdir(OUT, { recursive: true });
   const chrome = await launchChrome();
   try {
     for (const p of posts) {
-      if (only && p.id !== only) continue;
+      if (only.length && !only.includes(p.id)) continue;
       await shoot(chrome, cardHtml(p.card, logoSvg), 1080, 1350, path.join(OUT, `${p.id}.jpg`));
     }
-    if (!only) {
+    const missing = only.filter((id) => !posts.some((p) => p.id === id));
+    if (missing.length) throw new Error(`Not in social/posts.json: ${missing.join(', ')}`);
+    if (!only.length) {
       // Profile picture: the logo full-bleed (Instagram crops it to a circle).
       const svg = logoSvg.replace(' rx="14"', '');
       const html = `<!doctype html><style>html,body{margin:0;background:#0b1f3a}img{display:block;width:1080px;height:1080px}</style><img src="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}">`;

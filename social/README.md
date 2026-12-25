@@ -7,6 +7,14 @@
 - **No doubles:** before posting, the workflow checks the account's recent captions and skips anything already there, including posts you made by hand with the same first line.
 - **Images:** `node scripts/make-social-images.mjs` renders `assets/social/<id>.jpg` (1080×1350 JPEG) from each post's `card`. The site serves them at `https://workathill.com/assets/social/<id>.jpg`, which is where Instagram fetches them. On a Mac, Chrome is found automatically; elsewhere set `CHROME=/path/to/chrome`.
 
+## Every week, automatically
+
+After the Monday email draft, the **Instagram week** workflow adds that week's two posts (Tuesday: the new jobs; Friday: the spotlight, tip, training pick or Building at Hill project in turn), renders their images and opens a pull request called "Instagram Posts: Week of …".
+
+- **To approve:** read the captions in the pull request and merge it. To change one first, edit it in `social/posts.json` on that branch.
+- **While automatic posting is off:** the pull request lists each post's time, caption and alt text, so you can schedule them by hand in Instagram from there. Save the image from the pull request's files.
+- **If an issue opens instead of a pull request:** pull requests from Actions are switched off. Either click the link in the issue, or go to *Settings → Actions → General → Workflow permissions* and tick *Allow GitHub Actions to create and approve pull requests*.
+
 ## One-time setup
 
 1. **Create the account** in the Instagram app: username `workathill`, name and bio from `profile` in `posts.json`, profile picture `assets/social/profile.jpg`. Then go to *Settings → Account type and tools → Switch to professional account → Business*, with the category *Website*. Put the two links from `profile.links` in the bio links.
