@@ -6,7 +6,7 @@
 - **Falcon Hill** has buildings inside and outside the base fence ([Falcon Hill overview](https://woodburycorp.com/?p=2056)), so it's its own value and never counts as off base. Employer pages say to ask whether base access is needed.
 - **The pill says "Has an off-base office", not "No gate access needed".** Contractors with an office in town may still send people onto the base.
 
-## Recorded (63)
+## Recorded (64)
 
 | Employer | Worksite | Evidence | Confidence |
 |---|---|---|---|
@@ -75,6 +75,7 @@
 | Ladgov | on base | Hill AFB chapel musicians (scan, Dec 21, 2026) | high: own JazzHR posting: "provide musical accompaniment and lead worship services at Hill Air Force Base Chapel, Utah" ([posting](https://httpsladgovcomjobopenings.applytojob.com/apply/jobs/details/1mdgOSOyGI)) |
 | Solidus Technical Solutions | on base | System safety engineer for ICBM nuclear safety (backlog check, Dec 24, 2026) | high: own SmartSearch posting: "This position is onsite at Hill Air Force Base in UT" ([posting](https://solidus.smartsearch.jobs/jobdetails.asp?jo_num=5413&apply=yes&)) |
 | ManTech | on base | Government SAP security officer (backlog check, Dec 24, 2026) | high: own posting: Location "UT-Hill AFB", Remote Type "Onsite", duties "within the USG facility" ([posting](https://careers.mantech.com/en_US/careers/JobDetail/Government-SAP-Security-Officer/67735)) |
+| Sentar | office: Roy | Software, systems and technical engineers in Roy supporting the Air Force's Sentinel ICBM program | high (Dec 25, 2026): its own ClearCompany board lists three jobs at "Roy, UT" (Technical Expert, Software Engineer, Systems Engineer), each supporting the GBSD/Sentinel program ([Roy jobs](https://apply.clearcompany.com/sentar?noheader=False&location=ROY%7CUT%7CUS)) |
 
 ## No public source (checked Dec 19, 2026)
 
@@ -91,6 +92,7 @@ Rob decided Dec 19 that a worksite with no public source stays blank. These were
 | RedTrace Technologies | own board says only "Location: Hill AFB, UT" (backlog check, Dec 24, 2026) |
 | Strategic Technology Institute (STi) | own board says "Hill AFB area, UT" (backlog check, Dec 24, 2026); aggregator copies name the 309th CMXG, not used |
 | Textron Systems | own board says only "Hill Afb, UT" (backlog check, Dec 24, 2026) |
+| Hurricane Consulting (HCI) | own ADP board says only "Hill AFB, UT, US" (desktop list, Dec 25, 2026) |
 | ASRC Federal (NetCentric Technologies) | "Ogden, UT (On-Site/Office)" is ClearanceJobs' generic tag |
 | Astrion | "Hill AFB, UT Or Remote" |
 | Axient | "located at Hill Air Force Base (HAFB), as part of the ICBM Lead Developmental Test & Evaluation Organization", with no on-site wording; close call |

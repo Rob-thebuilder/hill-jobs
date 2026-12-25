@@ -2375,6 +2375,49 @@
       "secondaryUrl": null,
       "verified": "2026-12",
       "sourceUrl": "https://careers.textron.com/hill-afb-ut/systems-engineer-iiiii/CAC9231606804F56951C20CCCAE01385/job/"
+    },
+    {
+      "id": "hurricane-consulting",
+      "base": "hill",
+      "name": "Hurricane Consulting (HCI)",
+      "type": "services",
+      "description": "Heavy equipment mechanics and general maintenance workers at Hill AFB",
+      "categories": [
+        "trades-maintenance"
+      ],
+      "roles": [
+        "Heavy equipment mechanic",
+        "General maintenance worker"
+      ],
+      "aliases": [
+        "HCI",
+        "Hurricane Consulting Inc"
+      ],
+      "jobsUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=59be4246-95fc-4a49-ad8f-e7dcec2cf4a6&ccId=19000101_000001&lang=en_US",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=59be4246-95fc-4a49-ad8f-e7dcec2cf4a6&ccId=19000101_000001&lang=en_US&jobId=698578"
+    },
+    {
+      "id": "sentar",
+      "base": "hill",
+      "name": "Sentar",
+      "type": "services",
+      "description": "Software, systems and technical engineers in Roy supporting the Air Force's Sentinel ICBM program",
+      "categories": [
+        "engineering",
+        "software-it"
+      ],
+      "roles": [
+        "Software engineer",
+        "Systems engineer",
+        "Technical expert"
+      ],
+      "worksite": { "offBase": ["Roy"] },
+      "jobsUrl": "https://apply.clearcompany.com/sentar?noheader=False&location=ROY%7CUT%7CUS",
+      "secondaryUrl": null,
+      "verified": "2026-12",
+      "sourceUrl": "https://apply.clearcompany.com/sentar?noheader=False&jobId=ba7cfefe-3f05-bf18-45c5-ad0de0369728"
     }
   ]
 }
