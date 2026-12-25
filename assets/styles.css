@@ -1321,3 +1321,8 @@ mark.rc-n { background: var(--rc-bad-bg); color: var(--rc-bad); text-decoration:
 .saved-actions { margin: .35rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
 .saved-open { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
 .js .saved-nojs { display: none; }
+
+/* Employer pages: the general get-ready links as one line (Dec 24, 2026). */
+.emp-ready { display: flex; flex-wrap: wrap; align-items: center; column-gap: .4rem; margin-top: .75rem; }
+.emp-ready-nav { margin-top: 1.25rem; }
+.emp-ready a { display: inline-flex; align-items: center; min-height: 44px; }

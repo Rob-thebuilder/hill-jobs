@@ -643,17 +643,20 @@ ${shown.map(titleItem).join('\n')}
 `
     : '';
 
-  const tips = [
+  // "Before you apply" holds only what's true of this employer: hand-checked tips, plus the two-page
+  // limit for federal resumes. The general links every page used to repeat as bullets (Dec 24, 2026:
+  // 85 pages carried the same four lines) are one short line instead.
+  const tipItems = [
     ...(e.page?.tips || []).map((t) => `      <li>${esc(t)}</li>`),
-    `      <li><a href="${prefix}how-hiring-works/">How hiring at Hill works</a>: base access, clearances and what to expect after you apply.</li>`,
-    e.type === 'federal'
-      ? `      <li>Federal resumes can't be longer than two pages. <a href="${prefix}?tab=resume#resume-help">Free federal resume help near Hill</a>.</li>`
-      : `      <li>Many contractor sites screen resumes by keyword. Match the wording in the posting. <a href="${prefix}?tab=resume#resume-help">Free resume help near Hill</a>.</li>`,
-    e.categories.includes('trades-maintenance')
-      ? `      <li>Need a certificate first? <a href="${prefix}get-trained/#trades">Trade schools and apprenticeships near Hill</a>.</li>`
-      : '',
-    `      <li><a href="${prefix}job-fairs/">Upcoming job fairs and hiring events</a>, where recruiters often meet applicants in person.</li>`,
-  ].filter(Boolean).join('\n') + '\n';
+    e.type === 'federal' ? `      <li>Federal resumes can't be longer than two pages.</li>` : '',
+  ].filter(Boolean);
+  const readyLinks = [
+    `<a href="${prefix}how-hiring-works/">How hiring works</a>`,
+    `<a href="${prefix}?tab=resume#resume-help">free resume help</a>`,
+    e.categories.includes('trades-maintenance') ? `<a href="${prefix}get-trained/#trades">trade schools</a>` : '',
+    `<a href="${prefix}job-fairs/">job fairs</a>`,
+  ].filter(Boolean);
+  const ready = `    <p class="emp-ready">${readyLinks.join(' · ')}</p>\n`;
 
   const types = jobTypesFor(e, jobTypes);
   const progs = missionsFor(e, missions);
@@ -707,6 +710,17 @@ ${sim.map((o) => `      <li><a href="../${esc(o.id)}/"><span class="emp-sim-name
     ? `${e.page.more.map((t) => `    <p>${esc(t)}</p>`).join('\n')}\n${orgsList(e)}${relatedTo.length ? `    <p>${esc(e.page.related.text)} ${relatedTo.map((o) => `<a href="../${esc(o.id)}/">${esc(o.name)}</a>`).join(' · ')}</p>\n` : ''}`
     : '';
   const moreChecked = e.page ? `    <p class="note">Details checked ${verifiedLabel(e.page.checked)}. Each posting is different, so go by the one you're applying to.</p>\n` : '';
+  const next = tipItems.length
+    ? `  <section aria-labelledby="h-next">
+    <h2 id="h-next">Before you apply</h2>
+    <ul>
+${tipItems.join('\n')}
+    </ul>
+${moreChecked}${ready}  </section>
+`
+    : `  <nav class="emp-ready-nav" aria-label="Getting ready">
+${moreChecked}${ready}  </nav>
+`;
   return fill(template, {
     where: e.worksite ? `    <p class="where-page"><strong>Where they work:</strong> ${esc(worksiteText(e.worksite))}.${e.worksite.falconHill ? ' Falcon Hill has buildings both inside and outside the base fence, so ask whether you’ll need base access.' : ''}</p>\n` : '',
     analytics: renderAnalytics(site),
@@ -731,12 +745,11 @@ ${sim.map((o) => `      <li><a href="../${esc(o.id)}/"><span class="emp-sim-name
     verified: verifiedLabel(e.verified),
     about: esc(about),
     more,
-    moreChecked,
     roles,
     categories,
     jobTypeLinks,
     titles,
-    tips,
+    next,
     similar,
     suggest,
     share: `  <p class="share-row"><button type="button" class="btn-share" data-share-page="${esc(e.id)}" data-share-text="${esc(`Hill AFB jobs at ${e.name}`)}" hidden>Send This Page to a Friend</button></p>\n`,
