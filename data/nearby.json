@@ -72,6 +72,15 @@
       "url": "https://www.westest.com/",
       "verified": "2026-12",
       "sourceUrl": "https://westest.com/about/contact/"
+    },
+    {
+      "id": "design-criteria",
+      "name": "Design Criteria, Inc.",
+      "city": "Roy",
+      "what": "Small shop that designs and builds rugged power supplies and magnetics for the military and defense primes. No careers page: call (801) 393-1414.",
+      "url": "https://www.designcriteria.com/",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.designcriteria.com/"
     }
   ]
 }
