@@ -1,5 +1,5 @@
 {
-  "_note": "Aerospace employers near Hill AFB, off base (SPEC 4b-2a). They make or repair aircraft and engine parts in Davis and Weber counties but don't staff Hill itself, so they stay out of employers.json (supply-only rule, SPEC 4) and show in their own section at the bottom of /employers/. No job counts, not in search. Evidence is in CANDIDATES.md under 'Off-base aerospace list'. sourceUrl is internal and never shown.",
+  "_note": "Aerospace employers near Hill AFB, off base (SPEC 4b-2a). They make or repair aircraft, engine and missile parts, the test equipment for them, or airport equipment in Davis and Weber counties but don't staff Hill itself, so they stay out of employers.json (supply-only rule, SPEC 4) and show in their own section at the bottom of /employers/. No job counts, not in search. Evidence is in CANDIDATES.md under 'Off-base aerospace list'. sourceUrl is internal and never shown.",
   "employers": [
     {
       "id": "williams-international",
@@ -15,9 +15,9 @@
       "name": "Parker Aerospace (Parker Hannifin)",
       "city": "Ogden",
       "what": "Commercial Flight Controls Division: builds and repairs flight control actuators. Hires assemblers, testers, machinists, inspectors and engineers.",
-      "url": "https://www.parker.com/us/en/careers.html",
+      "url": "https://parkercareers.ttcportals.com/search/jobs?location=Ogden+",
       "verified": "2026-12",
-      "sourceUrl": "https://www.careerbuilder.com/job-details/senior-manufacturing-engineer-repair-overhaul-ogden-ut--f3e10763-5530-4563-8b68-ca4d6e619613"
+      "sourceUrl": "https://parkercareers.ttcportals.com/search/jobs?location=Ogden+"
     },
     {
       "id": "barnes-aerospace-ogden",
@@ -81,6 +81,51 @@
       "url": "https://www.designcriteria.com/",
       "verified": "2026-12",
       "sourceUrl": "https://www.designcriteria.com/"
+    },
+    {
+      "id": "kings-peak-manufacturing",
+      "name": "Kings Peak Manufacturing",
+      "city": "Ogden",
+      "what": "Machines aerospace parts, including critical safety items, on 3- to 5-axis CNC and wire EDM machines. No careers page: call (801) 337-5920.",
+      "url": "https://kingspeakmanufacturing.com/",
+      "verified": "2026-12",
+      "sourceUrl": "https://kingspeakmanufacturing.com/"
+    },
+    {
+      "id": "oshkosh-aerotech-ogden",
+      "name": "Oshkosh AeroTech",
+      "city": "Ogden",
+      "what": "Builds airport equipment. Hires assembly and production workers, skilled trades and technicians, and materials and logistics staff.",
+      "url": "https://careers.oshkoshcorp.com/us/en/oshkosh-aerotech-ogden-utah",
+      "verified": "2026-12",
+      "sourceUrl": "https://careers.oshkoshcorp.com/us/en/oshkosh-aerotech-ogden-utah"
+    },
+    {
+      "id": "rantec-power-systems",
+      "name": "Rantec Power Systems",
+      "city": "Layton",
+      "what": "Designs and builds power supplies for military and aerospace systems. Its Layton plant hires electronic assemblers.",
+      "url": "https://rantec.com/careers",
+      "verified": "2026-12",
+      "sourceUrl": "https://rantec.com/careers"
+    },
+    {
+      "id": "jd-machine",
+      "name": "JD Machine",
+      "city": "Ogden",
+      "what": "Machines parts and builds assemblies for aerospace, defense and space. Hires machinists and assemblers, with a paid four-year machinist apprenticeship.",
+      "url": "https://www.jdmachine.com/careers",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.jdmachine.com/careers/apprenticeship"
+    },
+    {
+      "id": "borsight",
+      "name": "Borsight",
+      "city": "Ogden",
+      "what": "Builds aircraft modification kits and installs datalink and radio systems for the Air Force, Air National Guard and Air Force Reserve.",
+      "url": "https://www.borsight.com/careers",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.borsight.com/"
     }
   ]
 }
