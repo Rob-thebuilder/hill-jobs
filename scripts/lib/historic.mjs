@@ -129,11 +129,45 @@ export function toRecord(d) {
   };
 }
 
+/** Waits before each new try of a page that failed. A 36-month run on Dec 25, 2026 met long spells of HTTP 503. */
+export const RETRY_WAITS_MS = [5_000, 20_000, 60_000];
+const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * One page of the API as JSON. Tries again after a timeout, a dropped connection, HTTP 429 or 5xx, or a
+ * reply that isn't JSON (all seen from this API); any other status fails at once.
+ */
+async function getPage(url, label, { fetchImpl, timeoutMs, retryWaitsMs, sleep, log }) {
+  for (let attempt = 0; ; attempt++) {
+    let problem;
+    let final = false;
+    try {
+      const res = await fetchImpl(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' }, signal: AbortSignal.timeout(timeoutMs) });
+      if (res.ok) {
+        try {
+          return await res.json();
+        } catch (err) {
+          problem = err?.name === 'TimeoutError' ? 'timed out' : 'response was not JSON';
+        }
+      } else {
+        res.body?.cancel?.();
+        problem = `HTTP ${res.status}`;
+        final = res.status !== 429 && res.status < 500;
+      }
+    } catch (err) {
+      problem = err?.name === 'TimeoutError' ? 'timed out' : err?.name || 'network error';
+    }
+    if (final || attempt >= retryWaitsMs.length) throw new Error(`${label}: ${problem}`);
+    log.log(`  ${label}: ${problem}, trying again in ${Math.round(retryWaitsMs[attempt] / 1000)} s`);
+    await sleep(retryWaitsMs[attempt]);
+  }
+}
+
 /**
  * Every Hill posting that opened in `month`, from every department. Throws if any department can't be
  * read completely, so a month is never recorded with a department missing.
  */
-export async function fetchMonth(month, { departments = DEPARTMENTS, base = HISTORIC_URL, fetchImpl = globalThis.fetch, timeoutMs = 60_000, maxPages = 60, log = console } = {}) {
+export async function fetchMonth(month, { departments = DEPARTMENTS, base = HISTORIC_URL, fetchImpl = globalThis.fetch, timeoutMs = 60_000, maxPages = 60, retryWaitsMs = RETRY_WAITS_MS, sleep = realSleep, log = console } = {}) {
   const byId = new Map();
   const seen = {};
   for (const dept of departments) {
@@ -142,22 +176,7 @@ export async function fetchMonth(month, { departments = DEPARTMENTS, base = HIST
     let rows = 0;
     while (url) {
       if (++pages > maxPages) throw new Error(`${dept} ${month}: more than ${maxPages} pages`);
-      let res;
-      try {
-        res = await fetchImpl(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' }, signal: AbortSignal.timeout(timeoutMs) });
-      } catch (err) {
-        throw new Error(`${dept} ${month}: ${err?.name === 'TimeoutError' ? 'timed out' : err?.name || 'network error'}`);
-      }
-      if (!res.ok) {
-        res.body?.cancel?.();
-        throw new Error(`${dept} ${month}: HTTP ${res.status}`);
-      }
-      let body;
-      try {
-        body = await res.json();
-      } catch {
-        throw new Error(`${dept} ${month}: response was not JSON`);
-      }
+      const body = await getPage(url, `${dept} ${month}`, { fetchImpl, timeoutMs, retryWaitsMs, sleep, log });
       if (!Array.isArray(body?.data)) throw new Error(`${dept} ${month}: no data list in response`);
       rows += body.data.length;
       for (const d of body.data) {
