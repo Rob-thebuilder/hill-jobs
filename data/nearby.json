@@ -117,6 +117,15 @@
       "url": "https://www.jdmachine.com/careers",
       "verified": "2026-12",
       "sourceUrl": "https://www.jdmachine.com/careers/apprenticeship"
+    },
+    {
+      "id": "borsight",
+      "name": "Borsight",
+      "city": "Ogden",
+      "what": "Builds aircraft modification kits and installs datalink and radio systems for the Air Force, Air National Guard and Air Force Reserve.",
+      "url": "https://www.borsight.com/careers",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.borsight.com/"
     }
   ]
 }
