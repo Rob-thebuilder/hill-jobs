@@ -12,7 +12,7 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateSnapshot, shouldReplace, snapshotText, dailyCsv, employersCsv, groupsCsv, dayPath } from './lib/snapshot.mjs';
+import { validateSnapshot, privateFields, shouldReplace, snapshotText, dailyCsv, employersCsv, groupsCsv, dayPath } from './lib/snapshot.mjs';
 
 const README = `# Work At Hill: daily hiring record
 
@@ -49,6 +49,9 @@ export async function recordDay(snapshotFile, dir, log = console) {
   const snap = JSON.parse(await readFile(snapshotFile, 'utf8'));
   const errors = validateSnapshot(snap);
   if (errors.length) throw new Error(`snapshot rejected: ${errors.join('; ')}`);
+  // This branch is public. Stop before writing anything that isn't on the public list.
+  const extra = privateFields(snap);
+  if (extra.length) throw new Error(`snapshot rejected: not cleared for the public record: ${extra.join(', ')}`);
 
   // A build that read nothing (every source refused, no USAJOBS key) isn't a day of data: leave a
   // gap rather than a row of zeros that would look like nobody was hiring.
