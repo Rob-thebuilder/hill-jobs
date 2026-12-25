@@ -424,7 +424,7 @@ export const GROUP_TITLES = {
 };
 
 // ---------- Aerospace employers near Hill, off base (data/nearby.json) ----------
-// Plants in Davis and Weber counties that make or repair aerospace parts but don't staff Hill itself
+// Plants in Davis and Weber counties that make or repair aerospace parts, test equipment or airport equipment but don't staff Hill itself
 // (SPEC 4b-2a). Kept apart from the directory: no cards, no job counts, not in search.
 
 const NOTICE_KEYS = ['id', 'text', 'linkText', 'employers', 'sourceUrl', 'checked', 'until'];
@@ -502,7 +502,7 @@ export function renderNearby(list) {
     .join('\n');
   return `    <section class="dir-nearby" id="nearby" aria-labelledby="g-nearby">
       <h2 class="group-title" id="g-nearby">Aerospace employers near Hill (off base) <span class="group-n">${list.length}</span></h2>
-      <p class="note">These companies build or repair aircraft and engine parts in Davis and Weber counties. Their jobs are at their own plants, not on Hill AFB, so they're listed here instead of in the directory above. Links go to each company's own careers site.</p>
+      <p class="note">These companies build or repair aircraft parts, test equipment or airport equipment in Davis and Weber counties. Their jobs are at their own plants, not on Hill AFB, so they're listed here instead of in the directory above. Links go to each company's own site.</p>
       <ul class="nearby-list">
 ${items}
       </ul>
