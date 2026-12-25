@@ -1824,6 +1824,41 @@ export function renderUpdateForm(site) {
     </form>`;
 }
 
+/**
+ * Rob's own words and photo (data/site.json "owner"), so it's clear a real person runs the site.
+ * Each part is hidden while its field is empty.
+ */
+export function validateOwner(site, root = ROOT) {
+  const o = site?.owner;
+  if (o === undefined) return [];
+  const errors = [];
+  if (typeof o.note !== 'string' || o.note.length > 200) errors.push('owner.note must be text, 200 characters max ("" hides it)');
+  else if (MONEY.test(o.note)) errors.push('owner.note has a dollar figure');
+  if (typeof o.photo !== 'string') errors.push('owner.photo must be a path in assets/ or ""');
+  else if (o.photo) {
+    if (!/^assets\/[a-z0-9-]+\.(jpe?g|png|webp)$/.test(o.photo)) errors.push('owner.photo must look like assets/rob-hill.jpg (lowercase, .jpg, .png or .webp)');
+    else if (!existsSync(path.join(root, o.photo))) errors.push(`owner.photo: ${o.photo} isn't in the repo`);
+    if (!isText(o.photoAlt, 150)) errors.push('owner.photoAlt is required with a photo (150 characters max)');
+  }
+  if (o.photoCaption != null && (typeof o.photoCaption !== 'string' || o.photoCaption.length > 140)) errors.push('owner.photoCaption must be text, 140 characters max');
+  return errors;
+}
+
+/** The signed line under the home page tagline, or '' while owner.note is empty. */
+export function renderOwnerNote(site, prefix = './') {
+  const note = site?.owner?.note?.trim();
+  if (!note) return '';
+  return `    <p class="owner-note">${esc(note)} <span class="owner-sig">Rob Smith · <a href="${prefix}about/#who">About this site</a></span></p>\n`;
+}
+
+/** Rob's photo on the About page, or '' while owner.photo is empty. */
+export function renderOwnerPhoto(site, prefix = '../') {
+  const o = site?.owner;
+  if (!o?.photo) return '';
+  const cap = o.photoCaption?.trim();
+  return `    <figure class="owner-photo"><img src="${prefix}${esc(o.photo)}" alt="${esc(o.photoAlt)}" loading="lazy" decoding="async">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>\n`;
+}
+
 export function renderAbout(site, template, employerCount) {
   const root = site.siteUrl.replace(/\/$/, '');
   // "That hire at and around", not "hiring at": some listed employers have no opening on a given day,
@@ -1834,6 +1869,7 @@ export function renderAbout(site, template, employerCount) {
   const updateForm = renderUpdateForm(site);
   return fill(template, {
     chevron: CHEVRON,
+    ownerPhoto: renderOwnerPhoto(site, '../'),
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
     canonical: esc(`${root}/about/`),
@@ -3079,6 +3115,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     prefix,
     siteName: esc(site.siteName),
     baseName: esc(base.name),
+    ownerNote: renderOwnerNote(site, prefix),
     baseLabel: esc(`${base.name}, ${STATE_NAMES[base.state] || base.state}`),
     count: countText(employers.length),
     total: String(employers.length),
@@ -3198,6 +3235,7 @@ async function main() {
     ...validateIndexNow(site).map((e) => `site.json: ${e}`),
     ...validateResumeCheck(site).map((e) => `site.json: ${e}`),
     ...validateAdvertise(site).map((e) => `site.json: ${e}`),
+    ...validateOwner(site).map((e) => `site.json: ${e}`),
     ...validateHiringReportStatus(site).map((e) => `site.json: ${e}`),
     ...validateHiringReport(hiringReportFile).map((e) => `hiring-report.json: ${e}`),
     ...validateSponsors(sponsorsFile, data.employers, trainingFile.training).map((e) => `sponsors.json: ${e}`),
