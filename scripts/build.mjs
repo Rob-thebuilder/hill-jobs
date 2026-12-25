@@ -502,7 +502,7 @@ export function renderNearby(list) {
     .join('\n');
   return `    <section class="dir-nearby" id="nearby" aria-labelledby="g-nearby">
       <h2 class="group-title" id="g-nearby">Aerospace employers near Hill (off base) <span class="group-n">${list.length}</span></h2>
-      <p class="note">These companies build or repair aircraft parts, test equipment or airport equipment in Davis and Weber counties. Their jobs are at their own plants, not on Hill AFB, so they're listed here instead of in the directory above. Links go to each company's own site.</p>
+      <p class="note">These companies build or repair aircraft parts, test equipment or airport equipment in Davis and Weber counties. Their jobs are at their own plants, not on Hill AFB, so they're listed here instead of in the directory above. Links go to each company's own site unless the line says otherwise.</p>
       <ul class="nearby-list">
 ${items}
       </ul>

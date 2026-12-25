@@ -126,6 +126,51 @@
       "url": "https://www.borsight.com/careers",
       "verified": "2026-12",
       "sourceUrl": "https://www.borsight.com/"
+    },
+    {
+      "id": "pcc-structurals-ogden",
+      "name": "PCC Structurals",
+      "city": "Ogden",
+      "what": "Makes titanium and steel castings for aircraft. Hires NDT inspectors, grinders, welders, machinists, foundry workers and engineering technicians.",
+      "url": "https://pcctalentacquisitionportal.tal.net/vx/lang-en-GB/mobile-0/appcentre-ext/brand-7/candidate/jobboard/vacancy/3/adv/?f_Item_Opportunity_133312_lk=523783&f_Item_Opportunity_133315_lk=523854",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.precast.com/"
+    },
+    {
+      "id": "leanwerks",
+      "name": "LeanWerks",
+      "city": "Ogden",
+      "what": "Precision CNC machine shop making parts from castings, forgings and hard metals for aerospace and defense programs. Hires CNC machinists.",
+      "url": "https://leanwerks.com/careers/",
+      "verified": "2026-12",
+      "sourceUrl": "https://leanwerks.com/"
+    },
+    {
+      "id": "karman-space-defense",
+      "name": "Karman Space & Defense",
+      "city": "Ogden",
+      "what": "Builds payload protection, interstage and rocket propulsion systems for missiles and space launch, with a plant in Ogden.",
+      "url": "https://karman-sd.com/careers/",
+      "verified": "2026-12",
+      "sourceUrl": "https://karman-sd.com/company/locations/"
+    },
+    {
+      "id": "dynamic-industries",
+      "name": "Dynamic Industries",
+      "city": "West Haven",
+      "what": "Precision CNC machining for defense and aerospace programs (AS9100). No careers page: call (385) 492-3379.",
+      "url": "https://www.dynamicind-mfg.com/",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.dynamicind-mfg.com/about-us/"
+    },
+    {
+      "id": "camnetics-manufacturing",
+      "name": "Camnetics Manufacturing",
+      "city": "Clinton",
+      "what": "Small AS9100 shop making spare parts for established airframes. Hires CNC machinists. Its website isn't loading, so this links its Indeed jobs.",
+      "url": "https://www.indeed.com/cmp/Camnetics-Mfg-Corporation-1/jobs",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.indeed.com/cmp/Camnetics-Mfg-Corporation-1/jobs?jk=b44b9343223ee0ac&start=0&clearPrefilter=1"
     }
   ]
 }
