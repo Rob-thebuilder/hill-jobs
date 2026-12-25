@@ -575,6 +575,9 @@ button { font: inherit; }
 .ev-host { font-size: .85rem; }
 .annual-timing { color: var(--text); margin-top: .4rem; }
 .ev-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; font-weight: 700; }
+/* "Event details" and "Listed by …" share one line (Dec 24, 2026); a long host name wraps under the link. */
+.ev-foot { display: flex; flex-wrap: wrap; align-items: center; column-gap: .75rem; margin: 0; }
+.ev-foot .ev-host { margin-top: 0; }
 .annual-card { padding: 1rem 1.1rem .5rem; display: flex; flex-direction: column; }
 .empty-note { color: var(--muted); font-weight: 600; padding: 1rem; background: var(--surface); border: 2px dashed var(--line); border-radius: 12px; }
 .more-cal { display: grid; gap: .1rem; }

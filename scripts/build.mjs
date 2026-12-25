@@ -2744,8 +2744,7 @@ function renderEvent(e, anchor = '') {
 ${e.type === 'job-fair' ? '' : `<span class="badge badge-ev badge-ev-${esc(e.type)}">${esc(EVENT_TYPES[e.type] || 'Event')}</span>\n`}<h3 id="${esc(id)}">${esc(e.title)}</h3>
 <p class="ev-when"><time datetime="${esc(e.start)}">${eventWhen(e)}</time>${repeats}</p>
 ${where ? `<p class="ev-where">${esc(where)}</p>` : ''}
-${e.audience ? `<p class="ev-audience"><strong>${esc(e.audience)}</strong>, per ${esc(e.audienceBy)}</p>\n` : ''}${e.details ? `<p class="ev-details">${esc(e.details)}</p>\n` : ''}<p class="ev-host">Listed by ${esc(e.host)}</p>
-<a class="ev-link" href="${esc(e.url)}" target="_blank" rel="noopener">Event details<span class="sr-only"> for ${esc(e.title)}</span>${NEW_TAB}</a>
+${e.audience ? `<p class="ev-audience"><strong>${esc(e.audience)}</strong>, per ${esc(e.audienceBy)}</p>\n` : ''}${e.details ? `<p class="ev-details">${esc(e.details)}</p>\n` : ''}<p class="ev-foot"><a class="ev-link" href="${esc(e.url)}" target="_blank" rel="noopener">Event details<span class="sr-only"> for ${esc(e.title)}</span>${NEW_TAB}</a><span class="ev-host">Listed by ${esc(e.host)}</span></p>
 </div>
 </article></li>`;
 }

@@ -47,7 +47,7 @@ All four groups are first-class users. Copy and categories should serve each of 
 - **Theme:** works in light and dark mode, following `prefers-color-scheme`.
 - **Footer links:** every page's footer groups its links into three short columns: **Find jobs** (Home, Employers, Openings, Jobs by type, Jobs by program where shown, Job fairs, More ways on the home page), **Get ready** (How hiring at Hill works, Get Trained, Building at Hill, News) and **About** (About, Sponsor while live, Privacy, Instagram). On phones (under 640 px), Find jobs and Get ready sit side by side and About is one full-width row of links underneath, so the columns line up and leave no empty corner.
 - **Footer fine print:** one paragraph: the disclaimer sentence, then "Free for job seekers. Every employer is listed free, and nobody can pay to rank higher.", then any note that page needs (how Openings are sorted, the resume checker's privacy note…).
-- **Event cards:** the kind of event shows only when it isn't a job fair (Workshop, Meet & greet); "Listed by …" is small print. The About page has no "On this page" box (its four sections are short).
+- **Event cards:** the kind of event shows only when it isn't a job fair (Workshop, Meet & greet); "Listed by …" is small print, on the same line as "Event details" (link first, Dec 24, 2026; a long host name wraps under it on phones). The About page has no "On this page" box (its four sections are short).
 - **Disclaimer (footer, always visible):** "Work At Hill is an independent directory and is not affiliated with or endorsed by the U.S. Air Force, the Department of Defense, or any listed employer."
 
 ## 4. Employer listings
