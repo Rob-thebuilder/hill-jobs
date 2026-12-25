@@ -89,8 +89,8 @@ test('every listing is recorded in data/TRAINING-REVIEW.md', () => {
 
 test('the homepage links to the page from the hero and the footer', () => {
   const base = renderBase('hill', data.bases.hill, data.employers, site, readBase, null, null, null, {});
-  assert.match(base, /<a class="guide-link" href="\.\/get-trained\/#trades">Get trained for a trade/);
-  assert.match(base, /<a class="guide-link" href="\.\/get-trained\/#engineering-it">Engineering, IT and cyber/);
+  // One Browse item covers trades and engineering/IT (Dec 24, 2026: Browse menu 7 → 5).
+  assert.match(base, /<a class="guide-link" href="\.\/get-trained\/">Get trained: trades, engineering, IT and cyber/);
   assert.match(base, /<nav class="foot-nav" aria-label="Site">[\s\S]*href="\.\/get-trained\/">Get Trained<\/a>/);
 });
 test('the other pages link to it in their footers', async () => {
