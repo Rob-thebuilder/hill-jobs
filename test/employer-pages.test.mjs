@@ -79,11 +79,29 @@ test('similar employers share a category, never include the employer itself, and
   }
 });
 
-test('trade employers point to Get Trained; federal ones to federal resume help', () => {
+test('trade employers point to Get Trained; federal ones note the two-page resume limit', () => {
   const trades = hill.find((e) => e.categories.includes('trades-maintenance'));
   assert.match(page(trades), /href="\.\.\/\.\.\/get-trained\/"/);
   const fed = hill.find((e) => e.type === 'federal');
-  assert.match(page(fed), /Free federal resume help/);
+  assert.match(page(fed), /<h2 id="h-next">Before you apply<\/h2>[\s\S]*Federal resumes can't be longer than two pages\./);
+});
+
+test('"Before you apply" only holds what is true of that employer; the general links are one line', () => {
+  // An employer with no tips of its own and not federal: no "Before you apply" section at all.
+  const plain = hill.find((e) => !e.page?.tips?.length && e.type !== 'federal');
+  const html = page(plain);
+  assert.ok(!html.includes('id="h-next"'), plain.id);
+  assert.match(html, /<nav class="emp-ready-nav" aria-label="Getting ready">\s*<p class="emp-ready"><a href="\.\.\/\.\.\/how-hiring-works\/">How hiring works<\/a> · <a href="\.\.\/\.\.\/\?tab=resume#resume-help">free resume help<\/a>/);
+  // The old boilerplate bullets are gone everywhere.
+  for (const e of hill) {
+    const h = page(e);
+    assert.ok(!/screen resumes by keyword|where recruiters often meet applicants/.test(h), e.id);
+  }
+  // An employer with its own tips keeps them, in order, with the links underneath.
+  const tipped = hill.find((e) => e.page?.tips?.length);
+  const t = page(tipped);
+  assert.ok(t.indexOf('id="h-next"') < t.indexOf('class="emp-ready"'));
+  for (const tip of tipped.page.tips) assert.ok(t.includes(tip.replace(/&/g, '&amp;').replace(/'/g, '&#39;')) || t.includes(tip), tip.slice(0, 30));
 });
 
 test('home page cards link each name to its employer page', async () => {
