@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
   titleCase,
-  validateMissions, missionEmployers, missionsFor, missionOpenings, missionPath, renderMission, renderMissionsIndex,
+  validateMissions, missionEmployers, missionsFor, missionOpenings, missionPath, renderMission, renderProgramsForward,
   renderJobsIndex, renderEmployerPage, jobTypeOpenings, pageEntries,
 } from '../scripts/build.mjs';
 
@@ -13,7 +13,6 @@ const site = JSON.parse(await read('data/site.json'));
 const jobTypes = JSON.parse(await read('data/job-types.json'));
 const missions = JSON.parse(await read('data/missions.json'));
 const pTemplate = await read('templates/program.html');
-const iTemplate = await read('templates/programs.html');
 const jTemplate = await read('templates/jobs.html');
 const eTemplate = await read('templates/employer.html');
 const hill = data.bases.hill;
@@ -97,11 +96,12 @@ test('each program page: one h1, canonical, cards A–Z with why they are listed
   assert.match(a10, /No current opening titles name A-10/);
 });
 
-test('the /programs/ index lists every program with employer and opening counts', () => {
-  const html = renderMissionsIndex(missions, hill, data.employers, site, iTemplate, jobs, jobTypes, TODAY, STARTED);
-  assert.ok(!/\{\{\w+\}\}/.test(html));
-  for (const x of missions.missions) assert.ok(html.includes(`href="./${x.id}/"`), x.id);
-  assert.match(html, /F-35 Lightning II<\/a> <span class="jt-n">\d+ employers · 2 openings name it, 1 new this week<\/span>/);
+test('/programs/ forwards to the program list on /jobs/, and is not indexed', () => {
+  const html = renderProgramsForward(site);
+  assert.match(html, /<meta http-equiv="refresh" content="0; url=\.\.\/jobs\/#programs">/);
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/workathill\.com\/jobs\/">/);
+  assert.match(html, /<a href="\.\.\/jobs\/#programs">/);
 });
 
 test('/jobs/ index shows live openings per type and links to programs', () => {
@@ -110,7 +110,9 @@ test('/jobs/ index shows live openings per type and links to programs', () => {
   const n = jobTypeOpenings(coat, data.employers, jobs).length;
   assert.ok(n >= 1);
   assert.match(html, new RegExp(`${titleCase(coat.name).replace(/[&]/g, '&amp;').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</a> <span class="jt-n">\\d+ employers · ${n} opening`));
-  assert.match(html, /id="jg-programs"/);
+  assert.match(html, /<section id="programs" aria-labelledby="jg-programs">/);
+  // The program list carries the opening counts the old /programs/ index had.
+  assert.match(html, /F-35 Lightning II<\/a> <span class="jt-n">\d+ employers · 2 openings name it, 1 new this week<\/span>/);
   for (const x of missions.missions) assert.ok(html.includes(`href="../programs/${x.id}/"`), x.id);
   // Without openings data it still renders, with employer counts only.
   const bare = renderJobsIndex(jobTypes, hill, data.employers, site, jTemplate);

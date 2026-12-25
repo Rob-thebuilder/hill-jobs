@@ -659,7 +659,7 @@ try {
   {
     const SEL = '.btn-jobs, .btn-signup, .btn-share, .btn-more, .btn-outline, .btn-clear, .btn-save-search, .btn-contact, .menu-btn, .fm-btn .fm-label, .peek-label, [role=tab], .rc-btn, button.reset, .card-more-btn, .chip, h1, h2, h3, h4, .crumbs a, .crumbs span, .menu-list a, .menu-head, .foot-nav a, .foot-h, .start-other a, .start-list > li > a, .nu-title, .empty-title, .path-title, .way-name, .emp-browse-label, .job-tags-label, .jt-label, .signup-card-head';
     const bad = [];
-    for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/admin-hr/', 'programs/', 'programs/f-35/', 'openings/', 'cleared/', 'job-fairs/', 'news/', 'building/', 'how-hiring-works/', 'career-moves/', 'start/veteran/', 'start/trades/', 'about/', 'privacy/', 'resume-check/', 'get-trained/', 'saved/']) {
+    for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/admin-hr/', 'programs/f-35/', 'openings/', 'cleared/', 'job-fairs/', 'news/', 'building/', 'how-hiring-works/', 'career-moves/', 'start/veteran/', 'start/trades/', 'about/', 'privacy/', 'resume-check/', 'get-trained/', 'saved/']) {
       const p = await openPage(`${ORIGIN}/${rel}`, { width: 1280 });
       const found = await p.evaluate(`(() => {
         const small = new Set(['a', 'an', 'and', 'but', 'or', 'nor', 'to', 'of', 'vs']); // Rob's rule: "Leaving The Military, or a Veteran"
@@ -1288,7 +1288,16 @@ try {
   // 11e-2. Jobs by program: the index and every program page fit a small phone, with 44 px links.
   {
     const programIds = JSON.parse(await readFile(path.join(ROOT, 'data/missions.json'), 'utf8')).missions.map((m) => m.id);
-    for (const [rel, w] of [['programs/', 320], ...programIds.map((id) => [`programs/${id}/`, 320])]) {
+    // /programs/ forwards to the program list on /jobs/ (Dec 24, 2026).
+    {
+      const p = await openPage(`${ORIGIN}/programs/`, { width: 390 });
+      let at = '';
+      for (let i = 0; i < 30 && !at.startsWith('/jobs/'); i++) { await sleep(100); at = await p.evaluate('location.pathname + location.hash'); }
+      const r = await p.evaluate(`({ n: document.querySelectorAll('#programs .jt-index li').length })`);
+      check('/programs/ forwards to Jobs by type or program, at the program list', at === '/jobs/#programs' && r.n >= 5, `${at} ${r.n}`);
+      await p.close();
+    }
+    for (const [rel, w] of programIds.map((id) => [`programs/${id}/`, 320])) {
       const p = await openPage(`${ORIGIN}/${rel}`, { width: w, height: 640 });
       const r = await p.evaluate(`({ sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, cards: document.querySelectorAll('.jt-grid .card').length, small: [...document.querySelectorAll('.jt-index a, .jt-related a, .crumbs a, .btn-jobs, .site-footer a')].filter(a => a.checkVisibility()).map(a => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim().slice(0, 30), h: Math.round(b.height), w: Math.round(b.width) }; }).filter(x => x.h < 44 || x.w < 44) })`);
       const cardsOk = rel === 'programs/' ? r.cards === 0 : r.cards >= 2;
@@ -1582,7 +1591,7 @@ try {
   }
 
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
-  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'saved/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'news/', ...(existsSync(path.join(DIST, 'hiring-report', 'index.html')) ? ['hiring-report/'] : []), 'job-fairs/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/', ...(hasChecker ? ['resume-check/'] : [])]) {
+  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'saved/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'news/', ...(existsSync(path.join(DIST, 'hiring-report', 'index.html')) ? ['hiring-report/'] : []), 'job-fairs/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/', ...(hasChecker ? ['resume-check/'] : [])]) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
     await sleep(300);
     await p.close();
