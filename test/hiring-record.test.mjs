@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { makeSnapshot, snapshotText, validateSnapshot, shouldReplace, dailyCsv, employersCsv, groupsCsv, dayPath } from '../scripts/lib/snapshot.mjs';
+import { makeSnapshot, snapshotText, validateSnapshot, privateFields, shouldReplace, dailyCsv, employersCsv, groupsCsv, dayPath } from '../scripts/lib/snapshot.mjs';
 import { recordDay } from '../scripts/record-history.mjs';
 
 const employers = [
@@ -143,6 +143,28 @@ test('recordDay: writes the day, keeps a better same-day read, rebuilds CSVs, sk
     // A broken snapshot is refused.
     await writeFile(snapFile, JSON.stringify({ schema: 1 }));
     await assert.rejects(recordDay(snapFile, hist, quiet), /snapshot rejected/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('only public fields reach the public record; anything more detailed stops the write', async () => {
+  assert.deepEqual(privateFields(base()), [], 'what the build makes today is all public');
+  const levels = base({ jobsById: { acme: [{ title: 'Engineer 3 / 4', pay: { min: 1, max: 2, per: 'year', levels: 2 } }] } });
+  assert.deepEqual(privateFields(levels), [], 'a pay range across several levels is already public');
+  // Details the build knows about a job don't leak in on their own.
+  const rich = base({ jobsById: { acme: [{ title: 'Buyer', firstSeen: '2026-11-02', closes: '2026-12-31', fed: { series: ['1102'] }, description: 'x' }] } });
+  assert.deepEqual(privateFields(rich), []);
+  const s = base();
+  s.detail = {};
+  s.openings[0] = { ...s.openings[0], closes: '2026-12-31', pay: { min: 1, max: 2, per: 'hour', raw: 'x' } };
+  assert.deepEqual(privateFields(s), ['detail', 'openings.closes', 'openings.pay.raw']);
+  const dir = await mkdtemp(path.join(tmpdir(), 'public-guard-'));
+  try {
+    const file = path.join(dir, 'snap.json');
+    await writeFile(file, JSON.stringify(s));
+    await assert.rejects(recordDay(file, path.join(dir, 'history'), { log() {}, warn() {} }), /not cleared for the public record: detail, openings\.closes/);
+    await assert.rejects(readFile(path.join(dir, 'history', dayPath(s.date))), /ENOENT/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

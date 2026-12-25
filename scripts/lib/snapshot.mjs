@@ -11,6 +11,15 @@ import { isNew, mentionsClearance } from './jobs.mjs';
 export const SNAPSHOT_SCHEMA = 1;
 
 /**
+ * Everything the public record may hold. The hiring-history branch can be copied by anyone, so any
+ * more detailed field belongs in private storage, never here. recordDay() refuses a snapshot with
+ * anything else in it. Adding a field to these lists publishes it for good: ask Rob first.
+ */
+export const PUBLIC_SNAPSHOT_FIELDS = ['schema', 'date', 'builtAt', 'historyStarted', 'totals', 'reads', 'sources', 'jobTypes', 'programs', 'openings'];
+export const PUBLIC_OPENING_FIELDS = ['employer', 'title', 'posted', 'firstSeen', 'pay', 'url', 'new'];
+const PUBLIC_PAY_FIELDS = ['min', 'max', 'per', 'levels']; // levels: how many job levels the range covers
+
+/**
  * Builds one day's snapshot.
  *  date            YYYY-MM-DD (Mountain)
  *  builtAt         ISO time of the build
@@ -132,6 +141,20 @@ export function validateSnapshot(snap) {
   else if (snap.openings.some((o) => !o || typeof o.employer !== 'string' || typeof o.title !== 'string')) errors.push('every opening needs employer and title');
   if (!snap.reads || typeof snap.reads.read !== 'number') errors.push('reads missing');
   return errors;
+}
+
+/** Names of any fields in a snapshot that aren't cleared for the public record (empty when it's safe to publish). */
+export function privateFields(snap) {
+  const extra = new Set();
+  const check = (obj, allowed, prefix = '') => {
+    for (const k of Object.keys(obj || {})) if (!allowed.includes(k)) extra.add(prefix + k);
+  };
+  check(snap, PUBLIC_SNAPSHOT_FIELDS);
+  for (const o of snap?.openings || []) {
+    check(o, PUBLIC_OPENING_FIELDS, 'openings.');
+    if (o.pay && typeof o.pay === 'object') check(o.pay, PUBLIC_PAY_FIELDS, 'openings.pay.');
+  }
+  return [...extra].sort();
 }
 
 /**
