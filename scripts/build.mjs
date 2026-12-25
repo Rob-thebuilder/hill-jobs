@@ -971,6 +971,7 @@ ${related.map((r) => `      <li><a href="../${esc(r.id)}/">${esc(r.name)} jobs</
     cards: cards.join('\n'),
     tips,
     related: relatedHtml,
+    signup: renderTypeSignup(site, `type-${t.id}`, prefix, t),
     sponsorSlot: renderSponsorSlot(sponsor, site, '../../', 'job_type'),
   });
 }
@@ -1123,7 +1124,11 @@ export function renderOpenings(jobsById, employers, jobTypes, base, site, templa
   for (const r of rows) for (const t of r.types) typeCounts.set(t, (typeCounts.get(t) || 0) + 1);
   const typeOptions = (jobTypes?.types || [])
     .filter((t) => typeCounts.get(t.id))
-    .map((t) => `        <option value="${esc(t.id)}">${esc(titleCase(t.name))} (${typeCounts.get(t.id)})</option>`)
+    .map((t) => {
+      // data-signup-title/lead: the signup card's wording for this type (openings.js swaps it in).
+      const s = typeSignupText(t);
+      return `        <option value="${esc(t.id)}" data-signup-title="${esc(s.title)}" data-signup-lead="${esc(s.lead)}">${esc(titleCase(t.name))} (${typeCounts.get(t.id)})</option>`;
+    })
     .join('\n');
   const n = rows.length;
   // Pay menu: how many openings list pay, then how many have a range that reaches each amount.
@@ -1178,6 +1183,7 @@ ${payOptions}
     count: `${n} opening${n === 1 ? '' : 's'}`,
     note: hiringReportStatus(site) === 'live' ? `${note} <a href="../hiring-report/">See who's posting the most this month</a>.` : note,
     list,
+    signup: n ? renderTypeSignup(site, 'openings', '../') : '',
     gotHired: renderGotHired(site),
   });
 }
@@ -1645,6 +1651,45 @@ ${lines.map((l) => `      <li>${l}</li>`).join('\n')}
     </ul>
     <p class="signup-card-row"><a class="btn-signup" href="${esc(subscribeLink(site, placement))}" target="_blank" rel="noopener" data-signup="${esc(placement)}">Sign Up Free <span aria-hidden="true">→</span><span class="sr-only"> (opens in new tab)</span></a></p>
     <p class="signup-fine">One email a week${follow ? ', on Tuesdays' : ''}. Free, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
+  </section>
+`;
+}
+
+/** "Aircraft mechanic" -> "aircraft mechanic", but "IT, network…" and "NDI & …" keep their capitals. */
+export function lowerFirst(s) {
+  const str = String(s ?? '');
+  return /^[A-Z][a-z]/.test(str) ? str.charAt(0).toLowerCase() + str.slice(1) : str;
+}
+
+/** The job-type signup's heading and lead (also used by openings.js through data attributes). */
+export function typeSignupText(type) {
+  if (!type) {
+    return {
+      title: 'Get New Hill Jobs Every Tuesday',
+      lead: 'The free Tuesday email lists the week’s new openings near Hill, with a link to the new ones in each kind of work.',
+    };
+  }
+  return {
+    title: `Get New ${titleCase(type.name)} Jobs Every Tuesday`,
+    lead: `The free Tuesday email lists the week’s new openings near Hill, with a link to the new ${lowerFirst(type.name)} jobs whenever there are some.`,
+  };
+}
+
+/**
+ * The signup card on each job-type page and under the first openings on /openings/: the same Tuesday
+ * email, worded for one kind of work. Everyone gets one email; its "New jobs by type" list links each
+ * type's openings (§7a), so the card promises that and nothing more. '' until the newsletter is set up.
+ * The UTM campaign says which job type a signup came from ("type-aircraft-mechanic"). On /openings/
+ * (type null) openings.js rewords the card and retags the link when someone picks a job type.
+ */
+export function renderTypeSignup(site, placement, prefix = '../', type = null) {
+  if (!newsletterReady(site)) return '';
+  const { title, lead } = typeSignupText(type);
+  return `  <section class="signup-card type-signup" aria-labelledby="type-signup-title" data-type-signup data-placement="${esc(placement)}">
+    <div class="signup-card-head"><img class="signup-card-logo" src="${prefix}assets/favicon.svg" alt="" width="52" height="52"><h2 id="type-signup-title">${esc(title)}</h2></div>
+    <p class="type-signup-lead">${esc(lead)}</p>
+    <p class="signup-card-row"><a class="btn-signup" href="${esc(subscribeLink(site, placement))}" target="_blank" rel="noopener" data-signup="${esc(placement)}">Sign Up Free <span aria-hidden="true">→</span><span class="sr-only"> (opens in new tab)</span></a></p>
+    <p class="signup-fine">One email a week. Free, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
   </section>
 `;
 }

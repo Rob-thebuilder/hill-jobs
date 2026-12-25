@@ -40,6 +40,30 @@
   const EMPLOYERS = new Map(rows.map((r) => [r.employer, r.employerName]));
 
   const known = { types: TYPES, pays: PAYS, employers: new Set(EMPLOYERS.keys()) };
+
+  // The Tuesday-email card under the list: worded for the job type picked, and its link tagged with
+  // it (utm_campaign=openings-<type>), so beehiiv shows what each signup was looking for.
+  const signup = $('[data-type-signup]');
+  const su = signup && {
+    h: signup.querySelector('h2'),
+    lead: signup.querySelector('.type-signup-lead'),
+    a: signup.querySelector('a.btn-signup'),
+  };
+  const suBase = su && su.h && su.lead && su.a && { title: su.h.textContent, lead: su.lead.textContent, href: su.a.href, placement: signup.dataset.placement || 'openings' };
+  const updateSignup = () => {
+    if (!suBase) return;
+    const opt = state.type ? [...typeSel.options].find((o) => o.value === state.type) : null;
+    const typed = !!(opt && opt.dataset.signupTitle && opt.dataset.signupLead);
+    const placement = typed ? `${suBase.placement}-${state.type}`.replace(/[^a-z0-9-]/gi, '').slice(0, 40) : suBase.placement;
+    su.h.textContent = typed ? opt.dataset.signupTitle : suBase.title;
+    su.lead.textContent = typed ? opt.dataset.signupLead : suBase.lead;
+    try {
+      const u = new URL(suBase.href);
+      u.searchParams.set('utm_campaign', placement);
+      if (u.protocol === 'https:') su.a.href = u.toString();
+    } catch { /* keep the link as built */ }
+    su.a.setAttribute('data-signup', placement);
+  };
   let state = M.parse(location.search, known);
 
   const toUrl = () => {
@@ -114,6 +138,7 @@
     }
     const url = toUrl();
     if (url !== location.pathname + location.search) history.replaceState(null, '', url);
+    updateSignup();
     document.dispatchEvent(new CustomEvent('workathill:filters', { detail: { state: { ...state } } }));
   };
 

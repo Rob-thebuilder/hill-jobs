@@ -173,6 +173,21 @@ function employerList(list) {
 }
 
 /**
+ * New titles per job type, for the "New jobs by type" list: [{ id, name, n }], most first, then A–Z.
+ * `jobTypes` is [{ id, name, ok }], where ok(title) is the site's own job-type matcher, so a title
+ * counts here exactly when the type's page and the Openings menu would show it. A title can fit
+ * more than one type. Types with nothing new are left out.
+ */
+export function newByType(fresh, jobTypes = []) {
+  if (!fresh?.length || !jobTypes?.length) return [];
+  const titles = fresh.flatMap((e) => e.titles);
+  return jobTypes
+    .map((t) => ({ id: t.id, name: t.name, n: titles.filter((title) => t.ok(title)).length }))
+    .filter((t) => t.n > 0)
+    .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+}
+
+/**
  * The Building at Hill projects for an issue: the plan's `building` ids when set, otherwise one
  * project in turn (by week number, so each week features a different one).
  */
@@ -208,7 +223,7 @@ function renderReportSection(r, employers, root) {
  * automatic sections are filled). `employers` and `training` are the site's data lists.
  * Returns { subject, preview, body, newCount, eventCount, warnings }.
  */
-export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, employers = [], training = [], projects = [], reports = [], sponsor = null, site, today, sendDate }) {
+export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, employers = [], training = [], projects = [], reports = [], jobTypes = [], sponsor = null, site, today, sendDate }) {
   const fresh = newTitles(current, previous);
   const horizon = new Date(ymdToUtc(today) + 31 * 864e5).toISOString().slice(0, 10);
   const events = (current.events || []).filter((e) => e.start.slice(0, 10) >= today && e.start.slice(0, 10) <= horizon);
@@ -242,7 +257,17 @@ export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, 
     else parts.push(...renderReportSection(r, employers, root));
   }
 
-  // 2. New openings
+  // 2a. New jobs by type: one link per kind of work, so each reader can jump to their own. The link
+  // opens that type on the Openings page, which lists the newest first (not ?new=1: the site's
+  // "new this week" counts by posted date, so it can differ from this list's count).
+  const byType = newByType(fresh, jobTypes);
+  if (byType.length) {
+    parts.push(`<h2>New jobs by type</h2>`);
+    parts.push(`<p>Tap your kind of work to see its openings on Work At Hill, newest first.</p>`);
+    parts.push(`<ul>${byType.map((t) => `<li>${link(`${root}/openings/?type=${encodeURIComponent(t.id)}`, t.name)}: ${t.n} new</li>`).join('')}</ul>`);
+  }
+
+  // 2b. New openings, by employer
   parts.push(`<h2>New jobs near Hill this week</h2>`);
   if (!fresh) parts.push(`<p>Starting next week, this section lists the jobs posted since the last email. Until then, <a href="${root}/">browse every Hill employer</a>.</p>`);
   else if (!fresh.length) parts.push(`<p>No new postings were found this week. <a href="${root}/">Browse every Hill employer</a>.</p>`);
@@ -306,7 +331,7 @@ export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, 
   const [, m, d] = sendDate.split('-').map(Number);
   const subject = `Hill Jobs This Week (${MONTHS[m - 1]} ${d}): ${fresh ? `${newCount} New Job${newCount === 1 ? '' : 's'}` : 'New Jobs'} and ${events.length} Event${events.length === 1 ? '' : 's'}`;
   const preview = issue ? issue.headline : 'New jobs and job fairs around Hill AFB';
-  return { subject, preview, body: parts.join('\n'), newCount, eventCount: events.length, warnings };
+  return { subject, preview, body: parts.join('\n'), newCount, typeCount: byType.length, eventCount: events.length, warnings };
 }
 
 // ---------- the GitHub issue that carries the draft ----------

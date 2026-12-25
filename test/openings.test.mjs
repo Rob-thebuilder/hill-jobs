@@ -49,7 +49,7 @@ test('the Openings page links each title to its posting, escapes text, and falls
   assert.ok(html.includes(`href="${lm.jobsUrl.replace(/&/g, '&amp;')}" target="_blank" rel="noopener" data-employer="lockheed-martin" data-link="jobs"`));
   assert.match(html, /Search their job board/);
   // Only job types with openings are in the menu, with counts.
-  assert.match(html, /<option value="fire-police-security">Fire, Police &amp; Security \(1\)<\/option>/);
+  assert.match(html, /<option value="fire-police-security" data-signup-title="Get New Fire, Police &amp; Security Jobs Every Tuesday" data-signup-lead="[^"]+">Fire, Police &amp; Security \(1\)<\/option>/);
   assert.ok(!html.includes('value="environmental"'));
   assert.match(html, /<a href="\.\/">Openings<\/a>/);
 });
