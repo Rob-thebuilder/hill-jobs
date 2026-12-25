@@ -15,6 +15,8 @@ import path from 'node:path';
 import { renderWeeklyEmail, renderDraftIssue, newsletterReady, nextTuesday, validatePlan } from './lib/newsletter.mjs';
 import { pickSponsor, validateSponsors } from './lib/sponsors.mjs';
 import { mountainDate } from './lib/usajobs.mjs';
+// The site's own job-type matcher and Title Case, so "New jobs by type" counts what each type's page shows.
+import { jobTypeMatcher, titleCase } from './build.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name) => {
@@ -39,6 +41,8 @@ const [site, plan, employersFile, trainingFile, constructionFile, current] = awa
 ]);
 const { reports } = await readJson(path.join(ROOT, 'data/hiring-report.json'));
 const sponsorsFile = await readJson(path.join(ROOT, 'data/sponsors.json'));
+const jobTypesFile = await readJson(path.join(ROOT, 'data/job-types.json'));
+const jobTypes = jobTypesFile.types.map((t) => ({ id: t.id, name: titleCase(t.name), ok: jobTypeMatcher(t) }));
 const previousPath = arg('--previous');
 const previous = previousPath && existsSync(previousPath) ? await readJson(previousPath) : null;
 
@@ -64,7 +68,7 @@ if (sponsorErrors.length) {
 const sponsor = pickSponsor(sponsorsFile, 'newsletter', sendDate);
 const email = renderWeeklyEmail({
   current, previous, issue, tips: plan.tips,
-  employers: employersFile.employers, training: trainingFile.training, projects: constructionFile.projects, reports,
+  employers: employersFile.employers, training: trainingFile.training, projects: constructionFile.projects, reports, jobTypes,
   sponsor, site, today, sendDate,
 });
 
@@ -73,7 +77,7 @@ if (out) await writeFile(out, `<!-- Subject: ${email.subject} -->\n<!-- Preview 
 console.log(`Send date: ${sendDate}${issue ? ` (plan: "${issue.headline}")` : ' (no plan entry)'}`);
 console.log(`Subject: ${email.subject}`);
 if (sponsor) console.log(`Sponsor: ${sponsor.name} (labeled SPONSORED)`);
-console.log(`${previous ? `${email.newCount} new job titles since last week` : 'First run: no previous snapshot, so no "new jobs" list'}; ${email.eventCount} events`);
+console.log(`${previous ? `${email.newCount} new job titles since last week, in ${email.typeCount} job types` : 'First run: no previous snapshot, so no "new jobs" list'}; ${email.eventCount} events`);
 for (const w of email.warnings) console.warn(`WARN: ${w}`);
 
 const issuePath = arg('--issue');
