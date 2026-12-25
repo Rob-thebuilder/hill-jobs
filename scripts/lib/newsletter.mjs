@@ -288,7 +288,7 @@ export function renderWeeklyEmail({ current, previous, issue = null, tips = {}, 
     for (const p of featured) {
       if (featured.length > 1) parts.push(`<h3>${esc(p.name)}</h3>`);
       parts.push(`<p>${esc(p.what)}</p>`);
-      parts.push(`<p><strong>Jobs it means:</strong> ${esc(p.jobs)} <strong>When:</strong> ${esc(p.opens)}.</p>`);
+      parts.push(`<p><strong>What it means for jobs:</strong> ${esc(p.jobs)} <strong>When:</strong> ${esc(p.opens)}.</p>`);
       parts.push(`<p>${link(p.url, `Source: ${p.sourceLabel}`)} · ${link(`${root}/building/#b-${p.id}`, 'Every new project near Hill')}</p>`);
     }
   }
