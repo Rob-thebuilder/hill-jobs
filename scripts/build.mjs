@@ -562,6 +562,18 @@ function clip(s, max) {
 }
 
 /** Up to `n` other employers at the same base that share the most job categories (same type breaks ties). */
+/**
+ * The similar-employer list, grouped by type so the type shows once (Dec 24, 2026): six names that
+ * each said "Services / Support" underneath read like a template.
+ */
+export function similarGroups(sim) {
+  const types = [...new Set(sim.map((o) => o.type))];
+  return types.map((t) => `    <h3 class="emp-sim-group">${esc(LABELS.types[t])}</h3>
+    <ul class="emp-similar">
+${sim.filter((o) => o.type === t).map((o) => `      <li><a href="../${esc(o.id)}/"><span class="emp-sim-name">${esc(o.name)}</span></a></li>`).join('\n')}
+    </ul>`).join('\n');
+}
+
 export function similarEmployers(e, allEmployers, n = 6) {
   return allEmployers
     .filter((o) => o.base === e.base && o.id !== e.id)
@@ -677,9 +689,7 @@ ${shown.map(titleItem).join('\n')}
     ? `
   <section aria-labelledby="h-similar">
     <h2 id="h-similar">Similar employers at Hill</h2>
-    <ul class="emp-similar">
-${sim.map((o) => `      <li><a href="../${esc(o.id)}/"><span class="emp-sim-name">${esc(o.name)}</span> <span class="emp-sim-type">${esc(LABELS.types[o.type])}</span></a></li>`).join('\n')}
-    </ul>
+${similarGroups(sim)}
     <p><a href="../">All employers at Hill →</a></p>
   </section>
 `

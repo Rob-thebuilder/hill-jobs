@@ -76,6 +76,12 @@ test('similar employers share a category, never include the employer itself, and
     for (const m of page(e).matchAll(/<ul class="emp-similar">([\s\S]*?)<\/ul>/g)) {
       for (const h of m[1].matchAll(/href="\.\.\/([a-z0-9-]+)\/"/g)) assert.ok(ids.has(h[1]), h[1]);
     }
+    // Each type shows once, as a small heading over its names; no type line under every name.
+    const html = page(e);
+    const groups = [...html.matchAll(/<h3 class="emp-sim-group">([^<]+)<\/h3>/g)].map((x) => x[1]);
+    assert.equal(groups.length, new Set(sim.map((o) => o.type)).size, e.id);
+    assert.equal(new Set(groups).size, groups.length, `${e.id}: a type appears twice`);
+    assert.ok(!html.includes('emp-sim-type'), e.id);
   }
 });
 
