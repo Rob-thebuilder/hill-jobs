@@ -99,6 +99,24 @@
       "url": "https://careers.oshkoshcorp.com/us/en/oshkosh-aerotech-ogden-utah",
       "verified": "2026-12",
       "sourceUrl": "https://careers.oshkoshcorp.com/us/en/oshkosh-aerotech-ogden-utah"
+    },
+    {
+      "id": "rantec-power-systems",
+      "name": "Rantec Power Systems",
+      "city": "Layton",
+      "what": "Designs and builds power supplies for military and aerospace systems. Its Layton plant hires electronic assemblers.",
+      "url": "https://rantec.com/careers",
+      "verified": "2026-12",
+      "sourceUrl": "https://rantec.com/careers"
+    },
+    {
+      "id": "jd-machine",
+      "name": "JD Machine",
+      "city": "Ogden",
+      "what": "Machines parts and builds assemblies for aerospace, defense and space. Hires machinists and assemblers, with a paid four-year machinist apprenticeship.",
+      "url": "https://www.jdmachine.com/careers",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.jdmachine.com/careers/apprenticeship"
     }
   ]
 }
