@@ -6,6 +6,12 @@ Built 2026-12-25 from `past-postings/` (USAJOBS Historic JOA API). Covers 2025-1
 ## Postings per month
 | Month | Hill only | Hill + a few | Open to the public (of those) | Nationwide |
 |---|---|---|---|---|
+| 2025-06 | 12 | 34 | 10 | 6 |
+| 2025-07 | 26 | 46 | 14 | 5 |
+| 2025-08 | 17 | 43 | 21 | 1 |
+| 2025-09 | 18 | 62 | 19 | 25 |
+| 2025-10 | 10 | 49 | 28 | 6 |
+| 2025-11 | 9 | 29 | 12 | 2 |
 | 2025-12 | 49 | 52 | 27 | 25 |
 | 2026-01 | 30 | 36 | 16 | 2 |
 | 2026-02 | 52 | 69 | 49 | 3 |
