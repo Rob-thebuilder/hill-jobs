@@ -124,6 +124,13 @@ button { font: inherit; }
   max-width: 34ch;
 }
 .stat { margin-top: .5rem; color: #d3dceb; max-width: 60ch; }
+/* Rob's signed line under the home tagline, and his photo on About (data/site.json "owner", hidden while empty). */
+.owner-note { margin-top: .6rem; max-width: 40rem; font-size: .95rem; color: #d3dceb; }
+.owner-sig { display: inline-flex; align-items: center; white-space: nowrap; font-weight: 700; }
+.owner-sig a { display: inline-flex; align-items: center; min-height: 44px; margin-left: .3rem; color: inherit; }
+.owner-photo { margin: .75rem 0 0; }
+.owner-photo img { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 10px; }
+.owner-photo figcaption { margin-top: .35rem; font-size: .85rem; color: var(--muted); }
 .stat strong { color: var(--amber); font-weight: 900; font-size: 1.15em; }
 
 .search { margin-top: 1.5rem; max-width: 640px; }
