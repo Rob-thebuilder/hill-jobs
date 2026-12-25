@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "date": "2026-12-24",
- "builtAt": "2026-12-25T01:03:33.241Z",
+ "builtAt": "2026-12-25T01:14:57.036Z",
  "historyStarted": "2026-12-01",
  "totals": {
-  "openings": 834,
-  "new": 82,
+  "openings": 830,
+  "new": 81,
   "employersWithOpenings": 33,
-  "withPay": 776,
+  "withPay": 773,
   "clearanceInTitle": 24
  },
  "reads": {
@@ -57,7 +57,7 @@
   "bae-systems": {
    "careers": "read",
    "status": "read",
-   "openings": 26,
+   "openings": 25,
    "new": 1
   },
   "boeing": {
@@ -69,8 +69,8 @@
   "booz-allen": {
    "careers": "read",
    "status": "read",
-   "openings": 12,
-   "new": 2
+   "openings": 9,
+   "new": 1
   },
   "c3el": {
    "careers": "read",
@@ -257,8 +257,8 @@
    "new": 1
   },
   "engineering": {
-   "openings": 496,
-   "new": 36
+   "openings": 493,
+   "new": 35
   },
   "environmental": {
    "openings": 2,
@@ -278,7 +278,7 @@
   },
   "it-cybersecurity": {
    "openings": 44,
-   "new": 6
+   "new": 5
   },
   "logistics-supply": {
    "openings": 9,
@@ -315,7 +315,7 @@
    "new": 0
   },
   "f-35": {
-   "openings": 2,
+   "openings": 1,
    "new": 0
   },
   "icbm-sentinel": {
@@ -416,12 +416,11 @@
  {"employer":"bae-systems","title":"Senior Financial Analyst","posted":"2026-12-09","firstSeen":"2026-12-01","pay":{"min":75254,"max":127930,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/130679BR/Senior-Financial-Analyst"},
  {"employer":"bae-systems","title":"Flight Test Engineering Analyst/Manager","posted":"2026-12-09","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131019BR/Flight-Test-Engineering-Analyst-Manager"},
  {"employer":"bae-systems","title":"ICBM Futures - Sr Mechanical Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132665BR/ICBM-Futures-Sr-Mechanical-Engineer"},
- {"employer":"bae-systems","title":"IT Solutions Architect","posted":"2026-12-16","firstSeen":"2026-12-17","url":"https://jobs.baesystems.com/global/en/job/134064BR/IT-Solutions-Architect"},
  {"employer":"bae-systems","title":"Senior ICBM GN&C Engineer","posted":"2026-12-23","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132128BR/Senior-ICBM-GN-C-Engineer","new":true},
  {"employer":"bae-systems","title":"Nuclear Environments Section Manager","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133178BR/Nuclear-Environments-Section-Manager"},
+ {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":59023,"max":100339,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician"},
  {"employer":"bae-systems","title":"Supervisory Acquisition Program Manager","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":136000,"max":174550,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132463BR/Supervisory-Acquisition-Program-Manager"},
  {"employer":"bae-systems","title":"Future Payload Capabilities Lead Test PM","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":136000,"max":231200,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132466BR/Future-Payload-Capabilities-Lead-Test-PM"},
- {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":59023,"max":100339,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician"},
  {"employer":"bae-systems","title":"ICBM Futures - Program Manager","posted":"2026-12-11","firstSeen":"2026-12-03","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133897BR/ICBM-Futures-Program-Manager"},
  {"employer":"bae-systems","title":"Associate Project Manager (SAP IT Infrastructure)","posted":"2026-12-16","firstSeen":"2026-12-17","url":"https://jobs.baesystems.com/global/en/job/133724BR/Associate-Project-Manager-SAP-IT-Infrastructure"},
  {"employer":"boeing","title":"Retrofit & Repair Tech Spec (Retrofit & Repair)","firstSeen":"2026-12-22","url":"https://jobs.boeing.com/job/hill-air-force-base/retrofit-and-repair-tech-spec-retrofit-and-repair/185/104940320384","new":true},
@@ -432,13 +431,10 @@
  {"employer":"booz-allen","title":"Network Infrastructure Engineer","posted":"2026-12-15","firstSeen":"2026-12-15","pay":{"min":61900,"max":141000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Network-Infrastructure-Engineer_R0255346"},
  {"employer":"booz-allen","title":"Network Engineer","posted":"2026-12-15","firstSeen":"2026-12-03","pay":{"min":61900,"max":141000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Network-Engineer_R0255335"},
  {"employer":"booz-allen","title":"Cryptography Engineer & Analyst","posted":"2026-12-18","firstSeen":"2026-12-18","pay":{"min":86800,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Hill-AFB-UT/Cryptography-Engineer---Analyst_R0255609-1","new":true},
- {"employer":"booz-allen","title":"DevOps Engineer","posted":"2026-12-17","firstSeen":"2026-12-18","pay":{"min":61900,"max":141000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Eglin-AFB-FL/DevOps-Engineer_R0255604"},
- {"employer":"booz-allen","title":"F-35 Sustainment Engineering Analyst","posted":"2026-12-14","firstSeen":"2026-12-03","pay":{"min":86800,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Worth-TX/F-35-Sustainment-Engineering-Analyst_R0254348"},
- {"employer":"booz-allen","title":"Network Engineer, Senior","posted":"2026-12-21","firstSeen":"2026-12-03","pay":{"min":77600,"max":176000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Network-Engineer--Senior_R0247024","new":true},
+ {"employer":"booz-allen","title":"Network Engineer, Senior","firstSeen":"2026-12-03","pay":{"min":77600,"max":176000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Network-Engineer--Senior_R0252507"},
  {"employer":"booz-allen","title":"Kubernetes Infrastructure Engineer","firstSeen":"2026-12-03","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Kubernetes-Infrastructure-Engineer_R0253680"},
  {"employer":"booz-allen","title":"Cybersecurity PKI Engineer","posted":"2026-12-10","firstSeen":"2026-12-03","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Cybersecurity-PKI-Engineer_R0247051"},
- {"employer":"booz-allen","title":"Application Security Engineer","posted":"2026-12-16","firstSeen":"2026-12-03","pay":{"min":99000,"max":225000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Application-Security-Engineer_R0251884"},
- {"employer":"booz-allen","title":"PKI Engineer","firstSeen":"2026-12-04","pay":{"min":86900,"max":198000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/PKI-Engineer_R0251907"},
+ {"employer":"booz-allen","title":"Application Security Engineer","posted":"2026-12-17","firstSeen":"2026-12-03","pay":{"min":99000,"max":225000,"per":"year"},"url":"https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/Fort-Meade-MD/Application-Security-Engineer_R0255535"},
  {"employer":"c3el","title":"AISR NOC Technician","posted":"2026-02-20","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/5058073007"},
  {"employer":"c3el","title":"JRSS Network Technician","posted":"2025-10-13","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/4944302007"},
  {"employer":"c3el","title":"Missile Defense Agency (MDA) NOC Technician","posted":"2026-04-01","firstSeen":"2026-12-20","url":"https://job-boards.greenhouse.io/c3el/jobs/5096784007"},
@@ -551,7 +547,6 @@
  {"employer":"leidos","title":"Missile Defense Agency (MDA) NOC Technician III","posted":"2026-12-17","firstSeen":"2026-12-03","url":"https://leidos.wd5.myworkdayjobs.com/External/job/Ogden-UT/Missile-Defense-Agency--MDA--NOC-Technician-III_R-00199483"},
  {"employer":"leidos","title":"TS Mission Lead - SOC","posted":"2026-12-07","firstSeen":"2026-12-03","pay":{"min":89700,"max":162150,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Whitehall-OH/TS-Mission-Lead---SOC_R-00193519"},
  {"employer":"leidos","title":"Lead Cyber Security Trainer","posted":"2026-12-07","firstSeen":"2026-12-03","pay":{"min":111150,"max":200925,"per":"year"},"url":"https://leidos.wd5.myworkdayjobs.com/External/job/Odenton-MD/Lead-Cyber-Security-Trainer_R-00191840"},
- {"employer":"lockheed-martin","title":"Software Engineer - Level 2","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":81100,"max":150500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477030954"},
  {"employer":"lockheed-martin","title":"Systems Engineer Sr - E3","posted":"2026-10-14","firstSeen":"2026-12-01","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996476305432"},
  {"employer":"lockheed-martin","title":"Research Science Mgr - L5","posted":"2026-11-25","firstSeen":"2026-12-01","pay":{"min":148300,"max":275500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478015148"},
  {"employer":"lockheed-martin","title":"Project Engineering Asc Mgr - L4","posted":"2026-12-01","firstSeen":"2026-12-01","pay":{"min":104900,"max":194700,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477108478"},
@@ -569,6 +564,7 @@
  {"employer":"lockheed-martin","title":"Stress Analyst - Clearance Required","posted":"2026-11-13","firstSeen":"2026-12-01","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477912566"},
  {"employer":"lockheed-martin","title":"Hardware Engineer Sr - E3","posted":"2026-11-18","firstSeen":"2026-12-01","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477990886"},
  {"employer":"lockheed-martin","title":"Electronics Engineer III, Interim Secret Clearance","posted":"2026-12-09","firstSeen":"2026-12-09","pay":{"min":85300,"max":158300,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996478132945"},
+ {"employer":"lockheed-martin","title":"Software Engineer - Level 2","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":81100,"max":150500,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477030954"},
  {"employer":"lockheed-martin","title":"Software Engineer Staff - Level 4","posted":"2026-10-08","firstSeen":"2026-12-01","pay":{"min":120600,"max":224000,"per":"year"},"url":"https://lockheedmartin.eightfold.ai/careers/job/996477046804"},
  {"employer":"lockheed-martin","title":"ERP Business Analyst Sr Stf - E5","posted":"2026-08-20","firstSeen":"2026-12-01","url":"https://lockheedmartin.eightfold.ai/careers/job/996476350861"},
  {"employer":"mitre","title":"Cryptography and Nuclear Codes Engineer, Lead","posted":"2026-10-29","firstSeen":"2026-12-01","pay":{"min":158800,"max":198500,"per":"year"},"url":"https://careers.mitre.org/us/en/job/R117892/Cryptography-and-Nuclear-Codes-Engineer-Lead"},
