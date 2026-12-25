@@ -1,0 +1,108 @@
+name: Instagram week
+
+# After the Monday email draft, writes that week's two Instagram posts (Tuesday: new jobs;
+# Friday: spotlight, tip, training pick or Building at Hill in turn) from the same job lists and
+# plan entry, renders their images and opens a pull request. Merging it approves the posts; the
+# "Instagram posts" workflow then publishes them on time once IG_AUTOPOST is on. Until then, the
+# pull request has each caption and image ready to schedule by hand. See social/README.md.
+
+on:
+  workflow_run:
+    workflows: ['Weekly email']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      send_date:
+        description: 'Tuesday of the email week (YYYY-MM-DD); blank = next Tuesday'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram-week
+  cancel-in-progress: false
+
+jobs:
+  week:
+    # Only after a successful email run on main that wasn't started from a fork or a pull request.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       contains(fromJSON('["schedule","workflow_dispatch"]'), github.event.workflow_run.event))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # push the branch with the new posts
+      pull-requests: write  # open the pull request
+      issues: write         # fallback notice if pull requests from Actions are switched off
+      actions: read         # download the job snapshots from the email runs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Download this week's and last week's job snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TRIGGER_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          runs=$(gh run list --workflow weekly-email.yml --branch main --status success --limit 10 --json databaseId --jq '.[].databaseId')
+          current=${TRIGGER_RUN:-$(echo "$runs" | head -n1)}
+          previous=$(echo "$runs" | awk -v c="$current" 'found { print; exit } $0 == c { found = 1 }')
+          gh run download "$current" --name job-snapshot --dir current
+          if [ -n "$previous" ]; then gh run download "$previous" --name job-snapshot --dir previous || true; fi
+          ls current previous 2>/dev/null || true
+
+      - name: Write the week's posts
+        id: posts
+        env:
+          SEND_DATE: ${{ inputs.send_date }}
+        run: |
+          args=(--current current/snapshot.json --previous previous/snapshot.json --pr-body "$RUNNER_TEMP/pr.md")
+          if [ -n "$SEND_DATE" ]; then args+=(--send-date "$SEND_DATE"); fi
+          node scripts/weekly-social.mjs "${args[@]}" > "$RUNNER_TEMP/ids.txt"
+          if [ ! -s "$RUNNER_TEMP/ids.txt" ]; then echo "Nothing new to post this week."; exit 0; fi
+          echo "first=$(head -n1 "$RUNNER_TEMP/ids.txt" | cut -c1-10)" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/ids.txt"
+
+      - name: Render the images and check the queue
+        if: steps.posts.outputs.first != ''
+        env:
+          CHROME: /usr/bin/google-chrome
+          CHROME_FLAGS: --no-sandbox
+        run: |
+          xargs node scripts/make-social-images.mjs < "$RUNNER_TEMP/ids.txt"
+          node --test test/social.test.mjs
+
+      - name: Open the pull request
+        if: steps.posts.outputs.first != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WEEK: ${{ steps.posts.outputs.first }}
+        run: |
+          branch="social/week-$WEEK"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add social/posts.json assets/social
+          git commit -m "Instagram posts for the week of $WEEK"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" "$branch"
+          title="Instagram Posts: Week of $WEEK"
+          if ! gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/pr.md"; then
+            # Pull requests from Actions are off (Settings → Actions → General); leave a one-click link instead.
+            {
+              echo "This week's Instagram posts are on the \`$branch\` branch. Open the pull request here: https://github.com/${GH_REPO}/compare/main...${branch}?expand=1"
+              echo
+              echo "To let this workflow open the pull request itself next time: Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests**."
+              echo
+              cat "$RUNNER_TEMP/pr.md"
+            } > "$RUNNER_TEMP/issue.md"
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue.md"
+          fi

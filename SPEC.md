@@ -588,6 +588,20 @@ Job seekers can sign up for one email a week, sent Tuesdays at 6:00 a.m. Mountai
   - The issue title is written by the script to a file, never built in the shell from page text.
   - No API keys are involved.
 
+## 7a-2. Instagram (@workathill)
+
+Two posts a week on Instagram, drawn from the Tuesday email. The site itself only links to the profile (footer and About page).
+
+- **The queue:** `social/posts.json` holds the profile text (bio, links) and every post: `id` (`YYYY-MM-DD-name`), `publishAt` (with its UTC offset), a `card` (kicker, title, lines) for the image, `alt` text and a `caption` (at most 2,200 characters and 5 hashtags). `node --test test/social.test.mjs` checks all of it, including that each image exists.
+- **Images:** `scripts/make-social-images.mjs [id...]` renders each card to `assets/social/<id>.jpg` (1080×1350 JPEG, navy and amber, the logo and workathill.com in the footer) with headless Chrome. The site serves them at `/assets/social/<id>.jpg`, which is where Instagram fetches them.
+- **The weekly posts** (`.github/workflows/instagram-week.yml`, after each successful Weekly email run, plus manual runs with an optional send date): `scripts/weekly-social.mjs` adds that week's two posts from the same job snapshots and plan entry (`scripts/lib/social.mjs`):
+  - **Tuesday noon:** the new job titles since last week (count by employer on the card; up to six titles, one employer at a time, in the caption). With no earlier snapshot or no new titles, the employer spotlight instead.
+  - **Friday noon:** the spotlight, tip, training pick or Building at Hill project, in turn by week number, never the same kind as Tuesday.
+  - Every word comes from the checked data files or the employers' own job titles. Titles are cleaned (no control characters, no new hashtags or @mentions, 90 characters at most). A week that already has a post in the queue is left alone.
+  - It renders the images, runs the queue test and opens a pull request ("Instagram Posts: Week of …") whose body has each time, caption and alt text, so the posts can also be scheduled by hand from there. **Merging is Rob's approval.** If pull requests from Actions are switched off in the repo settings, it pushes the branch and opens an issue with a one-click link instead.
+- **Publishing** (`.github/workflows/instagram.yml`, hourly): `scripts/instagram-post.mjs` posts each item whose time has passed, through the Instagram API with Instagram Login. It skips anything more than 36 hours late and anything whose first caption line is already on the account (so posts made by hand aren't doubled). Off until the repo variable `IG_AUTOPOST` is `on`; needs the secret `IG_ACCESS_TOKEN` (60 days; renewed every Monday when `SECRETS_ADMIN_TOKEN` is set). Setup: `social/README.md`.
+- **Safety:** the token lives only in repo secrets. Captions and the pull request body are written to files by the scripts, never built in the shell from page text.
+
 ## 7b. "Contact Us" contact form
 
 A short form at the bottom of the home page (name, email, message) for questions, ideas and corrections. Messages go to **rob@workathill.com**. Closed, it's one line, "Questions, ideas or a correction?", with a **Contact us** button that opens the form (a `<details>`). Links to `#contact-form` (About page, Privacy page) open it.
