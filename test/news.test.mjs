@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import {
-  validateNews, renderNewsPage, renderNewsPreview, renderNewsFeed, renderBase, newsOrder, NEWS_CATEGORIES, resolveRef,
+  validateNews, renderNewsPage, renderNewsPreview, renderNewsFeed, renderBase, newsOrder, NEWS_CATEGORIES, resolveRef, isProjectUpdate,
 } from '../scripts/build.mjs';
 import { collectLinks } from '../scripts/check-links.mjs';
 
@@ -69,6 +69,23 @@ test('the page: one h1, newest first, a badge and date on each story, sources in
   assert.ok(!/\$|\bbillion\b|\bmillion\b(?!\s+square)/i.test(strip(html)));
   assert.match(html, /<link rel="alternate" type="application\/rss\+xml" title="Work At Hill news" href="https:\/\/workathill\.com\/news\/feed\.xml">/);
   assert.match(html, /<h1 class="news-h1"><svg class="megaphone" aria-hidden="true"/);
+});
+
+test('a story about a Building at Hill project is a short update that links to the project card', () => {
+  const updates = file.items.filter((n) => isProjectUpdate(n));
+  assert.ok(updates.length >= 1);
+  for (const n of updates) {
+    const at = html.lastIndexOf('<article', html.indexOf(`id="n-${n.id}"`));
+    const card = html.slice(at, html.indexOf('</article>', at));
+    assert.match(card, /^<article class="news-item news-update"/, n.id);
+    assert.ok(card.includes(`<a class="train-jobs" href="../${n.related}">See the project on Building at Hill</a>`), n.id);
+    // The rest of the story and what it means for jobs are on the project card, not repeated here.
+    assert.ok(!card.includes('news-rest') && !card.includes('What it means for jobs'), n.id);
+  }
+  // Other stories keep the full card.
+  const other = file.items.find((n) => !isProjectUpdate(n) && n.jobs);
+  const at = html.indexOf(`id="n-${other.id}"`);
+  assert.ok(html.slice(at, html.indexOf('</article>', at)).includes('What it means for jobs'));
 });
 
 test('home page: a News button with a megaphone, and a "Latest news" preview of the 3 newest', async () => {

@@ -2556,8 +2556,23 @@ export function newsSummary(text, more = '') {
   return `<p class="news-summary">${esc(first)}</p>${rest ? `\n<details class="news-rest"><summary class="news-rest-btn">Read the rest${CHEVRON}</summary><p class="news-summary">${esc(rest)}</p>${more}</details>` : ''}`;
 }
 
+/** A story about a project that has a Building at Hill card ("related": "building/#b-…"). */
+export const isProjectUpdate = (n) => /^building\/#b-[a-z0-9-]+$/.test(n?.related || '');
+
 function renderNewsItem(n, prefix) {
   const id = `n-${n.id}`;
+  // A project update shows once in full, on its Building at Hill card (Dec 24, 2026). Here it's a short
+  // card: date, headline, first sentence, a link to the project, and the source. The rest of the story
+  // and "What it means for jobs" are on the card it links to.
+  if (isProjectUpdate(n)) {
+    const [first] = splitFirstSentence(n.summary);
+    return `<li><article class="news-item news-update" id="${esc(id)}" aria-labelledby="h-${esc(id)}">
+<div class="card-top"><span class="badge badge-news-${esc(n.category)}">${esc(NEWS_CATEGORIES[n.category])}</span><time class="news-date" datetime="${esc(n.date)}">${dateLabel(n.date)}</time></div>
+<h3 id="h-${esc(id)}">${esc(n.headline)}</h3>
+<p class="news-summary">${esc(first)}</p>
+<div class="news-links"><a class="train-jobs" href="${prefix}${esc(n.related)}">See the project on Building at Hill</a></div>
+${n.url ? `<p class="meta"><span>Source</span><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.sourceLabel)}<span class="sr-only"> for ${esc(n.headline)}</span>${NEW_TAB}</a></p>\n` : ''}</article></li>`;
+  }
   const links = [
     n.related ? `<a class="train-jobs" href="${prefix}${esc(n.related)}">${NEWS_RELATED(n.related)}</a>` : '',
   ].filter(Boolean);
