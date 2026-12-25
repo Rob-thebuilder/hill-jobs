@@ -135,7 +135,8 @@ const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * One page of the API as JSON. Tries again after a timeout, a dropped connection, HTTP 429 or 5xx, or a
- * reply that isn't JSON (all seen from this API); any other status fails at once.
+ * reply that isn't JSON (all seen from this API); any other status fails at once. HTTP 204 (an empty page)
+ * gives null; fetchMonth decides whether that's the end of the list.
  */
 async function getPage(url, label, { fetchImpl, timeoutMs, retryWaitsMs, sleep, log }) {
   for (let attempt = 0; ; attempt++) {
@@ -143,6 +144,7 @@ async function getPage(url, label, { fetchImpl, timeoutMs, retryWaitsMs, sleep, 
     let final = false;
     try {
       const res = await fetchImpl(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' }, signal: AbortSignal.timeout(timeoutMs) });
+      if (res.status === 204) return null;
       if (res.ok) {
         try {
           return await res.json();
@@ -174,11 +176,17 @@ export async function fetchMonth(month, { departments = DEPARTMENTS, base = HIST
     let url = monthUrl(dept, month, base);
     let pages = 0;
     let rows = 0;
+    let total = null;
     while (url) {
       if (++pages > maxPages) throw new Error(`${dept} ${month}: more than ${maxPages} pages`);
       const body = await getPage(url, `${dept} ${month}`, { fetchImpl, timeoutMs, retryWaitsMs, sleep, log });
+      // When a list ends exactly on a full page, the API still links a next page and answers it with an empty
+      // 204 (Army, February 2024: 5,500 postings at 500 a page). It's the end only if every posting was read.
+      if (body === null && total !== null && rows === total) break;
       if (!Array.isArray(body?.data)) throw new Error(`${dept} ${month}: no data list in response`);
       rows += body.data.length;
+      // The first page's count is the whole list; later pages count what's left.
+      if (pages === 1 && Number.isInteger(body?.paging?.metadata?.totalCount)) total = body.paging.metadata.totalCount;
       for (const d of body.data) {
         if (!isHillPosting(d)) continue;
         const r = toRecord(d);

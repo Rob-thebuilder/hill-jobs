@@ -153,6 +153,17 @@ test('fetchMonth: a page that fails with 503, a timeout or a non-JSON reply is t
   assert.equal(calls, 1);
 });
 
+test('fetchMonth: an empty 204 page ends the list only when every posting was read', async () => {
+  const page = (total) => async (u) => (String(u).includes('continuationtoken')
+    ? new Response(null, { status: 204 })
+    : new Response(JSON.stringify({ paging: { metadata: { totalCount: total, pageSize: 2 }, next: '/api/historicjoa?continuationtoken=x' }, data: [HILL_ONLY, ELSEWHERE] })));
+  const opts = { log: quiet, departments: ['AR'], ...noWait };
+  const done = await fetchMonth('2024-02', { ...opts, fetchImpl: page(2) });
+  assert.deepEqual([done.postings.length, done.read.AR], [1, 2]);
+  await assert.rejects(fetchMonth('2024-02', { ...opts, fetchImpl: page(4) }), /no data list/, 'postings are missing, so the month is not recorded');
+  await assert.rejects(fetchMonth('2024-02', { ...opts, fetchImpl: async () => new Response(null, { status: 204 }) }), /no data list/, 'an empty first page is not trusted');
+});
+
 test('month file: totals, one posting per line, and it reads back', () => {
   const m = makeMonth('2026-10', [HILL_ONLY, NATIONWIDE].map(toRecord), { pulled: '2026-12-06', read: { AF: 2476 } });
   assert.deepEqual(m.totals, { postings: 2, hill: 1, few: 1, nationwide: 0 });
