@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "month": "2025-04",
+ "pulled": "2026-12-25",
+ "source": "https://data.usajobs.gov/api/historicjoa",
+ "departments": [
+  "AF",
+  "DD",
+  "AR"
+ ],
+ "read": {
+  "AF": 893,
+  "DD": 875,
+  "AR": 919
+ },
+ "totals": {
+  "postings": 11,
+  "hill": 11,
+  "few": 0,
+  "nationwide": 0
+ },
+ "postings": [
+ {"id":834609300,"announcement":"HSJW257368439600HW","opened":"2025-04-03","closes":"2025-04-16","status":"Job canceled","agencyCode":"DD83","agency":"Military Treatment Facilities under DHA","office":null,"title":"Pharmacy Technician","series":["0661"],"payScale":"GS","grades":"6","pay":{"min":44959,"max":58445,"per":"year"},"appointment":"Permanent","schedule":"Full-time","openings":"1","hiringPaths":["The public"],"clearance":"Not Required","locations":1,"scope":"hill","url":"https://www.usajobs.gov/job/834609300"},
+ {"id":835010800,"announcement":"DLADist-25-12722650-MPR1","opened":"2025-04-09","closes":"2025-04-18","status":"Job canceled","agencyCode":"DD07","agency":"Defense Logistics Agency","office":null,"title":"Distribution Facilities Manager","series":["2030"],"payScale":"GS","grades":"13","pay":{"min":105383,"max":137000,"per":"year"},"appointment":"Permanent","schedule":"Full-time","openings":"1","hiringPaths":["Military spouses","Career transition (CTAP, ICTAP, RPL)","Internal to an agency","Individuals with disabilities","Veterans"],"clearance":"Secret","locations":1,"scope":"hill","url":"https://www.usajobs.gov/job/835010800"},
+ {"id":835413100,"announcement":"MRL2025-10","opened":"2025-04-17","closes":"2025-05-01","status":"Job closed","agencyCode":"AF","agency":null,"office":"Air Force Materiel Command (AFMC)","title":"Director Inter-Continental Ballistic Missile Infrastructure","series":["0810"],"payScale":"ES","grades":"00","pay":{"min":161128,"max":207500,"per":"year"},"appointment":"Permanent","schedule":"Full-time","openings":"1","hiringPaths":["Senior executives","Federal employees - Competitive service"],"clearance":"Sensitive Compartmented Information","locations":1,"scope":"hill","url":"https://www.usajobs.gov/job/835413100"},
+ {"id":835413500,"announcement":"MRL2025-11","opened":"2025-04-17","closes":"2025-05-01","status":"Applications under review","agencyCode":"AF","agency":null,"office":"Air Force Materiel Command","title":"Director Inter-Continental Ballistic Missile (ICBM) Weapon Systems Integration","series":["1101"],"payScale":"ES","grades":"00","pay":{"min":161128,"max":207500,"per":"year"},"appointment":"Permanent","schedule":"Full-time","openings":"1","hiringPaths":["Senior executives","Federal employees - Competitive service"],"clearance":"Top Secret","locations":1,"scope":"hill","url":"https://www.usajobs.gov/job/835413500"},
+ {"id":835513600,"announcement":"25-8L-FSCN-052241","opened":"2025-04-17","closes":"2025-04-25","status":"Candidate selected","agencyCode":"AF1M","agency":"Air Force Materiel Command","office":"75 FSS/FSCN","title":"Human resources assistant","series":["0203"],"payScale":"NF","grades":"1","pay":{"min":16,"max":16,"per":"hour"},"appointment":"Permanent","schedule":"Full-time","openings":"1","hiringPaths":["The public"],"clearance":"Not Required","locations":1,"scope":"hill","url":"https://www.usajobs.gov/job/835513600"},
+ {"id":835534100,"announcement":"25-8L-FSY-814779","opened":"2025-04-18","closes":"2025-05-02","status":"Candidate selected","agencyCode":"AF1M","agency":"Air Force Materiel Command","office":null,"title":"Behavioral Specialist (Child and Youth Programs)","series":["0185"],"payScale":"NF","grades":"4","pay":{"min":25,"max":30,"per":"hour"},"appointment":"Permanent","schedule":"Full-time","openings":"1","hiringPaths":["The public"],"clearance":"Not Required","locations":1,"scope":"hill","url":"https://www.usajobs.gov/job/835534100"},
+ {"id":835534500,"announcement":"25-8L-FSWG-814753","opened":"2025-04-18","closes":"2025-05-02","status":"Candidate selected","agencyCode":"AF1M","agency":"Air Force Materiel Command","office":"75 FSS FSWG","title":"Recreation assistant","series":["0189"],"payScale":"NF","grades":"2","pay":{"min":16,"max":16,"per":"hour"},"appointment":"Permanent","schedule":"Multiple Schedules","openings":"2","hiringPaths":["The public"],"clearance":"Not Required","locations":1,"scope":"hill","url":"https://www.usajobs.gov/job/835534500"},
+ {"id":835571800,"announcement":"25-8L-FSWG-814749","opened":"2025-04-21","closes":"2025-05-05","status":"Candidate selected","agencyCode":"AF1M","agency":"Air Force Materiel Command","office":"75 FSS FSWG","title":"Recreation Aid (Golf)","series":["0189"],"payScale":"NF","grades":"1","pay":{"min":16,"max":16,"per":"hour"},"appointment":"Permanent","schedule":"Multiple Schedules","openings":"3","hiringPaths":["The public"],"clearance":"Not Required","locations":1,"scope":"hill","url":"https://www.usajobs.gov/job/835571800"},
+ {"id":835884700,"announcement":"25-FSWT-820619","opened":"2025-04-24","closes":"2025-05-02","status":"Candidate selected","agencyCode":"AF1M","agency":"Air Force Materiel Command","office":"75 FSS/FSWT","title":"Automotive worker","series":["5823"],"payScale":"NA","grades":"8","pay":{"min":23,"max":23,"per":"hour"},"appointment":"Permanent","schedule":"Multiple Schedules","openings":"1","hiringPaths":["The public"],"clearance":"Not Required","locations":1,"scope":"hill","url":"https://www.usajobs.gov/job/835884700"},
+ {"id":835914900,"announcement":"25-8L-FSK-820948","opened":"2025-04-24","closes":"2025-05-09","status":"Candidate selected","agencyCode":"AF1M","agency":"Air Force Materiel Command","office":"75 FSS/FSK","title":"Account executive (Sponsorship)","series":["1101"],"payScale":"NF","grades":"3","pay":{"min":20,"max":27,"per":"hour"},"appointment":"Permanent","schedule":"Full-time","openings":"1","hiringPaths":["The public"],"clearance":"Not Required","locations":1,"scope":"hill","url":"https://www.usajobs.gov/job/835914900"},
+ {"id":835993000,"announcement":"25-8L-FSVL-822080","opened":"2025-04-25","closes":"2025-05-09","status":"Job canceled","agencyCode":"AF1M","agency":"Air Force Materiel Command","office":"75 FSS/FSVL","title":"Laborer","series":["3502"],"payScale":"NA","grades":"2","pay":{"min":18,"max":18,"per":"hour"},"appointment":"Permanent","schedule":"Full-time","openings":"1","hiringPaths":["The public"],"clearance":"Not Required","locations":1,"scope":"hill","url":"https://www.usajobs.gov/job/835993000"}
+ ]
+}

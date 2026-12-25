@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "month": "2025-03",
+ "pulled": "2026-12-25",
+ "source": "https://data.usajobs.gov/api/historicjoa",
+ "departments": [
+  "AF",
+  "DD",
+  "AR"
+ ],
+ "read": {
+  "AF": 175,
+  "DD": 467,
+  "AR": 754
+ },
+ "totals": {
+  "postings": 1,
+  "hill": 0,
+  "few": 1,
+  "nationwide": 0
+ },
+ "postings": [
+ {"id":833031100,"announcement":"DECA-25-Z17-SW-12699327-DH","opened":"2025-03-03","closes":"2025-03-23","status":"Applications under review","agencyCode":"DD34","agency":"Defense Commissary Agency","office":null,"title":"Store Worker","series":["6914"],"payScale":"WG","grades":"4","pay":{"min":20,"max":23,"per":"hour"},"appointment":"Permanent","schedule":"Part-time","openings":"many","hiringPaths":["Military spouses","Career transition (CTAP, ICTAP, RPL)","The public"],"clearance":"Other","locations":3,"scope":"few","url":"https://www.usajobs.gov/job/833031100"}
+ ]
+}
