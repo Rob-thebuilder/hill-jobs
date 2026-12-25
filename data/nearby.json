@@ -63,6 +63,15 @@
       "url": "https://recruiting.paylocity.com/recruiting/jobs/All/78b50e28-4573-46ce-b8c1-68d767870589/Richard-Manufacturing-Company",
       "verified": "2026-12",
       "sourceUrl": "https://www.richardmfg.com/"
+    },
+    {
+      "id": "westest-engineering",
+      "name": "WesTest Engineering",
+      "city": "Layton",
+      "what": "Builds automatic test systems for military and aerospace electronics, including guided missile test sets for Hill. No careers page: call 385-423-7200.",
+      "url": "https://www.westest.com/",
+      "verified": "2026-12",
+      "sourceUrl": "https://westest.com/about/contact/"
     }
   ]
 }
