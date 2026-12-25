@@ -572,3 +572,56 @@ document.addEventListener('click', (e) => {
   box.dispatchEvent(new Event('input', { bubbles: true }));
   box.focus();
 });
+
+// Upcoming Events billboard: show one event, then the next every few seconds. It stops while the
+// pointer or keyboard focus is on it, while it's off screen or the tab is hidden, and when Pause is
+// pressed. With reduced motion asked for, it starts paused. Without this file it shows the next event.
+(() => {
+  const bb = document.getElementById('billboard');
+  const slides = bb ? [...bb.querySelectorAll('.bb-slide')] : [];
+  if (slides.length < 2) return;
+  const DELAY = 7000;
+  const track = bb.querySelector('.bb-track');
+  const ctrl = bb.querySelector('.bb-ctrl');
+  const count = bb.querySelector('.bb-count');
+  const pauseBtn = bb.querySelector('.bb-pause');
+  let i = 0;
+  let timer = 0;
+  let paused = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let hover = false;
+  let focus = false;
+  let onScreen = true;
+  const show = (n) => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => {
+      const on = k === i;
+      s.classList.toggle('is-on', on);
+      s.inert = !on;
+      if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+    });
+    count.textContent = `${i + 1} of ${slides.length}`;
+  };
+  const sync = () => {
+    clearInterval(timer);
+    const run = !paused && !hover && !focus && onScreen && !document.hidden;
+    timer = run ? setInterval(() => show(i + 1), DELAY) : 0;
+    track.setAttribute('aria-live', run ? 'off' : 'polite');
+    pauseBtn.classList.toggle('is-paused', paused);
+    pauseBtn.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+  };
+  ctrl.hidden = false;
+  count.hidden = false;
+  show(0);
+  bb.querySelector('.bb-prev').addEventListener('click', () => { show(i - 1); sync(); });
+  bb.querySelector('.bb-next').addEventListener('click', () => { show(i + 1); sync(); });
+  pauseBtn.addEventListener('click', () => { paused = !paused; sync(); });
+  bb.addEventListener('mouseenter', () => { hover = true; sync(); });
+  bb.addEventListener('mouseleave', () => { hover = false; sync(); });
+  bb.addEventListener('focusin', () => { focus = true; sync(); });
+  bb.addEventListener('focusout', (e) => { if (!bb.contains(e.relatedTarget)) { focus = false; sync(); } });
+  document.addEventListener('visibilitychange', sync);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => { onScreen = entries[entries.length - 1].isIntersecting; sync(); }).observe(bb);
+  }
+  sync();
+})();

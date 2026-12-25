@@ -185,7 +185,7 @@ const CONTRAST = `(() => {
     for (const l of layers.reverse()) bg = blend(l, bg);
     return bg;
   };
-  const sels = ['h1', '.eyebrow', '.tagline', '.stat', '.stat strong', '.search label', '.chip-label', '.chip', '.fm-btn', '.fm-label', '.fm-value', '.peek-label', '.peek-text', '.peek-text .nu-date', '.count', '.badge', '.card h2', '.desc', '.tags li', '.btn-jobs', '.link-secondary', '.open-jobs', '.open-jobs .checked', '.card-more-btn', '.foot-h', '.btn-contact', '.contact-toggle-text', '.site-footer p', '.recruiter', '.reset', '.empty p', '.btn-clear', '.search input', '.why', '.suggest', '.empty-usajobs a', '.tab', '.tab-n', '.nu-date', '.nu-title', '.nu-where', '.next-up-head h2', '.next-up-all', '.panel-intro h2', '.panel-intro p', '.group-n', '.note', '.kind', '.res-facts dt', '.res-facts dd', '.btn-outline', '.ev-mon', '.ev-day', '.ev-when', '.ev-repeats', '.ev-where', '.ev-host', '.ev-link', '.annual-timing', '.empty-note', '.more-cal a', '.fine-print', '.alert-title', '.signup-fine', '.signup-fine a', '.btn-signup', '.signup-title', '.signup-lead', '.signup-row input', '.more-ways h2', '.more-ways-lead', '.way-name', '.way-who', '.way-checked', '.empty-more a', '.page-hits-title', '.page-hits-list a', '.ph-kind', '.ph-context', '.page-hits-more'];
+  const sels = ['h1', '.eyebrow', '.tagline', '.stat', '.stat strong', '.search label', '.chip-label', '.chip', '.fm-btn', '.fm-label', '.fm-value', '.peek-label', '.peek-text', '.peek-text .nu-date', '.count', '.badge', '.card h2', '.desc', '.tags li', '.btn-jobs', '.link-secondary', '.open-jobs', '.open-jobs .checked', '.card-more-btn', '.foot-h', '.btn-contact', '.contact-toggle-text', '.site-footer p', '.recruiter', '.reset', '.empty p', '.btn-clear', '.search input', '.why', '.suggest', '.empty-usajobs a', '.tab', '.tab-n', '.nu-date', '.nu-title', '.nu-where', '.next-up-head h2', '.next-up-all', '.panel-intro h2', '.panel-intro p', '.group-n', '.note', '.kind', '.res-facts dt', '.res-facts dd', '.btn-outline', '.ev-mon', '.ev-day', '.ev-when', '.ev-repeats', '.ev-where', '.ev-host', '.ev-link', '.annual-timing', '.empty-note', '.more-cal a', '.fine-print', '.alert-title', '.signup-fine', '.signup-fine a', '.btn-signup', '.signup-title', '.signup-lead', '.signup-row input', '.more-ways h2', '.more-ways-lead', '.way-name', '.way-who', '.way-checked', '.empty-more a', '.page-hits-title', '.page-hits-list a', '.ph-kind', '.ph-context', '.page-hits-more', '.bb-label', '.bb-count', '.bb-title', '.bb-meta', '.bb-empty'];
   const out = [];
   for (const sel of sels) for (const el of document.querySelectorAll(sel)) {
     const r = el.getBoundingClientRect();
@@ -260,6 +260,8 @@ try {
     check('no-JS: count shows full total', r.count === `${total} employers`, r.count);
     const panels = await p.evaluate(`[...document.querySelectorAll('.panel')].map(s => s.id + ':' + (s.getClientRects().length > 0))`);
     check('no-JS: all three sections (employers, resume help, events) are visible', panels.join() === 'employers:true,resume-help:true,events:true', panels.join());
+    const bb = await p.evaluate(`(() => ({ shown: [...document.querySelectorAll('#billboard .bb-slide')].filter((x) => x.getClientRects().length > 0 && getComputedStyle(x).visibility !== 'hidden').length, ctrl: document.querySelector('#billboard .bb-ctrl')?.getClientRects().length > 0, all: !!document.querySelector('#billboard .next-up-all')?.getClientRects().length }))()`);
+    check('no-JS: the events billboard shows the next event and "All events", without the controls', bb.shown === 1 && !bb.ctrl && bb.all, JSON.stringify(bb));
     await p.close();
   }
 
@@ -1352,9 +1354,11 @@ try {
     const p = await openPage(H, { width: 390, height: 844 });
     let r = await p.evaluate(`(() => {
       const vis = (sel) => { const e = document.querySelector(sel); return !!e && e.checkVisibility(); };
-      return { list: vis('.next-up-list'), compact: vis('#events-peek .peek-text'), jump: vis('#jump') };
+      const on = [...document.querySelectorAll('#billboard .bb-slide')].filter((s) => s.checkVisibility({ visibilityProperty: true }));
+      const bb = document.querySelector('#billboard .bb').getBoundingClientRect();
+      return { shown: on.length, h: Math.round(bb.height), ctrl: vis('#billboard .bb-ctrl'), jump: vis('#jump') };
     })()`);
-    check('phone: the events bar is closed to one line (the event cards are hidden)', !r.list && r.compact, JSON.stringify(r));
+    check('phone: the events billboard shows one event at a time, with its controls, and stays compact', r.shown === 1 && r.ctrl && r.h <= 240, JSON.stringify(r));
     check('phone: no "See N employers" link before searching', !r.jump, JSON.stringify(r));
     await p.type('painter');
     const want = expected({ q: 'painter' });
@@ -1375,10 +1379,32 @@ try {
     await p.close();
 
     const w = await openPage(H, { width: 1280, height: 900 });
-    await w.evaluate(`document.querySelector('#events-peek summary').click()`);
-    const d = await w.evaluate(`(() => ({ open: document.querySelector('#events-peek').open, cards: [...document.querySelectorAll('#events-peek .next-up-list a')].filter(a => a.checkVisibility()).length, all: !!document.querySelector('#events-peek .next-up-all')?.checkVisibility() }))()`);
-    check('desktop: opening the events bar shows the event cards and "All events"', d.open && d.cards >= 1 && d.all, JSON.stringify(d));
+    const state = `(() => { const s = [...document.querySelectorAll('#billboard .bb-slide')]; const i = s.findIndex((x) => x.classList.contains('is-on')); return { n: s.length, i, title: s[i]?.querySelector('.bb-title')?.textContent, count: document.querySelector('#billboard .bb-count')?.textContent, tabbable: s.filter((x) => !x.inert).length, live: document.querySelector('#billboard .bb-track')?.getAttribute('aria-live'), paused: document.querySelector('#billboard .bb-pause')?.getAttribute('aria-label'), all: !!document.querySelector('#billboard .next-up-all')?.checkVisibility() }; })()`;
+    const d0 = await w.evaluate(state);
+    check('desktop: the billboard starts on the next event, shows "1 of N" and "All events", and only that event can take focus', d0.n >= 2 && d0.i === 0 && d0.count === `1 of ${d0.n}` && d0.tabbable === 1 && d0.all && d0.live === 'off', JSON.stringify(d0));
+    await w.evaluate(`document.querySelector('#billboard .bb-next').click()`);
+    const d1 = await w.evaluate(state);
+    check('desktop: Next shows the second event', d1.i === 1 && d1.count === `2 of ${d1.n}` && d1.title !== d0.title, JSON.stringify(d1));
+    await w.evaluate(`document.querySelector('#billboard .bb-prev').click(); document.querySelector('#billboard .bb-prev').click()`);
+    const d2 = await w.evaluate(state);
+    check('desktop: Previous wraps around to the last event', d2.i === d2.n - 1, JSON.stringify(d2));
+    await w.evaluate(`document.querySelector('#billboard .bb-pause').click()`);
+    const d3 = await w.evaluate(state);
+    check('desktop: Pause stops the rotation, turns into Play, and lets screen readers hear changes', d3.paused === 'Play' && d3.live === 'polite', JSON.stringify(d3));
     await w.close();
+
+    // Rotates on its own (short wait), but not for visitors who ask for reduced motion.
+    const r1 = await openPage(H, { width: 1280, height: 900 });
+    await r1.evaluate(`document.querySelector('#billboard').dispatchEvent(new Event('mouseleave'))`);
+    await sleep(7600);
+    const moved = await r1.evaluate(state);
+    check('desktop: the billboard moves to the next event after about 7 seconds', moved.i === 1, JSON.stringify(moved));
+    await r1.close();
+    const rm = await openPage(H, { width: 1280, height: 900, reducedMotion: true });
+    await sleep(7600);
+    const still = await rm.evaluate(state);
+    check('reduced motion: the billboard starts paused and stays on the first event', still.i === 0 && still.paused === 'Play', JSON.stringify(still));
+    await rm.close();
   }
 
   // 11i. "Has an off-base office" pill on the home page.

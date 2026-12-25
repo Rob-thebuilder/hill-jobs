@@ -176,7 +176,10 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
   - links to more event calendars, in a one-line "More event calendars" bar that opens to the list
   - when the calendars were last checked
   - When nothing is dated, it says so plainly rather than showing a blank list.
-- **"Upcoming events" bar:** the Employers tab starts with a one-line bar naming the next event. It opens (a `<details>` dropdown) to up to 3 upcoming events and an "All events →" link to the Events tab. While a search is active the bar is hidden, so results sit closer to the search box.
+- **"Upcoming Events" billboard (Dec 25, 2026; replaced the one-line bar):** the Employers tab starts with a small navy board that shows one upcoming event at a time (up to 6): an amber date block, the title, then day, time, place and type. It moves to the next event every 7 seconds, with Previous, Pause/Play and Next buttons (44 px), "N of M", and "All events →" to the Events tab. Each event links to its details page (new tab), like the Events tab.
+  - **It stops** while the pointer or keyboard focus is on it, while it's off screen or the browser tab is hidden, and when Pause is pressed. For visitors who ask for reduced motion it starts paused and changes without fading. Only the event on screen can take focus, and screen readers hear changes only while it's paused.
+  - **Without JavaScript** it shows the next event and "All events", with no buttons. With one event there are no buttons; with none it says so and points to the yearly job fairs under Events.
+  - Code: `renderNextUp` (`scripts/build.mjs`), the billboard block at the end of `assets/app.js`, `.bb-*` in `assets/styles.css`. While a search is active it's hidden, so results sit closer to the search box.
 - **Phone search:** while a search is active, a "See N employers ↓" link appears under the search box. Pressing Search (Enter) closes the keyboard and scrolls the result count into view, below the sticky tabs. A search for "remote" or "telework" that finds nothing says that Hill jobs are rarely remote and points to USAJOBS' remote filter.
 
 ## 4b. More ways to find Hill jobs (`data/programs.json`)
