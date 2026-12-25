@@ -114,6 +114,7 @@ function fakeApi(pages, { failDept = null, status = 200 } = {}) {
   return { fetchImpl, calls };
 }
 const quiet = { log() {}, warn() {} };
+const noWait = { retryWaitsMs: [] };
 
 test('fetchMonth: follows every page of every department and keeps only Hill postings, once each', async () => {
   const { fetchImpl, calls } = fakeApi({ AF: [[HILL_ONLY, ELSEWHERE], [NATIONWIDE, HILL_ONLY]], DD: [[PUBLIC_MECHANIC]], AR: [[]] });
@@ -125,9 +126,31 @@ test('fetchMonth: follows every page of every department and keeps only Hill pos
 
 test('fetchMonth: a department that fails stops the month (never recorded with a department missing)', async () => {
   const { fetchImpl } = fakeApi({ AF: [[HILL_ONLY]] }, { failDept: 'DD', status: 503 });
-  await assert.rejects(fetchMonth('2026-10', { fetchImpl, log: quiet }), /DD 2026-10: HTTP 503/);
+  await assert.rejects(fetchMonth('2026-10', { fetchImpl, log: quiet, ...noWait }), /DD 2026-10: HTTP 503/);
   const bad = async () => ({ ok: true, status: 200, json: async () => ({ paging: {}, data: 'nope' }) });
   await assert.rejects(fetchMonth('2026-10', { fetchImpl: bad, log: quiet }), /no data list/);
+});
+
+test('fetchMonth: a page that fails with 503, a timeout or a non-JSON reply is tried again; a 404 is not', async () => {
+  const waits = [];
+  const opts = { log: quiet, departments: ['AF'], retryWaitsMs: [5, 20, 60], sleep: async (ms) => waits.push(ms) };
+  const ok = { ok: true, status: 200, json: async () => ({ paging: { next: null }, data: [HILL_ONLY] }) };
+  const replies = [
+    { ok: false, status: 503, body: { cancel() {} } },
+    { ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token <'); } },
+    Object.assign(new Error('slow'), { name: 'TimeoutError' }),
+    ok,
+  ];
+  const { postings } = await fetchMonth('2026-10', { ...opts, fetchImpl: async () => { const r = replies.shift(); if (r instanceof Error) throw r; return r; } });
+  assert.deepEqual(postings.map((p) => p.id), [886757000]);
+  assert.deepEqual(waits, [5, 20, 60]);
+  let calls = 0;
+  const always = (status) => async () => { calls++; return { ok: false, status, body: { cancel() {} } }; };
+  await assert.rejects(fetchMonth('2026-10', { ...opts, fetchImpl: always(503) }), /AF 2026-10: HTTP 503/);
+  assert.equal(calls, 4, 'three more tries, then the month fails');
+  calls = 0;
+  await assert.rejects(fetchMonth('2026-10', { ...opts, fetchImpl: always(404) }), /HTTP 404/);
+  assert.equal(calls, 1);
 });
 
 test('month file: totals, one posting per line, and it reads back', () => {
@@ -180,8 +203,8 @@ test('recordPastPostings: writes the months, keeps a month on file when its pull
     n++;
     return { ok: true, status: 200, json: async () => ({ paging: { next: null }, data: n === 1 ? [HILL_ONLY, ELSEWHERE] : [] }) };
   };
-  const r = await recordPastPostings(dir, { months: 2, end: '2026-10', now: new Date('2026-12-06T18:00:00Z'), fetchImpl, log: quiet });
-  assert.deepEqual(r, { recorded: ['2026-10'], failed: ['2026-09'], monthsOnFile: 2 });
+  const r = await recordPastPostings(dir, { months: 2, end: '2026-10', now: new Date('2026-12-06T18:00:00Z'), fetchImpl, log: quiet, ...noWait });
+  assert.deepEqual(r, { recorded: ['2026-10'], failed: ['2026-09'], onFile: [], stopped: false, monthsOnFile: 2 });
   const oct = JSON.parse(await readFile(path.join(dir, 'past-postings/2026/2026-10.json'), 'utf8'));
   assert.equal(oct.pulled, '2026-12-06');
   assert.deepEqual(oct.postings.map((p) => p.id), [886757000]);
@@ -193,6 +216,38 @@ test('recordPastPostings: writes the months, keeps a month on file when its pull
   assert.match(await readFile(path.join(dir, 'past-postings/README.md'), 'utf8'), /Historic JOA API/);
 });
 
+test('backfill: newest first, in batches, and older months on file are not fetched again', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'past-'));
+  const asked = [];
+  const fetchImpl = async (url) => {
+    const u = new URL(url);
+    if (u.searchParams.get('HiringDepartmentCodes') === 'AF') asked.push(u.searchParams.get('StartPositionOpenDate').slice(0, 7));
+    return { ok: true, status: 200, json: async () => ({ paging: { next: null }, data: [] }) };
+  };
+  const run = (over) => recordPastPostings(dir, { end: '2026-10', now: new Date('2026-12-06T18:00:00Z'), fetchImpl, log: quiet, ...noWait, ...over });
+  await run({ months: 3 });
+  assert.deepEqual(asked.splice(0), ['2026-10', '2026-09', '2026-08']);
+  await run({ months: 2, skip: 3 });
+  assert.deepEqual(asked.splice(0), ['2026-07', '2026-06'], 'the next batch carries on further back');
+  const again = await run({ months: 6 });
+  assert.deepEqual(asked.splice(0), ['2026-10', '2026-09', '2026-05'], 'the last two are refreshed and only the missing month is added');
+  assert.deepEqual(again.onFile, ['2026-08', '2026-07', '2026-06']);
+  assert.equal(again.monthsOnFile, 6);
+  await writeFile(path.join(dir, 'past-postings/2026/2026-06.json'), '{"broken');
+  await run({ months: 6 }).catch(() => {});
+  assert.ok(asked.includes('2026-06'), 'an unreadable month is fetched again');
+});
+
+test('backfill: two failed months in a row means USAJOBS is down, so it stops asking', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'past-'));
+  let calls = 0;
+  const fetchImpl = async () => { calls++; return { ok: false, status: 503, body: { cancel() {} } }; };
+  const r = await recordPastPostings(dir, { months: 6, end: '2026-10', fetchImpl, log: quiet, ...noWait });
+  assert.equal(calls, 2);
+  assert.equal(r.stopped, true);
+  assert.equal(r.failed.length, 6);
+});
+
 test('workflow: monthly, pinned actions, no saved credentials, writes only the hiring-history branch', async () => {
   const yml = await readFile(new URL('../.github/workflows/past-postings.yml', import.meta.url), 'utf8');
   assert.match(yml, /cron: '17 15 3 \* \*'/);
@@ -201,6 +256,8 @@ test('workflow: monthly, pinned actions, no saved credentials, writes only the h
   assert.match(yml, /persist-credentials: false/);
   for (const m of yml.matchAll(/uses: (\S+)/g)) assert.match(m[1], /@[0-9a-f]{40}$/, `${m[1]} pinned to a commit`);
   const pushes = [...yml.matchAll(/git push[^\n]*/g)].map((m) => m[0]);
-  assert.deepEqual(pushes, ['git push --quiet origin hiring-history']);
+  assert.deepEqual(pushes, []);
+  assert.deepEqual([...yml.matchAll(/ push --quiet[^\n]*/g)].map((m) => m[0]), [' push --quiet origin hiring-history'], 'one push, to that branch only');
+  assert.match(yml, /\|\| code=\$\?\n\s+save\n/, 'each batch is saved before the next one starts');
   assert.match(yml, /case "\$MONTHS" in ''\|\*\[!0-9\]\*\)/, 'the months input must be a number before it reaches the shell');
 });
