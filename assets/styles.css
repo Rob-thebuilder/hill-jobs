@@ -529,6 +529,52 @@ button { font: inherit; }
 /* While a search is active, the strip steps aside so the results sit closer to the search box. */
 .searching .next-up { display: none; }
 
+/* Upcoming Events billboard: one event at a time on a navy board. app.js rotates it. */
+.billboard { padding-top: .75rem; }
+.bb {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head ctrl" "track track" "all all";
+  align-items: center; column-gap: .75rem;
+  padding: .55rem .6rem .25rem .9rem; border-radius: 14px;
+  background: var(--navy) linear-gradient(170deg, var(--navy-2), var(--navy) 70%); color: #fff;
+  border: 1px solid var(--navy); box-shadow: var(--shadow);
+}
+@media (prefers-color-scheme: dark) { .bb { border-color: #2c4a7a; } }
+.billboard :focus-visible { outline-color: var(--amber); }
+.bb-head { grid-area: head; display: flex; align-items: baseline; gap: .6rem; min-width: 0; min-height: 44px; align-self: center; flex-wrap: wrap; padding-top: .55rem; }
+.bb-label { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); }
+.bb-count { font-size: .85rem; font-weight: 700; color: #c9d4e5; font-variant-numeric: tabular-nums; }
+.bb-ctrl { grid-area: ctrl; display: flex; gap: .25rem; }
+.bb-ctrl[hidden] { display: none; }
+.bb-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer;
+}
+.bb-btn:hover { border-color: var(--amber); color: var(--amber); }
+.bb-pause .i-play, .bb-pause.is-paused .i-pause { display: none; }
+.bb-pause.is-paused .i-play { display: block; }
+.bb-track { grid-area: track; display: grid; list-style: none; margin: 0; padding: 0; }
+.bb-slide { grid-area: 1 / 1; min-width: 0; transition: opacity .5s ease, visibility .5s; }
+.bb-slide:not(.is-on) { opacity: 0; visibility: hidden; }
+html:not(.js) .bb-slide:not(:first-child) { display: none; }
+@media (prefers-reduced-motion: reduce) { .bb-slide { transition: none; } }
+.bb-link { display: flex; align-items: center; gap: .85rem; min-height: 72px; padding: .4rem 0; color: #fff; text-decoration: none; }
+.bb-link:hover .bb-title { text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 3px; }
+.bb .bb-date { background: var(--amber); border-color: var(--amber); color: var(--navy); width: 3.4rem; height: 3.6rem; }
+.bb .bb-date .ev-mon { color: var(--navy); }
+.bb-text { display: grid; gap: .15rem; min-width: 0; }
+.bb-title {
+  font-size: 1.1rem; font-weight: 800; line-height: 1.25;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.bb-meta { font-size: .9rem; color: #c9d4e5; }
+.bb .next-up-all { grid-area: all; justify-self: start; gap: .3rem; color: var(--amber); }
+.bb-empty { grid-area: track; margin: 0; padding: .4rem 0 .6rem; color: #c9d4e5; font-weight: 600; }
+@media (min-width: 640px) {
+  .bb { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "head all ctrl" "track track track"; padding-bottom: .4rem; }
+  .bb .next-up-all { justify-self: end; }
+  .bb-title { font-size: 1.2rem; -webkit-line-clamp: 1; }
+}
+
 /* ---------- resume help + events panels ---------- */
 .panel.wrap { padding-top: 1.5rem; padding-bottom: 3rem; }
 .panel-intro h2 { font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
