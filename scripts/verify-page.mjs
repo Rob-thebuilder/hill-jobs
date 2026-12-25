@@ -1291,6 +1291,20 @@ try {
     await p.close();
   }
 
+  // 11e-1b. Reading pages: the text column starts at the heading's left edge on desktop (Dec 24, 2026).
+  {
+    const off = [];
+    for (const rel of [`employers/${hill[0].id}/`, 'about/', 'how-hiring-works/', 'jobs/', 'start/veteran/', 'career-moves/', 'privacy/']) {
+      for (const w of [1280, 1600]) {
+        const p = await openPage(`${ORIGIN}/${rel}`, { width: w });
+        const r = await p.evaluate(`({ h: Math.round(document.querySelector('h1').getBoundingClientRect().left), m: Math.round(document.querySelector('main > *').getBoundingClientRect().left) })`);
+        if (Math.abs(r.h - r.m) > 2) off.push(`${rel}@${w}: h1 ${r.h}, text ${r.m}`);
+        await p.close();
+      }
+    }
+    check('reading pages: the text lines up with the page heading on desktop', off.length === 0, off.join('; '));
+  }
+
   // 11e-2. Jobs by program: the index and every program page fit a small phone, with 44 px links.
   {
     const programIds = JSON.parse(await readFile(path.join(ROOT, 'data/missions.json'), 'utf8')).missions.map((m) => m.id);
