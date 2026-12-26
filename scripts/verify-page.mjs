@@ -1438,6 +1438,15 @@ try {
     await f.close();
   }
 
+  // 11i3. Veteran Start page in stages: each stage has a heading and its own list, in order.
+  {
+    const want = JSON.parse(await readFile(path.join(ROOT, 'data/paths.json'), 'utf8')).paths.find((p) => p.id === 'veteran').items.filter((it) => it.stage).map((it) => it.stage);
+    const p = await openPage(`${ORIGIN}/start/veteran/`, { width: 320, height: 640 });
+    const r = await p.evaluate(`[...document.querySelectorAll('.start-stage')].map(s => ({ h: s.querySelector('h2').textContent, n: s.querySelectorAll('.start-list > li').length }))`);
+    check('start/veteran: stages show in order, each with a heading and at least one item', want.length >= 2 && r.length === want.length && r.every((x, i) => x.h === want[i] && x.n >= 1), JSON.stringify(r));
+    await p.close();
+  }
+
   // 11j. "Start here": the home row, and each situation page fits a small phone with 44 px links.
   {
     const startIds = JSON.parse(await readFile(path.join(ROOT, 'data/paths.json'), 'utf8')).paths.filter((p) => !p.href).map((p) => p.id);
