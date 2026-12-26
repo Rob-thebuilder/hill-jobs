@@ -341,7 +341,7 @@ const adapters = {
     }));
   },
 
-  // ApplicantPro / isolved Hire (E.L. Blake, Systems Implementers): public job list JSON.
+  // ApplicantPro / isolved Hire (E.L. Blake, NexOne, Davidson Technologies): public job list JSON.
   async applicantpro(src, get) {
     const data = await get(`https://${src.host}/core/jobs/${src.domainId}?getParams=${encodeURIComponent(JSON.stringify({ isInternal: 0 }))}`, { json: true });
     const jobs = data?.data?.jobs || [];

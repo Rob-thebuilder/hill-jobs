@@ -177,12 +177,12 @@ test('one failing site does not stop the others, and nothing throws', async () =
     [/workable/, () => text('oops', 500)],
     [/elblakecorp/, () => json({ data: { jobs: [{ title: 'Writer', city: 'Ogden', abbreviation: 'UT' }] } })],
     [/es3inc/, () => { throw new TypeError('fetch failed'); }],
-    [/isolvedhire/, () => text('<html>not json</html>')],
+    [/nexone/, () => text('<html>not json</html>')],
   ]);
   const lines = [];
-  const r = await fetchCareers(only('kihomac', 'el-blake', 'es3', 'systems-implementers'), places, { fetchImpl, log: { warn: (m) => lines.push(m) } });
+  const r = await fetchCareers(only('kihomac', 'el-blake', 'es3', 'nexone'), places, { fetchImpl, log: { warn: (m) => lines.push(m) } });
   assert.deepEqual(r.titles['el-blake'], ['Writer']);
-  assert.deepEqual(Object.keys(r.failed).sort(), ['es3', 'kihomac', 'systems-implementers']);
+  assert.deepEqual(Object.keys(r.failed).sort(), ['es3', 'kihomac', 'nexone']);
   assert.equal(lines.length, 3);
 });
 

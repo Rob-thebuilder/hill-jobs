@@ -10,6 +10,15 @@ Add a company when **both** hold:
 
 Rounds 1-13 also asked for 3+ kinds of Hill roles. That part is gone, so companies held back only for having one or two kinds can be rechecked. Still skipped: staffing agencies recruiting for a client, construction crews, one-off equipment or service visits, supply-only firms, and postings that depend on a contract the company hasn't won.
 
+## Removed from the site (2026-12-25)
+
+Both broke the add rule's second part: no Hill-area job open today on the company's own board. Rob approved removing them on Dec 25. Re-add either one free, through a weekly scan, once its own board shows a Hill-area job again.
+
+| Employer | Board checked in the built-in browser, Dec 25 | Notes |
+|---|---|---|
+| Tyonek | tyonekjobs.applicantpro.com/jobs/: 82 openings, none in Utah (CA, NC, Japan and others; no Hill, DOCAT or egress jobs) | Listed in Round 5 for DOCAT 5 depot maintenance; some of those postings said "contingent upon contract award". A contact-form note went to Tyonek Dec 25 asking whether its Hill team is still hiring: if it answers yes and posts a Hill job, re-add. |
+| Systems Implementers | systemsimplementers.isolvedhire.com/jobs/: "Sorry, we have no current job openings" (0 jobs) | The hiring record saw one Hill-area title Dec 4–25. Its main Hill contract ran to Jul 9, 2026, with no follow-on confirmed (REVIEW.md). Its site systemsimplementers.com is still up (careers page lists consulting@sinet.org). |
+
 ## Round 18 (2026-12-24): the 14 "not reached" leads, in the built-in browser
 
 Rob asked Dec 24 to work through the 14 leads Round 17 didn't reach. Each board was opened in the built-in browser on Rob's Mac. Same add rule.
