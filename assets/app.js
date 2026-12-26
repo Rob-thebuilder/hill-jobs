@@ -47,6 +47,7 @@
   const anywhereChip = $('.chip[data-where=""]');
   const whereMenu = $('#where-menu');
   const whereValue = $('#where-value');
+  const vetChip = $('button[data-vet]');
   const typeMenu = $('#type-menu');
   const catMenu = $('#cat-menu');
   const typeValue = $('#type-value');
@@ -70,6 +71,7 @@
     type: el.dataset.type,
     cats: el.dataset.cats.split(' '),
     off: el.dataset.off === '1',
+    vet: el.dataset.vet === '1',
     why: $('.why', el),
   }));
   const TYPES = new Set(typeChips.map((c) => c.dataset.type).filter(Boolean));
@@ -160,7 +162,7 @@
     const type = p.get('type') || '';
     const cats = p.getAll('cat').flatMap((v) => v.split(',')).filter((c) => CATS.has(c));
     const tab = TABS.has(p.get('tab')) ? p.get('tab') : HASH_TO_TAB[location.hash] || 'employers';
-    return { q: p.get('q') || '', type: TYPES.has(type) ? type : '', cats: new Set(cats), off: !!whereChip && p.get('where') === 'off', tab };
+    return { q: p.get('q') || '', type: TYPES.has(type) ? type : '', cats: new Set(cats), off: !!whereChip && p.get('where') === 'off', vet: !!vetChip && p.get('owner') === 'vet', tab };
   };
   const toUrl = (s) => {
     const p = new URLSearchParams();
@@ -170,6 +172,7 @@
     const cats = catChips.map((c) => c.dataset.cat).filter((c) => s.cats.has(c));
     if (cats.length) p.set('cat', cats.join(','));
     if (s.off) p.set('where', 'off');
+    if (s.vet) p.set('owner', 'vet');
     if (s.tab && s.tab !== 'employers') p.set('tab', s.tab);
     const qs = p.toString().replace(/%2C/g, ',');
     return location.pathname + (qs ? `?${qs}` : '');
@@ -180,7 +183,7 @@
   if (state.q.trim()) wantPages(); // a shared ?q= link shows page hits too
 
   // ---- render ----
-  const passesChips = (c) => (!state.type || c.type === state.type) && (!state.cats.size || c.cats.some((cat) => state.cats.has(cat))) && (!state.off || c.off);
+  const passesChips = (c) => (!state.type || c.type === state.type) && (!state.cats.size || c.cats.some((cat) => state.cats.has(cat))) && (!state.off || c.off) && (!state.vet || c.vet);
 
   const renderTabs = () => {
     for (const t of tabLinks) {
@@ -213,7 +216,7 @@
       c.why.hidden = !why;
       if (match) shown++;
     }
-    const key = [q, state.type, [...state.cats].sort().join(','), state.off].join('|');
+    const key = [q, state.type, [...state.cats].sort().join(','), state.off, state.vet].join('|');
     if (key !== listKey) { listKey = key; limit = PAGE; }
     let seen = 0;
     for (const c of cards) {
@@ -227,7 +230,7 @@
       if (left > 0) moreBtn.textContent = `Show ${Math.min(PAGE, left)} More (${left} Left)`;
     }
     // Unfiltered, the tab already shows the total, so the count line is kept for screen readers only.
-    countEl.classList.toggle('sr-only', !(q || state.type || state.cats.size || state.off));
+    countEl.classList.toggle('sr-only', !(q || state.type || state.cats.size || state.off || state.vet));
     // A typo fix ("northrup" -> "northrop") says which word it searched instead.
     lastShown = shown;
     const text = `${shown} employer${shown === 1 ? '' : 's'}${corrected && shown ? ` · showing results for “${corrected}”` : ''}`;
@@ -262,7 +265,7 @@
       }
     }
 
-    const filtersOn = !!(state.type || state.cats.size || state.off);
+    const filtersOn = !!(state.type || state.cats.size || state.off || state.vet);
     emptyEl.hidden = shown !== 0;
     list.hidden = shown === 0;
     if (shown === 0) {
@@ -289,6 +292,7 @@
     anywhereChip?.setAttribute('aria-pressed', String(!state.off));
     if (whereValue) whereValue.textContent = state.off ? 'Off-Base Office' : 'Anywhere';
     whereMenu?.classList.toggle('is-set', state.off);
+    vetChip?.setAttribute('aria-pressed', String(state.vet));
     // The filter dropdown buttons say what's picked: "All" or the type; "Any", the one category, or "N picked".
     if (typeValue) {
       const t = typeChips.find((c) => c.dataset.type === state.type);
@@ -426,6 +430,14 @@
     });
   }
 
+  // "Veteran-Owned": one button that turns the SBA-certified filter on and off.
+  vetChip?.addEventListener('click', () => {
+    state.vet = !state.vet;
+    endBurst();
+    render();
+    commit('push');
+  });
+
   // Suggestion buttons in the empty state run that search (keeping the chips as they are).
   for (const btn of $$('.suggest')) {
     btn.addEventListener('click', () => {
@@ -473,7 +485,7 @@
   }
 
   const clearAll = () => {
-    state = { q: '', type: '', cats: new Set(), off: false, tab: 'employers' };
+    state = { q: '', type: '', cats: new Set(), off: false, vet: false, tab: 'employers' };
     input.value = '';
     endBurst();
     render();

@@ -40,7 +40,7 @@ All four groups are first-class users. Copy and categories should serve each of 
 - **Employer pages:** job categories, job types and programs show as three labeled rows of small tags, not runs of links separated by dots.
 - **Buttons:** "View jobs", "Visit website" and the other card buttons are sized to their text, not full width, and repeated buttons (View jobs, Visit website, Event details, Read more) carry no "→". Arrows stay only on a few one-off links like "All events →".
 - **Home employer list:** with JavaScript it shows 12 cards and a "Show 12 more (N left)" button; a new search or filter starts over at 12, and search and filters always look at every employer. A link to one card (#e-<id>) opens the list down to it. Without JavaScript every card shows. The result count shows only while searching or filtering (the Employers tab already shows the total); it stays in the page for screen readers.
-- **Filters row:** Employer type, Job category and Where (Anywhere / Has an off-base office) are all dropdowns.
+- **Filters row:** Employer type, Job category and Where (Anywhere / Has an off-base office) are all dropdowns, then one on/off button, Veteran-Owned (§4b-7a), instead of a fourth dropdown.
 - **One name for each place:** "Employers" in all navigation (the Employers page keeps its search title, "Hill AFB Contractors and Employers"), and "Resume Help" for the home tab and every link to it, with the heading "Resume Help Near Hill" (Rob's choice: title case for this tab's name).
 - **Checked dates:** one "Checked Nov 2026" (or "Checked Nov–Dec 2026") line under each group of cards (Get Trained sections, Resume help groups, More ways, nearby employers), not one per card.
 - **Runway under the home hero:** four bars at each end and a dashed centerline. On load the site's jet (the amber logo, turned to face right) rolls from just past the left bars to just before the right bars in 3.2 s, and the dashes slide the same distance with the same timing, so they move together at every screen width (both use container units on `.runway`). With reduced motion nothing moves and the jet sits at its stopping point.
@@ -67,7 +67,7 @@ All four groups are first-class users. Copy and categories should serve each of 
 | Open jobs (USAJOBS entries only) | "23 open jobs · checked Nov 6, 2026" ("1 open job", or "No open jobs right now" at 0), shown above "View jobs". It's fetched at build time and refreshed daily (see §4 *Open-job counts*). |
 | More menu | A small "More ▾" beside View Jobs, on the same row so cards stay short (a `<details>` inside `.card-actions`), opening upward over the card: "About this employer" (the employer page), the secondary link if any, "Suggest a change" (the recruiter feedback form, prefilled with the employer name, see §7), and the verified date ("Link verified Nov 2026"). One card menu open at a time; Escape or a click outside closes it. |
 
-**Not shown in v1:** logos, clearance requirements, veteran/SkillBridge flags, and headcount (see §10).
+**Not shown in v1:** logos, clearance requirements, SkillBridge flags, and headcount (see §10). Since Dec 25, 2026, a small "Veteran-Owned" label follows the type for SBA-certified employers (§4b-7a).
 
 ### Federal / government employers
 The primary link is a **USAJOBS search pre-filtered to the agency and the Hill AFB location**. The agency's own hiring page is the secondary link when one exists. Confirm the exact USAJOBS query-string format during the build by running the search on usajobs.gov and copying the resulting URL. Don't guess parameter names or agency codes.
@@ -293,10 +293,17 @@ For people who already hold a clearance and want a better job.
 - **Shown:** on employer pages (under "What they do at Hill"), always. On cards, only when there's more than "on base" to say ("On base at Hill AFB · Offices in Roy and Clearfield", "Falcon Hill research park"); a card for an employer that is only on base skips the line (Dec 22, 2026), since most Hill employers are and the line repeated on almost every card.
 - **Home pill "Has an off-base office"** (`?where=off`): employers with an `offBase` city. Deliberately not "no gate access needed": contractors with offices in town may still send people onto the base.
 
+## 4b-7a. Veteran-owned (`vetOwned`)
+
+- **Data:** optional `vetOwned` on a contractor: `cert` (`SDVOSB` service-disabled veteran-owned, or `VOSB` veteran-owned), `checked` (YYYY-MM) and `until` (the certificate's end date, YYYY-MM-DD). Only an **active SBA VetCert** found in SBA's own search ([search.certifications.sba.gov](https://search.certifications.sba.gov/)) counts; a company calling itself veteran-owned, or a self-certified box in SAM, doesn't. The SBA record's website must match the careers link we list, or the company's site must link to it. Evidence, the companies left off and how to recheck are in `data/VETERAN-OWNED-REVIEW.md`. Federal employers can't carry it (the build stops).
+- **Expiry:** the build takes the label off any employer whose `until` has passed and prints a warning, so the site never shows an ended certificate.
+- **Shown:** a "Veteran-Owned" label after the type on the card; a line on the employer page under "Where they work" ("Service-disabled veteran-owned small business, certified by the SBA (checked Dec 2026). Anyone can apply."); a **Veteran-Owned** on/off button in the home filter row (`?owner=vet`), amber when on like a picked menu, with no check mark so its width stays the same and it sits beside "Where" on a 390 px phone; and an A–Z list on the veteran Start page (§4b-8). A separate tab was left out: the site is already busy, and the filter does the same job.
+- **Wording:** always "Anyone can apply". The certificate is about who owns the company, not who it hires.
+
 ## 4b-8. Start here (`/start/<id>/`)
 
 - **Home button:** under the search box, an amber "Start here" button opens a dropdown of the situations: Separating or a veteran, No degree want a trade, Student or new grad, Have a clearance (straight to `/cleared/`), Already work at Hill, Military spouse, Have a disability. Next to it, a "Latest openings (N)" button, then a "Browse" dropdown holding the other hero links, five since Dec 24, 2026 (Employers; Jobs by type or program: F-35, Sentinel → /jobs/; New to Hill hiring? How it works; Get trained: trades, engineering, IT and cyber → /get-trained/; New construction at Hill: future jobs), then the News button. The dropdowns are `<details>`, so they work without JavaScript; app.js keeps one open at a time and closes them on Escape or an outside click.
-- **Data:** `data/paths.json`. Each item is a `ref` to something already on the site (`guide:`, `program:`, `resource:`, `training:`, `training-section:`, `jobtype:`, `openings:<type>`, `employer:`, `page:`), with an optional one-line `note`; without one, the item's own description is used. The build fails if a ref doesn't resolve, so pages can't point at removed data.
+- **Data:** `data/paths.json`. Each item is a `ref` to something already on the site (`guide:`, `program:`, `resource:`, `training:`, `training-section:`, `jobtype:`, `openings:<type>`, `employer:`, `page:`), with an optional one-line `note`; without one, the item's own description is used. The build fails if a ref doesn't resolve, so pages can't point at removed data. `"vetOwned": true` on a situation (only the veteran one) adds "Veteran-Owned Companies at Hill" after the items: the SBA-certified employers A–Z, plain links that work without JavaScript, the SBA source and month, and "Show them in the employer list →" (`?owner=vet#results`).
 - **Each page:** breadcrumbs, the situation's intro, the numbered items (outside links open in a new tab), and links to the other situations and the guide. In the sitemap and site search (kind "Start here").
 
 ## 4b-9. Career moves (`/career-moves/`)
@@ -441,7 +448,7 @@ Everything runs in the browser, with no server.
   - **Category words** (`categories` in `data/synonyms.json`): plain words that find every employer in a job category, such as "entry level", "no experience" or "first job" for Internships & Entry-level, and "skilled trades" for Trades & Maintenance. They're checked after roles, titles, description and name, and the card says "Matches: Internships & Entry-level".
   - **"Matches:" line:** while a search is active, each card shows why it matched ("Matches: LO technician", "Matches: open job “Aircraft mechanic”", or "Matches: description"). Name matches need no explanation.
   - **Required example searches:** "painter", "coater", "LO", "networking" and "admin" must each find at least one employer, with a "Matches:" line on every result. "painter" and "coater" must find the same employers. `node --test` prints what each one returns.
-- **Filters**, shown below the hero as one row of dropdown buttons (Employer type, Job category), then the "Has an off-base office" toggle:
+- **Filters**, shown below the hero as one row of dropdown buttons (Employer type, Job category), then the "Has an off-base office" toggle and the "Veteran-Owned" button (`?owner=vet`, §4b-7a):
   - **Employer type** (single-select, with "All" as the default; the menu closes after a pick). The button reads "Employer type: All" or the picked type.
   - **Job category** (multi-select; an employer matches if it has *any* selected category; the menu stays open while picking). The button reads "Any", the one category, or "N picked".
   - A button with a filter on turns amber. Escape or a click outside closes the menu.
@@ -681,7 +688,7 @@ A short form at the bottom of the home page (name, email, message) for questions
 
 - Other bases' pages, and any base switcher in the UI (the data model is ready for them)
 - Company logos and photos
-- Clearance-required, veteran/SkillBridge, and headcount fields
+- Clearance-required, SkillBridge, and headcount fields (veteran-owned is in: §4b-7a)
 - Hosting job postings or taking applications, job feeds, scraping, or third-party job APIs, **except** these, read at build time only:
   - open-job counts and titles from the official USAJOBS Search API (§4)
   - contractor job titles, and each posting's link, posted date and posted pay where the site gives them, read politely from public careers pages (§6, §4b-5)

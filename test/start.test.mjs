@@ -57,7 +57,7 @@ test('a start page lists its items in order, opens outside links safely, and lin
   const html = renderStart(p, paths.paths, ctx, base, site, await read('templates/start.html'));
   assert.match(html, /<h1>Leaving the military, or a veteran<\/h1>/);
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-  assert.equal((main.match(/<li><a /g) || []).length, p.items.length + paths.paths.length - 1);
+  assert.equal((main.match(/<li><a /g) || []).length, p.items.length + paths.paths.length - 1 + ctx.employers.filter((e) => e.vetOwned).length);
   assert.match(html, /target="_blank" rel="noopener">DoD SkillBridge<span class="sr-only"> \(opens in new tab\)<\/span><\/a>/);
   assert.match(html, /href="\.\.\/\.\.\/how-hiring-works\/#preferences"/);
   assert.match(html, /href="\.\.\/\.\.\/cleared\/">Have a clearance/);
