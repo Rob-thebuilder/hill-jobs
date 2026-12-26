@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { validatePaths, resolveRef, guideSections, renderStart, renderStartRow } from '../scripts/build.mjs';
+import { validatePaths, resolveRef, guideSections, renderStart, renderStartRow, contactErrors } from '../scripts/build.mjs';
 
 const read = async (rel) => readFile(new URL(`../${rel}`, import.meta.url), 'utf8');
 const json = async (rel) => JSON.parse(await read(rel));
@@ -20,6 +20,27 @@ const base = (await json('data/employers.json')).bases.hill;
 test('paths.json is valid: every item points at something already on the site', () => {
   assert.deepEqual(validatePaths(paths, ctx), []);
   assert.deepEqual(paths.paths.map((p) => p.id), ['veteran', 'trades', 'student', 'cleared', 'moves', 'spouse', 'disability']);
+});
+
+test('help offices on the veteran page show how to reach them, checked and tappable', async () => {
+  const vet = paths.paths.find((p) => p.id === 'veteran');
+  const html = renderStart(vet, paths.paths, ctx, base, site, await read('templates/start.html'));
+  for (const id of ['hill-mfrc', 'dws-veterans', 'va-vre']) {
+    const r = ctx.resources.find((x) => x.id === id);
+    assert.deepEqual(contactErrors(r.contact), [], id);
+    assert.ok(r.contact, `${id} has a contact block`);
+    if (r.contact.phone) assert.ok(html.includes(`<a href="tel:+1${r.contact.phone.replace(/-/g, '')}">${r.contact.phone}</a>`), id);
+    if (r.contact.email) assert.ok(html.includes(`<a href="mailto:${r.contact.email}">${r.contact.email}</a>`), id);
+  }
+  assert.match(html, /<dt>Office<\/dt><dd>Military &amp; Family Readiness Center, Building 150, 5837 D Avenue, Hill AFB<\/dd>/);
+});
+
+test('bad contact blocks are caught', () => {
+  assert.deepEqual(contactErrors(undefined), []);
+  assert.match(contactErrors({ office: 'x' }).join(), /needs a phone, an email or an address/);
+  assert.match(contactErrors({ phone: '(801) 777-4681' }).join(), /look like 801-777-4681/);
+  assert.match(contactErrors({ email: 'not an email' }).join(), /plain address/);
+  assert.match(contactErrors({ address: 'x', fax: '1' }).join(), /unknown field "fax"/);
 });
 
 test('bad refs, ids and hrefs are caught', () => {

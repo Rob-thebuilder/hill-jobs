@@ -157,6 +157,7 @@ The page has three tabs below the hero: **Employers** (the default), **Resume he
 - **Fields:**
   - `id`, `name`, `cost` (`free`/`paid`), `kind` (Military & family, State job center, Veterans, College career center, Private resume writer, Online resume builder, Disability services, Public library, Community job center), `description` (≤160), `services` (1–6), `who` (eligibility), `city`, `url`, `verified` (YYYY-MM).
   - `sourceUrl` is internal, never shown, and required.
+  - Optional `contact` (Dec 25, 2026): how to reach the office, `office`, `address`, `phone` (801-777-4681 form), `email` and `hours`, at least one of phone, email or address. Shown on the card as Office / Call / Email / Hours lines (phone and email are 44 px links) and under the item on Start pages. Taken only from the organization's own current site, with the evidence in `RESOURCES-REVIEW.md`; office-level contacts, not named staff, since staff lists change. Set for the veteran help offices: the base Military & Family Readiness Center, Workforce Services' veteran team (Clearfield office plus utahvets@utah.gov) and VA VR&E (Salt Lake City Regional Benefit Office).
 - **Approval:** `data/RESOURCES-REVIEW.md` records evidence and confidence, and you approve every listing.
 
 ### Events (`data/events.json`, `data/event-sources.json`)
