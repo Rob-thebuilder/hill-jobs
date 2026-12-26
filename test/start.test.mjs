@@ -141,3 +141,12 @@ test('veteran-help.json rules: https links, a contact, a checked month, six at m
   assert.ok(validateVeteranHelp({ help: [{ ...good, verified: 'Dec 2026' }] }).some((m) => /verified/.test(m)));
   assert.ok(validateVeteranHelp({ help: Array.from({ length: 7 }, (_, i) => ({ ...good, id: `x${i}` })) }).some((m) => /6 at most/.test(m)));
 });
+
+test('veteran help: "Last checked" line, and entries older than a year are flagged', async () => {
+  const { renderHelpFirst, staleVeteranHelp } = await import('../scripts/build.mjs');
+  const help = JSON.parse(await read('data/veteran-help.json'));
+  assert.match(renderHelpFirst(help.help), /<p class="note">Last checked [A-Z][a-z]{2} \d{4}<\/p>/);
+  const file = { help: [{ id: 'old', verified: '2025-11' }, { id: 'edge', verified: '2025-12' }, { id: 'new', verified: '2026-12' }] };
+  assert.deepEqual(staleVeteranHelp(file, '2026-12-25'), ['old']);
+  assert.deepEqual(staleVeteranHelp(file, '2027-12-01'), ['old', 'edge']);
+});
