@@ -3148,10 +3148,15 @@ const HELP_KEYS = ['id', 'name', 'what', 'url', 'contact', 'verified', 'sourceUr
 export const VETERAN_CRISIS = 'In crisis? <a href="tel:988">Dial 988, then press 1</a>, or <a href="sms:838255">text 838255</a>. The <a href="https://www.veteranscrisisline.net/" target="_blank" rel="noopener">Veterans Crisis Line<span class="sr-only"> (opens in new tab)</span></a> is free and confidential, any time.';
 
 /** Checks data/veteran-help.json: local help a veteran may need before a job search. */
-/** Ids of help entries last checked more than 12 months before today (YYYY-MM-DD); the build warns about them. */
-export function staleVeteranHelp(file, today) {
+/**
+ * Ids of help entries last checked more than `months` months before today (YYYY-MM-DD); the build warns about them.
+ * A Claude task rechecks them every two months, so the default gives one month of slack for a late run.
+ */
+export const VETERAN_HELP_MAX_MONTHS = 3;
+export function staleVeteranHelp(file, today, months = VETERAN_HELP_MAX_MONTHS) {
   const [y, m] = today.split('-').map(Number);
-  const cutoff = `${y - 1}-${String(m).padStart(2, '0')}`;
+  const back = y * 12 + (m - 1) - months;
+  const cutoff = `${Math.floor(back / 12)}-${String((back % 12) + 1).padStart(2, '0')}`;
   return (file?.help || []).filter((h) => h.verified < cutoff).map((h) => h.id);
 }
 
@@ -3513,9 +3518,9 @@ async function main() {
   // Board notices (data/notices.json): attach today's to each employer it covers; expired ones drop out.
   const notices = activeNotices(noticesFile, mountainDate(new Date()));
   for (const e of data.employers) if (notices.has(e.id)) e.boardNotice = notices.get(e.id);
-  // Veteran "help first" entries: a yearly recheck keeps them current; warn if one slips past a year.
+  // Veteran "help first" entries: rechecked every two months; warn if one slips past three.
   const staleHelp = staleVeteranHelp(veteranHelp, mountainDate(new Date()));
-  if (staleHelp.length) console.warn(`WARN: veteran-help.json: not checked in over a year: ${staleHelp.join(', ')} (recheck on each one's own site; see data/RESOURCES-REVIEW.md)`);
+  if (staleHelp.length) console.warn(`WARN: veteran-help.json: not checked in over ${VETERAN_HELP_MAX_MONTHS} months: ${staleHelp.join(', ')} (recheck on each one's own site; see data/RESOURCES-REVIEW.md)`);
   // Veteran-owned labels (SBA VetCert): one whose certificate has ended comes off until it's rechecked.
   for (const id of dropExpiredVetCerts(data.employers, mountainDate(new Date()))) console.warn(`WARN: ${id}: its SBA veteran certificate has ended; the Veteran-Owned label is off until it's rechecked (data/VETERAN-OWNED-REVIEW.md)`);
   if (notices.size) console.log(`  board notices: ${[...new Set(notices.values())].map((n) => `${n.id} (${n.employers.length} employers, until ${n.until})`).join(', ')}`);

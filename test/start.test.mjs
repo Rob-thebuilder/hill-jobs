@@ -142,11 +142,15 @@ test('veteran-help.json rules: https links, a contact, a checked month, six at m
   assert.ok(validateVeteranHelp({ help: Array.from({ length: 7 }, (_, i) => ({ ...good, id: `x${i}` })) }).some((m) => /6 at most/.test(m)));
 });
 
-test('veteran help: "Last checked" line, and entries older than a year are flagged', async () => {
+test('veteran help: "Last checked" line, and entries more than 3 months old are flagged', async () => {
   const { renderHelpFirst, staleVeteranHelp } = await import('../scripts/build.mjs');
   const help = JSON.parse(await read('data/veteran-help.json'));
   assert.match(renderHelpFirst(help.help), /<p class="note">Last checked [A-Z][a-z]{2} \d{4}<\/p>/);
-  const file = { help: [{ id: 'old', verified: '2025-11' }, { id: 'edge', verified: '2025-12' }, { id: 'new', verified: '2026-12' }] };
+  // Rechecked every two months; flagged once an entry is more than 3 months old (one month of slack).
+  const file = { help: [{ id: 'old', verified: '2026-08' }, { id: 'edge', verified: '2026-09' }, { id: 'new', verified: '2026-12' }] };
   assert.deepEqual(staleVeteranHelp(file, '2026-12-25'), ['old']);
-  assert.deepEqual(staleVeteranHelp(file, '2027-12-01'), ['old', 'edge']);
+  assert.deepEqual(staleVeteranHelp(file, '2027-01-02'), ['old', 'edge']);
+  // Across a year boundary: Feb 2027 minus 3 months is Nov 2026.
+  assert.deepEqual(staleVeteranHelp({ help: [{ id: 'a', verified: '2026-10' }, { id: 'b', verified: '2026-11' }] }, '2027-02-10'), ['a']);
+  assert.deepEqual(staleVeteranHelp(file, '2026-12-25', 12), []);
 });
