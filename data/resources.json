@@ -10,8 +10,9 @@
       "services": ["Resume reviews", "Federal resumes", "Transition Assistance Program", "Spouse employment"],
       "who": "Service members, spouses, retirees and others with base access",
       "city": "Hill AFB",
+      "contact": {"office": "Military & Family Readiness Center, Building 150", "address": "5837 D Avenue, Hill AFB", "phone": "801-777-4681", "hours": "Mon, Tue, Thu, Fri 7:30 a.m.–4:30 p.m.; Wed 7:30 a.m.–1:30 p.m."},
       "url": "https://installations.militaryonesource.mil/military-installation/hill-afb/military-and-family-support-center/employment",
-      "verified": "2026-11",
+      "verified": "2026-12",
       "sourceUrl": "https://www.hill.af.mil/News/Article-Display/Article/397845/employment-help-is-available-at-airman-and-family-readiness-center"
     },
     {
@@ -49,8 +50,9 @@
       "services": ["Military-to-civilian resumes", "Online workshops", "Veteran job help"],
       "who": "Veterans, service members and military spouses",
       "city": "Online and statewide",
+      "contact": {"office": "Clearfield Employment Center (ask for a veteran representative)", "address": "1290 E 1450 S, Clearfield", "email": "utahvets@utah.gov"},
       "url": "https://jobs.utah.gov/veteran/",
-      "verified": "2026-11",
+      "verified": "2026-12",
       "sourceUrl": "https://jobs.utah.gov/veteran/"
     },
     {
@@ -62,6 +64,7 @@
       "services": ["Career counseling", "College and trade school", "Apprenticeships and OJT", "Resume and job search help", "Job accommodations"],
       "who": "Veterans with a VA disability rating of 10% or more",
       "city": "Online (apply at VA.gov)",
+      "contact": {"office": "Salt Lake City VA Regional Benefit Office", "address": "550 Foothill Drive, Salt Lake City", "phone": "800-827-1000", "hours": "Mon–Fri 8:00 a.m.–4:30 p.m., walk-ins welcome"},
       "url": "https://www.va.gov/careers-employment/vocational-rehabilitation/",
       "verified": "2026-12",
       "sourceUrl": "https://www.va.gov/careers-employment/vocational-rehabilitation/eligibility/"

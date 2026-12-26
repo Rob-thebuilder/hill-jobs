@@ -600,6 +600,10 @@ html:not(.js) .bb-slide:not(:first-child) { display: none; }
 .res-facts div { display: flex; gap: .4rem; }
 .res-facts dt { font-weight: 800; }
 .res-facts dd { margin: 0; color: var(--muted); }
+/* Phone and email in a help office's details: easy to tap on a phone (Dec 25, 2026). */
+.res-facts dd a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -.6rem; font-weight: 700; }
+.res-facts div:has(dd a) { align-items: center; }
+.start-contact { margin-top: .35rem; }
 .btn-outline {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem; align-self: flex-start;
   min-height: 44px; padding: .45rem 1.1rem; border-radius: 10px;

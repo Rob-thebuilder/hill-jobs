@@ -1299,7 +1299,7 @@ export function resolveRef(ref, ctx) {
   switch (kind) {
     case 'guide': return ctx.guide?.[id] ? { href: `how-hiring-works/#${id}`, title: ctx.guide[id], note: 'From the guide to how hiring at Hill works.' } : null;
     case 'program': { const p = find(ctx.programs); return p ? { href: p.url, title: p.name, note: p.who, ext: true } : null; }
-    case 'resource': { const r = find(ctx.resources); return r ? { href: `?tab=resume#r-${r.id}`, title: r.name, note: `${r.who}. ${r.city}.` } : null; }
+    case 'resource': { const r = find(ctx.resources); return r ? { href: `?tab=resume#r-${r.id}`, title: r.name, note: `${r.who}. ${r.city}.`, contact: r.contact } : null; }
     case 'training': { const t = find(ctx.training); return t ? { href: `get-trained/#t-${t.id}`, title: `${t.name} (${t.provider})`, note: [t.length, t.cost].filter(Boolean).join(' · ') } : null; }
     case 'training-section': return TRAINING_SECTIONS[id] ? { href: `get-trained/#${id}`, title: TRAINING_SECTIONS[id][0], note: TRAINING_SECTIONS[id][1] } : null;
     case 'jobtype': { const t = find(ctx.jobTypes?.types); return t ? { href: `jobs/${t.id}/`, title: `${t.name} jobs at Hill`, note: t.intro } : null; }
@@ -1353,7 +1353,9 @@ export function renderStart(p, paths, ctx, base, site, template) {
     const r = resolveRef(it.ref, ctx);
     const note = it.note ?? r.note;
     const href = r.ext ? r.href : `${prefix}${r.href}`;
-    return `    <li><a href="${esc(href)}"${r.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(r.title)}${r.ext ? NEW_TAB : ''}</a>${note ? `<p>${esc(note)}</p>` : ''}</li>`;
+    // Help offices show how to reach them right on the Start page (Dec 25, 2026).
+    const contact = r.contact ? `<dl class="res-facts start-contact">${contactRows(r.contact)}</dl>` : '';
+    return `    <li><a href="${esc(href)}"${r.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(r.title)}${r.ext ? NEW_TAB : ''}</a>${note ? `<p>${esc(note)}</p>` : ''}${contact}</li>`;
   }).join('\n');
   const others = paths.filter((x) => x.id !== p.id).map((x) => `      <li><a href="${prefix}${esc(x.href || `start/${x.id}/`)}">${esc(x.label)}</a></li>`).join('\n');
   const canonical = `${root}/start/${p.id}/`;
@@ -2798,7 +2800,7 @@ function renderResource(r) {
 <h3 id="${esc(id)}">${esc(r.name)}</h3>
 <p class="desc">${esc(r.description)}</p>
 <ul class="tags" aria-label="Services">${r.services.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-<dl class="res-facts"><div><dt>For</dt><dd>${esc(r.who)}</dd></div><div><dt>Where</dt><dd>${esc(r.city)}</dd></div></dl>
+<dl class="res-facts"><div><dt>For</dt><dd>${esc(r.who)}</dd></div><div><dt>Where</dt><dd>${esc(r.city)}</dd></div>${contactRows(r.contact)}</dl>
 <div class="card-actions"><a class="btn-outline" href="${esc(r.url)}" target="_blank" rel="noopener">Visit Website<span class="sr-only"> for ${esc(r.name)}</span>${NEW_TAB}</a></div>
 </article></li>`;
 }
@@ -3029,6 +3031,35 @@ ${ctrl}${track}<a class="next-up-all" href="#events" data-tab-link="events">All 
 }
 
 const RESOURCE_KEYS = ['id', 'name', 'cost', 'kind', 'description', 'services', 'who', 'city', 'url', 'verified', 'sourceUrl'];
+// Optional: how to reach the office (Dec 25, 2026). Checked on the organization's own site; evidence in RESOURCES-REVIEW.md.
+const RESOURCE_OPTIONAL = ['contact'];
+const CONTACT_KEYS = ['office', 'address', 'phone', 'email', 'hours'];
+
+/** Problems with a resource's optional "contact" block, as messages (none if it's fine or absent). */
+export function contactErrors(c) {
+  if (c === undefined) return [];
+  if (!c || typeof c !== 'object' || Array.isArray(c)) return ['contact must be an object'];
+  const errors = [];
+  for (const k of Object.keys(c)) if (!CONTACT_KEYS.includes(k)) errors.push(`contact: unknown field "${k}"`);
+  if (!c.phone && !c.email && !c.address) errors.push('contact needs a phone, an email or an address');
+  if (c.office != null && !isText(c.office, 80)) errors.push('contact.office must be 1–80 characters');
+  if (c.address != null && !isText(c.address, 100)) errors.push('contact.address must be 1–100 characters');
+  if (c.phone != null && !/^\d{3}-\d{3}-\d{4}$/.test(c.phone)) errors.push('contact.phone must look like 801-777-4681');
+  if (c.email != null && !/^[a-z0-9._-]+@[a-z0-9.-]+\.(gov|mil|org|edu|com)$/i.test(c.email)) errors.push('contact.email must be a plain address');
+  if (c.hours != null && !isText(c.hours, 100)) errors.push('contact.hours must be 1–100 characters');
+  return errors;
+}
+
+/** The contact lines for a resource, as <dl> rows: Office, Call, Email, Hours. */
+function contactRows(c) {
+  if (!c) return '';
+  const rows = [];
+  if (c.office || c.address) rows.push(`<div><dt>Office</dt><dd>${esc([c.office, c.address].filter(Boolean).join(', '))}</dd></div>`);
+  if (c.phone) rows.push(`<div><dt>Call</dt><dd><a href="tel:+1${c.phone.replace(/-/g, '')}">${esc(c.phone)}</a></dd></div>`);
+  if (c.email) rows.push(`<div><dt>Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd></div>`);
+  if (c.hours) rows.push(`<div><dt>Hours</dt><dd>${esc(c.hours)}</dd></div>`);
+  return rows.join('');
+}
 const isHttps = (u) => typeof u === 'string' && /^https:\/\/\S+$/.test(u);
 const isText = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 
@@ -3039,7 +3070,8 @@ export function validateResources(file) {
   for (const r of file.resources) {
     const at = `resource "${r?.id}"`;
     for (const k of RESOURCE_KEYS) if (!(k in (r || {}))) errors.push(`${at}: missing "${k}"`);
-    for (const k of Object.keys(r || {})) if (!RESOURCE_KEYS.includes(k)) errors.push(`${at}: unknown field "${k}"`);
+    for (const k of Object.keys(r || {})) if (!RESOURCE_KEYS.includes(k) && !RESOURCE_OPTIONAL.includes(k)) errors.push(`${at}: unknown field "${k}"`);
+    for (const msg of contactErrors(r?.contact)) errors.push(`${at}: ${msg}`);
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(r?.id || '')) errors.push(`${at}: bad id`);
     if (seen.has(r?.id)) errors.push(`${at}: duplicate id`);
     seen.add(r?.id);

@@ -158,3 +158,14 @@ Found in the Dec 7 job-search leads sweep (Reddit couldn't be read, so city, cou
 
 ## Dec 23, 2026: Job Fairs resume line
 - "Before You Go" on /job-fairs/ said a federal resume is longer and more detailed than a contractor one, which is out of date. It now says to keep it to two pages because USAJOBS won't accept a longer one. Source: [USAJOBS help](https://usajobshelp.opm.gov/hc/en-us/articles/52879511643411-How-to-add-a-resume-to-your-profile): a resume must be "two pages or less", and a built one that runs longer can't be saved to the profile.
+
+## Contact details for the veteran help offices (added 2026-12-25)
+
+Rob asked for contact info on the veteran page. Office-level contacts only, from each organization's own current site; no named staff (Workforce Services' rep lists disagree with each other and change often).
+
+| Listing | Contact shown | Evidence (opened 2026-12-25) |
+|---|---|---|
+| hill-mfrc | Military & Family Readiness Center, Building 150, 5837 D Avenue, Hill AFB · 801-777-4681 · Mon, Tue, Thu, Fri 7:30 a.m.–4:30 p.m.; Wed 7:30 a.m.–1:30 p.m. | installations.militaryonesource.mil, Hill AFB Military & Family Support Center → Employment page: address "5837 D Avenue / Building 150 / Hill AFB, UT 84056-5720", phone "801-777-4681", hours "Mon, Tues, Thurs, Fri 7:30 a.m. - 4:30 p.m. Wed 7:30 a.m. - 1:30 p.m." The page's second number (312-777-4681) is the DSN line, left off. |
+| dws-veterans | Clearfield Employment Center (ask for a veteran representative), 1290 E 1450 S, Clearfield · utahvets@utah.gov | Address: Workforce Services' own office listings and the jobs.utah.gov Clearfield workshop flyers all give 1290 E 1450 S. Email: jobs.utah.gov/veteran/employstaff.html lists utahvets@utah.gov as the team's general email. **No phone shown:** sources disagree (801-776-7800, 866-435-7414, 801-526-9675) and the live office finder loads by script. The rep list (jobs.utah.gov/veteran/vetcontacts.pdf, "Updated: November 26, 2024") names different people than other copies, so it isn't linked. **Rob to confirm with Dee** which number or contact the Veteran & Military Employment team wants listed. |
+| va-vre | Salt Lake City VA Regional Benefit Office, 550 Foothill Drive, Salt Lake City · 800-827-1000 · Mon–Fri 8:00 a.m.–4:30 p.m., walk-ins welcome | va.gov/salt-lake-city-va-regional-benefit-office/ (last updated Mar 3, 2026): address, main phone 800-827-1000 (read in the browser; the page loads it by script), hours Mon–Fri 8:00 a.m. to 4:30 p.m., VR&E "Visit our office, with or without an appointment." The old benefits.va.gov page listing a VR&E office in Ogden (James V. Hansen Federal Building) now redirects to the new page, which doesn't mention Ogden, so Ogden is left off. |
+
