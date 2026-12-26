@@ -647,29 +647,6 @@
       }
     },
     {
-      "id": "systems-implementers",
-      "base": "hill",
-      "name": "Systems Implementers",
-      "type": "services",
-      "description": "Clearfield firm that builds and sustains the MRO Apps depot-maintenance software for Ogden ALC at Hill",
-      "categories": [
-        "software-it",
-        "logistics-supply",
-        "admin-business"
-      ],
-      "roles": [
-        "Java web developer",
-        "Systems analyst",
-        "Configuration manager",
-        "Software developer"
-      ],
-      "worksite": { "offBase": ["Clearfield"] },
-      "jobsUrl": "https://systemsimplementers.isolvedhire.com/jobs/",
-      "secondaryUrl": null,
-      "verified": "2026-11",
-      "sourceUrl": "https://www.highergov.com/contract/FA822419DA003-FA822425F0057"
-    },
-    {
       "id": "caci",
       "base": "hill",
       "name": "CACI",
@@ -1607,26 +1584,6 @@
       "secondaryUrl": null,
       "verified": "2026-11",
       "sourceUrl": "https://dejobs.org/clearfield-ut/senior-technical-writer/E37D388696814406B31F3B68E5292A3A/job"
-    },
-    {
-      "id": "tyonek",
-      "base": "hill",
-      "name": "Tyonek",
-      "type": "services",
-      "description": "Contract depot maintenance crews working alongside the 309th Maintenance Groups at Hill AFB (DOCAT 5)",
-      "categories": [
-        "trades-maintenance"
-      ],
-      "roles": [
-        "Aircraft mechanic II",
-        "Aircraft mechanic III (egress)",
-        "Machinist"
-      ],
-      "worksite": { "onBase": true },
-      "jobsUrl": "https://tyonekjobs.applicantpro.com/jobs/",
-      "secondaryUrl": null,
-      "verified": "2026-11",
-      "sourceUrl": "https://tallo.com/talent/job/maintenance-and-repair/aircraft-or-a-and-p-mechanic/ut/hill-air-force-base/aircraft-mechanic-ii-d93624c5"
     },
     {
       "id": "koniag-integration-solutions",

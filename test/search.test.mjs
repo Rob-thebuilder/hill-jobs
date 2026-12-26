@@ -179,7 +179,7 @@ test('typos: a misspelled word is swapped for the closest site word, and says so
 });
 
 test('new synonym groups find the right roles', () => {
-  assert.ok(ids('programmer').includes('systems-implementers'), 'programmer -> developer');
+  assert.ok(ids('programmer').includes('odyssey-systems'), 'programmer -> software engineer');
   assert.ok(ids('hr').length >= 1, 'hr -> human resources');
   assert.deepEqual(ids('nde'), ids('ndi'));
   assert.deepEqual(ids('ndt'), ids('ndi'));
