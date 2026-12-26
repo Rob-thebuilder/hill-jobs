@@ -1,0 +1,41 @@
+{
+  "_note": "Help a veteran may need before a job search: benefits, health care, counseling, housing. Shown only on the veteran Start page, in one collapsed line under the intro (\"helpFirst\": true in paths.json). Local only, first-party pages only; evidence in data/RESOURCES-REVIEW.md under \"Help first (veteran Start page)\". The crisis line is part of the template in scripts/build.mjs (VETERAN_CRISIS).",
+  "help": [
+    {
+      "id": "udvma-claims",
+      "name": "Utah Department of Veterans and Military Affairs",
+      "what": "Free help with VA claims, applications and appeals from accredited Veteran Service Officers. Ask for one in the Northern Utah region, which covers Davis and Weber counties.",
+      "url": "https://veterans.utah.gov/va-claims-assistance/",
+      "contact": { "office": "Main office (ask for a Northern Utah Veteran Service Officer)", "phone": "801-326-2372" },
+      "verified": "2026-12",
+      "sourceUrl": "https://veterans.utah.gov/regional-offices/"
+    },
+    {
+      "id": "vet-center-ogden",
+      "name": "Vet Center, South Ogden",
+      "what": "Confidential counseling for the move from military to civilian life, in a non-medical office. For eligible veterans, service members (Guard and Reserve too) and their families: call to check.",
+      "url": "https://www.va.gov/salt-lake-city-vet-center/locations/",
+      "contact": { "office": "Major Brent Taylor Vet Center Outstation", "address": "5957 Fashion Point Drive, #101, South Ogden", "phone": "801-737-9737", "hours": "Mon–Fri 8:00 a.m.–4:30 p.m." },
+      "verified": "2026-12",
+      "sourceUrl": "https://www.va.gov/salt-lake-city-vet-center/locations/"
+    },
+    {
+      "id": "ogden-va-clinic",
+      "name": "Ogden VA Clinic",
+      "what": "VA health care in South Ogden, including mental health care. Not in VA health care yet? You can apply online at VA.gov.",
+      "url": "https://www.va.gov/salt-lake-city-health-care/locations/ogden-va-clinic/",
+      "contact": { "address": "3945 South Washington Boulevard, Suite 1, South Ogden", "phone": "801-479-4105", "hours": "Mon–Fri 7:30 a.m.–4:30 p.m." },
+      "verified": "2026-12",
+      "sourceUrl": "https://www.va.gov/salt-lake-city-health-care/locations/ogden-va-clinic/"
+    },
+    {
+      "id": "homeless-veterans-fellowship",
+      "name": "Homeless Veterans Fellowship",
+      "what": "For veterans who are homeless or at risk of losing their housing: rapid rehousing, homelessness prevention, and transitional and permanent supportive housing in Ogden.",
+      "url": "https://www.homelessveterans.org/",
+      "contact": { "address": "541 23rd Street, Ogden", "phone": "801-392-7662", "email": "ssvf@homelessveterans.org", "hours": "Mon–Fri 8:30 a.m.–4:30 p.m." },
+      "verified": "2026-12",
+      "sourceUrl": "https://www.homelessveterans.org/"
+    }
+  ]
+}

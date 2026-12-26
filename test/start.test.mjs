@@ -112,3 +112,32 @@ test('pages without stages keep one numbered list; stage rules are checked', () 
   assert.ok(bad([{ ref: 'page:openings', stage: 'A' }, { ref: 'page:cleared', stage: 'a' }, { ref: 'page:employers' }]).some((m) => /used once/.test(m)));
   assert.ok(bad([{ ref: 'page:openings', stage: 'x'.repeat(41) }, { ref: 'page:cleared' }, { ref: 'page:employers' }]).some((m) => /short heading/.test(m)));
 });
+
+test('veteran page: "help first" is one closed line with the crisis line and verified local help; other pages skip it', async () => {
+  const { renderHelpFirst, validateVeteranHelp, VETERAN_CRISIS } = await import('../scripts/build.mjs');
+  const help = JSON.parse(await read('data/veteran-help.json'));
+  assert.deepEqual(validateVeteranHelp(help), []);
+  const p = paths.paths.find((x) => x.id === 'veteran');
+  const html = renderStart(p, paths.paths, { ...ctx, veteranHelp: help }, base, site, await read('templates/start.html'));
+  assert.equal((html.match(/<details class="help-first">/g) || []).length, 1);
+  assert.ok(!/<details class="help-first" open/.test(html), 'closed by default');
+  assert.ok(html.indexOf('help-first') < html.indexOf('h-stage-1'), 'sits above the stages');
+  assert.ok(html.includes('href="tel:988"') && html.includes('href="sms:838255"'));
+  for (const h of help.help) assert.ok(html.includes(`href="${h.url}"`), h.id);
+  assert.ok(html.includes('href="tel:+18017379737"'));
+  const other = paths.paths.find((x) => x.id === 'trades');
+  assert.ok(!renderStart(other, paths.paths, { ...ctx, veteranHelp: help }, base, site, await read('templates/start.html')).includes('help-first'));
+  assert.equal(renderHelpFirst([]), '');
+  assert.ok(VETERAN_CRISIS.includes('Dial 988, then press 1'));
+});
+
+test('veteran-help.json rules: https links, a contact, a checked month, six at most', async () => {
+  const { validateVeteranHelp } = await import('../scripts/build.mjs');
+  const good = { id: 'x', name: 'X', what: 'Y', url: 'https://a.gov/', contact: { phone: '801-555-1212' }, verified: '2026-12', sourceUrl: 'https://a.gov/' };
+  assert.deepEqual(validateVeteranHelp({ help: [good] }), []);
+  assert.ok(validateVeteranHelp({ help: [{ ...good, url: 'http://a.gov/' }] }).some((m) => /https/.test(m)));
+  assert.ok(validateVeteranHelp({ help: [{ ...good, contact: undefined }] }).some((m) => /needs a contact/.test(m)));
+  assert.ok(validateVeteranHelp({ help: [{ ...good, contact: { phone: '8015551212' } }] }).some((m) => /phone/.test(m)));
+  assert.ok(validateVeteranHelp({ help: [{ ...good, verified: 'Dec 2026' }] }).some((m) => /verified/.test(m)));
+  assert.ok(validateVeteranHelp({ help: Array.from({ length: 7 }, (_, i) => ({ ...good, id: `x${i}` })) }).some((m) => /6 at most/.test(m)));
+});

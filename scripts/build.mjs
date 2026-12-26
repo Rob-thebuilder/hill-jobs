@@ -1353,6 +1353,7 @@ export function validatePaths(file, ctx) {
     }
     if (!isText(p?.title, 70) || !isText(p?.intro, 200)) errors.push(`${at}: title (≤70) and intro (≤200) are required`);
     if (p?.vetOwned !== undefined && p.vetOwned !== true) errors.push(`${at}: vetOwned, if set, must be true (shows the veteran-owned employers)`);
+    if (p?.helpFirst !== undefined && p.helpFirst !== true) errors.push(`${at}: helpFirst, if set, must be true (shows data/veteran-help.json)`);
     if (!Array.isArray(p?.items) || p.items.length < 3) { errors.push(`${at}: needs at least 3 items`); continue; }
     for (const it of p.items) {
       if (!resolveRef(it?.ref, ctx)) errors.push(`${at}: "${it?.ref}" doesn't match anything on the site`);
@@ -1392,6 +1393,7 @@ export function renderStart(p, paths, ctx, base, site, template) {
   };
   const list = renderStartList(p.items, item);
   const vetOwned = p.vetOwned ? renderVetOwned(ctx.employers || [], prefix) : '';
+  const helpFirst = p.helpFirst ? renderHelpFirst(ctx.veteranHelp?.help) : '';
   const others = paths.filter((x) => x.id !== p.id).map((x) => `      <li><a href="${prefix}${esc(x.href || `start/${x.id}/`)}">${esc(x.label)}</a></li>`).join('\n');
   const canonical = `${root}/start/${p.id}/`;
   return fill(template, {
@@ -1413,6 +1415,7 @@ export function renderStart(p, paths, ctx, base, site, template) {
     label: esc(p.label),
     heading: esc(p.title),
     intro: esc(p.intro),
+    helpFirst,
     list,
     vetOwned,
     others,
@@ -3137,6 +3140,51 @@ function contactRows(c) {
 const isHttps = (u) => typeof u === 'string' && /^https:\/\/\S+$/.test(u);
 const isText = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 
+// ---------- Help first: the veteran Start page's collapsed line (data/veteran-help.json) ----------
+
+const HELP_KEYS = ['id', 'name', 'what', 'url', 'contact', 'verified', 'sourceUrl'];
+
+/** The Veterans Crisis Line, as its own site gives it (veteranscrisisline.net, checked Dec 2026). */
+export const VETERAN_CRISIS = 'In crisis? <a href="tel:988">Dial 988, then press 1</a>, or <a href="sms:838255">text 838255</a>. The <a href="https://www.veteranscrisisline.net/" target="_blank" rel="noopener">Veterans Crisis Line<span class="sr-only"> (opens in new tab)</span></a> is free and confidential, any time.';
+
+/** Checks data/veteran-help.json: local help a veteran may need before a job search. */
+export function validateVeteranHelp(file) {
+  const list = file?.help;
+  if (!Array.isArray(list) || !list.length) return ['"help" must be a non-empty list'];
+  if (list.length > 6) return ['"help" has room for 6 at most: it stays a short, quiet list'];
+  const errors = [];
+  const seen = new Set();
+  for (const h of list) {
+    const at = `help "${h?.id}"`;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(h?.id || '') || seen.has(h.id)) errors.push(`${at}: missing, bad or duplicate id`);
+    seen.add(h?.id);
+    for (const k of Object.keys(h || {})) if (!HELP_KEYS.includes(k)) errors.push(`${at}: unknown field "${k}"`);
+    if (!isText(h?.name, 80) || !isText(h?.what, 200)) errors.push(`${at}: name (≤80) and what (≤200) are required`);
+    if (!isHttps(h?.url) || !isHttps(h?.sourceUrl)) errors.push(`${at}: url and sourceUrl must be https`);
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(h?.verified || '')) errors.push(`${at}: verified must be YYYY-MM`);
+    if (h?.contact === undefined) errors.push(`${at}: needs a contact (phone, email or address)`);
+    errors.push(...contactErrors(h?.contact).map((m) => `${at}: ${m}`));
+  }
+  return errors;
+}
+
+/** One collapsed line under the veteran Start page intro: help to sort out before (or while) job hunting. Closed by default. */
+export function renderHelpFirst(list) {
+  if (!list?.length) return '';
+  const checked = list.map((h) => h.verified).sort()[0];
+  return `  <details class="help-first">
+    <summary>Need help with benefits, health care, counseling or housing first?</summary>
+    <div class="help-first-body">
+    <p class="help-crisis">${VETERAN_CRISIS}</p>
+    <ul class="help-list">
+${list.map((h) => `      <li><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.name)}${NEW_TAB}</a><p>${esc(h.what)}</p><dl class="res-facts start-contact">${contactRows(h.contact)}</dl></li>`).join('\n')}
+    </ul>
+    <p class="note">Each one's own site, checked ${verifiedLabel(checked)}.</p>
+    </div>
+  </details>
+`;
+}
+
 export function validateResources(file) {
   const errors = [];
   const seen = new Set();
@@ -3408,9 +3456,11 @@ async function main() {
   const nearbyFile = await readJson('data/nearby.json');
   const noticesFile = await readJson('data/notices.json');
   const sponsorsFile = await readJson('data/sponsors.json');
+  const veteranHelp = await readJson('data/veteran-help.json');
   const startCtx = {
     programs: programsFile.programs, resources: resourcesFile.resources, training: trainingFile.training, jobTypes, employers: data.employers,
     guide: guideSections(await readFile(path.join(ROOT, 'templates/guide.html'), 'utf8')),
+    veteranHelp,
   };
   const rolesIndex = Search.createIndex(
     data.employers.map((e) => ({ id: e.id, name: e.name, description: e.description, roles: e.roles || [], titles: [] })),
@@ -3446,6 +3496,7 @@ async function main() {
     ...validateNews(newsFile, { projects: constructionFile.projects, employers: data.employers, missions, jobTypes }).map((e) => `news.json: ${e}`),
     ...validateNearby(nearbyFile, data.employers).map((e) => `nearby.json: ${e}`),
     ...validateNotices(noticesFile, data.employers).map((e) => `notices.json: ${e}`),
+    ...validateVeteranHelp(veteranHelp).map((e) => `veteran-help.json: ${e}`),
   ];
   if (errors.length) {
     console.error(`✗ ${errors.length} data error(s):\n  - ${errors.join('\n  - ')}`);

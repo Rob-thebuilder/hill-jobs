@@ -1078,6 +1078,17 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .start-list > li > p { margin: 0; color: var(--muted); }
 .start-other { padding-left: 1.25rem; }
 .start-other a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+/* Veteran Start page: "Need help ... first?" is one quiet, closed line under the intro (native marker). */
+.help-first { margin: 1.25rem 0 .25rem; border: 1px solid var(--line); border-radius: 10px; }
+.help-first > summary { display: list-item; min-height: 44px; padding: .65rem .9rem; cursor: pointer; color: var(--muted); font-weight: 600; }
+.help-first[open] > summary { color: var(--text); }
+.help-first-body { padding: 0 .9rem .5rem; }
+/* Links inside the crisis sentence get a taller tap area without moving the text. */
+.help-crisis a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
+.help-list { padding-left: 1.1rem; }
+.help-list > li { margin: .9rem 0; }
+.help-list > li > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.help-list > li > p { margin: 0; color: var(--muted); }
 .vet-owned { padding-left: 1.25rem; }
 .vet-owned a, .vo-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .vet-owned li { margin-bottom: .35rem; }
