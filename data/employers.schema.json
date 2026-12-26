@@ -128,6 +128,17 @@
               }
             }
           },
+          "vetOwned": {
+            "description": "An active SBA veteran certification (VetCert), only as SBA's own search shows it: cert (SDVOSB, service-disabled veteran-owned, or VOSB, veteran-owned), checked (month looked up) and until (the certificate's end date on SBA's record). Self-certified claims don't count. The label drops off after until. Evidence in data/VETERAN-OWNED-REVIEW.md.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["cert", "checked", "until"],
+            "properties": {
+              "cert": { "type": "string", "enum": ["SDVOSB", "VOSB"] },
+              "checked": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$" },
+              "until": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$" }
+            }
+          },
           "aliases": {
             "type": "array",
             "maxItems": 8,

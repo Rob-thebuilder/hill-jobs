@@ -266,6 +266,10 @@ button { font: inherit; }
 /* A filter that's on shows amber, like a picked chip. */
 .filter-menu.is-set > .fm-btn { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
 .filter-menu.is-set .fm-label { color: var(--on-amber); }
+/* "Veteran-Owned": an on/off button in the same row. On, it turns amber like a picked menu (no check
+   mark, so its width doesn't change and it stays next to "Where" on a 390 px phone). */
+.fm-toggle { font: inherit; font-weight: 700; font-size: .95rem; padding-right: 1rem; }
+.fm-toggle[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
 .fm-list { display: grid; }
 .fm-list .chip {
   display: flex; align-items: center; gap: .5rem; width: 100%; border: 0; border-radius: 9px; padding: .45rem .75rem;
@@ -349,7 +353,8 @@ button { font: inherit; }
 .hero .badge::before { background: #c4d7ff; }
 .hero .badge-federal::before, .hero .badge-free::before { background: #b5ebc8; }
 .card-top { align-items: center; flex-wrap: wrap; gap: 0 .5rem; }
-.card-top .badge + .kind::before, .card-top .badge + .news-date::before { content: "·"; margin-right: .5rem; color: var(--muted); }
+.card-top .badge + .kind::before, .card-top .badge + .news-date::before, .card-top .badge + .vet-tag::before { content: "·"; margin-right: .5rem; color: var(--muted); }
+.vet-tag { font-size: .9rem; font-weight: 700; color: var(--muted); }
 /* Titles and section headings are bold (700), not black (900): one step lighter reads calmer.
    The page headline (.hero h1) stays black. */
 .card h2, .card h3 {
@@ -1073,6 +1078,10 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .start-list > li > p { margin: 0; color: var(--muted); }
 .start-other { padding-left: 1.25rem; }
 .start-other a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.vet-owned { padding-left: 1.25rem; }
+.vet-owned a, .vo-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.vet-owned li { margin-bottom: .35rem; }
+.vo-cert { display: block; color: var(--muted); }
 
 /* Jobs by program (/programs/<id>/) */
 .program .pg-employers { margin: 1.75rem 0 0; font-size: 1.25rem; }

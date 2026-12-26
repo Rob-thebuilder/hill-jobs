@@ -835,6 +835,7 @@
       ],
       "jobsUrl": "https://phe.tbe.taleo.net/phe01/ats/careers/v2/jobSearch?org=ACDY28&cws=37",
       "secondaryUrl": "https://www.clearancejobs.com/jobs/hx5-llc/utah",
+      "vetOwned": { "cert": "SDVOSB", "checked": "2026-12", "until": "2027-03-23" },
       "verified": "2026-11",
       "sourceUrl": "https://www.clearancejobs.com/jobs/hx5-llc/utah"
     },
@@ -1144,6 +1145,7 @@
       "worksite": { "onBase": true },
       "jobsUrl": "https://careerportal.nursesetc.net/jobs/",
       "secondaryUrl": null,
+      "vetOwned": { "cert": "SDVOSB", "checked": "2026-12", "until": "2027-09-04" },
       "verified": "2026-11",
       "sourceUrl": "https://careerportal.nursesetc.net/jobs/192562/"
     },
@@ -1292,6 +1294,7 @@
       ],
       "jobsUrl": "https://www.paycomonline.net/v4/ats/web.php/jobs?clientkey=4FA5F6A76EB2C22971D8A5EBA944D71F",
       "secondaryUrl": "https://www.siertek.com/careers",
+      "vetOwned": { "cert": "SDVOSB", "checked": "2026-12", "until": "2027-05-11" },
       "verified": "2026-11",
       "sourceUrl": "https://www.supplierdiversity.com/federal-spending/award/FA822724F0049/"
     },
@@ -1917,6 +1920,7 @@
       ],
       "jobsUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/3299dce3-0cdc-4039-97b3-5ce421734fe9/Gauss-Management-Research-Engineering",
       "secondaryUrl": null,
+      "vetOwned": { "cert": "SDVOSB", "checked": "2026-12", "until": "2029-02-17" },
       "verified": "2026-11",
       "sourceUrl": "https://gmre-inc.com/careers/"
     },
@@ -2155,6 +2159,7 @@
       ],
       "jobsUrl": "https://thejaawgroup.bamboohr.com/careers",
       "secondaryUrl": null,
+      "vetOwned": { "cert": "SDVOSB", "checked": "2026-12", "until": "2029-09-03" },
       "verified": "2026-12",
       "sourceUrl": "https://thejaawgroup.bamboohr.com/careers/182"
     },
@@ -2194,6 +2199,7 @@
       ],
       "jobsUrl": "https://redtracetechnologiesinc.applytojob.com/apply",
       "secondaryUrl": null,
+      "vetOwned": { "cert": "SDVOSB", "checked": "2026-12", "until": "2027-11-25" },
       "verified": "2026-12",
       "sourceUrl": "https://redtracetechnologiesinc.applytojob.com/apply/QHUavuCdBM/Activity-Security-Representative-I-ASR-I-Interim-Secret-Or-Higher"
     },
@@ -2259,6 +2265,7 @@
       ],
       "jobsUrl": "https://solidus.smartsearch.jobs/",
       "secondaryUrl": null,
+      "vetOwned": { "cert": "VOSB", "checked": "2026-12", "until": "2030-02-02" },
       "verified": "2026-12",
       "sourceUrl": "https://solidus.smartsearch.jobs/jobdetails.asp?jo_num=5413&apply=yes&"
     },
@@ -2355,6 +2362,7 @@
       ],
       "jobsUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=59be4246-95fc-4a49-ad8f-e7dcec2cf4a6&ccId=19000101_000001&lang=en_US",
       "secondaryUrl": null,
+      "vetOwned": { "cert": "SDVOSB", "checked": "2026-12", "until": "2029-07-26" },
       "verified": "2026-12",
       "sourceUrl": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=59be4246-95fc-4a49-ad8f-e7dcec2cf4a6&ccId=19000101_000001&lang=en_US&jobId=698578"
     },

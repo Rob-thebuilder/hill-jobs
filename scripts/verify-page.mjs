@@ -185,7 +185,7 @@ const CONTRAST = `(() => {
     for (const l of layers.reverse()) bg = blend(l, bg);
     return bg;
   };
-  const sels = ['h1', '.eyebrow', '.tagline', '.stat', '.stat strong', '.search label', '.chip-label', '.chip', '.fm-btn', '.fm-label', '.fm-value', '.peek-label', '.peek-text', '.peek-text .nu-date', '.count', '.badge', '.card h2', '.desc', '.tags li', '.btn-jobs', '.link-secondary', '.open-jobs', '.open-jobs .checked', '.card-more-btn', '.foot-h', '.btn-contact', '.contact-toggle-text', '.site-footer p', '.recruiter', '.reset', '.empty p', '.btn-clear', '.search input', '.why', '.suggest', '.empty-usajobs a', '.tab', '.tab-n', '.nu-date', '.nu-title', '.nu-where', '.next-up-head h2', '.next-up-all', '.panel-intro h2', '.panel-intro p', '.group-n', '.note', '.kind', '.res-facts dt', '.res-facts dd', '.btn-outline', '.ev-mon', '.ev-day', '.ev-when', '.ev-repeats', '.ev-where', '.ev-host', '.ev-link', '.annual-timing', '.empty-note', '.more-cal a', '.fine-print', '.alert-title', '.signup-fine', '.signup-fine a', '.btn-signup', '.signup-title', '.signup-lead', '.signup-row input', '.more-ways h2', '.more-ways-lead', '.way-name', '.way-who', '.way-checked', '.empty-more a', '.page-hits-title', '.page-hits-list a', '.ph-kind', '.ph-context', '.page-hits-more', '.bb-label', '.bb-count', '.bb-title', '.bb-meta', '.bb-empty'];
+  const sels = ['h1', '.eyebrow', '.tagline', '.stat', '.stat strong', '.search label', '.chip-label', '.chip', '.fm-btn', '.fm-label', '.fm-value', '.peek-label', '.peek-text', '.peek-text .nu-date', '.count', '.badge', '.vet-tag', '.card h2', '.desc', '.tags li', '.btn-jobs', '.link-secondary', '.open-jobs', '.open-jobs .checked', '.card-more-btn', '.foot-h', '.btn-contact', '.contact-toggle-text', '.site-footer p', '.recruiter', '.reset', '.empty p', '.btn-clear', '.search input', '.why', '.suggest', '.empty-usajobs a', '.tab', '.tab-n', '.nu-date', '.nu-title', '.nu-where', '.next-up-head h2', '.next-up-all', '.panel-intro h2', '.panel-intro p', '.group-n', '.note', '.kind', '.res-facts dt', '.res-facts dd', '.btn-outline', '.ev-mon', '.ev-day', '.ev-when', '.ev-repeats', '.ev-where', '.ev-host', '.ev-link', '.annual-timing', '.empty-note', '.more-cal a', '.fine-print', '.alert-title', '.signup-fine', '.signup-fine a', '.btn-signup', '.signup-title', '.signup-lead', '.signup-row input', '.more-ways h2', '.more-ways-lead', '.way-name', '.way-who', '.way-checked', '.empty-more a', '.page-hits-title', '.page-hits-list a', '.ph-kind', '.ph-context', '.page-hits-more', '.bb-label', '.bb-count', '.bb-title', '.bb-meta', '.bb-empty'];
   const out = [];
   for (const sel of sels) for (const el of document.querySelectorAll(sel)) {
     const r = el.getBoundingClientRect();
@@ -1415,6 +1415,27 @@ try {
     const r = await p.evaluate(`({ shown: [...document.querySelectorAll('#list > li')].filter(li => !li.hidden).map(li => li.querySelector('.card').dataset.off === '1'), url: location.search, pressed: document.querySelector('.chip[data-where="off"]').getAttribute('aria-pressed'), where: document.querySelector('#list > li:not([hidden]) .where')?.textContent || '', label: document.getElementById('where-value').textContent, open: document.getElementById('where-menu').open })`);
     check('home: Where "Has an off-base office" shows only employers with an office in town, labels the button, and goes in the URL', r.shown.length === want && r.shown.every(Boolean) && r.url.includes('where=off') && r.pressed === 'true' && /Office/.test(r.where) && r.label === 'Off-Base Office' && !r.open, JSON.stringify({ n: r.shown.length, want, url: r.url, where: r.where }));
     await p.close();
+  }
+
+  // 11i2. "Veteran-Owned" button: only SBA-certified employers, labeled on their cards, in the URL, and off again.
+  {
+    const want = hill.filter((e) => e.vetOwned).length;
+    const p = await openPage(H, { width: 320, height: 640 });
+    await p.evaluate(click('button[data-vet]'));
+    const on = await p.evaluate(`({ shown: [...document.querySelectorAll('#list > li')].filter(li => !li.hidden).map(li => ({ vet: li.querySelector('.card').dataset.vet === '1', tag: li.querySelector('.vet-tag')?.textContent || '' })), url: location.search, pressed: document.querySelector('button[data-vet]').getAttribute('aria-pressed'), h: Math.round(document.querySelector('button[data-vet]').getBoundingClientRect().height), sw: document.documentElement.scrollWidth, reset: !document.getElementById('reset').hidden })`);
+    check('home: "Veteran-Owned" shows only the SBA-certified employers, each labeled, goes in the URL, fits 320 px', want > 0 && on.shown.length === want && on.shown.every((x) => x.vet && x.tag === 'Veteran-Owned') && on.url.includes('owner=vet') && on.pressed === 'true' && on.h >= 44 && on.sw <= 320 && on.reset, JSON.stringify({ n: on.shown.length, want, url: on.url, h: on.h, sw: on.sw }));
+    await p.evaluate(click('button[data-vet]'));
+    const off = await p.evaluate(`({ n: [...document.querySelectorAll('#list > li')].filter(li => !li.hidden).length, url: location.search, pressed: document.querySelector('button[data-vet]').getAttribute('aria-pressed') })`);
+    check('home: pressing "Veteran-Owned" again shows everyone', off.n === hill.length && !off.url.includes('owner') && off.pressed === 'false', JSON.stringify(off));
+    await p.close();
+    const s = await openPage(`${ORIGIN}/start/veteran/`, { width: 320, height: 640 });
+    const r = await s.evaluate(`({ n: document.querySelectorAll('.vet-owned li').length, small: [...document.querySelectorAll('.vet-owned a, .vo-more a')].map(a => Math.round(a.getBoundingClientRect().height)).filter(h => h < 44), more: document.querySelector('.vo-more a')?.getAttribute('href') })`);
+    check('start/veteran: lists every veteran-owned employer with 44 px links and a link to the filtered list', r.n === want && !r.small.length && r.more === '../../?owner=vet#results', JSON.stringify(r));
+    await s.close();
+    const f = await openPage(`${ORIGIN}/?owner=vet`, { width: 390 });
+    const n = await f.evaluate(`[...document.querySelectorAll('#list > li')].filter(li => !li.hidden).length`);
+    check('home: a shared ?owner=vet link opens with the filter on', n === want, `${n} of ${want}`);
+    await f.close();
   }
 
   // 11j. "Start here": the home row, and each situation page fits a small phone with 44 px links.

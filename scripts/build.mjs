@@ -107,6 +107,7 @@ export function validateData(data, schema) {
     if (seen.has(e.id)) named.push(`employer "${e.id}": duplicate id`);
     seen.add(e.id);
     if (data.bases && !(e.base in data.bases)) named.push(`employer "${e.id}": unknown base "${e.base}"`);
+    if (e.vetOwned && e.type === 'federal') named.push(`employer "${e.id}": vetOwned is for SBA-certified companies, not federal employers`);
     if (e.page) {
       for (const id of e.page.related?.ids || []) if (id === e.id || !data.employers.some((o) => o.id === id)) named.push(`employer "${e.id}": page.related has an unknown employer "${id}"`);
       if (MONEY.test(JSON.stringify(e.page))) named.push(`employer "${e.id}": page has a dollar figure; pay and contract values never go there`);
@@ -300,6 +301,21 @@ export function titleCaseHtml(html) {
   return html;
 }
 
+// SBA veteran certifications (VetCert), from SBA's own search. Evidence in data/VETERAN-OWNED-REVIEW.md.
+export const VET_CERTS = { SDVOSB: 'Service-disabled veteran-owned', VOSB: 'Veteran-owned' };
+
+/**
+ * Takes the veteran-owned label off any employer whose SBA certificate end date ("until") has passed,
+ * so the site never shows an expired one. Returns the ids taken off; the build warns about them.
+ */
+export function dropExpiredVetCerts(employers, today) {
+  const gone = [];
+  for (const e of employers) {
+    if (e.vetOwned && e.vetOwned.until < today) { gone.push(e.id); delete e.vetOwned; }
+  }
+  return gone;
+}
+
 function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
   const typeLabel = LABELS.types[e.type];
   // No category pills on the card: the Category filter does that job, and the employer's own page lists them.
@@ -307,8 +323,8 @@ function renderCard(e, site, jobCounts, h = 'h2', prefix = './') {
   // Most Hill employers work on base, so a card names the place only when there's more to it: an office
   // in town or Falcon Hill. On-base-only cards skip the line; the employer page still says "On base".
   const where = cardWhereText(e.worksite);
-  return `<li><article class="card" data-type="${esc(e.type)}" data-cats="${esc(e.categories.join(' '))}" data-id="${esc(e.id)}"${e.worksite?.offBase?.length ? ' data-off="1"' : ''} aria-labelledby="e-${esc(e.id)}">
-<div class="card-top"><span class="badge badge-${esc(e.type)}">${esc(typeLabel)}</span></div>
+  return `<li><article class="card" data-type="${esc(e.type)}" data-cats="${esc(e.categories.join(' '))}" data-id="${esc(e.id)}"${e.worksite?.offBase?.length ? ' data-off="1"' : ''}${e.vetOwned ? ' data-vet="1"' : ''} aria-labelledby="e-${esc(e.id)}">
+<div class="card-top"><span class="badge badge-${esc(e.type)}">${esc(typeLabel)}</span>${e.vetOwned ? '<span class="vet-tag">Veteran-Owned</span>' : ''}</div>
 <${h} id="e-${esc(e.id)}"><a class="card-name" href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a></${h}>
 <p class="desc">${esc(e.description)}</p>
 ${where ? `<p class="where"><span class="sr-only">Where they work: </span>${esc(where)}</p>\n` : ''}<p class="why" hidden></p>
@@ -337,7 +353,11 @@ function renderChips(employers) {
   const whereChip = employers.some((e) => e.worksite?.offBase?.length)
     ? `<details class="menu filter-menu" id="where-menu"><summary class="fm-btn"><span class="fm-label">Where:</span> <span class="fm-value" id="where-value">Anywhere</span>${CHEVRON}</summary><div class="menu-panel"><div class="fm-list" role="group" aria-label="Where"><button type="button" class="chip" data-where="" aria-pressed="true">Anywhere</button><button type="button" class="chip" data-where="off" aria-pressed="false">Has an Off-Base Office</button></div></div></details>`
     : '';
-  return { typeChips, catChips, whereChip };
+  // One on/off button, not another menu: the filter row stays short.
+  const vetChip = employers.some((e) => e.vetOwned)
+    ? `<button type="button" class="fm-btn fm-toggle" data-vet aria-pressed="false">Veteran-Owned</button>`
+    : '';
+  return { typeChips, catChips, whereChip, vetChip };
 }
 
 const countText = (n) => `${n} employer${n === 1 ? '' : 's'}`;
@@ -618,6 +638,12 @@ export function employerDescription(e, base, about, openings = 0, checked = null
   return clip(`${openings} opening${openings === 1 ? '' : 's'} near ${base.name} as of ${MONTHS[m - 1]} ${d}. ${rest}`, 160);
 }
 
+/** The employer page's veteran-owned line, or ''. Anyone can apply: the certificate is about who owns the company. */
+function vetLine(e) {
+  if (!e.vetOwned) return '';
+  return `    <p class="where-page"><strong>Veteran-owned:</strong> ${esc(VET_CERTS[e.vetOwned.cert])} small business, certified by the SBA (checked ${verifiedLabel(e.vetOwned.checked)}). Anyone can apply.</p>\n`;
+}
+
 export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null, careerChecked = null, missions = null, record = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
@@ -746,7 +772,7 @@ ${moreChecked}${ready}  </section>
 ${moreChecked}${ready}  </nav>
 `;
   return fill(template, {
-    where: e.worksite ? `    <p class="where-page"><strong>Where they work:</strong> ${esc(worksiteText(e.worksite))}.${e.worksite.falconHill ? ' Falcon Hill has buildings both inside and outside the base fence, so ask whether you’ll need base access.' : ''}</p>\n` : '',
+    where: (e.worksite ? `    <p class="where-page"><strong>Where they work:</strong> ${esc(worksiteText(e.worksite))}.${e.worksite.falconHill ? ' Falcon Hill has buildings both inside and outside the base fence, so ask whether you’ll need base access.' : ''}</p>\n` : '') + vetLine(e),
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
     title: esc(`${e.page?.title || `${e.name} jobs at ${base.name}, ${base.state}`} · ${site.siteName}`),
@@ -1326,6 +1352,7 @@ export function validatePaths(file, ctx) {
       continue;
     }
     if (!isText(p?.title, 70) || !isText(p?.intro, 200)) errors.push(`${at}: title (≤70) and intro (≤200) are required`);
+    if (p?.vetOwned !== undefined && p.vetOwned !== true) errors.push(`${at}: vetOwned, if set, must be true (shows the veteran-owned employers)`);
     if (!Array.isArray(p?.items) || p.items.length < 3) { errors.push(`${at}: needs at least 3 items`); continue; }
     for (const it of p.items) {
       if (!resolveRef(it?.ref, ctx)) errors.push(`${at}: "${it?.ref}" doesn't match anything on the site`);
@@ -1357,6 +1384,7 @@ export function renderStart(p, paths, ctx, base, site, template) {
     const contact = r.contact ? `<dl class="res-facts start-contact">${contactRows(r.contact)}</dl>` : '';
     return `    <li><a href="${esc(href)}"${r.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(r.title)}${r.ext ? NEW_TAB : ''}</a>${note ? `<p>${esc(note)}</p>` : ''}${contact}</li>`;
   }).join('\n');
+  const vetOwned = p.vetOwned ? renderVetOwned(ctx.employers || [], prefix) : '';
   const others = paths.filter((x) => x.id !== p.id).map((x) => `      <li><a href="${prefix}${esc(x.href || `start/${x.id}/`)}">${esc(x.label)}</a></li>`).join('\n');
   const canonical = `${root}/start/${p.id}/`;
   return fill(template, {
@@ -1379,8 +1407,26 @@ export function renderStart(p, paths, ctx, base, site, template) {
     heading: esc(p.title),
     intro: esc(p.intro),
     items,
+    vetOwned,
     others,
   });
+}
+
+/** The veteran Start page's short list of SBA-certified veteran-owned employers (plain links; works without JavaScript). */
+export function renderVetOwned(employers, prefix = '../../') {
+  const list = employers.filter((e) => e.vetOwned).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+  if (!list.length) return '';
+  const checked = list.map((e) => e.vetOwned.checked).sort()[0];
+  return `  <section aria-labelledby="h-vet-owned">
+    <h2 id="h-vet-owned">Veteran-Owned Companies at Hill</h2>
+    <p>${list.length} employers on this site are certified by the SBA as veteran-owned small businesses. Anyone can apply to them.</p>
+    <ul class="vet-owned">
+${list.map((e) => `      <li><a href="${prefix}employers/${esc(e.id)}/">${esc(e.name)}</a> <span class="vo-cert">${esc(VET_CERTS[e.vetOwned.cert])}</span></li>`).join('\n')}
+    </ul>
+    <p class="note">From <a href="https://search.certifications.sba.gov/" target="_blank" rel="noopener">SBA's certification search${NEW_TAB}</a>, checked ${verifiedLabel(checked)}.</p>
+    <p class="vo-more"><a href="${prefix}?owner=vet#results">Show them in the employer list →</a></p>
+  </section>
+`;
 }
 
 /** Current openings on a job type's page: matching titles from the employers it lists (job records only). */
@@ -3224,7 +3270,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true }));
   const depth = base.path.split('/').filter(Boolean).length;
   const prefix = depth ? '../'.repeat(depth) : './';
-  const { typeChips, catChips, whereChip } = renderChips(employers);
+  const { typeChips, catChips, whereChip, vetChip } = renderChips(employers);
   const add = listingLink(site, prefix, 'add');
   const recruiterLink = add
     ? `<a class="recruiter" href="${esc(add.href)}"${add.newTab ? ' target="_blank" rel="noopener"' : ''}>Recruiter? Add or update your company${add.newTab ? NEW_TAB : ''}</a>`
@@ -3251,6 +3297,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     typeChips,
     catChips,
     whereChip,
+    vetChip,
     cards: employers.map((e) => renderCard(e, site, jobCounts, 'h2', prefix)).join('\n'),
     searchData: searchData(employers, synonyms, jobCounts, careerTitles, extras.pagesFile ? prefix + extras.pagesFile : ''),
     resourceCount: String((extras.resources || []).length),
@@ -3380,6 +3427,8 @@ async function main() {
   // Board notices (data/notices.json): attach today's to each employer it covers; expired ones drop out.
   const notices = activeNotices(noticesFile, mountainDate(new Date()));
   for (const e of data.employers) if (notices.has(e.id)) e.boardNotice = notices.get(e.id);
+  // Veteran-owned labels (SBA VetCert): one whose certificate has ended comes off until it's rechecked.
+  for (const id of dropExpiredVetCerts(data.employers, mountainDate(new Date()))) console.warn(`WARN: ${id}: its SBA veteran certificate has ended; the Veteran-Owned label is off until it's rechecked (data/VETERAN-OWNED-REVIEW.md)`);
   if (notices.size) console.log(`  board notices: ${[...new Set(notices.values())].map((n) => `${n.id} (${n.employers.length} employers, until ${n.until})`).join(', ')}`);
   if (checkOnly) return;
 
