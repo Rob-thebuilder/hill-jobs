@@ -197,3 +197,8 @@ Rob asked on Dec 26 to tell veterans about lawyers who help raise a disability r
 | Link: Check a lawyer or agent on VA.gov | va.gov/get-help-from-accredited-representative/find-rep/: "Find a VA accredited representative or VSO". Searches accredited VSO representatives, attorneys and claims agents near a location. Read in a browser (the page builds itself with script) | high |
 
 Left out: Utah@Ease, because its page says VA claims aren't covered. The free VA legal clinic, because it's in Salt Lake City, it gives general guidance only, and it isn't a VA-claims service.
+
+
+### Guide: VA disability rating (added 2026-12-26)
+
+The evidence for the /how-hiring-works/#va-rating section is in `data/GUIDE-SOURCES.md`, under "5c. Your VA disability rating and Hill jobs".

@@ -173,6 +173,27 @@ Pages read 2026-12-05. **Re-check Utah VR's waitlist (Order of Selection) each q
 - Whether contractors may still ask the self-ID question voluntarily: law firms disagree. The page only says they no longer have to.
 - Ticket to Work and benefits counseling (Utah WIPS): useful for people on SSA disability benefits; add if Rob wants a benefits line.
 
+## 5c. Your VA disability rating and Hill jobs (added 2026-12-26)
+Rob asked for this section on Dec 26, 2026. Pages were read on 2026-12-26, except the Utah claims page, which was read in a browser on 2026-12-25. Preference facts reuse section 5's sources. **Recheck every two months** with the veteran help check (deadlines, fee rules, Utah phone numbers).
+
+| Claim | Source | Quote |
+|---|---|---|
+| Any service-connected disability: 10-point preference | https://www.opm.gov/fedshirevets/veteran-job-seekers/vets/ | Section 5: the 10-point level covers a service-connected disability or a Purple Heart. |
+| 10%+: listed ahead in most hiring, except scientific and professional jobs at GS-9+ | https://piv.opm.gov/chcoc/latest-memos/how-applicants-are-rated.pdf | Section 5 (same claim there). |
+| VR&E starts at a 10% rating | https://www.va.gov/careers-employment/vocational-rehabilitation/eligibility/ | Section 5a: "a VA disability rating of at least 10%". |
+| 30%+: noncompetitive, any grade; agencies may use it, not an entitlement | https://www.opm.gov/fedshirevets/hiring-officials/strategic-recruitment-and-hiring/veterans/tabs/30-percent-disabled/ | Section 5 (same claim there). |
+| Many Hill postings use Direct Hire; preference doesn't apply | https://www.opm.gov/policy-data-oversight/hiring-information/direct-hire-authority/ | Section 1b's site observation and the DHA announcement quote. |
+| A worsened rated condition: file a claim for increased compensation with up-to-date medical evidence | https://www.va.gov/disability/how-to-file-claim/when-to-file/ | "You can file a claim for increased disability compensation if you have a rated service-connected disability that's gotten worse. You'll need to submit up-to-date medical evidence that shows your disability has gotten worse." |
+| A Supplemental Claim isn't the route for a worsened condition; it needs new and relevant evidence | https://www.va.gov/decision-reviews/supplemental-claim/ | "Should I file a Supplemental Claim for disability compensation if my condition got worse? No. If you have a disability rating for a condition that's gotten worse, you'll need to file a claim for increased disability compensation." "New evidence is information we haven't considered before." |
+| Three decision reviews | https://www.va.gov/decision-reviews/ | Lists Supplemental Claim, Higher-Level Review and Board Appeal. |
+| Higher-Level Review: no new evidence; within 1 year of the date on the decision letter | https://www.va.gov/decision-reviews/higher-level-review/ | "You can't submit new evidence with a Higher-Level Review." "the 1-year timeframe starts from the date on your decision letter." |
+| Board Appeal: a Veterans Law Judge; within 1 year of the date on the decision letter | https://www.va.gov/decision-reviews/board-appeal/ | "submit your request within 1 year of the decision"; "A Veterans Law Judge" reviews it. (Contested claims: 60 days, left out as rare.) |
+| VSO representatives are free; they gather evidence, file claims, request reviews, talk to VA | https://www.va.gov/vso/ | "An accredited VSO representative can help you gather evidence, file a claim, or request a decision review. And they can communicate with VA on your behalf. The services that an accredited VSO representative provides on your VA benefit claim are always free." "If someone isn't recognized by VA, they can't legally help you with a VA benefit claim." |
+| Utah: state office 801-326-2372; DAV 801-326-2375, American Legion 801-326-2380, VFW 801-326-2385 (Salt Lake City offices) | https://veterans.utah.gov/va-claims-assistance/ | "Find a VSO in your area by visiting our Regional Offices page, or contact our main office at 801-326-2372." DAV, 550 Foothill Drive, Suite 202, Salt Lake City, Phone 801-326-2375; American Legion, 350 North State Street, Salt Lake City, Phone 801-326-2380; VFW, 550 Foothill Drive, Salt Lake City, Phone 801-326-2385. |
+| Paid help: accredited, no fee for a first claim, fees from back pay generally limited to 20% | https://department.va.gov/vba/performance-analysis-integrity/attorney-agent-fees-paid-by-va/ | "they may not, by law, charge a fee for initial claims"; "The representative must be VA-accredited, a valid fee agreement must be in place, and fees are generally limited to 20%." |
+| Look up an accredited lawyer or agent | https://www.va.gov/get-help-from-accredited-representative/find-rep/ | "Find a VA accredited representative or VSO" (read in a browser; search by accredited VSO representative, attorney or claims agent). |
+| SF-15 and VA letter for 10-point preference; civil service preference letter download | https://www.opm.gov/fedshirevets/veteran-job-seekers/vets/ and https://www.va.gov/records/download-va-letters/ | Section 5 (documents). The VA page lists "Civil service preference" under other proof of eligibility. |
+
 ## 6. Career moves at Hill (`/career-moves/`, added 2026-11-30)
 Same rules as the guide: official .gov pages, read in a browser on 2026-11-30 and quoted here.
 

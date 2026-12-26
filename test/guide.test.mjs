@@ -86,3 +86,13 @@ test('veterans section: SkillBridge limits by rank, how preference is applied, a
   const paths = await readFile(new URL('../data/paths.json', import.meta.url), 'utf8');
   assert.match(paths, /dod-skillbridge", "note": "[^"]*depends on your rank/);
 });
+
+test('guide: the VA disability rating section exists, links to the preferences section, and the veteran Start page points to it', async () => {
+  assert.match(template, /<section id="va-rating" aria-labelledby="h-va-rating">/);
+  const sec = template.slice(template.indexOf('id="va-rating"'), template.indexOf('id="disability"'));
+  assert.ok(sec.includes('href="#preferences"'));
+  assert.ok(sec.includes('https://www.va.gov/get-help-from-accredited-representative/find-rep/'));
+  assert.ok(!/\$\d/.test(sec), 'no dollar figures');
+  const paths = JSON.parse(await read('data/paths.json'));
+  assert.ok(paths.paths.find((p) => p.id === 'veteran').items.some((it) => it.ref === 'guide:va-rating'));
+});
