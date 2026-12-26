@@ -604,6 +604,20 @@ export function orgsList(e) {
 }
 
 /** One employer's own page: what they do at Hill, kinds of work, live job titles, similar employers. */
+/**
+ * The search-result description for an employer page. With openings read today (or on the dated earlier
+ * read), it starts with the count and its date, "14 openings near Hill AFB as of Dec 25.", so the line
+ * under the title says something current. Search engines cut descriptions around 155 characters, so the
+ * count goes first and the rest (the hand-written page.description, or the default) is clipped to 160.
+ * With no openings read, or an employer whose board isn't read, it's the description alone: never "0 openings".
+ */
+export function employerDescription(e, base, about, openings = 0, checked = null) {
+  const rest = e.page?.description || `${e.name} at ${base.name}: ${about} See kinds of work, recent openings and where to apply.`;
+  if (!(openings > 0) || !/^\d{4}-\d{2}-\d{2}/.test(checked || '')) return clip(rest, 160);
+  const [, m, d] = checked.slice(0, 10).split('-').map(Number);
+  return clip(`${openings} opening${openings === 1 ? '' : 's'} near ${base.name} as of ${MONTHS[m - 1]} ${d}. ${rest}`, 160);
+}
+
 export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null, careerChecked = null, missions = null, record = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
@@ -737,7 +751,7 @@ ${moreChecked}${ready}  </nav>
     siteName: esc(site.siteName),
     title: esc(`${e.page?.title || `${e.name} jobs at ${base.name}, ${base.state}`} · ${site.siteName}`),
     ogTitle: esc(e.page?.title || `${e.name} jobs at ${label}`),
-    description: esc(e.page?.description || clip(`${e.name} at ${base.name}: ${about} See kinds of work, recent openings and where to apply.`, 160)),
+    description: esc(employerDescription(e, base, about, records.length, checked)),
     canonical: esc(canonical),
     ogImage: esc(`${root}/assets/og.png`),
     breadcrumbs,
