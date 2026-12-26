@@ -171,6 +171,33 @@
       "url": "https://www.indeed.com/cmp/Camnetics-Mfg-Corporation-1/jobs",
       "verified": "2026-12",
       "sourceUrl": "https://www.indeed.com/cmp/Camnetics-Mfg-Corporation-1/jobs?jk=b44b9343223ee0ac&start=0&clearPrefilter=1"
+    },
+    {
+      "id": "torq-manufacturing",
+      "name": "TORQ Manufacturing",
+      "city": "Pleasant View",
+      "what": "AS9100D machine shop making parts for aerospace, medical, oil and gas, and firearms customers. Hires CNC machinists, apprentices and quality technicians.",
+      "url": "https://www.torqmfg.com/careers",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.torqmfg.com/services-1"
+    },
+    {
+      "id": "focus-manufacturing-services",
+      "name": "Focus Manufacturing Services",
+      "city": "Ogden",
+      "what": "Cuts, welds, machines and assembles metal parts for commercial, industrial and aerospace customers (AS9100D). Hires machinists and operators.",
+      "url": "https://lrdynamics.bamboohr.com/careers",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.focusmanufacturing.com/"
+    },
+    {
+      "id": "tcr-composites",
+      "name": "TCR Composites",
+      "city": "Ogden",
+      "what": "Makes prepreg (resin-coated fiber) used in military and commercial rocket motors and other aerospace parts, plus industrial and sporting goods.",
+      "url": "https://tcrcomposites.com/career/careers.php",
+      "verified": "2026-12",
+      "sourceUrl": "https://tcrcomposites.com/"
     }
   ]
 }
