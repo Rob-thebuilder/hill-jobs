@@ -1447,6 +1447,16 @@ try {
     await p.close();
   }
 
+  // 11i4. Veteran "help first": closed by default, opens to the crisis line and local help, fits 320 px.
+  {
+    const p = await openPage(`${ORIGIN}/start/veteran/`, { width: 320, height: 640 });
+    const closed = await p.evaluate(`({ n: document.querySelectorAll('details.help-first').length, open: document.querySelector('details.help-first')?.open, sh: Math.round(document.querySelector('.help-first > summary')?.getBoundingClientRect().height || 0) })`);
+    await p.evaluate(`document.querySelector('.help-first > summary').click()`);
+    const r = await p.evaluate(`({ items: document.querySelectorAll('.help-list > li').length, crisis: !!document.querySelector('.help-crisis a[href="tel:988"]'), sw: document.documentElement.scrollWidth, small: [...document.querySelectorAll('.help-list > li > a, .help-first .res-facts a, .help-crisis a')].map(a => Math.round(a.getBoundingClientRect().height)).filter(h => h < 44) })`);
+    check('start/veteran: "help first" starts closed, opens to the crisis line and local help, 44 px links, fits 320 px', closed.n === 1 && !closed.open && closed.sh >= 44 && r.items >= 3 && r.crisis && r.sw <= 320 && !r.small.length, JSON.stringify({ closed, r }));
+    await p.close();
+  }
+
   // 11j. "Start here": the home row, and each situation page fits a small phone with 44 px links.
   {
     const startIds = JSON.parse(await readFile(path.join(ROOT, 'data/paths.json'), 'utf8')).paths.filter((p) => !p.href).map((p) => p.id);
