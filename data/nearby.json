@@ -198,6 +198,51 @@
       "url": "https://tcrcomposites.com/career/careers.php",
       "verified": "2026-12",
       "sourceUrl": "https://tcrcomposites.com/"
+    },
+    {
+      "id": "cutting-edge-cnc",
+      "name": "Cutting Edge CNC",
+      "city": "Ogden",
+      "what": "CNC machine shop making parts for aerospace, defense, medical and other customers (AS9100). No careers page: call (801) 928-8629.",
+      "url": "https://www.c-edgecnc.com/",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.c-edgecnc.com/"
+    },
+    {
+      "id": "foremaster-tool",
+      "name": "Foremaster Tool",
+      "city": "Ogden",
+      "what": "Machine shop since 1970. Has worked with Williams International, Parker and Barnes Aerospace. No careers page: call (801) 737-0265.",
+      "url": "https://www.foremastertool.com/",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.foremastertool.com/contact"
+    },
+    {
+      "id": "sharp-tool-manufacturing",
+      "name": "Sharp Tool Manufacturing",
+      "city": "Ogden",
+      "what": "CNC machine shop making parts for aerospace, defense, automotive and mining customers (AS9100D). No careers page: call 801-392-6384.",
+      "url": "https://www.sharptoolmfg.com/",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.sharptoolmfg.com/industries/"
+    },
+    {
+      "id": "forge-heavy-industries",
+      "name": "Forge Heavy Industries",
+      "city": "Farr West",
+      "what": "Designs, builds and services ground support equipment for aircraft, plus custom electronics. No careers page: call (385) 837-9252.",
+      "url": "https://www.forgehi.com/",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.forgehi.com/contact-us-custom-electronics"
+    },
+    {
+      "id": "foxfab-laser-and-machine",
+      "name": "FoxFab Laser and Machine",
+      "city": "Layton",
+      "what": "Laser-cuts, bends and welds metal parts for defense and aerospace, mining, highway safety and other customers. No careers page: call (801) 820-6759.",
+      "url": "https://foxfablaser.com/",
+      "verified": "2026-12",
+      "sourceUrl": "https://foxfablaser.com/defense/"
     }
   ]
 }
