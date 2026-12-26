@@ -466,9 +466,9 @@ date,kind,id,openings,new
 2026-12-26,job-type,admin-hr,5,0
 2026-12-26,job-type,aircraft-mechanic,14,1
 2026-12-26,job-type,avionics-electronics,3,0
-2026-12-26,job-type,business-finance,17,3
+2026-12-26,job-type,business-finance,16,4
 2026-12-26,job-type,custodial-facilities,6,1
-2026-12-26,job-type,engineering,500,36
+2026-12-26,job-type,engineering,495,40
 2026-12-26,job-type,environmental,2,0
 2026-12-26,job-type,fire-police-security,3,1
 2026-12-26,job-type,healthcare,1,0
@@ -483,5 +483,5 @@ date,kind,id,openings,new
 2026-12-26,program,depot,1,0
 2026-12-26,program,f-16,3,0
 2026-12-26,program,f-35,2,0
-2026-12-26,program,icbm-sentinel,293,30
+2026-12-26,program,icbm-sentinel,293,31
 2026-12-26,program,networks-data-centers,8,1
