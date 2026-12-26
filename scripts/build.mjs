@@ -1357,6 +1357,12 @@ export function validatePaths(file, ctx) {
     for (const it of p.items) {
       if (!resolveRef(it?.ref, ctx)) errors.push(`${at}: "${it?.ref}" doesn't match anything on the site`);
       if (it?.note !== undefined && !isText(it.note, 200)) errors.push(`${at}: note for "${it?.ref}" must be text (≤200)`);
+      if (it?.stage !== undefined && !isText(it.stage, 40)) errors.push(`${at}: stage on "${it?.ref}" must be a short heading (≤40)`);
+    }
+    if (p.items.some((it) => it?.stage !== undefined)) {
+      if (p.items[0]?.stage === undefined) errors.push(`${at}: the first item needs a stage, since later items have one`);
+      const titles = p.items.filter((it) => it?.stage !== undefined).map((it) => String(it.stage).toLowerCase());
+      if (new Set(titles).size !== titles.length) errors.push(`${at}: each stage heading can be used once`);
     }
   }
   return errors;
@@ -1376,14 +1382,15 @@ export function renderStartRow(paths, prefix = './') {
 export function renderStart(p, paths, ctx, base, site, template) {
   const root = site.siteUrl.replace(/\/$/, '');
   const prefix = '../../';
-  const items = p.items.map((it) => {
+  const item = (it) => {
     const r = resolveRef(it.ref, ctx);
     const note = it.note ?? r.note;
     const href = r.ext ? r.href : `${prefix}${r.href}`;
     // Help offices show how to reach them right on the Start page (Dec 25, 2026).
     const contact = r.contact ? `<dl class="res-facts start-contact">${contactRows(r.contact)}</dl>` : '';
     return `    <li><a href="${esc(href)}"${r.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(r.title)}${r.ext ? NEW_TAB : ''}</a>${note ? `<p>${esc(note)}</p>` : ''}${contact}</li>`;
-  }).join('\n');
+  };
+  const list = renderStartList(p.items, item);
   const vetOwned = p.vetOwned ? renderVetOwned(ctx.employers || [], prefix) : '';
   const others = paths.filter((x) => x.id !== p.id).map((x) => `      <li><a href="${prefix}${esc(x.href || `start/${x.id}/`)}">${esc(x.label)}</a></li>`).join('\n');
   const canonical = `${root}/start/${p.id}/`;
@@ -1406,10 +1413,31 @@ export function renderStart(p, paths, ctx, base, site, template) {
     label: esc(p.label),
     heading: esc(p.title),
     intro: esc(p.intro),
-    items,
+    list,
     vetOwned,
     others,
   });
+}
+
+/**
+ * A Start page's items: one numbered list, or, when items carry a "stage" (the first item of each stage
+ * names it), one short headed list per stage, numbered from 1 in each (Dec 25, 2026: the veteran page
+ * reads as still serving, free help, then applying).
+ */
+export function renderStartList(items, item) {
+  if (!items.some((it) => it.stage)) return `  <h2 class="sr-only">Where to start</h2>\n  <ol class="start-list">\n${items.map(item).join('\n')}\n  </ol>\n`;
+  const stages = [];
+  for (const it of items) {
+    if (it.stage) stages.push({ title: it.stage, items: [] });
+    stages[stages.length - 1].items.push(it);
+  }
+  return stages.map((st, i) => `  <section class="start-stage" aria-labelledby="h-stage-${i + 1}">
+    <h2 id="h-stage-${i + 1}">${esc(st.title)}</h2>
+    <ol class="start-list">
+${st.items.map(item).join('\n')}
+    </ol>
+  </section>
+`).join('');
 }
 
 /** The veteran Start page's short list of SBA-certified veteran-owned employers (plain links; works without JavaScript). */

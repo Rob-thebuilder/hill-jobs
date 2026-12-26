@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { validatePaths, resolveRef, guideSections, renderStart, renderStartRow, contactErrors } from '../scripts/build.mjs';
+import { validatePaths, resolveRef, guideSections, renderStart, renderStartRow, contactErrors, renderStartList } from '../scripts/build.mjs';
 
 const read = async (rel) => readFile(new URL(`../${rel}`, import.meta.url), 'utf8');
 const json = async (rel) => JSON.parse(await read(rel));
@@ -83,4 +83,32 @@ test('a start page lists its items in order, opens outside links safely, and lin
   assert.match(html, /href="\.\.\/\.\.\/how-hiring-works\/#preferences"/);
   assert.match(html, /href="\.\.\/\.\.\/cleared\/">Have a clearance/);
   assert.ok(!html.includes('{{'));
+});
+
+test('veteran page reads in three stages: still serving, free help, then applying', async () => {
+  const p = paths.paths.find((x) => x.id === 'veteran');
+  const html = renderStart(p, paths.paths, ctx, base, site, await read('templates/start.html'));
+  const heads = [...html.matchAll(/<h2 id="h-stage-\d">([^<]+)<\/h2>/g)].map((m) => m[1]);
+  assert.deepEqual(heads, ['Still Serving or Getting Out', 'Free Help and Connections', 'Applying and Interviewing']);
+  // Every item still shows, once, under a heading; SkillBridge first, the help offices together.
+  assert.equal((html.match(/<section class="start-stage"/g) || []).length, 3);
+  const at = (s) => html.indexOf(s);
+  assert.ok(at('DoD SkillBridge') < at('h-stage-2') && at('h-stage-2') < at('r-hill-mfrc') && at('r-va-vre') < at('h-stage-3'));
+  assert.ok(!html.includes('Where to start'), 'the hidden heading is only for pages without stages');
+});
+
+test('pages without stages keep one numbered list; stage rules are checked', () => {
+  const item = (it) => `<li>${it.ref}</li>`;
+  const flat = renderStartList([{ ref: 'a' }, { ref: 'b' }], item);
+  assert.equal((flat.match(/<ol class="start-list">/g) || []).length, 1);
+  assert.match(flat, /<h2 class="sr-only">Where to start<\/h2>/);
+  const staged = renderStartList([{ ref: 'a', stage: 'One' }, { ref: 'b' }, { ref: 'c', stage: 'Two <x>' }], item);
+  assert.equal((staged.match(/<ol class="start-list">/g) || []).length, 2);
+  assert.match(staged, /<h2 id="h-stage-2">Two &lt;x&gt;<\/h2>/);
+  const bad = (items) => validatePaths({ paths: [{ id: 'x', label: 'X', title: 'X', intro: 'X', items }] }, ctx);
+  const ok = [{ ref: 'page:openings', stage: 'A' }, { ref: 'page:cleared' }, { ref: 'page:employers', stage: 'B' }];
+  assert.deepEqual(bad(ok), []);
+  assert.ok(bad([{ ref: 'page:openings' }, { ref: 'page:cleared', stage: 'A' }, { ref: 'page:employers' }]).some((m) => /first item needs a stage/.test(m)));
+  assert.ok(bad([{ ref: 'page:openings', stage: 'A' }, { ref: 'page:cleared', stage: 'a' }, { ref: 'page:employers' }]).some((m) => /used once/.test(m)));
+  assert.ok(bad([{ ref: 'page:openings', stage: 'x'.repeat(41) }, { ref: 'page:cleared' }, { ref: 'page:employers' }]).some((m) => /short heading/.test(m)));
 });
