@@ -154,3 +154,19 @@ test('veteran help: "Last checked" line, and entries more than 3 months old are 
   assert.deepEqual(staleVeteranHelp({ help: [{ id: 'a', verified: '2026-10' }, { id: 'b', verified: '2026-11' }] }, '2027-02-10'), ['a']);
   assert.deepEqual(staleVeteranHelp(file, '2026-12-25', 12), []);
 });
+
+test('veteran help: the rating note shows under the state office, with VA\'s accredited-representative search', async () => {
+  const { renderHelpFirst, validateVeteranHelp } = await import('../scripts/build.mjs');
+  const help = JSON.parse(await read('data/veteran-help.json'));
+  const html = renderHelpFirst(help.help);
+  const udvma = html.slice(html.indexOf('veterans.utah.gov'), html.indexOf('Vet Center, South Ogden'));
+  assert.match(udvma, /<p class="help-tip">Already have a VA rating decision/);
+  assert.ok(udvma.includes('href="https://www.va.gov/get-help-from-accredited-representative/find-rep/"'));
+  assert.ok(udvma.includes('capped at 20%') && udvma.includes('charge for a first claim'));
+  assert.equal((html.match(/class="help-tip"/g) || []).length, help.help.filter((h) => h.tip).length);
+  const good = { id: 'x', name: 'X', what: 'Y', url: 'https://a.gov/', contact: { phone: '801-555-1212' }, verified: '2026-12', sourceUrl: 'https://a.gov/' };
+  assert.deepEqual(validateVeteranHelp({ help: [{ ...good, tip: 'T', tipLink: { text: 'L', url: 'https://b.gov/' } }] }), []);
+  assert.ok(validateVeteranHelp({ help: [{ ...good, tip: 'x'.repeat(261) }] }).some((m) => /tip must be/.test(m)));
+  assert.ok(validateVeteranHelp({ help: [{ ...good, tipLink: { text: 'L', url: 'https://b.gov/' } }] }).some((m) => /needs a tip/.test(m)));
+  assert.ok(validateVeteranHelp({ help: [{ ...good, tip: 'T', tipLink: { text: 'L', url: 'http://b.gov/' } }] }).some((m) => /tipLink must be/.test(m)));
+});

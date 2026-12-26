@@ -1099,6 +1099,8 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .help-list > li { margin: .9rem 0; }
 .help-list > li > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .help-list > li > p { margin: 0; color: var(--muted); }
+.help-list > li > .help-tip { margin-top: .4rem; padding-left: .7rem; border-left: 3px solid var(--line); }
+.help-tip a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .vet-owned { padding-left: 1.25rem; }
 .vet-owned a, .vo-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .vet-owned li { margin-bottom: .35rem; }

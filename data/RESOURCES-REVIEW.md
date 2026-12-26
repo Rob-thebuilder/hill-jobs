@@ -183,3 +183,17 @@ Rob asked for contact info on the veteran page. Office-level contacts only, from
 | Homeless Veterans Fellowship | SSVF rapid re-housing and homelessness prevention; transitional housing and permanent supportive housing; 541 23rd Street, Ogden; (801) 392-7662; ssvf@homelessveterans.org; Mon–Fri 8:30 a.m.–4:30 p.m. VA named it one of two Utah SSVF grantees for FY2026 (va.gov Salt Lake City news release) | homelessveterans.org | high |
 
 Left out: a statewide list of every option (the line stays short), the VA mental health phone (one phone per entry), staff names.
+
+### Rating-decision note (added 2026-12-26)
+
+Rob asked on Dec 26 to tell veterans about lawyers who help raise a disability rating. It's one line under the Utah Department of Veterans and Military Affairs entry (`tip` and `tipLink`), and no law firms are named, so it isn't a paid or ranked listing. Read on Dec 26, 2026:
+
+| Claim on the site | Source | Confidence |
+|---|---|---|
+| The state office helps with appeals too, at no cost | veterans.utah.gov/va-claims-assistance/: "offers free assistance to Veterans and their family members with claims, applications, and appeals to the VA" | high |
+| A hired lawyer or claims agent must be VA-accredited | va.gov/vso/: "If someone isn't recognized by VA, they can't legally help you with a VA benefit claim" | high |
+| They can't charge for a first claim | department.va.gov "Attorney and Agent Fees Paid by VA": accredited attorneys and agents "may not, by law, charge a fee for initial claims" | high |
+| Fees paid from back pay are generally capped at 20% | same page: VA may withhold part of back pay to pay them only if the representative is accredited and a valid fee agreement is in place, "and fees are generally limited to 20%" | high |
+| Link: Check a lawyer or agent on VA.gov | va.gov/get-help-from-accredited-representative/find-rep/: "Find a VA accredited representative or VSO". Searches accredited VSO representatives, attorneys and claims agents near a location. Read in a browser (the page builds itself with script) | high |
+
+Left out: Utah@Ease, because its page says VA claims aren't covered. The free VA legal clinic, because it's in Salt Lake City, it gives general guidance only, and it isn't a VA-claims service.

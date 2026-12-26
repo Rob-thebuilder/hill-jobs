@@ -3142,7 +3142,7 @@ const isText = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.len
 
 // ---------- Help first: the veteran Start page's collapsed line (data/veteran-help.json) ----------
 
-const HELP_KEYS = ['id', 'name', 'what', 'url', 'contact', 'verified', 'sourceUrl'];
+const HELP_KEYS = ['id', 'name', 'what', 'url', 'contact', 'tip', 'tipLink', 'verified', 'sourceUrl'];
 
 /** The Veterans Crisis Line, as its own site gives it (veteranscrisisline.net, checked Dec 2026). */
 export const VETERAN_CRISIS = 'In crisis? <a href="tel:988">Dial 988, then press 1</a>, or <a href="sms:838255">text 838255</a>. The <a href="https://www.veteranscrisisline.net/" target="_blank" rel="noopener">Veterans Crisis Line<span class="sr-only"> (opens in new tab)</span></a> is free and confidential, any time.';
@@ -3175,9 +3175,23 @@ export function validateVeteranHelp(file) {
     if (!isHttps(h?.url) || !isHttps(h?.sourceUrl)) errors.push(`${at}: url and sourceUrl must be https`);
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(h?.verified || '')) errors.push(`${at}: verified must be YYYY-MM`);
     if (h?.contact === undefined) errors.push(`${at}: needs a contact (phone, email or address)`);
+    // Optional extra line under the entry (e.g. what to know before hiring a lawyer), with at most one https link.
+    if (h?.tip !== undefined && !isText(h.tip, 260)) errors.push(`${at}: tip must be text (≤260)`);
+    if (h?.tipLink !== undefined) {
+      if (h.tip === undefined) errors.push(`${at}: tipLink needs a tip`);
+      const ok = h.tipLink && typeof h.tipLink === 'object' && Object.keys(h.tipLink).every((k) => ['text', 'url'].includes(k));
+      if (!ok || !isText(h.tipLink.text, 60) || !isHttps(h.tipLink.url)) errors.push(`${at}: tipLink must be { text (≤60), url (https) }`);
+    }
     errors.push(...contactErrors(h?.contact).map((m) => `${at}: ${m}`));
   }
   return errors;
+}
+
+/** An entry's optional extra line, with its one link. */
+function helpTip(h) {
+  if (!h.tip) return '';
+  const link = h.tipLink ? ` <a href="${esc(h.tipLink.url)}" target="_blank" rel="noopener">${esc(h.tipLink.text)}${NEW_TAB}</a>` : '';
+  return `<p class="help-tip">${esc(h.tip)}${link}</p>`;
 }
 
 /** One collapsed line under the veteran Start page intro: help to sort out before (or while) job hunting. Closed by default. */
@@ -3189,7 +3203,7 @@ export function renderHelpFirst(list) {
     <div class="help-first-body">
     <p class="help-crisis">${VETERAN_CRISIS}</p>
     <ul class="help-list">
-${list.map((h) => `      <li><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.name)}${NEW_TAB}</a><p>${esc(h.what)}</p><dl class="res-facts start-contact">${contactRows(h.contact)}</dl></li>`).join('\n')}
+${list.map((h) => `      <li><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.name)}${NEW_TAB}</a><p>${esc(h.what)}</p><dl class="res-facts start-contact">${contactRows(h.contact)}</dl>${helpTip(h)}</li>`).join('\n')}
     </ul>
     <p class="note">Last checked ${verifiedLabel(checked)}</p>
     </div>
