@@ -7,6 +7,8 @@
       "what": "Free help with VA claims, applications and appeals from accredited Veteran Service Officers. Ask for one in the Northern Utah region, which covers Davis and Weber counties.",
       "url": "https://veterans.utah.gov/va-claims-assistance/",
       "contact": { "office": "Main office (ask for a Northern Utah Veteran Service Officer)", "phone": "801-326-2372" },
+      "tip": "Already have a VA rating decision and think it's too low? They help with appeals too, at no cost. If you hire a lawyer or claims agent instead, VA must accredit them, they can't charge for a first claim, and fees paid from back pay are generally capped at 20%.",
+      "tipLink": { "text": "Check a lawyer or agent on VA.gov", "url": "https://www.va.gov/get-help-from-accredited-representative/find-rep/" },
       "verified": "2026-12",
       "sourceUrl": "https://veterans.utah.gov/regional-offices/"
     },
