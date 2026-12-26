@@ -1082,6 +1082,16 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .help-first { margin: 1.25rem 0 .25rem; border: 1px solid var(--line); border-radius: 10px; }
 .help-first > summary { display: list-item; min-height: 44px; padding: .65rem .9rem; cursor: pointer; color: var(--muted); font-weight: 600; }
 .help-first[open] > summary { color: var(--text); }
+/* A clearer "tap to open" cue: pointing at the line (or tabbing to it) turns it the link color. */
+.help-first { transition: border-color .15s; }
+.help-first > summary { transition: color .15s; }
+@media (hover: hover) {
+  .help-first:not([open]):hover { border-color: var(--link); }
+  .help-first:not([open]) > summary:hover { color: var(--link); }
+}
+.help-first:not([open]):has(> summary:focus-visible) { border-color: var(--link); }
+.help-first:not([open]) > summary:focus-visible { color: var(--link); }
+@media (prefers-reduced-motion: reduce) { .help-first, .help-first > summary { transition: none; } }
 .help-first-body { padding: 0 .9rem .5rem; }
 /* Links inside the crisis sentence get a taller tap area without moving the text. */
 .help-crisis a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
