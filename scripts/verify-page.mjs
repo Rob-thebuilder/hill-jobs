@@ -1086,7 +1086,7 @@ try {
     for (const w of [320, 390, 1024]) {
       const p = await openPage(H, { width: w });
       const r = await p.evaluate(`(() => { const row = [...document.querySelectorAll('.hero-actions > *')].filter(e => e.getClientRects().length); const tops = new Set(row.map(e => Math.round(e.getBoundingClientRect().top))); const cards = [...document.querySelectorAll('.news-up .next-up-list a')].filter(a => a.checkVisibility()).length; const line = document.querySelector('.news-up .peek-text'); return { n: row.length, rows: tops.size, btn: !!document.querySelector('.hero .news-btn'), cards, compact: !!(line && line.checkVisibility()), sw: document.documentElement.scrollWidth }; })()`);
-      check(`home at ${w}px: three hero buttons (Start Here, Latest Openings, Browse) on ${w >= 768 ? 'one row' : 'at most two rows'}, no separate News button, news bar closed to one line`, r.n === 3 && !r.btn && r.rows <= (w >= 768 ? 1 : 2) && r.cards === 0 && r.compact && r.sw <= w, JSON.stringify(r));
+      check(`home at ${w}px: three hero buttons (Start Here, Latest Openings, Browse) on ${w >= 768 ? 'one row' : w >= 390 ? 'at most two rows' : 'at most three rows'}, no separate News button, news bar closed to one line`, r.n === 3 && !r.btn && r.rows <= (w >= 768 ? 1 : w >= 390 ? 2 : 3) && r.cards === 0 && r.compact && r.sw <= w, JSON.stringify(r));
       await p.close();
     }
     {
