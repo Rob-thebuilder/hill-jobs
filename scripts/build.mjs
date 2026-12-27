@@ -280,7 +280,7 @@ function titleCaseInner(inner) {
 }
 
 // Title-like lines that aren't headings: signup and empty-state titles, menu heads, labels.
-const TITLE_CLASSES = ['nu-title', 'empty-title', 'menu-head', 'path-title', 'way-name', 'emp-browse-label', 'job-tags-label', 'jt-label', 'page-hits-title', 'signup-card-head', 'foot-h', 'group-title', 'peek-label'];
+const TITLE_CLASSES = ['nu-title', 'empty-title', 'menu-head', 'path-title', 'way-name', 'emp-browse-label', 'job-tags-label', 'jt-label', 'page-hits-title', 'signup-card-head', 'foot-h', 'group-title', 'peek-label', 'recruiter', 'contact-toggle-text'];
 
 /**
  * Title Case for a finished page: headings (h1–h4), the Start Here and Browse menus, breadcrumbs,
