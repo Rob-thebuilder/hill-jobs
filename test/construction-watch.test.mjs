@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { deflateRawSync } from 'node:zlib';
 import {
-  constructionBody, fromUsaspending, samUrl, samItems, parseFeed, newsItems, matchCards, readState, nextState, renderReport,
+  constructionBody, fromUsaspending, samUrls, samItems, fromSam, parseFeed, newsItems, matchCards, readState, nextState, renderReport,
   findDate, midaMeetings, midaNotice, docxParagraphs, minutesLines, fromMida,
 } from '../scripts/find-construction.mjs';
 
@@ -45,20 +45,69 @@ test('USAspending: construction PSC groups only, performed at Hill, and only con
   assert.equal(rows[0].url, 'https://www.usaspending.gov/award/CONT_AWD_W1');
 });
 
-test('SAM.gov: the URL never carries the key, and only construction-type notices are kept', () => {
-  const u = samUrl(cfg.sam, today);
-  assert.equal(u.origin + u.pathname, 'https://api.sam.gov/opportunities/v2/search');
-  assert.equal(u.searchParams.get('zip'), '84056');
-  assert.equal(u.searchParams.get('postedTo'), '12/07/2026');
-  assert.equal(u.searchParams.get('postedFrom'), '11/23/2026');
-  assert.ok(!u.searchParams.has('api_key'));
-  const items = samItems({ opportunitiesData: [
-    { noticeId: 'a1', title: 'F-35 Maintenance Hangar', type: 'Presolicitation', naicsCode: '236220', postedDate: '2026-12-01', uiLink: 'https://sam.gov/opp/a1/view' },
-    { noticeId: 'a2', title: 'Office supplies', type: 'Solicitation', naicsCode: '424120', postedDate: '2026-12-02', uiLink: 'https://sam.gov/opp/a2/view' },
-    { noticeId: 'a3', title: 'Design services', type: 'Sources Sought', naicsCode: '541330', postedDate: '2026-12-03', uiLink: 'https://evil.example/x' },
-  ] }, cfg.sam);
-  assert.deepEqual(items.map((i) => i.text), ['F-35 Maintenance Hangar', 'Design services']);
-  assert.equal(items[1].url, 'https://sam.gov/search/?index=opp', 'only sam.gov links');
+const notice = (o) => ({ type: 'Presolicitation', naicsCode: '236220', postedDate: '2026-12-01', uiLink: `https://sam.gov/opp/${o.noticeId}/view`, ...o });
+const utah = { state: { code: 'UT', name: 'Utah' } };
+
+test('SAM.gov: two searches (Utah, and "Hill" in the title), and the URLs never carry the key', () => {
+  const urls = samUrls(cfg.sam, today);
+  assert.deepEqual(urls.map((u) => [u.searchParams.get('state'), u.searchParams.get('title')]), [['UT', null], [null, 'Hill']]);
+  for (const u of urls) {
+    assert.equal(u.origin + u.pathname, 'https://api.sam.gov/opportunities/v2/search');
+    assert.equal(u.searchParams.get('postedTo'), '12/07/2026');
+    assert.equal(u.searchParams.get('postedFrom'), '11/23/2026');
+    assert.ok(!u.searchParams.has('api_key') && !u.searchParams.has('zip'));
+  }
+});
+
+test('SAM.gov: Hill is recognized by ZIP, city, title or on-base office, and other places are left out', () => {
+  const ids = (list) => samItems(list, cfg.sam, cfg.hillPattern).map((i) => i.key);
+  assert.deepEqual(ids([
+    notice({ noticeId: 'zip', title: 'F-35 Maintenance Hangar', placeOfPerformance: { ...utah, zip: '84056-5820' } }),
+    notice({ noticeId: 'city', title: 'Repair roof', placeOfPerformance: { ...utah, city: { name: 'Hill AFB' } } }),
+    notice({ noticeId: 'title', title: 'Hill Air Force Base Gate Design', naicsCode: '541330' }),
+    notice({ noticeId: 'office', title: 'Pave lot B', placeOfPerformance: utah, officeAddress: { zipcode: '84056-5820', city: 'HILL AFB', state: 'UT' } }),
+  ]), ['sam:zip', 'sam:city', 'sam:title', 'sam:office']);
+  assert.deepEqual(ids([
+    notice({ noticeId: 'slc', title: 'VA clinic', placeOfPerformance: { ...utah, zip: '84148', city: { name: 'Salt Lake City' } } }),
+    notice({ noticeId: 'capitol', title: 'Capitol Hill office renovation' }),
+    notice({ noticeId: 'elsewhere', title: 'Missile site repair', placeOfPerformance: { state: { code: 'MT' } }, officeAddress: { zipcode: '84056', city: 'HILL AFB' } }),
+    notice({ noticeId: 'blank', title: 'Repair roof', placeOfPerformance: null, officeAddress: null }),
+  ]), []);
+});
+
+test('SAM.gov: only construction and design notices, no award notices, and only sam.gov links', () => {
+  const at = { placeOfPerformance: { ...utah, zip: '84056' } };
+  const items = samItems([
+    notice({ ...at, noticeId: 'b1', title: 'Office supplies', type: 'Solicitation', naicsCode: '424120' }),
+    notice({ ...at, noticeId: 'b2', title: 'Awarded hangar', type: 'Award Notice', baseType: 'Solicitation' }),
+    notice({ ...at, noticeId: 'b3', title: 'Combined', type: 'Combined Synopsis/Solicitation' }),
+    notice({ ...at, noticeId: 'b4', title: 'Design services', type: 'Sources Sought', naicsCode: '541330', uiLink: 'https://evil.example/x' }),
+  ], cfg.sam, cfg.hillPattern);
+  assert.deepEqual(items.map((i) => i.text), ['Combined', 'Design services']);
+  assert.equal(items[1].url, 'https://sam.gov/search/?index=opp');
+});
+
+test('SAM.gov: a notice in both searches is listed once, and a bad or cut-off answer is a failure, not a 0', async () => {
+  const hill = notice({ noticeId: 'c1', title: 'Hill AFB hangar', placeOfPerformance: { ...utah, zip: '84056' } });
+  const other = notice({ noticeId: 'c2', title: 'VA clinic', placeOfPerformance: { ...utah, zip: '84148' } });
+  const both = await fromSam(cfg.sam, cfg.hillPattern, async (u) => {
+    const list = u.searchParams.has('state') ? [hill, other] : [hill];
+    return { totalRecords: list.length, opportunitiesData: list };
+  }, today);
+  assert.deepEqual([both.items.map((i) => i.key), both.checked], [['sam:c1'], 2]);
+  assert.deepEqual(await fromSam(cfg.sam, cfg.hillPattern, async () => ({ totalRecords: 0 }), today), { items: [], checked: 0 });
+  await assert.rejects(fromSam(cfg.sam, cfg.hillPattern, async () => ({ error: 'x' }), today), /no list of notices/);
+  await assert.rejects(fromSam(cfg.sam, cfg.hillPattern, async () => ({ totalRecords: 5, opportunitiesData: [hill] }), today), /only 1 of 5/);
+});
+
+test('SAM.gov: the report names the source, and tells "nothing at Hill" from "nothing sent" and "could not be read"', () => {
+  const report = (o) => renderReport({ date: '2026-12-07', samOn: true, watch: cfg.watch, ...o });
+  assert.match(report({ samChecked: 42 }), /## Upcoming construction notices \(0\)\nFrom SAM\.gov: .*Read 42 notices posted in the last 14 days.*\nNothing new\./);
+  assert.match(report({ samChecked: 0 }), /From SAM\.gov: .*sent no notices at all/);
+  const failed = report({ failed: { 'SAM.gov': 'HTTP 403' } });
+  assert.match(failed, /## Upcoming construction notices \(not read\)\nFrom SAM\.gov, which could not be read this time/);
+  const one = report({ samChecked: 42, notices: [{ key: 'sam:c1', date: '2026-12-01', who: 'Presolicitation', text: 'Hill AFB hangar', url: 'https://sam.gov/opp/c1/view' }] });
+  assert.match(one, /From SAM\.gov: .*\n\| Posted \| Type/);
 });
 
 const RSS = `<?xml version="1.0"?><rss version="2.0"><channel><title>News</title>

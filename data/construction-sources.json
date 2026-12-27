@@ -13,7 +13,9 @@
   "sam": {
     "endpoint": "https://api.sam.gov/opportunities/v2/search",
     "days": 14,
-    "zip": "84056",
+    "state": "UT",
+    "titleWord": "Hill",
+    "zips": ["84056"],
     "noticeTypes": ["p", "r", "o", "k", "s"],
     "naicsPrefixes": ["236", "237", "238", "5413"]
   },
