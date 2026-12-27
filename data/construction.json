@@ -90,6 +90,27 @@
       "next": "Builder chosen by September 2027."
     },
     {
+      "id": "building-1515-renovation",
+      "name": "Building 1515 software lab renovation",
+      "where": "on-base",
+      "city": "Hill AFB",
+      "status": "planned",
+      "what": "A planned update of the north half of Building 1515, where Hill develops and maintains software and hardware for weapon systems. About 101,600 square feet of offices and labs would get new power, heating and cooling, communications and fire safety systems, in stages, while people keep working there.",
+      "jobs": "Air Force software engineering and lab jobs at Hill. This updates space for work already here. The notice doesn't mention new jobs.",
+      "opens": "No start date yet",
+      "employers": ["air-force-civilian-hill"],
+      "program": null,
+      "url": "https://sam.gov/workspace/contract/opp/0f48fa51f7c6482295568555d21ffdc9/view",
+      "sourceLabel": "Army Corps notice on SAM.gov",
+      "updated": "2026-12-17",
+      "verified": "2026-12",
+      "sourceUrl": "https://sam.gov/workspace/contract/opp/0f48fa51f7c6482295568555d21ffdc9/view",
+      "timeline": [
+        { "date": "2026-12-17", "text": "The Army Corps of Engineers briefs interested builders online. Their input is due January 4, 2027." }
+      ],
+      "next": "A formal request for builders to apply. The notice doesn't promise one."
+    },
+    {
       "id": "northrop-legacy-building",
       "name": "Northrop Grumman Legacy Building (Sentinel)",
       "where": "nearby",
