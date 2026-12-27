@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "date": "2026-12-27",
- "builtAt": "2026-12-27T19:56:23.956Z",
+ "builtAt": "2026-12-27T20:07:54.808Z",
  "historyStarted": "2026-12-01",
  "totals": {
-  "openings": 812,
+  "openings": 811,
   "new": 72,
   "employersWithOpenings": 33,
-  "withPay": 755,
+  "withPay": 754,
   "clearanceInTitle": 24
  },
  "reads": {
@@ -161,7 +161,7 @@
   "kbr": {
    "careers": "read",
    "status": "read",
-   "openings": 4,
+   "openings": 3,
    "new": 0
   },
   "kihomac": {
@@ -247,15 +247,15 @@
   },
   "business-finance": {
    "openings": 15,
-   "new": 4
+   "new": 3
   },
   "custodial-facilities": {
    "openings": 6,
    "new": 1
   },
   "engineering": {
-   "openings": 485,
-   "new": 29
+   "openings": 483,
+   "new": 30
   },
   "environmental": {
    "openings": 2,
@@ -316,8 +316,8 @@
    "new": 0
   },
   "icbm-sentinel": {
-   "openings": 292,
-   "new": 25
+   "openings": 293,
+   "new": 26
   },
   "networks-data-centers": {
    "openings": 8,
@@ -393,27 +393,27 @@
  {"employer":"air-force-civilian-hill","title":"Engineering Technician","posted":"2026-12-16","firstSeen":"2026-12-01","pay":{"min":89508,"max":138370,"per":"year"},"url":"https://afciviliancareers.com/find-a-job/"},
  {"employer":"air-force-civilian-hill","title":"Program Analyst","posted":"2026-12-16","firstSeen":"2026-12-24","pay":{"min":40736,"max":97087,"per":"year"},"url":"https://afciviliancareers.com/find-a-job/"},
  {"employer":"air-force-civilian-hill","title":"Program Management Specialist","posted":"2026-12-16","firstSeen":"2026-12-24","pay":{"min":89508,"max":138370,"per":"year"},"url":"https://afciviliancareers.com/find-a-job/"},
- {"employer":"bae-systems","title":"Information System Security Engineer (ISSE)","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132364BR/Information-System-Security-Engineer-ISSE"},
- {"employer":"bae-systems","title":"Domain System Administrator","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":88189,"max":149922,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133348BR/Domain-System-Administrator"},
- {"employer":"bae-systems","title":"Cybersecurity Analyst (ISSO)","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":107359,"max":182510,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132355BR/Cybersecurity-Analyst-ISSO"},
- {"employer":"bae-systems","title":"Production Management Specialist","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":51273,"max":87164,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132828BR/Production-Management-Specialist"},
- {"employer":"bae-systems","title":"Sentinel ICBM Secondary Launch Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132835BR/Sentinel-ICBM-Secondary-Launch-Engineer"},
- {"employer":"bae-systems","title":"Database Administrator","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133032BR/Database-Administrator"},
  {"employer":"bae-systems","title":"Systems Administrator, Infrastructure","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":88189,"max":149922,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133408BR/Systems-Administrator-Infrastructure"},
+ {"employer":"bae-systems","title":"Database Administrator","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133032BR/Database-Administrator"},
+ {"employer":"bae-systems","title":"Sentinel ICBM Secondary Launch Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132835BR/Sentinel-ICBM-Secondary-Launch-Engineer"},
+ {"employer":"bae-systems","title":"Production Management Specialist","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":51273,"max":87164,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132828BR/Production-Management-Specialist"},
+ {"employer":"bae-systems","title":"Information System Security Engineer (ISSE)","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132364BR/Information-System-Security-Engineer-ISSE"},
+ {"employer":"bae-systems","title":"Cybersecurity Analyst (ISSO)","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":107359,"max":182510,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132355BR/Cybersecurity-Analyst-ISSO"},
+ {"employer":"bae-systems","title":"Domain System Administrator","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":88189,"max":149922,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133348BR/Domain-System-Administrator"},
  {"employer":"bae-systems","title":"Sentinel ICBM Launch Execution Engineeer","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132323BR/Sentinel-ICBM-Launch-Execution-Engineeer"},
  {"employer":"bae-systems","title":"Software Project Manager Lead","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133725BR/Software-Project-Manager-Lead"},
- {"employer":"bae-systems","title":"ICBM Futures - Sr Mechanical Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132665BR/ICBM-Futures-Sr-Mechanical-Engineer"},
  {"employer":"bae-systems","title":"IT Solutions Architect","posted":"2026-12-16","firstSeen":"2026-12-17","url":"https://jobs.baesystems.com/global/en/job/134064BR/IT-Solutions-Architect"},
+ {"employer":"bae-systems","title":"ICBM Futures - Sr Mechanical Engineer","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132665BR/ICBM-Futures-Sr-Mechanical-Engineer"},
  {"employer":"bae-systems","title":"Flight Test Engineering Analyst/Manager","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131019BR/Flight-Test-Engineering-Analyst-Manager","new":true},
  {"employer":"bae-systems","title":"Senior ICBM GN&C Engineer","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132128BR/Senior-ICBM-GN-C-Engineer","new":true},
- {"employer":"bae-systems","title":"Senior Financial Analyst","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":75254,"max":127930,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/130679BR/Senior-Financial-Analyst","new":true},
- {"employer":"bae-systems","title":"Senior Flight Test Engineer/Analyst","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132313BR/Senior-Flight-Test-Engineer-Analyst","new":true},
+ {"employer":"bae-systems","title":"Modeling and Simulation Lead","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":136000,"max":231200,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132101BR/Modeling-and-Simulation-Lead","new":true},
+ {"employer":"bae-systems","title":"Sentinel Future Capabilities Requirements Senior Systems Engineer","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131936BR/Sentinel-Future-Capabilities-Requirements-Senior-Systems-Engineer","new":true},
+ {"employer":"bae-systems","title":"Digital Engineering System Engineer","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":107359,"max":182510,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131745BR/Digital-Engineering-System-Engineer","new":true},
  {"employer":"bae-systems","title":"Lead Electrical Engineer","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131584BR/Lead-Electrical-Engineer","new":true},
- {"employer":"bae-systems","title":"Flight Test Engineer/Analyst","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":88189,"max":149922,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131709BR/Flight-Test-Engineer-Analyst","new":true},
  {"employer":"bae-systems","title":"Nuclear Environments Section Manager","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133178BR/Nuclear-Environments-Section-Manager"},
- {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":59023,"max":100339,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician"},
  {"employer":"bae-systems","title":"Supervisory Acquisition Program Manager","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":136000,"max":174550,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132463BR/Supervisory-Acquisition-Program-Manager"},
  {"employer":"bae-systems","title":"Future Payload Capabilities Lead Test PM","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":136000,"max":231200,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132466BR/Future-Payload-Capabilities-Lead-Test-PM"},
+ {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":59023,"max":100339,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician"},
  {"employer":"bae-systems","title":"ICBM Futures - Program Manager","posted":"2026-12-11","firstSeen":"2026-12-03","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133897BR/ICBM-Futures-Program-Manager"},
  {"employer":"bae-systems","title":"Associate Project Manager (SAP IT Infrastructure)","posted":"2026-12-16","firstSeen":"2026-12-17","url":"https://jobs.baesystems.com/global/en/job/133724BR/Associate-Project-Manager-SAP-IT-Infrastructure"},
  {"employer":"boeing","title":"Retrofit & Repair Tech Spec (Retrofit & Repair)","firstSeen":"2026-12-22","url":"https://jobs.boeing.com/job/hill-air-force-base/retrofit-and-repair-tech-spec-retrofit-and-repair/185/104940320384","new":true},
@@ -469,15 +469,15 @@
  {"employer":"dla-hill","title":"Information Systems Security Analyst/Specialist","posted":"2026-12-22","firstSeen":"2026-12-22","pay":{"min":89508,"max":133142,"per":"year"},"url":"https://www.usajobs.gov/job/897696800","new":true},
  {"employer":"dla-hill","title":"Transportation Assistant","posted":"2026-12-23","firstSeen":"2026-12-05","pay":{"min":50460,"max":65599,"per":"year"},"url":"https://www.usajobs.gov/job/897859900","new":true},
  {"employer":"dla-hill","title":"Program Analyst","posted":"2026-12-23","firstSeen":"2026-12-11","pay":{"min":102415,"max":133142,"per":"year"},"url":"https://www.usajobs.gov/job/897907100","new":true},
- {"employer":"draper","title":"Principal Digital Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":95000,"max":237500,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Principal-Digital-Engineer_JR000964"},
  {"employer":"draper","title":"Senior Embedded Software Engineer","posted":"2026-12-15","firstSeen":"2026-12-02","pay":{"min":82300,"max":275000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Senior-Software-Engineer_JR002450"},
  {"employer":"draper","title":"System Quality Engineer","firstSeen":"2026-12-02","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Principal-System-Quality-Engineer_JR002749"},
  {"employer":"draper","title":"Classified Systems Administrator 2","firstSeen":"2026-12-02","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/Classified-Systems-Administrator-2_JR003152"},
  {"employer":"draper","title":"Isso 2","posted":"2026-12-08","firstSeen":"2026-12-02","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Clearfield-UT/ISSO-2_JR003149"},
- {"employer":"draper","title":"Principal Hardware Instrument Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":95000,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Hardware-Instrument-Engineer_JR002813"},
- {"employer":"draper","title":"Senior Power Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Power-Electronics-Engineer_JR002799"},
+ {"employer":"draper","title":"Electronics Hardware Design Engineer","posted":"2026-12-07","firstSeen":"2026-12-07","pay":{"min":75000,"max":156000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Electronics-Hardware-Design-Engineer_JR002807"},
  {"employer":"draper","title":"Principal Power Electronics Engineer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":82300,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Power-Electronics-Engineer_JR002800"},
- {"employer":"draper","title":"Senior Mixed Signal Electronics Design Engineer","posted":"2026-12-02","firstSeen":"2026-12-02","pay":{"min":82300,"max":220000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Senior-Mixed-Signal-Electronics-Design-Engineer_JR002803"},
+ {"employer":"draper","title":"ECAD Layout Designer","posted":"2026-12-02","firstSeen":"2026-12-04","pay":{"min":38,"max":66.59,"per":"hour"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/ECAD-Layout-Design-Engineer_JR002976"},
+ {"employer":"draper","title":"Sr. Program Finance Analyst","posted":"2026-12-04","firstSeen":"2026-12-05","pay":{"min":95000,"max":245000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Sr-Program-Finance-Analyst_JR003213"},
+ {"employer":"draper","title":"Principal Supply Chain Analyst","posted":"2026-12-04","firstSeen":"2026-12-04","pay":{"min":100000,"max":275000,"per":"year"},"url":"https://draper.wd5.myworkdayjobs.com/Draper_Careers/job/Cambridge-MA/Principal-Supply-Chain-Analyst_JR003123"},
  {"employer":"el-blake","title":"FMS Training Specialist","posted":"2026-10-19","firstSeen":"2026-12-03","pay":{"min":60000,"max":80000,"per":"year"},"url":"https://elblakecorp.applicantpro.com/jobs/4248366"},
  {"employer":"el-blake","title":"Foreign Military Sales (FMS) Subject Matter Expert (SME)","posted":"2026-10-30","firstSeen":"2026-12-01","pay":{"min":80000,"max":100000,"per":"year"},"url":"https://elblakecorp.applicantpro.com/jobs/4261879"},
  {"employer":"el-blake","title":"Foreign Military Sales (FMS) Technical Writer","posted":"2026-11-02","firstSeen":"2026-12-01","pay":{"min":60000,"max":77000,"per":"year"},"url":"https://elblakecorp.applicantpro.com/jobs/4262426"},
@@ -497,7 +497,6 @@
  {"employer":"kbr","title":"Logistics Supply Clerk","posted":"2026-12-15","firstSeen":"2026-12-15","url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Ogden-Utah/Logistics-Supply-Clerk_R3002270"},
  {"employer":"kbr","title":"JR Electrical & Computer Engineer","firstSeen":"2026-12-01","pay":{"min":76100,"max":93000,"per":"year"},"url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Electrical---Computer-Engineer_R2128746"},
  {"employer":"kbr","title":"JR Software Engineer","firstSeen":"2026-12-01","pay":{"min":77900,"max":95200,"per":"year"},"url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Software-Engineer_R2128745"},
- {"employer":"kbr","title":"JR Signal Processing Engineer","firstSeen":"2026-12-01","pay":{"min":76100,"max":93000,"per":"year"},"url":"https://trinzic.wd115.myworkdayjobs.com/Trinzic_Careers/job/Chantilly-Virginia/JR-Signal-Processing-Engineer_R2128869"},
  {"employer":"kihomac","title":"Aircraft Electrical System Technician","posted":"2025-08-24","firstSeen":"2026-12-01","pay":{"min":30,"max":38,"per":"hour"},"url":"https://apply.workable.com/j/12EC1B36EF"},
  {"employer":"kihomac","title":"Airframe and Powerplant Specialist","posted":"2026-06-16","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/929228C242"},
  {"employer":"kihomac","title":"Cleared Electrical Engineer","posted":"2026-06-18","firstSeen":"2026-12-01","url":"https://apply.workable.com/j/B03D633EBB"},
