@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "date": "2026-12-27",
- "builtAt": "2026-12-27T17:42:38.339Z",
+ "builtAt": "2026-12-27T18:12:41.790Z",
  "historyStarted": "2026-12-01",
  "totals": {
-  "openings": 822,
-  "new": 73,
+  "openings": 825,
+  "new": 76,
   "employersWithOpenings": 33,
-  "withPay": 764,
+  "withPay": 767,
   "clearanceInTitle": 24
  },
  "reads": {
@@ -57,8 +57,8 @@
   "bae-systems": {
    "careers": "read",
    "status": "read",
-   "openings": 23,
-   "new": 6
+   "openings": 26,
+   "new": 9
   },
   "boeing": {
    "careers": "read",
@@ -254,8 +254,8 @@
    "new": 1
   },
   "engineering": {
-   "openings": 491,
-   "new": 30
+   "openings": 494,
+   "new": 33
   },
   "environmental": {
    "openings": 2,
@@ -316,8 +316,8 @@
    "new": 0
   },
   "icbm-sentinel": {
-   "openings": 292,
-   "new": 25
+   "openings": 293,
+   "new": 26
   },
   "networks-data-centers": {
    "openings": 8,
@@ -410,10 +410,13 @@
  {"employer":"bae-systems","title":"Senior Flight Test Engineer/Analyst","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132313BR/Senior-Flight-Test-Engineer-Analyst","new":true},
  {"employer":"bae-systems","title":"Lead Electrical Engineer","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131584BR/Lead-Electrical-Engineer","new":true},
  {"employer":"bae-systems","title":"Flight Test Engineer/Analyst","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":88189,"max":149922,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131709BR/Flight-Test-Engineer-Analyst","new":true},
+ {"employer":"bae-systems","title":"Sentinel Future Capabilities Requirements Senior Systems Engineer","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131936BR/Sentinel-Future-Capabilities-Requirements-Senior-Systems-Engineer","new":true},
+ {"employer":"bae-systems","title":"Modeling and Simulation Lead","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":136000,"max":231200,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132101BR/Modeling-and-Simulation-Lead","new":true},
+ {"employer":"bae-systems","title":"Digital Engineering System Engineer","posted":"2026-12-26","firstSeen":"2026-12-01","pay":{"min":107359,"max":182510,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/131745BR/Digital-Engineering-System-Engineer","new":true},
  {"employer":"bae-systems","title":"Nuclear Environments Section Manager","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133178BR/Nuclear-Environments-Section-Manager"},
- {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":59023,"max":100339,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician"},
  {"employer":"bae-systems","title":"Supervisory Acquisition Program Manager","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":136000,"max":174550,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132463BR/Supervisory-Acquisition-Program-Manager"},
  {"employer":"bae-systems","title":"Future Payload Capabilities Lead Test PM","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":136000,"max":231200,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/132466BR/Future-Payload-Capabilities-Lead-Test-PM"},
+ {"employer":"bae-systems","title":"Geographic Information System (GIS) Technician","posted":"2026-12-02","firstSeen":"2026-12-01","pay":{"min":59023,"max":100339,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133280BR/Geographic-Information-System-GIS-Technician"},
  {"employer":"bae-systems","title":"ICBM Futures - Program Manager","posted":"2026-12-11","firstSeen":"2026-12-03","pay":{"min":120874,"max":205486,"per":"year"},"url":"https://jobs.baesystems.com/global/en/job/133897BR/ICBM-Futures-Program-Manager"},
  {"employer":"bae-systems","title":"Associate Project Manager (SAP IT Infrastructure)","posted":"2026-12-16","firstSeen":"2026-12-17","url":"https://jobs.baesystems.com/global/en/job/133724BR/Associate-Project-Manager-SAP-IT-Infrastructure"},
  {"employer":"boeing","title":"Retrofit & Repair Tech Spec (Retrofit & Repair)","firstSeen":"2026-12-22","url":"https://jobs.boeing.com/job/hill-air-force-base/retrofit-and-repair-tech-spec-retrofit-and-repair/185/104940320384","new":true},
