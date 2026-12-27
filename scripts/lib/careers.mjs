@@ -165,7 +165,8 @@ export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
     }
     return robotsCache.get(origin);
   }
-  async function politeFetch(url, { method = 'GET', body, json = false, headers = {} } = {}) {
+  // binary: true returns a Buffer (for files such as .docx), not text.
+  async function politeFetch(url, { method = 'GET', body, json = false, binary = false, headers = {} } = {}) {
     const u = new URL(url);
     const robots = await rulesFor(u.origin);
     if (robots.busy) throw Object.assign(new Error('HTTP 429'), { name: 'HttpError' });
@@ -180,6 +181,7 @@ export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
       res.body?.cancel?.();
       throw Object.assign(new Error(`HTTP ${res.status}`), { name: 'HttpError' });
     }
+    if (binary) return Buffer.from(await res.arrayBuffer());
     return json ? res.json() : res.text();
   }
   // For a second pass: forget robots.txt answers that were 429, report time left, and wait politely.

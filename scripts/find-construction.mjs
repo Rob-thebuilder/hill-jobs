@@ -4,6 +4,8 @@
 //   - USAspending.gov public API: construction contracts (PSC groups Y and Z) performed at Hill, ZIP 84056.
 //   - SAM.gov Opportunities API: construction notices at Hill (future work). Only with SAM_API_KEY set.
 //   - News feeds (RSS or Atom) in data/construction-sources.json: stories that mention Hill and building.
+//   - MIDA board notices (Falcon Hill) on Utah's Public Notice Website: new meetings and files, the
+//     Falcon Hill agenda lines, and the Falcon Hill part of Word (.docx) minutes.
 // Dollar amounts are removed from everything before the report is written: the issue is public, and
 // contract values never go on the site (test/no-contract-dollars.test.mjs).
 // Node 20+ built-ins only.
@@ -13,6 +15,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { inflateRawSync } from 'node:zlib';
 import { makeClient, decode } from './lib/careers.mjs';
 import { redactAmounts, usaspendingBodies } from './find-employers.mjs';
 
@@ -124,6 +127,162 @@ export function matchCards(item, watch = {}) {
   return Object.entries(watch).filter(([, words]) => words.some((w) => t.includes(w.toLowerCase()))).map(([id]) => id);
 }
 
+// ---------- MIDA board (Falcon Hill): meeting notices on Utah's Public Notice Website ----------
+// The Military Installation Development Authority runs Falcon Hill. Its notices carry the agenda, and
+// files (packet, project area updates, minutes) are added to the same notice as they come out. Word
+// minutes (.docx) are read with zlib; PDFs can't be read with Node built-ins, so they are only linked.
+// MIDA also runs a project area near Deer Valley, so only the Falcon Hill part of the minutes is quoted.
+
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const pad = (n) => String(n).padStart(2, '0');
+
+/** The first date in some text, as YYYY-MM-DD: 2026/12/15, 2026.12.15, 12/15/2026 or December 15, 2026. */
+export function findDate(text) {
+  const s = String(text || '');
+  const ymd = /\b(20\d\d)[/.-](\d{1,2})[/.-](\d{1,2})\b/.exec(s);
+  const mdyNum = /\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/.exec(s);
+  const named = new RegExp(`\\b(${MONTHS.join('|')})\\s+(\\d{1,2}),?\\s+(20\\d\\d)\\b`, 'i').exec(s);
+  const found = [
+    ymd && { at: ymd.index, v: `${ymd[1]}-${pad(ymd[2])}-${pad(ymd[3])}` },
+    mdyNum && { at: mdyNum.index, v: `${mdyNum[3]}-${pad(mdyNum[1])}-${pad(mdyNum[2])}` },
+    named && { at: named.index, v: `${named[3]}-${pad(MONTHS.indexOf(named[1].toLowerCase()) + 1)}-${pad(named[2])}` },
+  ].filter(Boolean).sort((a, b) => a.at - b.at);
+  return found[0]?.v || '';
+}
+
+/** Every link on a page: [{ url (absolute), text, at (index in the html), end }]. */
+function links(html, base) {
+  return [...String(html).matchAll(/<a\b[^>]*?\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)].flatMap((m) => {
+    try {
+      return [{ url: new URL(m[1].replace(/&amp;/g, '&'), base).href, text: decode(m[2]), at: m.index, end: m.index + m[0].length }];
+    } catch {
+      return [];
+    }
+  });
+}
+
+/** The page as lines of plain text (block tags end a line). */
+export function pageLines(html) {
+  return String(html)
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<br\s*\/?>|<\/(p|div|li|tr|td|th|dd|dt|h\d|section|article)>/gi, '\n')
+    .split('\n').map(decode).filter(Boolean);
+}
+
+const PMN_NOTICE = /^https:\/\/(?:www|secure)\.utah\.gov\/pmn\/sitemap\/notice\/(\d+)\.html$/;
+const PMN_FILE = /^https:\/\/(?:www|secure)\.utah\.gov\/pmn\/files\/(\d+)\.([a-z0-9]+)$/i;
+
+/** Board meetings listed on a public body's page, newest first as the page lists them: [{ id, url, title, date }]. */
+export function midaMeetings(html, pageUrl) {
+  const all = links(html, pageUrl).filter((l) => PMN_NOTICE.test(l.url));
+  const seen = new Set();
+  const out = [];
+  all.forEach((l, i) => {
+    const id = PMN_NOTICE.exec(l.url)[1];
+    if (seen.has(id)) return;
+    seen.add(id);
+    // The meeting's date is in the link or in the text between it and the next notice.
+    const after = decode(String(html).slice(l.end, all[i + 1]?.at ?? l.end + 600));
+    const title = l.text || 'Board meeting';
+    if (!/meeting/i.test(title) || /schedule/i.test(title)) return; // not the yearly schedule notice
+    out.push({ id, url: l.url, title: title.slice(0, 120), date: findDate(l.text) || findDate(after) });
+  });
+  return out;
+}
+
+/** One notice page: its files (no audio) and the agenda lines that name Falcon Hill or a city by the base. */
+export function midaNotice(html, pageUrl, cfg) {
+  const files = [];
+  for (const l of links(html, pageUrl)) {
+    const m = PMN_FILE.exec(l.url);
+    if (!m || files.some((f) => f.id === m[1]) || /^(m4a|mp3|mp4|wav)$/i.test(m[2])) continue;
+    files.push({ id: m[1], url: l.url, ext: m[2].toLowerCase(), name: (l.text || `File ${m[1]}`).slice(0, 120) });
+  }
+  const agendaRe = new RegExp(cfg.agendaPattern, 'i');
+  const agenda = pageLines(html).filter((t) => agendaRe.test(t) && t.length <= 400).slice(0, cfg.maxAgendaLines ?? 8);
+  const date = findDate(files.map((f) => f.name).join(' ')) || findDate(pageLines(html).join('\n'));
+  return { files, agenda: [...new Set(agenda)], date };
+}
+
+/** The text of word/document.xml in a .docx (a zip file), read with zlib. Returns paragraphs. */
+export function docxParagraphs(buf, maxBytes = 20 * 1024 * 1024) {
+  const b = Buffer.from(buf);
+  let eocd = -1;
+  for (let i = b.length - 22; i >= Math.max(0, b.length - 65_557); i--) if (b.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('not a .docx (zip) file');
+  const count = b.readUInt16LE(eocd + 10);
+  let p = b.readUInt32LE(eocd + 16);
+  for (let n = 0; n < count && p + 46 <= b.length; n++) {
+    if (b.readUInt32LE(p) !== 0x02014b50) break;
+    const method = b.readUInt16LE(p + 10);
+    const size = b.readUInt32LE(p + 20);
+    const full = b.readUInt32LE(p + 24);
+    const nameLen = b.readUInt16LE(p + 28);
+    const skip = nameLen + b.readUInt16LE(p + 30) + b.readUInt16LE(p + 32);
+    const local = b.readUInt32LE(p + 42);
+    const name = b.toString('utf8', p + 46, p + 46 + nameLen);
+    p += 46 + skip;
+    if (name !== 'word/document.xml') continue;
+    if (full > maxBytes) throw new Error('minutes file too large');
+    const start = local + 30 + b.readUInt16LE(local + 26) + b.readUInt16LE(local + 28);
+    const raw = b.subarray(start, start + size);
+    const xml = (method === 8 ? inflateRawSync(raw, { maxOutputLength: maxBytes }) : raw).toString('utf8');
+    return [...xml.matchAll(/<w:p[\s>][\s\S]*?<\/w:p>/g)]
+      .map((m) => decode([...m[0].matchAll(/<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>/g)].map((t) => t[1]).join('')))
+      .filter(Boolean);
+  }
+  throw new Error('no word/document.xml in the file');
+}
+
+/** Lines from the Falcon Hill part of the minutes that say something about building, leasing or opening. */
+export function minutesLines(paragraphs, cfg) {
+  const start = new RegExp(cfg.sectionStart, 'i');
+  const end = new RegExp(cfg.sectionEnd, 'i');
+  const keep = new RegExp(cfg.linePattern, 'i');
+  const out = [];
+  let inside = false;
+  for (const p of paragraphs) {
+    if (end.test(p)) inside = false;
+    else if (start.test(p)) inside = true;
+    if (inside && keep.test(p) && !end.test(p)) out.push(p.length > 300 ? `${p.slice(0, 297)}...` : p);
+  }
+  return [...new Set(out)].slice(0, cfg.maxLines ?? 10);
+}
+
+/**
+ * Meetings with something not reported before (the meeting itself, or a file added since).
+ * Returns { items, keys }: keys are every meeting and file key to remember.
+ */
+export async function fromMida(cfg, client, prev = {}, today = new Date()) {
+  const meetings = midaMeetings(await client(cfg.url), cfg.url);
+  if (!meetings.length) throw new Error('no meetings found on the page (has its layout changed?)');
+  const since = iso(new Date(today.getTime() - (cfg.days ?? 75) * DAY));
+  const items = [];
+  const keys = [];
+  for (const m of meetings.slice(0, cfg.maxMeetings ?? 6)) {
+    if (m.date && m.date < since) continue;
+    const notice = midaNotice(await client(m.url), m.url, cfg);
+    const date = m.date || notice.date;
+    if (date && date < since) continue;
+    const key = `mida:${m.id}`;
+    const newFiles = notice.files.filter((f) => !(`mida-file:${f.id}` in prev));
+    keys.push(key, ...notice.files.map((f) => `mida-file:${f.id}`));
+    if (key in prev && !newFiles.length) continue;
+    let lines = [];
+    let minutesError = null;
+    for (const f of newFiles.filter((x) => x.ext === 'docx' && /minutes/i.test(x.name))) {
+      try {
+        lines.push(...minutesLines(docxParagraphs(await client(f.url, { binary: true })), cfg));
+      } catch (err) {
+        minutesError = `${f.name}: ${err.message}`;
+      }
+    }
+    lines = [...new Set(lines)].slice(0, cfg.maxLines ?? 10);
+    items.push({ key, isNew: !(key in prev), date, who: cfg.name, text: m.title, url: m.url, agenda: notice.agenda, files: newFiles, lines, minutesError });
+  }
+  return { items, keys };
+}
+
 // ---------- memory between runs ----------
 
 const STATE_RE = /<!-- construction-watch-state (\{[\s\S]*?\}) -->/;
@@ -155,7 +314,28 @@ export function nextState(prev, fresh, date) {
 const cell = (s) => redactAmounts(s).replace(/[<>]/g, '').replace(/([|[\]\\`*_])/g, '\\$1').replace(/@/g, '&#64;').replace(/\s+/g, ' ').trim();
 const linkCell = (url) => (safeLink(url) ? `[open](${url})` : '(link left out: its address states an amount)');
 
-export function renderReport({ contracts = [], notices = [], news = [], samOn = false, failed = {}, watch = {}, date, state = {} }) {
+// Only links to Utah's Public Notice Website, and file names can't add markup.
+const pmnLink = (label, url) => {
+  const text = cell(String(label).replace(/[[\]()]/g, ' '));
+  return PMN_NOTICE.test(url) || PMN_FILE.test(url) ? `[${text}](${url})` : text;
+};
+
+function midaSection(meetings, watch) {
+  if (!meetings.length) return 'Nothing new.';
+  return meetings.map((m) => {
+    const files = m.files.map((f) => pmnLink(f.name, f.url));
+    const cards = matchCards({ text: [m.text, ...m.agenda, ...m.lines].join(' ') }, watch);
+    return [
+      `**${m.date || '?'}: ${cell(m.text)}** (${pmnLink(m.isNew ? 'notice, new' : 'notice', m.url)})${cards.length ? ` · about ${cards.map((c) => `\`${c}\``).join(', ')}` : ''}`,
+      ...(m.agenda.length ? ['- Agenda items naming Falcon Hill or a city by the base:', ...m.agenda.map((t) => `  - ${cell(t)}`)] : []),
+      ...(files.length ? [`- New files: ${files.join(' · ')}`] : []),
+      ...(m.lines.length ? ['- From the draft minutes, Falcon Hill part (check against the file before using it):', ...m.lines.map((t) => `  - ${cell(t)}`)] : []),
+      ...(m.minutesError ? [`- Couldn't read the minutes: ${cell(m.minutesError)}`] : []),
+    ].join('\n');
+  }).join('\n\n');
+}
+
+export function renderReport({ contracts = [], notices = [], news = [], mida = [], samOn = false, failed = {}, watch = {}, date, state = {} }) {
   const table = (rows, head, row) => (rows.length ? `${head}\n${rows.map(row).join('\n')}` : 'Nothing new.');
   const cards = (i) => matchCards(i, watch).map((id) => `\`${id}\``).join(', ') || '–';
   const failures = Object.entries(failed);
@@ -166,6 +346,10 @@ export function renderReport({ contracts = [], notices = [], news = [], samOn = 
     '',
     `## News (${news.length})`,
     table(news, '| Date | Source | Headline | About card | Link |\n|---|---|---|---|---|', (i) => `| ${i.date || '?'} | ${cell(i.who)} | ${cell(i.text)} | ${cards(i)} | ${linkCell(i.url)} |`),
+    '',
+    `## MIDA board: Falcon Hill (${mida.length})`,
+    "The Military Installation Development Authority runs Falcon Hill. New meetings and files from its notices on Utah's Public Notice Website. Project news is usually in the \"Project Area Updates\" file or the minutes; PDFs are linked, not read. A building's tenant needs a first-party source before it goes on a card.",
+    midaSection(mida, watch),
     '',
     `## New construction contracts at Hill (${contracts.length})`,
     'From USAspending.gov, which publishes Defense contracts about 90 days late. Builders and repair work, not new employers: a big one often means a new building is coming.',
@@ -213,6 +397,18 @@ async function main() {
     }
   }
 
+  const prevPath = arg('--prev');
+  const prev = prevPath ? readState(await readFile(prevPath, 'utf8').catch(() => '')) : {};
+
+  let mida = { items: [], keys: [] };
+  if (cfg.mida) {
+    try {
+      mida = await fromMida(cfg.mida, client, prev, today);
+    } catch (err) {
+      failed[cfg.mida.name] = err.message;
+    }
+  }
+
   let news = [];
   for (const f of cfg.feeds || []) {
     try {
@@ -224,20 +420,18 @@ async function main() {
   // The same story can come from two feeds.
   news = [...new Map(news.map((i) => [i.key, i])).values()].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-  const prevPath = arg('--prev');
-  const prev = prevPath ? readState(await readFile(prevPath, 'utf8').catch(() => '')) : {};
   const fresh = (list) => list.filter((i) => !(i.key in prev));
-  const out = { contracts: fresh(contracts), notices: fresh(notices), news: fresh(news) };
+  const out = { contracts: fresh(contracts), notices: fresh(notices), news: fresh(news), mida: mida.items };
   const date = iso(today);
-  const total = out.contracts.length + out.notices.length + out.news.length;
-  const state = nextState(prev, [...out.contracts, ...out.notices, ...out.news], date);
+  const total = out.contracts.length + out.notices.length + out.news.length + out.mida.length;
+  const state = nextState(prev, [...out.contracts, ...out.notices, ...out.news, ...mida.keys.map((k) => ({ key: k }))], date);
   const report = renderReport({ ...out, samOn: !!key, failed, watch: cfg.watch, date, state });
   if (arg('--report')) await writeFile(arg('--report'), report + '\n');
   if (arg('--count')) await writeFile(arg('--count'), `${total}\n`);
   console.log(report);
-  console.log(`\n${total} new: ${out.news.length} news, ${out.contracts.length} contracts, ${key ? `${out.notices.length} SAM.gov notices` : 'SAM.gov off'}; ${Object.keys(failed).length} source(s) failed`);
+  console.log(`\n${total} new: ${out.news.length} news, ${out.mida.length} MIDA meetings, ${out.contracts.length} contracts, ${key ? `${out.notices.length} SAM.gov notices` : 'SAM.gov off'}; ${Object.keys(failed).length} source(s) failed`);
   // Every source failing means the report says nothing useful: fail the run so it shows up red.
-  const sources = 1 + (key ? 1 : 0) + (cfg.feeds || []).length;
+  const sources = 1 + (key ? 1 : 0) + (cfg.mida ? 1 : 0) + (cfg.feeds || []).length;
   if (Object.keys(failed).length === sources) process.exit(1);
 }
 
