@@ -9,7 +9,7 @@ A static site that helps people get a job at Hill Air Force Base, Utah: contract
 - **Local only:** Hill AFB and the area defined in `data/locations.json`. No nationwide jobs or fairs. Logan doesn't count as local; the only exceptions are USU's A&P program and the USU Spring STEM Career Fair.
 - **Employers:** a real Hill workforce, plus at least one Hill-area job open today on the company's own careers board. No staffing agencies, construction crews or supply-only firms, and no jobs that depend on a contract the company hasn't won.
 - **Job requirements stay off employer pages.** They vary by position, so send people to the posting.
-- **Money:** no contract values and no pay tables. The only dollar figures allowed are pay ranges from an employer's own posting, on that opening. Contract numbers and construction contract winners stay out of the site and out of this public repo.
+- **Money:** no contract values and no pay tables. The only dollar figures allowed are pay ranges from an employer's own posting, on that opening. Contract numbers and construction contract winners stay off the site. They're fine in the weekly Construction watch and Employer leads issues, which list public federal records for review, but dollar figures stay out of those too.
 - **Free for job seekers, always.** Every employer is listed free, A–Z. No pay-to-rank. Any sponsor is labeled and kept apart from listings.
 
 ## Writing
