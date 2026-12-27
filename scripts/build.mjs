@@ -1224,7 +1224,6 @@ ${payOptions}
     note: hiringReportStatus(site) === 'live' ? `${note} <a href="../hiring-report/">See who's posting the most this month</a>.` : note,
     list,
     signup: n ? renderTypeSignup(site, 'openings', '../') : '',
-    gotHired: renderGotHired(site),
   });
 }
 
@@ -1733,7 +1732,8 @@ export function renderSignupFooter(site, prefix = './') {
 export function renderSignupCard(site, placement, prefix = '../', employerCount = 0, { follow = false } = {}) {
   if (!newsletterReady(site)) return '';
   const openings = employerCount ? `New job openings from ${employerCount} employers near Hill` : 'New job openings near Hill';
-  const title = follow ? "Follow what's happening at Hill" : 'Get Hill jobs and news every Tuesday';
+  // One name for the email everywhere (Dec 27, 2026): "the Tuesday email". `follow` only changes the lines.
+  const title = 'Get the Tuesday email';
   const lines = follow
     ? ['One building project each week: what it is and when it opens', `${openings}, for you or someone you know`, 'Job fairs and hiring events coming up']
     : [openings, "What's being built at Hill, and the jobs it brings", 'Job fairs and hiring events coming up'];
@@ -1743,7 +1743,7 @@ export function renderSignupCard(site, placement, prefix = '../', employerCount 
 ${lines.map((l) => `      <li>${l}</li>`).join('\n')}
     </ul>
     <p class="signup-card-row"><a class="btn-signup" href="${esc(subscribeLink(site, placement))}" target="_blank" rel="noopener" data-signup="${esc(placement)}">Sign Up Free <span aria-hidden="true">→</span><span class="sr-only"> (opens in new tab)</span></a></p>
-    <p class="signup-fine">One email a week${follow ? ', on Tuesdays' : ''}. Free, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
+    <p class="signup-fine">One email a week, on Tuesdays. Free, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
   </section>
 `;
 }
@@ -1782,13 +1782,13 @@ export function renderTypeSignup(site, placement, prefix = '../', type = null) {
     <div class="signup-card-head"><img class="signup-card-logo" src="${prefix}assets/favicon.svg" alt="" width="52" height="52"><h2 id="type-signup-title">${esc(title)}</h2></div>
     <p class="type-signup-lead">${esc(lead)}</p>
     <p class="signup-card-row"><a class="btn-signup" href="${esc(subscribeLink(site, placement))}" target="_blank" rel="noopener" data-signup="${esc(placement)}">Sign Up Free <span aria-hidden="true">→</span><span class="sr-only"> (opens in new tab)</span></a></p>
-    <p class="signup-fine">One email a week. Free, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
+    <p class="signup-fine">One email a week, on Tuesdays. Free, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
   </section>
 `;
 }
 
 /**
- * "Got hired?" block (Openings and Career moves): keep the email coming, and offer to answer a job
+ * "Got hired?" block (Career moves only since Dec 27, 2026; it was also on Openings): keep the email coming, and offer to answer a job
  * seeker's question. Offers arrive through the About page's form as "I work at Hill and can help a job seeker".
  */
 export function renderGotHired(site, prefix = '../') {
@@ -2078,7 +2078,7 @@ const PRIVACY_CONTACT = `
 `;
 
 // Change this whenever the privacy page's wording changes.
-export const PRIVACY_UPDATED = 'December 17, 2026';
+export const PRIVACY_UPDATED = 'December 27, 2026';
 
 const CONNECT_LINK = `the <a href="../#contact-form">Contact Us form</a> on the home page`;
 
@@ -2086,7 +2086,7 @@ const CONNECT_LINK = `the <a href="../#contact-form">Contact Us form</a> on the 
 function privacyNewsletter(contactOn) {
   const ask = contactOn ? `write to us through ${CONNECT_LINK}, or reply to any email` : 'reply to any email';
   return `
-  <h2>The weekly email (optional)</h2>
+  <h2>The Tuesday email (optional)</h2>
   <ul>
     <li><strong>What's kept:</strong> your email address. When you sign up from this site, beehiiv also notes which page you came from.</li>
     <li><strong>Who keeps it:</strong> <a href="https://www.beehiiv.com/privacy" rel="noopener">beehiiv</a>, the email service that runs the signup page, stores the list and sends the email. Work At Hill never sells, rents or shares your address.</li>
