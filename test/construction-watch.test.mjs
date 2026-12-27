@@ -2,8 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { deflateRawSync } from 'node:zlib';
 import {
   constructionBody, fromUsaspending, samUrl, samItems, parseFeed, newsItems, matchCards, readState, nextState, renderReport,
+  findDate, midaMeetings, midaNotice, docxParagraphs, minutesLines, fromMida,
 } from '../scripts/find-construction.mjs';
 
 const read = async (rel) => JSON.parse(await readFile(new URL(`../${rel}`, import.meta.url), 'utf8'));
@@ -102,6 +104,119 @@ test('the public issue: no dollar figures, no links whose address states an amou
   assert.match(md, /SAM\.gov notices .* `SAM_API_KEY` Actions secret/);
   assert.match(md, /## Sources that failed\n- Utah Business feed: HTTP 403/);
   assert.deepEqual(readState(md), { 'usa:W1': '2026-12-07' });
+});
+
+// ---------- MIDA board (Falcon Hill) ----------
+
+const BODY_URL = 'https://www.utah.gov/pmn/sitemap/publicbody/1077.html';
+const BODY_HTML = `<html><body><h1>MIDA Board</h1>
+<h2>Upcoming Notices</h2>
+<div><a href="/pmn/sitemap/notice/1130865.html">NOTICE OF ANNUAL MEETING SCHEDULE FOR 2027</a> 2027/01/01 12:01 AM</div>
+<div><a href="/pmn/sitemap/notice/1129759.html">MIDA Board Meeting</a> 2026/12/15 09:00 AM</div>
+<h2>Past Notices</h2>
+<div><a href="https://www.utah.gov/pmn/sitemap/notice/1121611.html">MIDA Board Meeting</a> 2026/11/10 09:30 AM</div>
+<div><a href="/pmn/sitemap/notice/1117157.html">MIDA Board Meeting</a> 2026/10/22 09:00 AM</div>
+<div><a href="/pmn/sitemap/notice/1000001.html">MIDA Board Meeting</a> 2026/06/01 09:00 AM</div>
+<div><a href="https://evil.example/pmn/sitemap/notice/9.html">MIDA Board Meeting</a></div>
+</body></html>`;
+const noticeHtml = (id, date, extra = '') => `<html><body><h1>MIDA Board Meeting</h1>
+<p>Event Start Date &amp; Time: ${date}</p>
+<ol><li>Review and approval of minutes</li><li>Resolution 2026-31: Davis County funding for the Falcon Hill South End Frontage Road Project</li>
+<li>Resolution 2026-26: Military Recreation Facility Project Area fees</li></ol>
+<a href="/pmn/files/${id}1.pdf">${date.replaceAll('/', '.')} MIDA Board Meeting Packet.pdf</a>
+<a href="/pmn/files/${id}2.m4a">Audio Recording.m4a</a>
+<a href="https://evil.example/pmn/files/3.pdf">Not the state's file</a>
+${extra}</body></html>`;
+
+// A tiny .docx: a zip holding word/document.xml, compressed the way Word does (deflate).
+function docx(paragraphs) {
+  const xml = Buffer.from(`<?xml version="1.0"?><w:document><w:body>${paragraphs.map((p) => `<w:p><w:r><w:t xml:space="preserve">${p}</w:t></w:r></w:p>`).join('')}</w:body></w:document>`);
+  const data = deflateRawSync(xml);
+  const name = Buffer.from('word/document.xml');
+  const local = Buffer.alloc(30);
+  local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(8, 8); local.writeUInt32LE(data.length, 18); local.writeUInt32LE(xml.length, 22); local.writeUInt16LE(name.length, 26);
+  const central = Buffer.alloc(46);
+  central.writeUInt32LE(0x02014b50, 0); central.writeUInt16LE(8, 10); central.writeUInt32LE(data.length, 20); central.writeUInt32LE(xml.length, 24); central.writeUInt16LE(name.length, 28); central.writeUInt32LE(0, 42);
+  const cdStart = local.length + name.length + data.length;
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(1, 8); end.writeUInt16LE(1, 10); end.writeUInt32LE(central.length + name.length, 12); end.writeUInt32LE(cdStart, 16);
+  return Buffer.concat([local, name, data, central, name, end]);
+}
+const MINUTES = [
+  'Minutes of the MIDA Board, October 22, 2026',
+  'Falcon Hill Project Area update',
+  'Footings are in the ground for the 6-story, 275,000 sq. ft. tower at the Roy Innovation Center, targeting delivery in April 2028.',
+  'The board thanked staff.',
+  'Phase 1 (54,000 sq. ft.) is expected to be 100% leased by yearend. Budget about $7.27 million.',
+  'Military Recreation Facility Project Area update',
+  'The hotel construction is on schedule.',
+];
+
+test('MIDA: dates in the forms the notices use', () => {
+  assert.equal(findDate('MIDA Board Meeting 2026/12/15 09:00 AM'), '2026-12-15');
+  assert.equal(findDate('2026.10.22 MIDA Board Meeting Packet.pdf'), '2026-10-22');
+  assert.equal(findDate('Posted October 20, 2026; meeting 2026/10/22'), '2026-10-20', 'the first date in the text');
+  assert.equal(findDate('on 1/5/2027'), '2027-01-05');
+  assert.equal(findDate('no date'), '');
+});
+
+test('MIDA: meetings from the board page, without the yearly schedule or links off the state site', () => {
+  const m = midaMeetings(BODY_HTML, BODY_URL);
+  assert.deepEqual(m.map((x) => [x.id, x.date]), [['1129759', '2026-12-15'], ['1121611', '2026-11-10'], ['1117157', '2026-10-22'], ['1000001', '2026-06-01']]);
+  assert.equal(m[0].url, 'https://www.utah.gov/pmn/sitemap/notice/1129759.html');
+});
+
+test('MIDA: a notice gives its files (no audio, state site only) and the Falcon Hill agenda lines', () => {
+  const n = midaNotice(noticeHtml('55', '2026/12/15'), 'https://www.utah.gov/pmn/sitemap/notice/1129759.html', cfg.mida);
+  assert.deepEqual(n.files.map((f) => [f.url, f.ext]), [['https://www.utah.gov/pmn/files/551.pdf', 'pdf']]);
+  assert.deepEqual(n.agenda, ['Resolution 2026-31: Davis County funding for the Falcon Hill South End Frontage Road Project']);
+  assert.equal(n.date, '2026-12-15');
+});
+
+test('MIDA: Word minutes are read, and only the Falcon Hill part is kept', () => {
+  const paras = docxParagraphs(docx(MINUTES));
+  assert.equal(paras.length, MINUTES.length);
+  const lines = minutesLines(paras, cfg.mida);
+  assert.equal(lines.length, 2);
+  assert.match(lines[0], /^Footings are in the ground/);
+  assert.match(lines[1], /^Phase 1/);
+  assert.ok(!lines.some((l) => /hotel|thanked/.test(l)), 'not the Deer Valley part, not lines about nothing');
+  assert.throws(() => docxParagraphs(Buffer.from('not a zip')), /not a \.docx/);
+});
+
+test('MIDA: new meetings and files once each, minutes quoted, old meetings skipped; the issue has no dollar figures', async () => {
+  const pages = {
+    [BODY_URL]: BODY_HTML,
+    'https://www.utah.gov/pmn/sitemap/notice/1129759.html': noticeHtml('91', '2026/12/15'),
+    'https://www.utah.gov/pmn/sitemap/notice/1121611.html': noticeHtml('92', '2026/11/10'),
+    'https://www.utah.gov/pmn/sitemap/notice/1117157.html': noticeHtml('93', '2026/10/22', '<a href="/pmn/files/934.docx">2026.10.22 MIDA Board Meeting Minutes DRAFT.docx</a>'),
+  };
+  const asked = [];
+  const client = async (url, opts = {}) => {
+    asked.push(url);
+    if (url.endsWith('.docx')) { assert.equal(opts.binary, true); return docx(MINUTES); }
+    if (!(url in pages)) throw new Error(`unexpected ${url}`);
+    return pages[url];
+  };
+  const when = new Date('2026-12-28T15:00:00Z');
+  // The December meeting and its packet were reported last week; November's packet too. October is new.
+  const prev = { 'mida:1129759': '2026-12-21', 'mida-file:911': '2026-12-21', 'mida:1121611': '2026-12-21', 'mida-file:921': '2026-12-21' };
+  const { items, keys } = await fromMida(cfg.mida, client, prev, when);
+  assert.deepEqual(items.map((i) => i.key), ['mida:1117157']);
+  assert.ok(!asked.some((u) => u.includes('1000001')), 'June is outside the window: not opened');
+  assert.deepEqual(items[0].files.map((f) => f.ext), ['pdf', 'docx']);
+  assert.equal(items[0].lines.length, 2);
+  assert.ok(keys.includes('mida-file:934') && keys.includes('mida:1129759'));
+
+  const md = renderReport({ date: '2026-12-28', mida: items, watch: cfg.watch, state: {} });
+  assert.match(md, /## MIDA board: Falcon Hill \(1\)/);
+  assert.match(md, /\*\*2026-10-22: MIDA Board Meeting\*\* \(\[notice, new\]\(https:\/\/www\.utah\.gov\/pmn\/sitemap\/notice\/1117157\.html\)\) · about `northrop-legacy-building`/);
+  assert.match(md, /\[2026\.10\.22 MIDA Board Meeting Minutes DRAFT\.docx\]\(https:\/\/www\.utah\.gov\/pmn\/files\/934\.docx\)/);
+  assert.match(md, /Footings are in the ground/);
+  assert.ok(!/\$\s?\d|\d\s?(million|billion)\b/i.test(md), md);
+  assert.ok(!md.includes('evil.example'));
+
+  await assert.rejects(fromMida(cfg.mida, async () => '<html>new layout</html>', {}, when), /no meetings found/);
 });
 
 test('memory: an item is new only once, and entries older than a year are dropped', () => {
