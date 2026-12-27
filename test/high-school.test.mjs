@@ -10,7 +10,7 @@ const html = renderTraining(site, await read('templates/training.html'), file);
 const section = html.match(/<section id="high-school"[\s\S]*?<\/section>/)?.[0] || '';
 const lead = html.match(/<p class="guide-lead">[\s\S]*?<\/p>/)?.[0] || '';
 
-test('high school programs have their own section, outside both paths and before Paying for training', () => {
+test('high school programs have their own section, outside both paths and before Training costs and funding', () => {
   const keys = Object.keys(TRAINING_SECTIONS);
   assert.ok(keys.indexOf('high-school') >= 0 && keys.indexOf('high-school') < keys.indexOf('funding'));
   assert.ok(!Object.values(TRAINING_GROUPS).some(([, , k]) => k.includes('high-school')));

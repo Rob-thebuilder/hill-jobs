@@ -36,7 +36,7 @@ test('no tuition figures are shown for the degree programs', () => {
   for (const t of file.training.filter((x) => x.section === 'degrees')) assert.ok(!/\$/.test(t.cost || ''), t.id);
 });
 
-test('SMART is under Paying for training, sourced from a .mil page', () => {
+test('SMART is under Training costs and funding, sourced from a .mil page', () => {
   const smart = file.training.find((t) => t.id === 'smart-scholarship');
   assert.equal(smart.section, 'funding');
   assert.match(smart.sourceUrl, /\.mil\//);

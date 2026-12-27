@@ -548,7 +548,7 @@
     {
       "id": "dws-training-funds",
       "section": "funding",
-      "name": "Help paying for training",
+      "name": "Workforce Services training funds",
       "provider": "Utah Department of Workforce Services",
       "city": "Clearfield and Ogden job centers",
       "length": null,
@@ -578,7 +578,7 @@
     {
       "id": "davis-high-school",
       "section": "funding",
-      "name": "Free tuition for high school students",
+      "name": "High school students: free tuition",
       "provider": "Davis Technical College and Ogden-Weber Technical College",
       "city": "Kaysville and Ogden",
       "length": null,
@@ -593,7 +593,7 @@
     {
       "id": "af-cool",
       "section": "funding",
-      "name": "Air Force COOL for enlisted Airmen and Guardians",
+      "name": "Air Force COOL: enlisted Airmen and Guardians",
       "provider": "Department of the Air Force",
       "city": "Online (Air Force Virtual Education Center)",
       "length": null,

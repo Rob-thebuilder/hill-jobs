@@ -90,7 +90,7 @@
     {
       "id": "disability",
       "label": "Have a disability",
-      "title": "Job seekers with disabilities",
+      "title": "Job seekers who have a disability",
       "intro": "A special federal hiring path, your rights when you apply, and free help in Utah.",
       "items": [
         { "ref": "guide:disability", "note": "Schedule A, the proof-of-disability letter, asking for accommodations, and what contractors can ask." },

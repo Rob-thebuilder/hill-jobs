@@ -59,7 +59,7 @@ test('bad refs, ids and hrefs are caught', () => {
 });
 
 test('refs resolve to the right place, with the item\'s own description as the default note', () => {
-  assert.deepEqual(resolveRef('guide:applying', ctx), { href: 'how-hiring-works/#applying', title: 'Applying for a federal job, step by step', note: 'From the guide to how hiring at Hill works.' });
+  assert.deepEqual(resolveRef('guide:applying', ctx), { href: 'how-hiring-works/#applying', title: 'How to apply to a federal job', note: 'From the guide to how hiring at Hill works.' });
   assert.equal(resolveRef('resource:hill-mfrc', ctx).href, '?tab=resume#r-hill-mfrc');
   assert.equal(resolveRef('training-section:funding', ctx).href, 'get-trained/#funding');
   assert.equal(resolveRef('openings:internships-entry', ctx).href, 'openings/?type=internships-entry');

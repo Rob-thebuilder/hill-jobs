@@ -987,7 +987,7 @@ ${related.map((r) => `      <li><a href="../${esc(r.id)}/">${esc(r.name)} jobs</
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: site.siteName, item: `${root}/` },
-      { '@type': 'ListItem', position: 2, name: 'Jobs by type', item: `${root}/jobs/` },
+      { '@type': 'ListItem', position: 2, name: 'Job types', item: `${root}/jobs/` },
       { '@type': 'ListItem', position: 3, name: `${t.name} jobs`, item: canonical },
     ],
   }).replace(/</g, '\\u003c');
@@ -1304,7 +1304,7 @@ ${ranked.map(({ e, n: k }) => `      <li><a href="../openings/?employer=${encode
 
 // ---------- Start here (/start/<id>/) ----------
 
-const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained for a Job at Hill'], 'get-trained-trades': ['get-trained/#trades', 'Get Trained: skilled trades schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], news: ['news/', 'News: hiring and growth at Hill'], employers: ['employers/', 'Hill AFB Contractors and Employers'], jobs: ['jobs/', 'Jobs by type'] };
+const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained for a Job at Hill'], 'get-trained-trades': ['get-trained/#trades', 'Get Trained: skilled trades schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], news: ['news/', 'News: hiring and growth at Hill'], employers: ['employers/', 'Hill AFB Contractors and Employers'], jobs: ['jobs/', 'Job types'] };
 
 /** Section titles of the hiring guide, from its template: { id: title }. */
 export function guideSections(guideTemplate) {
@@ -1502,7 +1502,7 @@ ${list.map(item).join('\n')}
   };
   const programs = missions?.missions?.length
     ? `\n  <section id="programs" aria-labelledby="jg-programs">
-    <h2 id="jg-programs">Or browse by program</h2>
+    <h2 id="jg-programs">Or browse programs</h2>
     <p>Looking for work on a certain aircraft or mission?</p>
     <ul class="jt-index">
 ${missions.missions.map(programItem).join('\n')}
@@ -1652,7 +1652,7 @@ ${related.map((r) => `      <li><a href="../${esc(r.id)}/">${esc(r.short)} jobs<
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: site.siteName, item: `${root}/` },
-      { '@type': 'ListItem', position: 2, name: 'Jobs by type or program', item: `${root}/jobs/` },
+      { '@type': 'ListItem', position: 2, name: 'Job types and programs', item: `${root}/jobs/` },
       { '@type': 'ListItem', position: 3, name: `${m.short} jobs`, item: canonical },
     ],
   }).replace(/</g, '\\u003c');
@@ -1700,8 +1700,8 @@ export function renderProgramsForward(site) {
 </head>
 <body>
 <main id="main" class="wrap prose">
-  <h1>Jobs by program</h1>
-  <p>Programs are now listed with jobs by type: <a href="../jobs/#programs">Jobs by type or program</a>.</p>
+  <h1>Programs</h1>
+  <p>Programs are now listed with jobs by type: <a href="../jobs/#programs">Job types and programs</a>.</p>
 </main>
 </body>
 </html>
@@ -2355,7 +2355,7 @@ export const TRAINING_SECTIONS = {
   'it-cyber': ['IT and cybersecurity', 'Many IT and cyber jobs at Hill, federal and contractor, need a DoD 8140 qualification, often a certification such as CompTIA Security+. Look up what your job role needs first, then pick a program. Davis Tech lengths are for part-time study (15 hours a week).'],
   degrees: ['Engineering and computer science degrees', "Hill's federal engineering and software groups and its defense contractors hire engineers and computer scientists with bachelor's degrees. Federal jobs have degree rules, shown first, so check them before you pick a program."],
   'high-school': ['For high school students', 'Programs only for students still in high school, run by the local school districts. You earn high school credit, and many programs also give college credit or prepare you for a certification before you graduate. Not in high school? Use the two paths above.'],
-  funding: ['Paying for training', 'Grants, state help, free tuition, military credentialing programs and scholarships, for either path.'],
+  funding: ['Training costs and funding', 'Grants, state help, free tuition, military credentialing programs and scholarships, for either path.'],
 };
 /** Job-type pages that aren't trades link to their half of Get Trained: [section, lead-in, link text]. */
 export const TRAINING_TIPS = {

@@ -52,7 +52,7 @@
     },
     {
       "id": "get-trained-funding",
-      "title": "Paying for training: grants and free tuition",
+      "title": "Training costs and funding: grants and free tuition",
       "kind": "Training",
       "path": "get-trained/#funding",
       "keywords": ["financial aid", "grant", "pell", "pell grant", "scholarship", "free tuition", "pay for school", "gi bill", "high school"]
@@ -115,7 +115,7 @@
     },
     {
       "id": "guide-applying",
-      "title": "Applying for a federal job, step by step",
+      "title": "How to apply to a federal job",
       "kind": "How hiring works",
       "path": "how-hiring-works/#h-applying",
       "keywords": ["how to apply", "apply on usajobs", "usajobs application", "questionnaire", "application status", "referred", "not referred", "who may apply", "area of consideration", "two page resume", "required documents"]
@@ -143,7 +143,7 @@
     },
     {
       "id": "guide-base",
-      "title": "Getting on base for an interview",
+      "title": "Visiting Hill to interview",
       "kind": "How hiring works",
       "path": "how-hiring-works/#h-base",
       "keywords": ["base access", "getting on base", "visitor", "visitor pass", "visitor center", "real id", "gate", "id card", "interview"]
@@ -171,7 +171,7 @@
     },
     {
       "id": "guide-disability",
-      "title": "Job seekers with disabilities: Schedule A and accommodations",
+      "title": "Job seekers who have a disability: Schedule A and accommodations",
       "kind": "How hiring works",
       "path": "how-hiring-works/#disability",
       "keywords": ["disability", "disabilities", "disabled", "schedule a", "schedule a letter", "proof of disability", "accommodation", "reasonable accommodation", "ada", "vocational rehabilitation", "voc rehab", "vr", "sppc", "selective placement", "self identify", "self-identification", "wrp", "workforce recruitment program"]

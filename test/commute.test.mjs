@@ -11,7 +11,7 @@ const html = renderGuide(site, template);
 const section = html.match(/<section id="commute"[\s\S]*?<\/section>/)?.[0] || '';
 const FS = 'https://www.hill.af.mil/About-Us/Fact-Sheets/Display/Article/837849/mass-transportation-benefit-program/';
 
-test('guide: "Getting to work at Hill" comes right after "Getting on base for an interview"', () => {
+test('guide: "Getting to work at Hill" comes right after "Visiting Hill to interview"', () => {
   assert.ok(section, 'section missing');
   assert.equal(guideSections(template).commute, 'Getting to work at Hill');
   assert.ok(html.indexOf('<section id="getting-on-base"') < html.indexOf('<section id="commute"'));
