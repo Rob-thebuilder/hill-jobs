@@ -567,7 +567,7 @@ A permanent day-by-day record of every opening the build reads, for trends ("air
   - The email subject reads "Listing request from workathill.com". The form uses the same spam guard and `/thanks/` redirect as Contact Us.
 - **Links into it (same tab):**
   - Each card's "Suggest a change" goes to `about/?topic=fix&company=<name>#update`.
-  - The "Recruiter? Add or update your company" link, at the bottom of the home page (footer, above Contact Us), goes to `about/?topic=add#update`.
+  - The "Recruiter? Add or Update Your Company" link (Title Case: `recruiter` is in `TITLE_CLASSES`), at the bottom of the home page (footer, above Contact Us), goes to `about/?topic=add#update`.
   - A short script on the About page reads `topic` and `company` and fills them in. Without JavaScript the form still works; the person picks these fields themselves.
 - **Fallback:** if `contact.web3formsKey` isn't set, the links use the optional Google Form in `site.json` → `form` (prefill URL, new tab). If neither is set, the links and the form are left out.
 - **Workflow:** a request comes in → you check it → you edit `employers.json` (or ask Claude to) → push → the site redeploys. Nothing updates on the site automatically.
@@ -606,7 +606,7 @@ Job seekers can sign up for one email a week, sent Tuesdays at 6:00 a.m. Mountai
 
 ## 7b. "Contact Us" contact form
 
-A short form at the bottom of the home page (name, email, message) for questions, ideas and corrections. Messages go to **rob@workathill.com**. Closed, it's one line, "Questions, ideas or a correction?", with a **Contact us** button that opens the form (a `<details>`). Links to `#contact-form` (About page, Privacy page) open it.
+A short form at the bottom of the home page (name, email, message) for questions, ideas and corrections. Messages go to **rob@workathill.com**. Closed, it's one line, "Questions, Ideas or a Correction?" (Title Case: `contact-toggle-text` is in `TITLE_CLASSES`), with a **Contact us** button that opens the form (a `<details>`). Links to `#contact-form` (About page, Privacy page) open it.
 
 - **Form service:** [Web3Forms](https://web3forms.com). It emails each message to the address its access key was created with, so that address never appears in the page. The free plan allows 250 messages a month.
 - **Settings:** `data/site.json` → `contact.web3formsKey`. The key is meant to be public: it can only send messages to that one inbox. Until it's set, the form is left off the page and the build prints a warning.
