@@ -47,12 +47,12 @@ export async function fromUsaspending(cfg, post, today = new Date()) {
     if (!res.page_metadata?.hasNext) break;
   }
   // A contract modified recently can have started years ago; only newly started ones are news.
+  // The company that won it is left out here, so it can't reach the public issue or the run log.
   return rows
     .filter((r) => (r['Start Date'] || '') >= windowStart && r['Recipient Name'])
     .map((r) => ({
       key: `usa:${r['Award ID'] || r.generated_internal_id}`,
       date: r['Start Date'],
-      who: r['Recipient Name'],
       text: String(r.Description || 'Construction contract').slice(0, 140),
       url: r.generated_internal_id ? `https://www.usaspending.gov/award/${encodeURIComponent(r.generated_internal_id)}` : 'https://www.usaspending.gov/search',
     }));
@@ -389,8 +389,8 @@ export function renderReport({ contracts = [], notices = [], news = [], mida = [
     midaSection(mida, watch),
     '',
     `## New construction contracts at Hill (${contracts.length})`,
-    'From USAspending.gov, which publishes Defense contracts about 90 days late. Builders and repair work, not new employers: a big one often means a new building is coming.',
-    table(contracts, '| Started | Company | What | About card | Link |\n|---|---|---|---|---|', (i) => `| ${i.date} | ${cell(i.who)} | ${cell(i.text)} | ${cards(i)} | ${linkCell(i.url)} |`),
+    'From USAspending.gov, which publishes Defense contracts about 90 days late. Builders and repair work, not new employers: a big one often means a new building is coming. The company isn\'t named, because this issue is public.',
+    table(contracts, '| Started | What | About card | Link |\n|---|---|---|---|', (i) => `| ${i.date} | ${cell(i.text)} | ${cards(i)} | ${linkCell(i.url)} |`),
     '',
     `## Upcoming construction notices (${!samOn ? 'not set up' : samChecked === null ? 'not read' : notices.length})`,
     ...(samOn && samChecked !== null ? [`From SAM.gov: work that is usually 1–3 years out. ${samChecked ? `Read ${samChecked} notices posted in the last ${samDays} days (placed in Utah, or with "Hill" in the title) and kept new construction and design work at Hill.` : 'SAM.gov sent no notices at all, not even for the rest of Utah, so check the search before trusting this 0.'}`] : []),

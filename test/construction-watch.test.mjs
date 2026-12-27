@@ -41,7 +41,8 @@ test('USAspending: construction PSC groups only, performed at Hill, and only con
   assert.equal(sent.length, 1);
   assert.equal(sent[0].page, 1);
   assert.ok('2026-10-01' >= start);
-  assert.deepEqual(rows.map((r) => r.who), ['NEW BUILDER LLC']);
+  assert.deepEqual(rows.map((r) => r.key), ['usa:W1']);
+  assert.ok(!JSON.stringify(rows).includes('NEW BUILDER'), 'the winner is dropped as soon as the row is read');
   assert.equal(rows[0].url, 'https://www.usaspending.gov/award/CONT_AWD_W1');
 });
 
@@ -135,7 +136,8 @@ test('news: RSS and Atom are read; only recent stories about Hill and building a
 test('the public issue: no dollar figures, no links whose address states an amount, no markup or @mentions from feeds', () => {
   const md = renderReport({
     date: '2026-12-07',
-    contracts: [{ key: 'usa:W1', date: '2026-10-01', who: 'NEW BUILDER LLC', text: 'HANGAR CONSTRUCTION, CEILING $12,500,000.00', url: 'https://www.usaspending.gov/award/X' }],
+    contracts: [{ key: 'usa:W1', date: '2026-10-01', who: 'NEW BUILDER LLC', // even if a name got this far
+      text: 'HANGAR CONSTRUCTION, CEILING $12,500,000.00', url: 'https://www.usaspending.gov/award/X' }],
     news: [
       { key: 'news:1', date: '2026-12-01', who: 'Feed', text: 'Builder wins $219M hangar job, 1.2 billion campus', url: 'https://news.example/builder-wins-219-million-hangar' },
       { key: 'news:2', date: '2026-12-02', who: 'Feed', text: 'Hello @rob-thebuilder [click](https://evil.example) <script>x</script> | pipe', url: 'https://news.example/ok' },
@@ -146,6 +148,8 @@ test('the public issue: no dollar figures, no links whose address states an amou
     state: { 'usa:W1': '2026-12-07' },
   });
   assert.ok(!/\$\s?\d|\d\s?(million|billion)\b/i.test(md), md);
+  assert.ok(!md.includes('NEW BUILDER'), 'contract winners stay out of the public issue');
+  assert.match(md, /\| Started \| What \| About card \| Link \|\n\|---\|---\|---\|---\|\n\| 2026-10-01 \| HANGAR CONSTRUCTION/);
   assert.ok(!md.includes('219-million'));
   assert.match(md, /\(link left out: its address states an amount\)/);
   assert.ok(!md.includes('@rob-thebuilder') && md.includes('&#64;rob-thebuilder'));
