@@ -3,8 +3,11 @@
 //   - Hiring Our Heroes job board: Hill AFB and nearby-town pages, jobs that mention Hill AFB / OO-ALC.
 //   - USAspending.gov public API: service contracts performed at Hill (ZIP 84056, construction skipped)
 //     and subcontracts won by companies based in Hill-area ZIPs.
+//   - SAM.gov Entity API (weekly run only, and only when SAM_API_KEY is set): companies that newly registered
+//     to do federal work from a Hill-area ZIP, in the industries listed in discovery.json "sam.naicsPrefixes".
+//     Public data only. Sole proprietors (often a person's own name) and government offices are left out.
 // Nothing is added to employers.json; the report is for a person to review (see data/CANDIDATES.md).
-// Node 20+ built-ins only.
+// Node 20+ built-ins only. Env: SAM_API_KEY (optional; never printed).
 // Usage: node scripts/find-employers.mjs [--report leads.md] [--count counts.txt] [--prev last-issue.md]
 //        node scripts/find-employers.mjs --sweep [--report sweep.md] [--count counts.txt] [--parts-dir parts]
 //   --sweep is the yearly deep check: USAspending over discovery.json "sweep.days" (about 3 years), every company
@@ -236,6 +239,105 @@ export async function fromUsaspending(cfg, post, today = new Date()) {
   ].filter((l) => l.name);
 }
 
+// ---------- SAM.gov: new registrations in Hill-area ZIPs ----------
+// A public SAM.gov key allows only 10 requests a day (1,000 with a SAM.gov role), and the Entity API returns
+// 10 companies a page, so the search is narrow (registered in the last `days` days) and stops at `maxPages`.
+
+const mdy = (d) => `${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCDate()).padStart(2, '0')}/${d.getUTCFullYear()}`;
+
+/** One page of the search, without the key (added only at request time, so it can't end up in a log). */
+export function samEntityUrl(cfg, page = 0, today = new Date()) {
+  const u = new URL(cfg.endpoint);
+  const start = new Date(today.getTime() - (cfg.days ?? 14) * 86_400_000);
+  u.searchParams.set('registrationStatus', 'A');
+  u.searchParams.set('physicalAddressProvinceOrStateCode', 'UT');
+  u.searchParams.set('physicalAddressZipPostalCode', cfg.zips.join('~'));
+  u.searchParams.set('registrationDate', `[${mdy(start)},${mdy(today)}]`);
+  u.searchParams.set('includeSections', 'entityRegistration,coreData,assertions');
+  u.searchParams.set('page', String(page));
+  u.searchParams.set('size', '10');
+  return u;
+}
+
+const ymd = (s) => {
+  const t = String(s || '');
+  const m = t.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  return m ? `${m[3]}-${m[1]}-${m[2]}` : t.slice(0, 10);
+};
+
+/**
+ * Leads from one page of Entity API results, and why the rest were skipped.
+ * Skipped: sole proprietors (the name is often a person's), government offices, grants-only registrations (Z1)
+ * and industries outside `naicsPrefixes`.
+ */
+export function samEntityLeads(json, cfg) {
+  const leads = [];
+  const skipped = { soleProprietor: 0, government: 0, grantsOnly: 0, otherIndustry: 0 };
+  for (const e of json?.entityData || []) {
+    const reg = e.entityRegistration || {};
+    const core = e.coreData || {};
+    const gs = e.assertions?.goodsAndServices || {};
+    const structure = `${core.generalInformation?.entityStructureCode || ''} ${core.generalInformation?.entityStructureDesc || ''}`;
+    if (!reg.legalBusinessName) continue;
+    if (/\b2J\b|sole proprietor/i.test(structure)) skipped.soleProprietor++;
+    else if (/\b2A\b|government/i.test(structure)) skipped.government++;
+    else if (reg.purposeOfRegistrationCode === 'Z1') skipped.grantsOnly++;
+    else {
+      const naics = String(gs.primaryNaics || '');
+      if (!cfg.naicsPrefixes.some((p) => naics.startsWith(p))) {
+        skipped.otherIndustry++;
+        continue;
+      }
+      const what = (gs.naicsList || []).find((n) => String(n.naicsCode) === naics)?.naicsDescription || `NAICS ${naics}`;
+      const city = core.physicalAddress?.city || 'Utah';
+      const site = String(core.entityInformation?.entityURL || '').trim();
+      leads.push({
+        name: reg.legalBusinessName,
+        source: 'SAM.gov: new registration',
+        date: ymd(reg.registrationDate),
+        evidence: `${what} (${city})${reg.dbaName ? `, also known as ${reg.dbaName}` : ''}${reg.ueiSAM ? `, UEI ${reg.ueiSAM}` : ''}`,
+        url: /^https:\/\/[^\s"<>]+$/.test(site) ? site : '',
+      });
+    }
+  }
+  return { leads, skipped };
+}
+
+/** Every page up to `maxPages`; `more` is true when SAM.gov had more than were read. */
+export async function fromSamEntities(cfg, get, today = new Date()) {
+  const leads = [];
+  const skipped = { soleProprietor: 0, government: 0, grantsOnly: 0, otherIndustry: 0 };
+  let total = null;
+  let read = 0;
+  let more = false;
+  for (let page = 0; page < (cfg.maxPages ?? 4); page++) {
+    const json = await get(samEntityUrl(cfg, page, today));
+    const rows = json?.entityData || [];
+    if (Number.isFinite(json?.totalRecords)) total = json.totalRecords;
+    read += rows.length;
+    const r = samEntityLeads(json, cfg);
+    leads.push(...r.leads);
+    for (const k of Object.keys(skipped)) skipped[k] += r.skipped[k];
+    const done = rows.length < 10 || (total != null && read >= total);
+    if (done) break;
+    if (page === (cfg.maxPages ?? 4) - 1) more = true;
+  }
+  return { leads, skipped, read, total: total ?? read, more };
+}
+
+/** One line for the report: what SAM.gov returned and what was left out. */
+export function samSummary(r) {
+  if (!r) return '';
+  const s = r.skipped;
+  const left = [
+    s.otherIndustry && `${s.otherIndustry} in other industries`,
+    s.soleProprietor && `${s.soleProprietor} sole proprietors`,
+    s.government && `${s.government} government offices`,
+    s.grantsOnly && `${s.grantsOnly} registered for grants only`,
+  ].filter(Boolean);
+  return `SAM.gov: ${r.total} new registration${r.total === 1 ? '' : 's'} in Hill-area ZIPs, ${r.leads.length} listed above${left.length ? `; left out: ${left.join(', ')}` : ''}.${r.more ? ` Only the first ${r.read} were read (daily request limit): search SAM.gov for the rest.` : ''}`;
+}
+
 // ---------- memory between runs ----------
 // The report embeds the names it has listed so far in a hidden comment; the workflow passes the
 // last employer-leads issue back in, so a company is "new this week" only once.
@@ -265,6 +367,10 @@ export function nextState(prev, newRows, date) {
 
 // ---------- grouping and report ----------
 
+// Sources that show a company exists near Hill, but not that it's hiring: a company reviewed before
+// isn't "hiring again" because of them, or a recurring contract would re-list it every week.
+const ACTIVITY_ONLY = /^(USAspending|SAM\.gov)/;
+
 /** Groups leads by company and sorts them into on-site, reviewed-before, ignored and new. */
 export function classifyLeads(leads, { employers, reviewed, aliases = {}, ignore = [], state = {} }) {
   const onSite = makeMatcher([
@@ -293,7 +399,7 @@ export function classifyLeads(leads, { employers, reviewed, aliases = {}, ignore
     else if ((row.employerId = onSite(g.name))) out.onSite.push(row);
     else if ((row.reviewedAs = seenBefore(g.name))) {
       // Already reviewed: only a job posting is news. A recurring contract would re-list it every week.
-      if (row.sources.some((s) => !s.startsWith('USAspending'))) out.returning.push(row);
+      if (row.sources.some((s) => !ACTIVITY_ONLY.test(s))) out.returning.push(row);
       else out.reviewedQuiet.push(row);
     } else if (state[normalizeName(g.name)]) {
       row.firstListed = state[normalizeName(g.name)];
@@ -317,7 +423,7 @@ export const redactAmounts = (s) => AMOUNT.reduce((t, re) => t.replace(re, '[amo
 
 const cell = (s) => redactAmounts(s).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 
-export function renderReport(c, { date, failed = {}, state = {}, sweep = false }) {
+export function renderReport(c, { date, failed = {}, state = {}, sweep = false, notes = [] }) {
   const table = (rows, extra) =>
     rows.length
       ? '| Company | Seen in | Latest | Evidence |\n|---|---|---|---|\n' +
@@ -345,6 +451,7 @@ export function renderReport(c, { date, failed = {}, state = {}, sweep = false }
     '</details>',
     '',
     `On the site already: ${c.onSite.length} employers seen this week. Reviewed before with contract activity only: ${(c.reviewedQuiet || []).length}. Ignored (government offices): ${c.ignored.length}.`,
+    ...notes.filter(Boolean).map((n) => cell(n)),
     ...(failures.length ? ['', '## Sources that failed', ...failures.map(([k, v]) => `- ${k}: ${v}`)] : []),
     '',
     `<!-- employer-leads-state ${JSON.stringify(state)} -->`,
@@ -418,13 +525,31 @@ async function main() {
   } catch (err) {
     failed.USAspending = err.message;
   }
+  // SAM.gov: weekly run only (the yearly sweep would need far more than the daily request limit).
+  const key = process.env.SAM_API_KEY || '';
+  let sam = null;
+  if (key && !sweep && cfg.sam) {
+    try {
+      const get = (u) => {
+        const withKey = new URL(u);
+        withKey.searchParams.set('api_key', key);
+        return client(withKey.toString(), { json: true });
+      };
+      sam = await fromSamEntities(cfg.sam, get);
+      leads.push(...sam.leads);
+    } catch (err) {
+      failed['SAM.gov'] = String(err.message).replaceAll(key, '[key]');
+    }
+  }
+  const tried = 2 + (key && !sweep && cfg.sam ? 1 : 0);
 
   const prevPath = arg('--prev');
   const prev = prevPath && !sweep ? readState(await readFile(prevPath, 'utf8').catch(() => '')) : {};
   const date = new Date().toISOString().slice(0, 10);
   const c = classifyLeads(leads, { employers, reviewed, aliases: cfg.aliases, ignore: cfg.ignore, state: prev });
   const state = nextState(prev, c.new, date);
-  const report = renderReport(c, { date, failed, state, sweep });
+  const notes = sweep ? [] : [sam ? samSummary(sam) : key ? '' : 'SAM.gov new registrations: off (no SAM_API_KEY).'];
+  const report = renderReport(c, { date, failed, state, sweep, notes });
   const counts = { fresh: c.new.length, returning: c.returning.length, pending: c.pending.length };
   const reportPath = arg('--report');
   if (reportPath) await writeFile(reportPath, report + '\n');
@@ -438,8 +563,8 @@ async function main() {
   if (countPath) await writeFile(countPath, `${counts.fresh} ${counts.returning} ${counts.pending}\n`);
   console.log(report);
   console.log(`\n${leads.length} raw leads: ${counts.fresh} new this week, ${counts.pending} still to review, ${counts.returning} reviewed before and hiring again, ${c.onSite.length} on the site, ${c.ignored.length} ignored`);
-  // Both sources failing means the report says nothing useful: fail the run so it shows up red.
-  if (Object.keys(failed).length === 2) process.exit(1);
+  // Every source failing means the report says nothing useful: fail the run so it shows up red.
+  if (Object.keys(failed).length >= tried) process.exit(1);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

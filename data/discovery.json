@@ -1,5 +1,5 @@
 {
-  "_note": "Settings for scripts/find-employers.mjs (the weekly employer-leads check). It lists companies that show Hill-area activity but aren't on the site yet, for a person to review. Nothing is added to employers.json automatically. 'aliases' maps a name as it appears in job boards or contract data to an employer id already on the site; 'ignore' drops names that are never employers to list (government offices, the base itself). Both are matched after lowercasing and dropping punctuation and Inc/LLC/Corp-style endings. USAspending 'days' is long on purpose: Defense contract data is published about 90 days late. Edit freely.",
+  "_note": "Settings for scripts/find-employers.mjs (the weekly employer-leads check). It lists companies that show Hill-area activity but aren't on the site yet, for a person to review. Nothing is added to employers.json automatically. 'aliases' maps a name as it appears in job boards or contract data to an employer id already on the site; 'ignore' drops names that are never employers to list (government offices, the base itself). Both are matched after lowercasing and dropping punctuation and Inc/LLC/Corp-style endings. USAspending 'days' is long on purpose: Defense contract data is published about 90 days late. 'sam' (added Dec 27, 2026) adds companies newly registered in SAM.gov from a Hill-area ZIP. Edit freely.",
   "hiringOurHeroes": {
     "origin": "https://jobs.hiringourheroes.org",
     "places": ["hill-afb", "clearfield", "layton", "roy", "ogden", "kaysville", "riverdale", "syracuse", "sunset"],
@@ -14,6 +14,14 @@
     "subRecipientZips": ["84056", "84015", "84016", "84040", "84041", "84067", "84401", "84403", "84404", "84405", "84037", "84075"],
     "excludePscGroups": ["C", "Y", "Z"],
     "maxPages": 8
+  },
+  "sam": {
+    "_note": "SAM.gov Entity API (weekly run only; needs the SAM_API_KEY Actions secret, the same key as the construction watch). Lists companies with an active registration that first registered in the last 'days' days, with a physical address in one of 'zips' (Hill and the towns in data/locations.json), and whose primary NAICS code starts with one of 'naicsPrefixes': aerospace parts and repair, instruments, air transport support, software, engineering, IT, consulting, R&D, base support, security guards and environmental cleanup. Left out on purpose: construction (23), retail and wholesale (supply-only), janitorial and landscaping (5617), sole proprietors (often a person's own name) and government offices. A public key allows 10 requests a day (1,000 with a SAM.gov role), shared with the construction watch, and each request returns 10 companies, so 'maxPages' stays small.",
+    "endpoint": "https://api.sam.gov/entity-information/v4/entities",
+    "days": 14,
+    "maxPages": 4,
+    "zips": ["84056", "84015", "84016", "84040", "84041", "84067", "84075", "84037", "84025", "84014", "84010", "84087", "84401", "84403", "84404", "84405", "84414", "84315", "84302", "84337", "84307", "84050"],
+    "naicsPrefixes": ["3327", "3328", "3329", "3344", "3345", "3364", "4881", "5112", "5132", "5182", "5413", "5415", "5416", "5417", "5419", "5611", "5612", "5616", "5629", "8112", "8113"]
   },
   "sweep": {
     "_note": "The yearly deep check (--sweep, .github/workflows/employer-sweep.yml): about 3 years of USAspending data, read further.",
