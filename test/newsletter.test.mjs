@@ -70,13 +70,13 @@ test('privacy page describes the weekly email (beehiiv) only while signup is liv
   const template = await readFile(path.join(ROOT, 'templates/privacy.html'), 'utf8');
   const on = renderPrivacy(ready, template);
   assert.match(on, /Work At Hill, PO Box 123, Layton, UT 84041/);
-  assert.match(on, /The weekly email \(optional\)/);
+  assert.match(on, /The Tuesday email \(optional\)/);
   assert.match(on, /href="https:\/\/www\.beehiiv\.com\/privacy"/);
   assert.match(on, /on Tuesdays/);
   assert.match(on, /mentioned in the next weekly email/);
   assert.ok(!/Buttondown|saved search/i.test(on));
   const off = renderPrivacy({ ...ready, newsletter: { subscribeUrl: null, postalAddress: null } }, template);
-  assert.ok(!/weekly email|beehiiv|PO Box/.test(off), 'no weekly-email wording before signup is live');
+  assert.ok(!/weekly email|Tuesday email|beehiiv|PO Box/.test(off), 'no email wording before signup is live');
   for (const html of [on, off]) assert.ok(!html.includes('{{'), 'no unfilled placeholders');
 });
 

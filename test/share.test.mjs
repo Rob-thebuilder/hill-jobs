@@ -14,7 +14,9 @@ test('"Got hired?" offers the email and a way to help, and links to a real form 
   assert.match(html, /href="\.\.\/about\/\?topic=insider#update"/);
   assert.ok(LISTING_TOPICS.some(([id]) => id === 'insider'));
   assert.equal(renderGotHired({ siteUrl: site.siteUrl }), '', 'nothing to offer, no block');
-  for (const t of ['openings', 'career-moves']) assert.match(await readText(`templates/${t}.html`), /\{\{gotHired\}\}/);
+  // One place since Dec 27, 2026: Career moves, for people already working at Hill.
+  assert.match(await readText('templates/career-moves.html'), /\{\{gotHired\}\}/);
+  assert.ok(!(await readText('templates/openings.html')).includes('{{gotHired}}'));
 });
 
 test('employer pages have a share button that stays hidden until the script runs', async () => {
