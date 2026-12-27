@@ -2,7 +2,8 @@
 // (/building/) and the Tuesday email. Writes a report for a person to review; nothing on the site changes.
 // Sources (every request checks robots.txt first and identifies itself):
 //   - USAspending.gov public API: construction contracts (PSC groups Y and Z) performed at Hill, ZIP 84056.
-//   - SAM.gov Opportunities API: construction notices at Hill (future work). Only with SAM_API_KEY set.
+//   - SAM.gov Opportunities API: construction notices at Hill (future work), found by ZIP, city, title or
+//     contracting office. Only with SAM_API_KEY set.
 //   - News feeds (RSS or Atom) in data/construction-sources.json: stories that mention Hill and building.
 //   - MIDA board notices (Falcon Hill) on Utah's Public Notice Website: new meetings and files, the
 //     Falcon Hill agenda lines, and the Falcon Hill part of Word (.docx) minutes.
@@ -62,27 +63,63 @@ export async function fromUsaspending(cfg, post, today = new Date()) {
 const mdy = (d) => `${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCDate()).padStart(2, '0')}/${d.getUTCFullYear()}`;
 export const SAM_TYPES = { p: 'Presolicitation', r: 'Sources sought', o: 'Solicitation', k: 'Combined synopsis/solicitation', s: 'Special notice', a: 'Award notice' };
 
-/** The search URL, without the key (added only at request time, so it can't end up in a log). */
-export function samUrl(cfg, today = new Date()) {
-  const u = new URL(cfg.endpoint);
-  u.searchParams.set('postedFrom', mdy(new Date(today.getTime() - (cfg.days ?? 14) * DAY)));
-  u.searchParams.set('postedTo', mdy(today));
-  u.searchParams.set('zip', cfg.zip);
-  u.searchParams.set('ptype', cfg.noticeTypes.join(','));
-  u.searchParams.set('limit', '200');
-  return u;
+/**
+ * The search URLs, without the key (added only at request time, so it can't end up in a log).
+ * Two searches, because SAM.gov's place fields are often blank: everything placed in Utah, and everything
+ * with "Hill" in the title anywhere. samItems() then keeps only the Hill construction notices. Notice types
+ * are filtered there too, not in the URL: SAM.gov doesn't say how to send several types at once.
+ */
+export function samUrls(cfg, today = new Date()) {
+  return [['state', cfg.state], ['title', cfg.titleWord]].map(([name, value]) => {
+    const u = new URL(cfg.endpoint);
+    u.searchParams.set('postedFrom', mdy(new Date(today.getTime() - (cfg.days ?? 14) * DAY)));
+    u.searchParams.set('postedTo', mdy(today));
+    u.searchParams.set(name, value);
+    u.searchParams.set('limit', '1000');
+    u.searchParams.set('offset', '0');
+    return u;
+  });
 }
 
-export function samItems(json, cfg) {
-  return (json?.opportunitiesData || [])
+const letters = (s) => String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+
+/** Is this notice for Hill? By ZIP, by city, by title, or a Utah job run by a contracting office on base. */
+export function samAtHill(o, cfg, hillPattern) {
+  const place = o.placeOfPerformance || {};
+  const office = o.officeAddress || {};
+  const atHill = (zip, city) => cfg.zips.some((z) => String(zip || '').startsWith(z)) || /^hill (afb|air force base)\b/i.test(String(city || '').trim());
+  return atHill(place.zip, place.city?.name)
+    || new RegExp(hillPattern, 'i').test(o.title || '')
+    || (place.state?.code === cfg.state && atHill(office.zipcode || office.zip, office.city));
+}
+
+export function samItems(notices, cfg, hillPattern) {
+  const types = new Set(cfg.noticeTypes.map((t) => letters(SAM_TYPES[t])));
+  const items = notices
     .filter((o) => cfg.naicsPrefixes.some((p) => String(o.naicsCode || '').startsWith(p)))
+    .filter((o) => types.has(letters(o.type || o.baseType)))
+    .filter((o) => samAtHill(o, cfg, hillPattern))
     .map((o) => ({
       key: `sam:${o.noticeId || o.solicitationNumber || o.title}`,
       date: String(o.postedDate || '').slice(0, 10),
-      who: o.type || SAM_TYPES[o.baseType] || 'Notice',
+      who: o.type || o.baseType,
       text: String(o.title || '').slice(0, 140),
       url: /^https:\/\/sam\.gov\//.test(o.uiLink || '') ? o.uiLink : 'https://sam.gov/search/?index=opp',
     }));
+  return [...new Map(items.map((i) => [i.key, i])).values()]; // the two searches overlap
+}
+
+/** Runs both searches. `checked` is how many notices were read, so "0 at Hill" can be told from "SAM.gov sent nothing". */
+export async function fromSam(cfg, hillPattern, get, today = new Date()) {
+  const seen = new Map();
+  for (const u of samUrls(cfg, today)) {
+    const json = await get(u);
+    const list = json?.opportunitiesData ?? (json?.totalRecords === 0 ? [] : null);
+    if (!Array.isArray(list)) throw new Error('unexpected answer (no list of notices)');
+    if (json.totalRecords > list.length) throw new Error(`only ${list.length} of ${json.totalRecords} notices were sent`);
+    for (const o of list) seen.set(o.noticeId || `${o.solicitationNumber}|${o.title}`, o);
+  }
+  return { items: samItems([...seen.values()], cfg, hillPattern), checked: seen.size };
 }
 
 // ---------- news feeds (RSS 2.0 or Atom) ----------
@@ -335,7 +372,7 @@ function midaSection(meetings, watch) {
   }).join('\n\n');
 }
 
-export function renderReport({ contracts = [], notices = [], news = [], mida = [], samOn = false, failed = {}, watch = {}, date, state = {} }) {
+export function renderReport({ contracts = [], notices = [], news = [], mida = [], samOn = false, samChecked = null, samDays = 14, failed = {}, watch = {}, date, state = {} }) {
   const table = (rows, head, row) => (rows.length ? `${head}\n${rows.map(row).join('\n')}` : 'Nothing new.');
   const cards = (i) => matchCards(i, watch).map((id) => `\`${id}\``).join(', ') || '–';
   const failures = Object.entries(failed);
@@ -355,8 +392,9 @@ export function renderReport({ contracts = [], notices = [], news = [], mida = [
     'From USAspending.gov, which publishes Defense contracts about 90 days late. Builders and repair work, not new employers: a big one often means a new building is coming.',
     table(contracts, '| Started | Company | What | About card | Link |\n|---|---|---|---|---|', (i) => `| ${i.date} | ${cell(i.who)} | ${cell(i.text)} | ${cards(i)} | ${linkCell(i.url)} |`),
     '',
-    `## Upcoming construction notices (${samOn ? notices.length : 'not set up'})`,
-    samOn
+    `## Upcoming construction notices (${!samOn ? 'not set up' : samChecked === null ? 'not read' : notices.length})`,
+    ...(samOn && samChecked !== null ? [`From SAM.gov: work that is usually 1–3 years out. ${samChecked ? `Read ${samChecked} notices posted in the last ${samDays} days (placed in Utah, or with "Hill" in the title) and kept new construction and design work at Hill.` : 'SAM.gov sent no notices at all, not even for the rest of Utah, so check the search before trusting this 0.'}`] : []),
+    samOn && samChecked === null ? 'From SAM.gov, which could not be read this time. See "Sources that failed" below.' : samOn
       ? table(notices, '| Posted | Type | Title | About card | Link |\n|---|---|---|---|---|', (i) => `| ${i.date} | ${cell(i.who)} | ${cell(i.text)} | ${cards(i)} | ${linkCell(i.url)} |`)
       : 'SAM.gov notices (presolicitations and sources sought: work that is 1–3 years out) need a free SAM.gov API key. Add it as the `SAM_API_KEY` Actions secret to turn this on.',
     ...(failures.length ? ['', '## Sources that failed', ...failures.map(([k, v]) => `- ${cell(k)}: ${cell(v)}`)] : []),
@@ -387,11 +425,14 @@ async function main() {
 
   const key = process.env.SAM_API_KEY || '';
   let notices = [];
+  let samChecked = null; // stays null when SAM.gov couldn't be read
   if (key) {
     try {
-      const u = samUrl(cfg.sam, today);
-      u.searchParams.set('api_key', key);
-      notices = samItems(await client(u.toString(), { json: true }), cfg.sam);
+      const get = (u) => {
+        u.searchParams.set('api_key', key);
+        return client(u.toString(), { json: true });
+      };
+      ({ items: notices, checked: samChecked } = await fromSam(cfg.sam, cfg.hillPattern, get, today));
     } catch (err) {
       failed['SAM.gov'] = String(err.message).replaceAll(key, '[key]');
     }
@@ -425,7 +466,7 @@ async function main() {
   const date = iso(today);
   const total = out.contracts.length + out.notices.length + out.news.length + out.mida.length;
   const state = nextState(prev, [...out.contracts, ...out.notices, ...out.news, ...mida.keys.map((k) => ({ key: k }))], date);
-  const report = renderReport({ ...out, samOn: !!key, failed, watch: cfg.watch, date, state });
+  const report = renderReport({ ...out, samOn: !!key, samChecked, samDays: cfg.sam.days, failed, watch: cfg.watch, date, state });
   if (arg('--report')) await writeFile(arg('--report'), report + '\n');
   if (arg('--count')) await writeFile(arg('--count'), `${total}\n`);
   console.log(report);
