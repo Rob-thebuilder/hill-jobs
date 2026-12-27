@@ -13,15 +13,15 @@ const paths = JSON.parse(await read('data/paths.json')).paths;
 const programs = JSON.parse(await read('data/programs.json')).programs;
 const resources = JSON.parse(await read('data/resources.json')).resources;
 
-test('guide: a "Job seekers with disabilities" section with federal, applying and Utah parts', () => {
+test('guide: a "Job seekers who have a disability" section with federal, applying and Utah parts', () => {
   assert.ok(section, 'section missing');
-  assert.equal(guideSections(template).disability, 'Job seekers with disabilities');
+  assert.equal(guideSections(template).disability, 'Job seekers who have a disability');
   assert.deepEqual([...section.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), [
     'Federal hiring under Schedule A',
     'Asking for accommodations when you apply',
     'Free help in Utah',
   ]);
-  assert.match(html, /<section id="disability"[^>]*>\s*<details class="guide-sec">\s*<summary class="guide-bar"><h2 id="h-disability">Job seekers with disabilities<\/h2>/);
+  assert.match(html, /<section id="disability"[^>]*>\s*<details class="guide-sec">\s*<summary class="guide-bar"><h2 id="h-disability">Job seekers who have a disability<\/h2>/);
 });
 
 test('guide: states the current rules accurately', () => {

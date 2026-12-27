@@ -24,11 +24,11 @@ test('no engineering, IT or degree card sits under trades, and no trade card und
   for (const id of ['davis-welding', 'ueta-inside-wireman', 'slcc-aviation-maintenance']) assert.ok(!tech.includes(`id="t-${id}"`), id);
 });
 
-test('Paying for training is shared, after both paths', () => {
+test('Training costs and funding is shared, after both paths', () => {
   const at = html.indexOf('<section id="funding"');
   assert.ok(at > html.indexOf('<section id="engineering-it"'));
   assert.ok(!group('trades').includes('id="funding"') && !group('engineering-it').includes('id="funding"'));
-  assert.match(html, /<h2 id="h-funding" class="group-title">Paying for training/);
+  assert.match(html, /<h2 id="h-funding" class="group-title">Training costs and funding/);
 });
 
 test('headings nest: path h2, section h3, card h4; shared sections stay h2 with h3 cards', () => {

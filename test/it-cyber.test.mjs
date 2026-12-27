@@ -9,12 +9,12 @@ const file = JSON.parse(await read('data/training.json'));
 const html = renderTraining(site, await read('templates/training.html'), file);
 const section = html.match(/<section id="it-cyber"[\s\S]*?<\/section>/)?.[0] || '';
 
-test('Get Trained has an IT and cybersecurity section, before Paying for training', () => {
+test('Get Trained has an IT and cybersecurity section, before Training costs and funding', () => {
   const keys = Object.keys(TRAINING_SECTIONS);
   assert.ok(keys.indexOf('it-cyber') >= 0 && keys.indexOf('it-cyber') < keys.indexOf('funding'));
   assert.ok(section, 'section missing');
   assert.match(section, /DoD 8140/);
-  assert.match(html, /<h1>Get trained for a job at Hill<\/h1>/);
+  assert.match(html, /<h1>Get trained to work at Hill<\/h1>/);
 });
 
 test('the DoD 8140 lookup comes first in the section, then the schools A–Z', () => {

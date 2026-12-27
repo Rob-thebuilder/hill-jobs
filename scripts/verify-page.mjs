@@ -12,7 +12,7 @@ import { LABELS, TRAINING_SECTIONS, TRAINING_GROUPS } from './build.mjs';
 import { createRequire } from 'node:module';
 import { launchChrome } from './lib/chrome.mjs';
 
-// Get Trained: one <section> per path, one per training section, plus "More paths into Hill".
+// Get Trained: one <section> per path, one per training section, plus "More paths to Hill".
 const TRAINED_SECTIONS = Object.keys(TRAINING_GROUPS).length + Object.keys(TRAINING_SECTIONS).length + 1;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

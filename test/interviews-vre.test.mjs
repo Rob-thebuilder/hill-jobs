@@ -17,7 +17,7 @@ const freshness = JSON.parse(await read('data/freshness.json'));
 const OPM = 'https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/structured-interviews/';
 const VAE = 'https://www.va.gov/careers-employment/vocational-rehabilitation/eligibility/';
 
-test('guide: a "Job interviews" section before "Getting on base for an interview"', () => {
+test('guide: a "Job interviews" section before "Visiting Hill to interview"', () => {
   assert.ok(interviews, 'section missing');
   assert.equal(guideSections(template).interviews, 'Job interviews');
   assert.ok(html.indexOf('<section id="interviews"') < html.indexOf('<section id="getting-on-base"'));
@@ -54,7 +54,7 @@ test('every new guide link is recorded in GUIDE-SOURCES.md', () => {
   assert.match(sheet, /### 5a\. VA Veteran Readiness and Employment/);
 });
 
-test('VR&E: a Resume Resources card (veterans) and a Paying for training card', () => {
+test('VR&E: a Resume Resources card (veterans) and a Training costs and funding card', () => {
   const r = resources.find((x) => x.id === 'va-vre');
   assert.equal(r.kind, 'veterans');
   assert.equal(r.cost, 'free');
