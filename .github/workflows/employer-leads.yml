@@ -27,6 +27,10 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: gh issue list --label employer-leads --state all --limit 1 --json body --jq '.[0].body // ""' > last-issue.md || true
       - name: Find employer leads
+        env:
+          # Optional: the same free SAM.gov key as the construction watch adds newly registered
+          # Hill-area companies. Never printed.
+          SAM_API_KEY: ${{ secrets.SAM_API_KEY }}
         run: node scripts/find-employers.mjs --report leads.md --count counts.txt --prev last-issue.md
       # One open issue at a time. Updated when there's something new; closed once nothing is left to review.
       - name: Open or update the employer-leads issue

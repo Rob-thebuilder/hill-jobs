@@ -14,6 +14,10 @@ import {
   readState,
   nextState,
   splitReport,
+  samEntityUrl,
+  samEntityLeads,
+  fromSamEntities,
+  samSummary,
 } from '../scripts/find-employers.mjs';
 
 const read = (p) => readFile(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -284,4 +288,94 @@ test('the annual sweep workflow runs the sweep and opens an employer-sweep issue
   assert.match(yml, /workflow_dispatch/);
   assert.match(yml, /issues: write/);
   assert.ok(!/contents: write/.test(yml));
+});
+
+// ---------- SAM.gov new registrations ----------
+
+const entity = (name, { naics = '541330', desc = 'Engineering Services', structure = ['2L', 'Corporate Entity (Not Tax Exempt)'], purpose = 'Z2', city = 'Layton', url = 'https://www.acme.example', dba = '' } = {}) => ({
+  entityRegistration: { legalBusinessName: name, dbaName: dba, ueiSAM: 'ABCDEFGH1234', registrationDate: '2026-12-21', purposeOfRegistrationCode: purpose },
+  coreData: {
+    generalInformation: { entityStructureCode: structure[0], entityStructureDesc: structure[1] },
+    physicalAddress: { city, zipCode: '84041' },
+    entityInformation: { entityURL: url },
+  },
+  assertions: { goodsAndServices: { primaryNaics: naics, naicsList: [{ naicsCode: naics, naicsDescription: desc }] } },
+});
+
+test('SAM.gov settings: Hill ZIP included, five-digit ZIPs, a small page limit, no construction or janitorial codes', () => {
+  assert.ok(cfg.sam.endpoint.startsWith('https://api.sam.gov/entity-information/'));
+  assert.ok(cfg.sam.zips.includes('84056'));
+  assert.ok(cfg.sam.zips.every((z) => /^\d{5}$/.test(z)));
+  assert.ok(cfg.sam.maxPages >= 1 && cfg.sam.maxPages <= 5, 'a public key allows 10 requests a day, shared with the construction watch');
+  assert.ok(cfg.sam.days > 0 && cfg.sam.days <= 31);
+  assert.ok(cfg.sam.naicsPrefixes.every((p) => /^\d{2,6}$/.test(p)));
+  assert.ok(!cfg.sam.naicsPrefixes.some((p) => p.startsWith('23') || p.startsWith('5617') || p.startsWith('44') || p.startsWith('45')));
+});
+
+test('SAM.gov: the search URL has the ZIPs, a registration date range and no key', () => {
+  const u = samEntityUrl({ ...cfg.sam, days: 14 }, 2, new Date('2026-12-28T12:00:00Z'));
+  assert.equal(u.searchParams.get('registrationDate'), '[12/14/2026,12/28/2026]');
+  assert.equal(u.searchParams.get('physicalAddressZipPostalCode'), cfg.sam.zips.join('~'));
+  assert.equal(u.searchParams.get('registrationStatus'), 'A');
+  assert.equal(u.searchParams.get('page'), '2');
+  assert.equal(u.searchParams.get('size'), '10');
+  assert.match(u.searchParams.get('includeSections'), /assertions/);
+  assert.equal(u.searchParams.get('api_key'), null);
+});
+
+test('SAM.gov: keeps companies in listed industries; leaves out sole proprietors, government, grants-only and other industries', () => {
+  const json = {
+    totalRecords: 6,
+    entityData: [
+      entity('Acme Aero Engineering LLC', { dba: 'Acme Aero' }),
+      entity('Jane Q Public', { structure: ['2J', 'Sole Proprietorship'] }),
+      entity('Davis County', { structure: ['2A', 'U.S. Government Entity'] }),
+      entity('Grant Seekers Inc', { purpose: 'Z1' }),
+      entity('Sparkle Cleaning LLC', { naics: '561720', desc: 'Janitorial Services' }),
+      entity('Plain Link Co', { naics: '336413', desc: 'Other Aircraft Parts', url: 'www.plainlink.example' }),
+    ],
+  };
+  const { leads, skipped } = samEntityLeads(json, cfg.sam);
+  assert.deepEqual(leads.map((l) => l.name), ['Acme Aero Engineering LLC', 'Plain Link Co']);
+  assert.deepEqual(skipped, { soleProprietor: 1, government: 1, grantsOnly: 1, otherIndustry: 1 });
+  assert.equal(leads[0].source, 'SAM.gov: new registration');
+  assert.equal(leads[0].date, '2026-12-21');
+  assert.equal(leads[0].evidence, 'Engineering Services (Layton), also known as Acme Aero, UEI ABCDEFGH1234');
+  assert.equal(leads[0].url, 'https://www.acme.example');
+  assert.equal(leads[1].url, '', 'only https:// links');
+});
+
+test('SAM.gov: reads pages until a short page, and says when the page limit cut it off', async () => {
+  const full = { totalRecords: 25, entityData: Array.from({ length: 10 }, (_, i) => entity(`Co ${i}`)) };
+  const calls = [];
+  const get = async (u) => (calls.push(u.searchParams.get('page')), full);
+  const r = await fromSamEntities({ ...cfg.sam, maxPages: 2 }, get);
+  assert.deepEqual(calls, ['0', '1']);
+  assert.equal(r.read, 20);
+  assert.equal(r.more, true);
+  assert.match(samSummary(r), /25 new registrations.*Only the first 20 were read/);
+
+  const short = { totalRecords: 3, entityData: [entity('A Co'), entity('B Co', { naics: '722511' }), entity('C Co')] };
+  const r2 = await fromSamEntities(cfg.sam, async () => short);
+  assert.equal(r2.more, false);
+  assert.equal(samSummary(r2), 'SAM.gov: 3 new registrations in Hill-area ZIPs, 2 listed above; left out: 1 in other industries.');
+});
+
+test('SAM.gov: a new registration lists a new company, but never makes a reviewed one "hiring again"', () => {
+  const leads = [
+    { name: 'Fresh Aero LLC', source: 'SAM.gov: new registration', date: '2026-12-21', evidence: 'x' },
+    { name: 'Old Friend Inc', source: 'SAM.gov: new registration', date: '2026-12-21', evidence: 'x' },
+  ];
+  const c = classifyLeads(leads, { employers, reviewed: ['Old Friend'], aliases: cfg.aliases, ignore: cfg.ignore });
+  assert.deepEqual(c.new.map((r) => r.name), ['Fresh Aero LLC']);
+  assert.equal(c.returning.length, 0);
+  assert.deepEqual(c.reviewedQuiet.map((r) => r.name), ['Old Friend Inc']);
+  const md = renderReport(c, { date: '2026-12-28', notes: ['SAM.gov: 2 new registrations in Hill-area ZIPs, 2 listed above.'] });
+  assert.match(md, /SAM\.gov: 2 new registrations/);
+});
+
+test('the employer-leads workflow passes the SAM.gov key through env, never inside run', async () => {
+  const yml = await read('.github/workflows/employer-leads.yml');
+  assert.match(yml, /env:\n\s+#[^\n]*\n\s+#[^\n]*\n\s+SAM_API_KEY: \$\{\{ secrets\.SAM_API_KEY \}\}/);
+  for (const line of yml.split('\n')) if (/^\s*run:/.test(line)) assert.ok(!line.includes('${{'), line);
 });
