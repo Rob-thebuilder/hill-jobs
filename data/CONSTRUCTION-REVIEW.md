@@ -50,3 +50,14 @@ Each card now shows "So far" and "Next". Every step reuses a fact already in the
 - **"Builder chosen"** is as far as the page goes. No company name, contract number or value.
 - **Draper:** "We found no announcement as of December 15, 2026." Recheck in January, then change the text or the date. **Dec 23, 2026 (news task):** still no opening found. Draper's Apr 22, 2025 release (opened today) still says "scheduled for completion in Fall of 2026"; its Aug 8, 2025 release repeats that; web searches found no ribbon cutting. The news item `draper-groundbreaking` now says no opening had been announced as of Dec 23, 2026. The card is unchanged.
 - **Northrop Legacy Building:** the Davis Journal's "construction from Aug 2026" is left out, because no source confirms that it started on time.
+
+## Added 2026-12-27 (Building 1515, from the first wider SAM.gov search)
+
+| Project | Facts on the card | Evidence (as published) |
+|---|---|---|
+| Building 1515 software lab renovation | North half of an occupied 1988 software and lab building; about 101,600 sq ft; new building systems; done in stages while occupied; planned, no start date | [Army Corps of Engineers special notice, Dec 17, 2026](https://sam.gov/workspace/contract/opp/0f48fa51f7c6482295568555d21ffdc9/view), opened and read in full Dec 27, 2026: "occupied software-maintenance and laboratory facility constructed in 1988", "approximately 101,600 gross square feet", builder input due January 4, 2027. It is market research only and "does not obligate the Government to issue a future solicitation". |
+
+- Left off the card on purpose: the funding amounts (money rule), the security construction details, and which software group works there (the notice doesn't say, and no current official page confirmed it).
+- The Dec 17 daily news check left this project out because it was market research only and the official notice wouldn't open. The notice now opens in a browser. It is still market research, so the card says "planned" and "no start date yet".
+- SAM.gov lists the notice as going inactive on Dec 30, 2026. Check that the link still opens in January.
+- Recheck in spring 2027 for a "Request for White Papers". If the project is dropped, remove the card.

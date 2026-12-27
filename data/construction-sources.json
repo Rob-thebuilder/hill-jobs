@@ -41,6 +41,7 @@
     "east-campus": ["east campus", "f-35 and t-7a", "t-7a and f-35"],
     "t7a-depot-hangar": ["t-7a hangar", "t-7a depot", "t-7a maintenance"],
     "t7a-egress-shop": ["egress"],
+    "building-1515-renovation": ["building 1515", "bldg 1515"],
     "f35-hangar-composite": ["composite repair", "f-35 maintenance hangar", "f-35 hangar"],
     "northrop-legacy-building": ["legacy building", "roy innovation center"],
     "draper-falcon-hill": ["draper"],
