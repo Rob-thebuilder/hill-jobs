@@ -1033,7 +1033,6 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .guide .steps > li { margin: .6rem 0; }
 /* Hero buttons under the search box: "Start here" and "Browse" dropdowns, and News. */
 .hero-actions { position: relative; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
-.hero-actions .news-btn { margin: 0; }
 .menu { position: relative; }
 .menu-btn {
   display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: .35rem .8rem .35rem 1rem;
@@ -1068,7 +1067,6 @@ a.btn-signup:hover { filter: brightness(1.05); }
   .menu { position: static; }
   .menu-btn { padding: .35rem .6rem .35rem .8rem; gap: .25rem; }
   .openings-btn { padding: .35rem .8rem; }
-  .hero-actions .news-btn { padding: .35rem .75rem; gap: .3rem; }
   .menu-panel { left: 0; right: 0; width: auto; min-width: 0; max-width: none; }
 }
 /* /start/<id>/ pages */
@@ -1142,16 +1140,8 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .build-signup { margin-top: .75rem; max-width: 70ch; }
 .build-signup a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 
-/* ---------- News: hero button, home preview, /news/ page ---------- */
+/* ---------- News: home preview, /news/ page (the hero News button moved into Browse, Dec 27, 2026) ---------- */
 .megaphone { flex: none; vertical-align: -0.2em; }
-.news-btn {
-  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-top: .75rem; margin-right: 1.25rem;
-  padding: .35rem .95rem; border-radius: 999px; border: 2px solid var(--amber);
-  color: #fff; font-weight: 800; text-decoration: none;
-}
-.news-btn .megaphone { color: var(--amber); }
-.news-btn:hover { background: var(--amber); color: var(--on-amber); }
-.news-btn:hover .megaphone { color: var(--on-amber); }
 .news-up .next-up-head h2 { display: inline-flex; align-items: center; gap: .35rem; }
 .news-up .megaphone { width: 16px; height: 16px; color: var(--amber); }
 @media (prefers-color-scheme: light) { .news-up .megaphone { color: var(--b-subcontractor); } }

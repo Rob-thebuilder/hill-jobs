@@ -3406,7 +3406,6 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
     eventCount: String((extras.events || []).length),
     nextUp: renderNextUp(extras.events || []),
     startRow: renderStartRow(extras.paths || [], prefix),
-    newsLink: `<a class="news-btn" href="${prefix}news/">${MEGAPHONE}News</a>`,
     newsPreview: renderNewsPreview(extras.news || [], prefix),
     openingsLink: `<a class="menu-btn openings-btn" href="${prefix}openings/">${extras.openingsCount ? `Latest Openings (${extras.openingsCount})` : 'Latest Openings'}</a>`,
     chevron: CHEVRON,

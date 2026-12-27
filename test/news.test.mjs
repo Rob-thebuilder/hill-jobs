@@ -88,9 +88,13 @@ test('a story about a Building at Hill project is a short update that links to t
   assert.ok(html.slice(at, html.indexOf('</article>', at)).includes('What it means for jobs'));
 });
 
-test('home page: a News button with a megaphone, and a "Latest news" preview of the 3 newest', async () => {
+test('home page: News and Job Fairs in the Browse menu (no separate News button), and a "Latest news" preview of the 3 newest', async () => {
   const base = renderBase('hill', data.bases.hill, data.employers, site, await readText('templates/base.html'), null, null, null, { news: file.items });
-  assert.match(base, /<a class="news-btn" href="\.\/news\/"><svg class="megaphone" aria-hidden="true"[^]*?<\/svg>News<\/a>/);
+  const browse = base.slice(base.indexOf('id="browse-menu"'), base.indexOf('</details>', base.indexOf('id="browse-menu"')));
+  assert.match(browse, /<a class="guide-link" href="\.\/news\/">News from Hill<\/a>/);
+  assert.match(browse, /<a class="guide-link" href="\.\/job-fairs\/">Job fairs and hiring events<\/a>/);
+  assert.equal((browse.match(/<li>/g) || []).length, 7);
+  assert.ok(!base.includes('class="news-btn"'), 'the hero has no separate News button');
   const preview = base.slice(base.indexOf('<details class="next-up news-up peek wrap"'), base.indexOf('</details>', base.indexOf('news-up')));
   assert.match(preview, /<summary class="peek-bar"><h2 class="peek-label" id="news-up-heading"><svg class="megaphone"[^]*?<\/svg>Latest News<\/h2>/);
   assert.match(preview, /<a class="next-up-all" href="\.\/news\/">All news/);

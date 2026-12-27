@@ -1083,27 +1083,30 @@ try {
       check('news page: links are at least 44px tap targets', small.length === 0, small.map((x) => `${x.t} ${x.w}×${x.h}`).join('; '));
       await p.close();
     }
-    for (const w of [390, 1024]) {
+    for (const w of [320, 390, 1024]) {
       const p = await openPage(H, { width: w });
-      const r = await p.evaluate(`(() => { const b = document.querySelector('.hero .news-btn'); const bb = b && b.getBoundingClientRect(); const cards = [...document.querySelectorAll('.news-up .next-up-list a')].filter(a => a.checkVisibility()).length; const line = document.querySelector('.news-up .peek-text'); return { btn: !!b && !!b.querySelector('svg.megaphone') && b.textContent.trim() === 'News', h: bb ? Math.round(bb.height) : 0, cards, compact: !!(line && line.checkVisibility()), sw: document.documentElement.scrollWidth }; })()`);
-      const want = r.cards === 0 && r.compact;
-      check(`home at ${w}px: News button with megaphone (44px), and the news bar closed to one line`, r.btn && r.h >= 44 && want && r.sw <= w, JSON.stringify(r));
+      const r = await p.evaluate(`(() => { const row = [...document.querySelectorAll('.hero-actions > *')].filter(e => e.getClientRects().length); const tops = new Set(row.map(e => Math.round(e.getBoundingClientRect().top))); const cards = [...document.querySelectorAll('.news-up .next-up-list a')].filter(a => a.checkVisibility()).length; const line = document.querySelector('.news-up .peek-text'); return { n: row.length, rows: tops.size, btn: !!document.querySelector('.hero .news-btn'), cards, compact: !!(line && line.checkVisibility()), sw: document.documentElement.scrollWidth }; })()`);
+      check(`home at ${w}px: three hero buttons (Start Here, Latest Openings, Browse) on ${w >= 768 ? 'one row' : w >= 390 ? 'at most two rows' : 'at most three rows'}, no separate News button, news bar closed to one line`, r.n === 3 && !r.btn && r.rows <= (w >= 768 ? 1 : w >= 390 ? 2 : 3) && r.cards === 0 && r.compact && r.sw <= w, JSON.stringify(r));
       await p.close();
     }
     {
       const p = await openPage(H, { width: 390 });
+      await p.evaluate(click('#browse-menu > summary'));
+      const links = await p.evaluate(`[...document.querySelectorAll('#browse-menu .menu-list a')].map(a => ({ t: a.textContent.trim(), h: a.getAttribute('href'), px: Math.round(a.getBoundingClientRect().height) }))`);
+      const ok = links.some((l) => l.h === './news/' && l.t === 'News From Hill') && links.some((l) => l.h === './job-fairs/' && l.t === 'Job Fairs and Hiring Events') && links.every((l) => l.px >= 44);
+      check('Browse menu holds News and Job Fairs, every link 44px', ok, JSON.stringify(links));
       const loaded = p.nextLoad();
-      await p.evaluate(click('.hero .news-btn'));
+      await p.evaluate(`document.querySelector('#browse-menu a[href="./news/"]').click()`);
       await loaded;
       const path = await p.evaluate('location.pathname');
-      check('the News button opens the News page', path === '/news/', path);
+      check('Browse → News From Hill opens the News page', path === '/news/', path);
       await p.close();
     }
     {
       const p = await openPage(H, { width: 390, scheme: 'dark' });
-      const res = await p.evaluate(CONTRAST.replace(/const sels = \[[^\]]*\];/, "const sels = ['.news-btn', '.news-up h2', '.news-up a', '.news-up span'];"));
+      const res = await p.evaluate(CONTRAST.replace(/const sels = \[[^\]]*\];/, "const sels = ['.news-up h2', '.news-up a', '.news-up span'];"));
       const bad = res.filter((x) => !x.ok);
-      check('home News button and preview contrast WCAG AA (dark)', bad.length === 0 && res.length > 3, bad.map((b) => `${b.sel} ${b.ratio}:1`).join('; ') || `${res.length} elements`);
+      check('home news preview contrast WCAG AA (dark)', bad.length === 0 && res.length > 2, bad.map((b) => `${b.sel} ${b.ratio}:1`).join('; ') || `${res.length} elements`);
       await p.close();
     }
   }
