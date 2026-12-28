@@ -19,6 +19,51 @@ Both broke the add rule's second part: no Hill-area job open today on the compan
 | Tyonek | tyonekjobs.applicantpro.com/jobs/: 82 openings, none in Utah (CA, NC, Japan and others; no Hill, DOCAT or egress jobs) | Listed in Round 5 for DOCAT 5 depot maintenance; some of those postings said "contingent upon contract award". A contact-form note went to Tyonek Dec 25 asking whether its Hill team is still hiring: if it answers yes and posts a Hill job, re-add. |
 | Systems Implementers | systemsimplementers.isolvedhire.com/jobs/: "Sorry, we have no current job openings" (0 jobs) | The hiring record saw one Hill-area title Dec 4–25. Its main Hill contract ran to Jul 9, 2026, with no follow-on confirmed (REVIEW.md). Its site systemsimplementers.com is still up (careers page lists consulting@sinet.org). |
 
+## Round 19 (2026-12-28): weekly scan
+
+Sources: the `employer-leads` issue from Dec 21 (#177; this Monday's refresh hadn't run yet when the scan started, so its 7 new names are worked here), 12 rechecks from Rounds 14–18, the [ClearanceJobs Hill AFB list](https://api.clearancejobs.com/jobs/hill-afb-ut) (read live Dec 28), DoD contract announcements, Hill news, and the big-job-board and off-base searches (search results only, as leads). No open "New Lead" issues from Rob. Same add rule: a real Hill-area workforce and at least one Hill-area job open today on the company's own board.
+
+**This run had no browser.** Pages were read with a fetch tool, so boards that load by script, or that block automated reading, show as "couldn't confirm". The iCIMS outage is still on: [statuspage.icims.com](https://statuspage.icims.com) (Dec 27 update) says customer access returns no earlier than Tue Dec 29, with 24 hours' notice.
+
+### Added (0)
+No company passed the rule this week.
+
+### Role additions (existing employers)
+None confirmed. Two leads need the employer's own board, which couldn't be reached here:
+- **Leidos** (listed): "Task Order Manager (AIS)", Clearfield, UT, hybrid, for its F-16 AIS Product Support Integrator team (lead: job-board search results; Teal copy, undated). Add "Task order manager" once it shows on Leidos's own Workday board.
+- **Northrop Grumman** (listed): "Project Engineer 3/4" shows on the ClearanceJobs Hill AFB list, but the posting itself prefers Promontory (hypersonic rocket motors), with Magna, Clearfield or Hill as options. Not a Hill role; not added.
+
+### Researched, not added
+| Employer | Why |
+|---|---|
+| Utah State University Space Dynamics Laboratory | From #177 (sustaining engineering work for Hill). Hill workforce is likely (Falcon Hill Bldg 1578 per the Round 2 Falcon Hill table). Couldn't confirm a job today: its own board (sdljobs.org, named in its own recruiting brochure) wouldn't open for the fetch tool, and the last Hill posting found, "C4ISR APA HAFB Program Manager" (onsite, Ogden/Hill AFB), expired Aug 13, 2026 (Grinnell College career-site copy). Recheck in a browser. |
+| National Industries for the Blind | From #177 (AbilityOne contract closeout support for a Hill contracting office). Its own [contract management page](https://nib.org/services/operational/contract-management-support/) doesn't say where the work is done, and its Paycom job board blocks automated reading. Couldn't confirm a Hill-area job. Recheck in a browser. |
+| Gas Turbine Efficiency | From #177: a diagnostic and repair service order on equipment at Hill. One-off service visit; skipped by the rule. |
+| Federal Express | From #177: an order paying shipping invoices for Hill. Not a Hill workforce. |
+| CDW Government | From #177: hardware and software purchase. Supply-only. |
+| Software Information Resource Corp | From #177: a software purchase order. A software reseller (channel-partner listings); supply-only. |
+| Borsight | From #177 (a subcontract under CAE USA). Already on the off-base list; its own board had no Hill job on Dec 25 (Round 18). No change. |
+| Georgia Tech Research Institute (GTRI) | Recheck. Its Ogden "Systems Engineer - ATAS - Open Rank" (501182) page came back only as an undated Nov 20 stored copy, and the job list wouldn't open. Couldn't confirm. |
+| Ameresco | Recheck. Its own [Hill AFB office page](https://www.ameresco.com/?p=935) (Bldg 737) lists no jobs; Utah postings in search results are Salt Lake City construction roles. No Hill-area job found. |
+| Parker Aerospace (Hill team) | Recheck. Its own [Ogden search](https://parkercareers.ttcportals.com/search/jobs?location=Ogden+), read live Dec 28: 31 jobs, all at the Ogden plant (commercial aerospace, repair and overhaul); none names Hill AFB or Military Flight Controls. Stays on the off-base list. |
+| Watermark Risk Management International | Recheck. Its own [board](https://watermarkriskmanagementinternationalllc.applytojob.com/apply), read live Dec 28: 28 openings, none in Utah. |
+| Tactical Air Support | Recheck. Its isolvedhire board loads its list by script; no jobs visible to the fetch tool. Couldn't confirm (Rob found no Hill job there Dec 24). |
+| R2C, Inc. | Recheck. Still no own board found; Hill material-support postings only on job sites (spring 2026). |
+| Vangarde | Recheck. Still no own careers page found; a Henry Hire copy of the energy performance specialist job is the only lead. |
+| Filius Corporation | Recheck. Still no own board found; one career.com copy (FOM technician / material support technician, Apr 2026). |
+| GoldenTech (Golden Tech Systems) | Recheck. Hill postings in search results are all from Nov 2024. No current one. |
+| CW Resources | Recheck. Recruiter.com and CareerBuilder copies list Janitor/Custodian at Hill AFB and Clearfield (undated, no apply link); its own site wasn't reached. Couldn't confirm. |
+| Integrits | Recheck. Electronic Maintenance Technician II at Hill shows only on job sites; no own board reached. |
+| UICGS (Bowhead), America First Credit Union, PeopleTec, DecisionPoint | Couldn't confirm: job system down (iCIMS outage). Recheck next week. |
+| Sabel Systems Technology Solutions | Lead: ClearanceJobs. Its [ClearanceJobs list](https://api.clearancejobs.com/jobs/sabel-systems-technology-solutions-llc) shows a "Principal Strategic Architect", "UT, On-site", posted recently (the list said 6 days earlier), with no town named; earlier postings were Wright-Patterson-based with part-time on-site work at Hill (Round 2). Own board (isolvedhire) not reached. Couldn't confirm. |
+| Vanguard Companies | Lead: job-board search (career.io copy of "Material Coordinator", Layton). The copy was empty, and no company website was found, so neither a Hill tie nor whether it's a staffing firm is known. |
+
+### Skipped (by the usual rules)
+Insight Global and Belcan (staffing firms; Clearfield, Hill AFB and Ogden postings for clients). Pacer Energy (Sentinel communication-infrastructure work in Cheyenne, WY; Hill is only the contracting office). Cornerstone Defense (Saratoga Springs, not local).
+
+### Off-base aerospace list
+None new. The three off-base searches turned up only companies already listed (Janicki, Richard Manufacturing, Precision Hermetic Technology, which is still "not yet": its own site wasn't reached), plus staffing ads.
+
 ## Round 18 (2026-12-24): the 14 "not reached" leads, in the built-in browser
 
 Rob asked Dec 24 to work through the 14 leads Round 17 didn't reach. Each board was opened in the built-in browser on Rob's Mac. Same add rule.
