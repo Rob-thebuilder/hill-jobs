@@ -241,6 +241,10 @@ test('synonyms.json category words: known categories, lowercase text terms', asy
   assert.match(errors, /"Entry Level" must be lowercase/);
   assert.match(errors, /empty or non-text term/);
   assert.match(errors, /categories.engineering must be a non-empty array/);
+  const typeErrors = validateCategoryTerms({ types: { nope: ['x'], federal: ['Federal'], prime: [] } }).join('\n');
+  assert.match(typeErrors, /unknown type "nope"/);
+  assert.match(typeErrors, /"Federal" must be lowercase/);
+  assert.match(typeErrors, /types.prime must be a non-empty array/);
 });
 
 test('the page search data carries each employer\'s categories and the category words with labels', async () => {
@@ -248,6 +252,9 @@ test('the page search data carries each employer\'s categories and the category 
   const synonyms = JSON.parse(await read('data/synonyms.json'));
   const out = JSON.parse(searchData(data.employers, synonyms, null));
   assert.equal(out.synonyms.categories['internships-entry'].label, 'Internships & Entry-Level');
+  assert.equal(out.synonyms.types.prime.label, 'Prime Contractor');
+  assert.ok(out.synonyms.types.services.terms.includes('contractor'));
+  assert.equal(out.employers.find((e) => e.id === 'kihomac').type, data.employers.find((e) => e.id === 'kihomac').type);
   assert.ok(out.synonyms.categories['internships-entry'].terms.includes('entry level'));
   assert.deepEqual(out.employers[0].categories, data.employers[0].categories);
 });
