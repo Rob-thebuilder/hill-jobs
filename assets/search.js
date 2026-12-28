@@ -16,6 +16,8 @@
  * - Category words: synonyms.categories maps a category id to { label, terms }. An employer in that
  *   category also matches those terms, after its roles, titles, description and name ("entry level"
  *   finds every Internships & Entry-level employer). The card then says "Matches: <label>".
+ * - Type words: synonyms.types maps an employer type to { label, terms } the same way, so
+ *   "contractor" finds every contractor and "federal" every federal employer ("Matches: <label>").
  * - Word endings: a last query word longer than 4 letters also tries its stem, so "mechanics",
  *   "contracts", "internship" and "welding" find "mechanic", "contract", "intern" and "weld".
  * - Typos: if nothing matches, a word of 5+ letters that isn't on the site is swapped for the
@@ -98,12 +100,18 @@
   }
 
   /**
-   * entries: [{ id, name, description, roles: [], titles: [], categories: [] }]
-   * synonyms: { groups: [[term, ...], ...], categories: { id: { label, terms: [] } } }
+   * entries: [{ id, name, description, roles: [], titles: [], categories: [], type }]
+   * synonyms: { groups: [[term, ...], ...], categories: { id: { label, terms: [] } }, types: { id: { label, terms: [] } } }
    */
   function createIndex(entries, synonyms) {
     var groups = compileSynonyms(synonyms);
     var catTerms = (synonyms && synonyms.categories) || {};
+    var typeTerms = (synonyms && synonyms.types) || {};
+    var tagsFor = function (ct, fallback, out) {
+      if (!ct || !Array.isArray(ct.terms)) return out;
+      ct.terms.forEach(function (t) { out.push({ text: ct.label || fallback, words: words(t) }); });
+      return out;
+    };
     var maxPhrase = 1;
     groups.forEach(function (g) {
       g.terms.forEach(function (t) { if (t.length > maxPhrase) maxPhrase = t.length; });
@@ -119,12 +127,9 @@
         description: words(e.description || ''),
         roles: list(e.roles),
         titles: list(e.titles),
-        tags: (e.categories || []).reduce(function (out, c) {
-          var ct = catTerms[c];
-          if (!ct || !Array.isArray(ct.terms)) return out;
-          ct.terms.forEach(function (t) { out.push({ text: ct.label || c, words: words(t) }); });
-          return out;
-        }, []),
+        tags: tagsFor(e.type && typeTerms[e.type], e.type, (e.categories || []).reduce(function (out, c) {
+          return tagsFor(catTerms[c], c, out);
+        }, [])),
       };
     });
     var vocab = {};

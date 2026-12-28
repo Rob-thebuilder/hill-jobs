@@ -1,9 +1,16 @@
 {
   "_note": "Each group lists terms that mean the same thing in a search. A query word from a group also matches any other term of that group in an employer's roles and live job titles (not in names or descriptions). Terms of 2 letters or fewer only match whole words. Edit freely; the build checks the format.",
   "_categoriesNote": "\"categories\": plain words that find every employer in a job category, used after roles, titles, description and name. The card then says \"Matches: <category name>\".",
+  "_typesNote": "\"types\": plain words that find every employer of a type, checked last like category words, so \"contractor\" finds every contractor and \"federal\" or \"civilian\" every federal employer. The card then says \"Matches: <type name>\". Phrases such as \"defense contractor\" are synonym groups below, so they count as one word.",
   "categories": {
     "internships-entry": ["entry level", "entry-level", "no experience", "first job", "trainee", "apprentice", "apprenticeship", "intern", "internship", "student", "recent graduate", "new grad", "junior"],
     "trades-maintenance": ["trades", "skilled trades", "blue collar"]
+  },
+  "types": {
+    "prime": ["contractor"],
+    "subcontractor": ["contractor", "subcontractor", "supplier"],
+    "services": ["contractor"],
+    "federal": ["federal", "civilian"]
   },
   "groups": [
     ["paint", "painter", "painting", "coater", "coating", "coatings", "lo", "low observable", "low observables", "low-observable", "stealth", "stealth coatings", "ram", "rcs", "primer", "sanding", "conductive"],
@@ -36,6 +43,8 @@
     ["sr", "senior"],
     ["jr", "junior"],
     ["janitor", "custodian", "custodial", "cleaner", "housekeeping", "housekeeper"],
-    ["cook", "chef", "culinary", "food service"]
+    ["cook", "chef", "culinary", "food service"],
+    ["contractor", "defense contractor", "government contractor", "private contractor", "private company"],
+    ["federal", "civilian", "federal civilian", "federal government", "civil service", "gs"]
   ]
 }

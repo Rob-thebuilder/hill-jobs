@@ -369,18 +369,20 @@ function fill(template, values) {
   });
 }
 
-/** Checks synonyms.json "categories": known category ids, each with lowercase text terms. */
+/** Checks synonyms.json "categories" and "types": known ids, each with lowercase text terms. */
 export function validateCategoryTerms(synonyms) {
-  const cats = synonyms?.categories;
-  if (cats === undefined) return [];
-  if (!cats || typeof cats !== 'object' || Array.isArray(cats)) return ['"categories" must be an object'];
   const errors = [];
-  for (const [c, terms] of Object.entries(cats)) {
-    if (!(c in LABELS.categories)) errors.push(`categories: unknown category "${c}"`);
-    if (!Array.isArray(terms) || !terms.length) { errors.push(`categories.${c} must be a non-empty array`); continue; }
-    for (const t of terms) {
-      if (typeof t !== 'string' || !Search.normalize(t)) errors.push(`categories.${c}: empty or non-text term`);
-      else if (t !== t.toLowerCase()) errors.push(`categories.${c}: "${t}" must be lowercase`);
+  for (const [key, known, what] of [['categories', LABELS.categories, 'category'], ['types', LABELS.types, 'type']]) {
+    const map = synonyms?.[key];
+    if (map === undefined) continue;
+    if (!map || typeof map !== 'object' || Array.isArray(map)) { errors.push(`"${key}" must be an object`); continue; }
+    for (const [c, terms] of Object.entries(map)) {
+      if (!(c in known)) errors.push(`${key}: unknown ${what} "${c}"`);
+      if (!Array.isArray(terms) || !terms.length) { errors.push(`${key}.${c} must be a non-empty array`); continue; }
+      for (const t of terms) {
+        if (typeof t !== 'string' || !Search.normalize(t)) errors.push(`${key}.${c}: empty or non-text term`);
+        else if (t !== t.toLowerCase()) errors.push(`${key}.${c}: "${t}" must be lowercase`);
+      }
     }
   }
   return errors;
@@ -417,9 +419,12 @@ export function searchData(employers, synonyms, jobCounts, careerTitles = null, 
       groups: synonyms?.groups || [],
       // Plain words for a whole category ("entry level", "no experience"), with the label shown on a match.
       categories: Object.fromEntries(Object.entries(synonyms?.categories || {}).map(([c, terms]) => [c, { label: LABELS.categories[c], terms }])),
+      // Plain words for a whole employer type ("contractor", "federal"), with the type's label shown on a match.
+      types: Object.fromEntries(Object.entries(synonyms?.types || {}).map(([t, terms]) => [t, { label: LABELS.types[t], terms }])),
     },
     employers: employers.map((e) => ({
       id: e.id,
+      type: e.type,
       categories: e.categories || [],
       // Short names people type ("LM") match like the name, but are never shown.
       name: e.aliases?.length ? `${e.name} ${e.aliases.join(' ')}` : e.name,

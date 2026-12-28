@@ -242,6 +242,40 @@ test('without category data, category words do nothing (the old index still work
   assert.deepEqual(ids('no experience'), ids('no experience', Search.createIndex([], synonyms)));
 });
 
+// Type words (Dec 28, 2026): "contractor" typed into the search box found only one employer, through a
+// "Contractor program security officer" role. The page now passes each employer's type and the type words.
+const typeSynonyms = {
+  groups: synonyms.groups,
+  types: Object.fromEntries(Object.entries(synonyms.types).map(([t, terms]) => [t, { label: `Type ${t}`, terms }])),
+};
+const typeIndex = Search.createIndex(
+  data.employers.map((e) => ({ id: e.id, name: e.name, description: e.description, roles: e.roles, titles: [], categories: e.categories, type: e.type })),
+  typeSynonyms,
+);
+const ofType = (pred) => data.employers.filter((e) => pred(e.type)).map((e) => e.id).sort();
+
+test('type words: "contractor" finds every contractor, and "federal" or "civilian" every federal employer', () => {
+  const contractors = ofType((t) => t !== 'federal');
+  const federal = ofType((t) => t === 'federal');
+  assert.ok(contractors.length >= 50 && federal.length >= 5);
+  for (const q of ['contractor', 'contractors', 'Contractor', 'defense contractor', 'government contractor', 'private company']) {
+    assert.deepEqual(ids(q, typeIndex), contractors, q);
+  }
+  for (const q of ['civilian', 'civil service', 'federal civilian', 'gs']) assert.deepEqual(ids(q, typeIndex), federal, q);
+  // "federal" also keeps the contractors with Federal in their name.
+  const fed = ids('federal', typeIndex);
+  for (const id of federal) assert.ok(fed.includes(id), `federal -> ${id}`);
+  assert.deepEqual(ids('subcontractor', typeIndex), ofType((t) => t === 'subcontractor'));
+  // The card says why: the type's label, unless a role explains it better.
+  const noRole = contractors.find((id) => !Search.search(index, 'contractor').results[id]);
+  assert.equal(Search.explain(Search.search(typeIndex, 'contractor').results[noRole].reasons), `Matches: Type ${data.employers.find((e) => e.id === noRole).type}`);
+  // A type word narrows like any other word, and the halves of a phrase don't turn into type words.
+  assert.ok(ids('contractor engineer', typeIndex).every((id) => contractors.includes(id)));
+  assert.ok(ids('contractor engineer', typeIndex).length >= 10);
+  assert.ok(ids('government', typeIndex).length < 10, 'government alone stays a plain word');
+  assert.ok(ids('defense', typeIndex).length < 10, 'defense alone stays a plain word');
+});
+
 test('a name split by a space is joined, with a typo fix if needed, and says so', () => {
   for (const [q, fixed, id] of [['lock heed', 'lockheed', 'lockheed-martin'], ['lock head', 'lockheed', 'lockheed-martin'], ['north rop', 'northrop', 'northrop-grumman'], ['boe ing', 'boeing', 'boeing']]) {
     const r = Search.search(index, q);
