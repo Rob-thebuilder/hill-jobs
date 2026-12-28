@@ -313,6 +313,28 @@
       "training": "apprenticeship-utah",
       "building": [
         "t7a-depot-hangar"
+      ],
+      "siteNews": [
+        {
+          "text": "Seven more employers with Hill jobs are on the list: RedTrace Technologies, Solidus Technical Solutions, STi, ManTech, Textron Systems, Hurricane Consulting and Sentar. That makes 86.",
+          "label": "Every Hill employer, A–Z",
+          "url": "https://workathill.com/employers/"
+        },
+        {
+          "text": "Air Force Direct Hire jobs that aren't on USAJOBS now show up too, from Air Force Civilian Service's job map. Direct Hire jobs can close at any time, so check often.",
+          "label": "Air Force Civilian Jobs At Hill",
+          "url": "https://workathill.com/employers/air-force-civilian-hill/"
+        },
+        {
+          "text": "27 aerospace shops in Davis and Weber counties now have their own off-base list: plants that build or repair aircraft parts and test equipment.",
+          "label": "Aerospace employers near Hill",
+          "url": "https://workathill.com/employers/#nearby"
+        },
+        {
+          "text": "Leaving the military? The veteran Start page now goes in order: still serving, free help, then applying. It adds a guide to what your VA disability rating opens up for Hill jobs.",
+          "label": "For veterans",
+          "url": "https://workathill.com/start/veteran/"
+        }
       ]
     },
     {
