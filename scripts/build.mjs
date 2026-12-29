@@ -593,10 +593,15 @@ function clip(s, max) {
  */
 export function similarGroups(sim) {
   const types = [...new Set(sim.map((o) => o.type))];
-  return types.map((t) => `    <h3 class="emp-sim-group">${esc(LABELS.types[t])}</h3>
-    <ul class="emp-similar">
-${sim.filter((o) => o.type === t).map((o) => `      <li><a href="../${esc(o.id)}/"><span class="emp-sim-name">${esc(o.name)}</span></a></li>`).join('\n')}
-    </ul>`).join('\n');
+  // Dec 29, 2026: each type is a column of small cards (side by side on laptops, stacked on phones).
+  return `    <div class="emp-sim-groups">
+${types.map((t) => `      <div class="emp-sim-col">
+        <h3 class="emp-sim-group">${esc(LABELS.types[t])}</h3>
+        <ul class="emp-similar">
+${sim.filter((o) => o.type === t).map((o) => `          <li><a href="../${esc(o.id)}/"><span class="emp-sim-name">${esc(o.name)}</span><span class="emp-sim-arrow" aria-hidden="true">→</span></a></li>`).join('\n')}
+        </ul>
+      </div>`).join('\n')}
+    </div>`;
 }
 
 export function similarEmployers(e, allEmployers, n = 6) {
