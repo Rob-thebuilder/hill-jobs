@@ -31,7 +31,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          id=$(gh run list --workflow weekly-email.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          id=$(gh run list --workflow weekly-email.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
           if [ -n "$id" ]; then gh run download "$id" --name job-snapshot --dir previous; fi
           ls previous 2>/dev/null || echo "No previous snapshot"
 

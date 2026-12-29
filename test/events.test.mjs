@@ -151,7 +151,7 @@ test('robots.txt is respected and a broken calendar does not stop the others', a
     calls.push(u.toString());
     if (u.pathname === '/robots.txt') return new Response(u.host === 'blocked.example' ? 'User-agent: *\nDisallow: /wp-json/\n' : '');
     if (u.host === 'broken.example') return new Response('<html>oops</html>', { status: 500 });
-    return tribe(tEvent('Job Fair', '2026-12-01 10:00:00', { city: 'Layton', state: 'UT' }));
+    return tribe(tEvent('Job Fair', '2026-12-01 10:00:00', { city: 'Layton', state: 'UT' }, { url: 'https://ok.example/event/job-fair/' }));
   };
   const r = await fetchEvents(cfg, places, { fetchImpl, today: '2026-11-08', log: quiet });
   assert.match(r.failed.blocked, /robots\.txt disallows/);
@@ -281,4 +281,24 @@ test('job fairs page: a yearly event with a date coming up shows once, and the r
   // Matched by title too (calendar events don't share our ids).
   const byTitle = renderEventsPanel([ev('2027-09-09', 'Hill AFB Area Veterans Job Fair')], eventsFile.annual, '', { intro: false });
   assert.match(byTitle, /<article class="event-card" id="an-hill-veterans-job-fair"/);
+});
+
+test('calendar events must link to the calendar\'s own site, and long titles are skipped', async () => {
+  const cfg = { keywords: 'fair', sources: [{ id: 'vets', name: 'Utah Veterans', type: 'tribe', base: 'https://veterans.example' }] };
+  const fetchImpl = fakeFetch((u) => {
+    if (u.searchParams.get('page') === '2') return tribe(tEvent('Second Page Job Fair', '2026-12-04 10:00:00', { city: 'Ogden', state: 'UT' }, { url: 'https://veterans.example/e/2' }));
+    return json({
+      events: [
+        tEvent('Job Fair At Hill AFB', '2026-12-01 10:00:00', { city: 'Layton', state: 'UT' }, { url: 'https://www.veterans.example/event/job-fair/' }),
+        tEvent('Job Fair (Submitted)', '2026-12-02 10:00:00', { city: 'Layton', state: 'UT' }, { url: 'https://scam.example/apply' }),
+        tEvent('Job Fair Lookalike Host', '2026-12-02 10:00:00', { city: 'Layton', state: 'UT' }, { url: 'https://veterans.example.scam.example/e' }),
+        tEvent(`Job Fair ${'x'.repeat(250)}`, '2026-12-03 10:00:00', { city: 'Layton', state: 'UT' }, { url: 'https://veterans.example/e/3' }),
+      ],
+      // A next page on another host is never followed.
+      next_rest_url: 'https://evil.example/wp-json/tribe/events/v1/events?page=2',
+    });
+  });
+  const r = await fetchEvents(cfg, places, { fetchImpl, today: '2026-11-08', log: quiet });
+  assert.deepEqual(r.events.map((e) => e.title), ['Job Fair At Hill AFB']);
+  assert.ok(!fetchImpl.calls.some((c) => c.url.includes('evil.example')), 'off-site next page not fetched');
 });

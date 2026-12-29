@@ -230,3 +230,38 @@ test('federal details from a USAJOBS posting: series, grade, schedule, appointme
   assert.equal(fedInfo(null), null);
   assert.equal(gradeLabel({ plan: 'WG', low: 10, high: 10 }), 'WG-10');
 });
+
+test('a redirect is never followed, so the API key cannot reach another host', async () => {
+  const { createServer } = await import('node:http');
+  let keySeenElsewhere = false;
+  const other = createServer((req, res) => { if (req.headers['authorization-key']) keySeenElsewhere = true; res.end(JSON.stringify(countBody(9))); });
+  await new Promise((r) => other.listen(0, '127.0.0.1', r));
+  const api = createServer((req, res) => { res.writeHead(302, { location: `http://127.0.0.1:${other.address().port}/steal` }); res.end(); });
+  await new Promise((r) => api.listen(0, '127.0.0.1', r));
+  try {
+    const { log, lines } = captureLog();
+    const r = await fetchUsajobs(fed.slice(0, 1).concat(fed.filter((e) => apiParamsFromJobsUrl(e.jobsUrl)).slice(0, 1)), {
+      key: FAKE_KEY, email: FAKE_EMAIL, apiUrl: `http://127.0.0.1:${api.address().port}/api/search`, log,
+    });
+    assert.equal(keySeenElsewhere, false, 'key followed the redirect');
+    assert.deepEqual(r.counts, {});
+    assert.ok(!lines.join('\n').includes(FAKE_KEY));
+  } finally {
+    api.close();
+    other.close();
+  }
+});
+
+test('an oversized response is refused, not read into memory', async () => {
+  const { MAX_BYTES } = await import('../scripts/lib/usajobs.mjs');
+  const big = new Response(new ReadableStream({
+    pull(ctl) { ctl.enqueue(new Uint8Array(1024 * 1024).fill(32)); },
+  }), { status: 200 });
+  let i = 0;
+  const fetchImpl = async () => (i++ === 0 ? big : json(countBody(2)));
+  const { log, lines } = captureLog();
+  const r = await fetchUsajobs(fed, { key: FAKE_KEY, email: FAKE_EMAIL, fetchImpl, log });
+  assert.equal(Object.keys(r.counts).length, FED_COUNT - 1);
+  assert.match(lines.join('\n'), /response too large/);
+  assert.ok(MAX_BYTES >= 1024 * 1024);
+});

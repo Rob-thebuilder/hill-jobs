@@ -119,3 +119,10 @@ test('workflows: daily watch opens an issue only when something is new; pull req
     assert.match(yml, /persist-credentials: false/);
   }
 });
+
+test('a crafted feed link cannot end the Markdown link or hide text in the issue', () => {
+  const md = renderReport({ date: '2026-12-28', stories: [{ date: '2026-12-27', who: 'KSL', text: 'Hill story', why: 'Hill', url: 'https://ksl.com/a/1)<!--hidden-->[x](https://evil.example' }], state: {} });
+  assert.ok(!md.replace(/<!-- news-watch-state [^\n]*-->/, '').includes('<!--'), md);
+  assert.ok(md.includes('[open](https://ksl.com/a/1%29%3C!--hidden--%3E%5Bx%5D%28https://evil.example)'), 'same link, encoded');
+  assert.ok(!/\]\(https:\/\/evil/.test(md));
+});
