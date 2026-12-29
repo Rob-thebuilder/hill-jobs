@@ -129,3 +129,40 @@ test('the email lists "New jobs by type" before the employer list, each linking 
   const none = renderWeeklyEmail({ current: snap([]), previous: snap([]), issue, tips: plan.tips, employers: data.employers, jobTypes: types, site: ready, today: '2027-01-04', sendDate: '2027-01-05' });
   assert.doesNotMatch(none.body, /New jobs by type/);
 });
+
+// Dec 29, 2026: offer the email where job seekers are. Employer pages (where most search visitors land)
+// had no signup at all, and every job link opens a new tab, so the moment someone comes back is the ask.
+test('the signup card can show a real count of new openings, and leaves it out at zero', () => {
+  const html = renderTypeSignup(ready, 'openings', '../', null, { newCount: 63 });
+  assert.match(html, /<p class="signup-count"><strong>63 new openings<\/strong> near Hill in the last 7 days\.<\/p>/);
+  assert.match(renderTypeSignup(ready, 'openings', '../', null, { newCount: 1 }), /<strong>1 new opening<\/strong>/);
+  assert.doesNotMatch(renderTypeSignup(ready, 'openings', '../', null, { newCount: 0 }), /signup-count/);
+  assert.doesNotMatch(renderTypeSignup(ready, 'openings', '../', null, { newCount: '5<b>' }), /signup-count/);
+});
+
+test('every employer page offers the email after its openings, tagged emp-<id> within beehiiv\'s 40 characters', async () => {
+  const { renderEmployerPage } = await import('../scripts/build.mjs');
+  const tpl = await read('templates/employer.html');
+  const e = data.employers.find((x) => x.id === 'kihomac');
+  const jobs = { kihomac: [{ title: 'Craftsman Machinist Technician', posted: '2026-11-28' }, { title: 'Quality Analyst', posted: '2026-10-01' }] };
+  const html = renderEmployerPage(e, data.bases.hill, data.employers, ready, tpl, null, null, TODAY, jobTypes, jobs, null);
+  assert.match(html, /utm_campaign=emp-kihomac" target="_blank" rel="noopener" data-signup="emp-kihomac"/);
+  assert.match(html, /<strong>1 new opening<\/strong> near Hill/);
+  assert.match(html, /<script src="\.\.\/\.\.\/assets\/nudge\.js" data-href="https:\/\/workathill\.beehiiv\.com\/subscribe\?[^"]*utm_campaign=return-prompt" defer><\/script>/);
+  assert.equal(renderEmployerPage(e, data.bases.hill, data.employers, off, tpl, null, null, TODAY, jobTypes, jobs, null).includes('nudge.js'), false);
+  assert.equal(renderEmployerPage(e, data.bases.hill, data.employers, off, tpl, null, null, TODAY, jobTypes, jobs, null).includes('signup-card'), false);
+  // beehiiv keeps 40 characters of a UTM tag: the longest ids are cut, never rejected.
+  const long = data.employers.reduce((a, x) => (x.id.length > a.id.length ? x : a));
+  const longHtml = renderEmployerPage(long, data.bases.hill, data.employers, ready, tpl, null, null, TODAY, jobTypes, {}, null);
+  const tag = longHtml.match(/data-signup="(emp-[^"]+)"/)[1];
+  assert.ok(tag.length <= 40 && `emp-${long.id}`.startsWith(tag), tag);
+});
+
+test('nudge.js builds its bar from text only, takes only an https link, and survives blocked storage', async () => {
+  const js = await read('assets/nudge.js');
+  assert.match(js, /href\.indexOf\('https:\/\/'\) !== 0\) return;/);
+  assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML|document\.write|eval\(/);
+  assert.match(js, /try \{ return Number\(window\.localStorage\.getItem\(KEY\)\) \|\| 0; \} catch/);
+  assert.match(js, /setAttribute\('data-signup', 'return-prompt'\)/);
+  assert.match(js, /a\[data-employer\]/);
+});

@@ -19,7 +19,7 @@ import { createRequire } from 'node:module';
 import { fetchUsajobs } from './lib/usajobs.mjs';
 import { fetchCareers, useLastGood } from './lib/careers.mjs';
 import { fetchEvents, upcoming, EVENT_TYPES } from './lib/events.mjs';
-import { jobsByEmployer, applyHistory, isNew, payLabel, payRange, payTop, typicalPay, HOURS_A_YEAR, mentionsClearance } from './lib/jobs.mjs';
+import { jobsByEmployer, applyHistory, isNew, NEW_DAYS, payLabel, payRange, payTop, typicalPay, HOURS_A_YEAR, mentionsClearance } from './lib/jobs.mjs';
 import { addPostedPay } from './lib/pay.mjs';
 import { mountainDate, apiParamsFromJobsUrl } from './lib/usajobs.mjs';
 import { makeSnapshot } from './lib/snapshot.mjs';
@@ -558,6 +558,7 @@ ${list.map((e) => renderCard(e, site, jobCounts, 'h3', '../')).join('\n')}
     </section>`)
     .join('\n');
   return fill(template, {
+    nudge: renderNudge(site, '../'),
     chevron: CHEVRON,
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
@@ -782,6 +783,8 @@ ${moreChecked}${ready}  </section>
 ${moreChecked}${ready}  </nav>
 `;
   return fill(template, {
+    nudge: renderNudge(site, '../../'),
+    signup: renderTypeSignup(site, `emp-${e.id}`.slice(0, 40), '../../', null, { newCount: newOpeningCount(jobs, allEmployers, today, historyStarted) }),
     where: (e.worksite ? `    <p class="where-page"><strong>Where they work:</strong> ${esc(worksiteText(e.worksite))}.${e.worksite.falconHill ? ' Falcon Hill has buildings both inside and outside the base fence, so ask whether you’ll need base access.' : ''}</p>\n` : '') + vetLine(e),
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
@@ -1003,6 +1006,7 @@ ${related.map((r) => `      <li><a href="../${esc(r.id)}/">${esc(r.name)} jobs</
   }).replace(/</g, '\\u003c');
 
   return fill(template, {
+    nudge: renderNudge(site, '../../'),
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
     title: esc(`${t.name} jobs at ${base.name}, ${base.state} · ${site.siteName}`),
@@ -1214,6 +1218,7 @@ ${payOptions}
     ],
   }).replace(/</g, '\\u003c');
   return fill(template, {
+    nudge: renderNudge(site, '../'),
     // The filter box uses the home page's search rules and synonyms (match.js + search.js).
     synonymsJson: synonymsJson(synonyms),
     analytics: renderAnalytics(site),
@@ -1233,7 +1238,7 @@ ${payOptions}
     count: `${n} opening${n === 1 ? '' : 's'}`,
     note: hiringReportStatus(site) === 'live' ? `${note} <a href="../hiring-report/">See who's posting the most this month</a>.` : note,
     list,
-    signup: n ? renderTypeSignup(site, 'openings', '../') : '',
+    signup: n ? renderTypeSignup(site, 'openings', '../', null, { newCount }) : '',
   });
 }
 
@@ -1295,6 +1300,7 @@ ${ranked.map(({ e, n: k }) => `      <li><a href="../openings/?employer=${encode
     ],
   }).replace(/</g, '\\u003c');
   return fill(template, {
+    nudge: renderNudge(site, '../'),
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
     title: esc(`Cleared jobs near ${base.name}, ${base.state}: Secret, TS/SCI · ${site.siteName}`),
@@ -1667,6 +1673,7 @@ ${related.map((r) => `      <li><a href="../${esc(r.id)}/">${esc(r.short)} jobs<
   }).replace(/</g, '\\u003c');
 
   return fill(template, {
+    nudge: renderNudge(site, '../../'),
     analytics: renderAnalytics(site),
     siteName: esc(site.siteName),
     title: esc(`${m.short} jobs at ${base.name}, ${base.state} · ${site.siteName}`),
@@ -1758,6 +1765,29 @@ ${lines.map((l) => `      <li>${l}</li>`).join('\n')}
 `;
 }
 
+/** How many Hill openings are new (first seen or posted in the last NEW_DAYS days), as on /openings/. */
+export function newOpeningCount(jobsById, employers, today, historyStarted = null) {
+  if (!today || !jobsById) return 0;
+  const hill = new Set((employers || []).filter((e) => e.base === 'hill').map((e) => e.id));
+  let n = 0;
+  for (const [id, jobs] of Object.entries(jobsById)) {
+    if (!hill.has(id)) continue;
+    for (const job of jobs || []) if (isNew(job, today, historyStarted)) n++;
+  }
+  return n;
+}
+
+/**
+ * The "came back from a job link" offer (§7a): assets/nudge.js waits until someone opens an employer's
+ * jobs (any a[data-employer]) and comes back to the tab, then shows a small bar, once per 30 days,
+ * linking the subscribe page with utm_campaign=return-prompt. No markup without JavaScript; '' until
+ * the newsletter is set up.
+ */
+export function renderNudge(site, prefix = '../') {
+  if (!newsletterReady(site)) return '';
+  return `<script src="${prefix}assets/nudge.js" data-href="${esc(subscribeLink(site, 'return-prompt'))}" defer></script>`;
+}
+
 /** "Aircraft mechanic" -> "aircraft mechanic", but "IT, network…" and "NDI & …" keep their capitals. */
 export function lowerFirst(s) {
   const str = String(s ?? '');
@@ -1785,13 +1815,18 @@ export function typeSignupText(type) {
  * The UTM campaign says which job type a signup came from ("type-aircraft-mechanic"). On /openings/
  * (type null) openings.js rewords the card and retags the link when someone picks a job type.
  */
-export function renderTypeSignup(site, placement, prefix = '../', type = null) {
+export function renderTypeSignup(site, placement, prefix = '../', type = null, { newCount = 0 } = {}) {
   if (!newsletterReady(site)) return '';
   const { title, lead } = typeSignupText(type);
+  // A real number from today's build ("118 new openings near Hill in the last 7 days"), kept in its own
+  // line so openings.js can reword the lead without touching it.
+  const count = Number.isInteger(newCount) && newCount > 0
+    ? `    <p class="signup-count"><strong>${newCount} new ${newCount === 1 ? 'opening' : 'openings'}</strong> near Hill in the last ${NEW_DAYS} days.</p>\n`
+    : '';
   return `  <section class="signup-card type-signup" aria-labelledby="type-signup-title" data-type-signup data-placement="${esc(placement)}">
     <div class="signup-card-head"><img class="signup-card-logo" src="${prefix}assets/favicon.svg" alt="" width="52" height="52"><h2 id="type-signup-title">${esc(title)}</h2></div>
     <p class="type-signup-lead">${esc(lead)}</p>
-    <p class="signup-card-row"><a class="btn-signup" href="${esc(subscribeLink(site, placement))}" target="_blank" rel="noopener" data-signup="${esc(placement)}">Sign Up Free <span aria-hidden="true">→</span><span class="sr-only"> (opens in new tab)</span></a></p>
+${count}    <p class="signup-card-row"><a class="btn-signup" href="${esc(subscribeLink(site, placement))}" target="_blank" rel="noopener" data-signup="${esc(placement)}">Sign Up Free <span aria-hidden="true">→</span><span class="sr-only"> (opens in new tab)</span></a></p>
     <p class="signup-fine">One email a week, on Tuesdays. Free, and every email has an unsubscribe link. <a href="${prefix}privacy/">Privacy</a></p>
   </section>
 `;
@@ -3394,6 +3429,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
   const description = `${countText(employers.length)} hiring at ${base.name}, ${base.state}: defense contractors and federal employers, with direct links to each careers page.`;
   const moreWays = renderMoreWays(extras.programs || []);
   return fill(template, {
+    nudge: renderNudge(site, prefix),
     analytics: renderAnalytics(site),
     title: esc(`${site.siteName}: who's hiring at ${base.name}`),
     description: esc(description),

@@ -1168,6 +1168,26 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .signup-card-logo { flex: none; width: 52px; height: 52px; border-radius: 12px; }
 @media (prefers-color-scheme: dark) { .signup-card-logo { box-shadow: 0 0 0 1px var(--line); } }
 
+.signup-count { margin-top: .4rem; }
+
+/* The "came back from a job link" bar (assets/nudge.js, SPEC §7a): bottom of the screen, never modal. */
+.signup-nudge {
+  position: fixed; left: .75rem; right: .75rem; bottom: .75rem; z-index: 50;
+  max-width: 560px; margin: 0 auto; padding: .8rem 2.9rem .8rem 1rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--line); border-top: 4px solid var(--amber); border-radius: 14px;
+  box-shadow: 0 6px 24px rgb(15 27 45 / .22);
+}
+.signup-nudge p { flex: 1 1 14rem; margin: 0; }
+.signup-nudge .btn-signup { min-height: 44px; }
+.signup-nudge-close {
+  position: absolute; top: .25rem; right: .25rem; width: 44px; height: 44px;
+  border: 0; background: none; color: var(--muted); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.signup-nudge-close:hover { color: var(--text); }
+@media print { .signup-nudge { display: none; } }
+
 /* ---------- Resume screen checker (/resume-check/) ---------- */
 .rc-page {
   padding-top: 1.5rem; padding-bottom: 3rem; max-width: 1040px;
