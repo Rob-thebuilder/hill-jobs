@@ -538,14 +538,6 @@ try {
     await p.close();
   }
 
-  // 7h. Job Fairs at 1280 px: cards and both bars at the News reading width (760 px), not stretched.
-  {
-    const p = await openPage(`${ORIGIN}/job-fairs/`, { width: 1280, height: 900 });
-    const r = await p.evaluate(`[...document.querySelectorAll('.job-fairs .event-list, .job-fairs .annual-peek, .job-fairs .more-cal-peek')].map((el) => Math.round(el.getBoundingClientRect().width))`);
-    check('job fairs at 1280 px: event cards and the two bars are 760 px wide at most', r.length >= 2 && r.every((w) => w > 600 && w <= 760), JSON.stringify(r));
-    await p.close();
-  }
-
   // 8. Tap targets ≥ 44×44 and search input ≥ 16 px (no zoom on iOS focus).
   {
     const p = await openPage(H, { width: 390 });
@@ -1167,6 +1159,14 @@ try {
       check('the hero "Employers" link opens the directory', path === '/employers/', path);
       await p.close();
     }
+  }
+
+  // 7h. Job Fairs at 1280 px: cards and both bars at the News reading width (760 px), not stretched.
+  {
+    const p = await openPage(`${ORIGIN}/job-fairs/`, { width: 1280, height: 900 });
+    const r = await p.evaluate(`[...document.querySelectorAll('.job-fairs .event-list, .job-fairs .annual-peek, .job-fairs .more-cal-peek')].map((el) => Math.round(el.getBoundingClientRect().width))`);
+    check('job fairs at 1280 px: event cards and the two bars are 760 px wide at most', r.length >= 2 && r.every((w) => w > 600 && w <= 760), JSON.stringify(r));
+    await p.close();
   }
 
   // 12. Semantics and link hygiene.
