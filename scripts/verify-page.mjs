@@ -1189,6 +1189,14 @@ try {
     }
   }
 
+  // 7h. Job Fairs at 1280 px: cards and both bars at the News reading width (760 px), not stretched.
+  {
+    const p = await openPage(`${ORIGIN}/job-fairs/`, { width: 1280, height: 900 });
+    const r = await p.evaluate(`[...document.querySelectorAll('.job-fairs .event-list, .job-fairs .annual-peek, .job-fairs .more-cal-peek')].map((el) => Math.round(el.getBoundingClientRect().width))`);
+    check('job fairs at 1280 px: event cards and the two bars are 760 px wide at most', r.length >= 2 && r.every((w) => w > 600 && w <= 760), JSON.stringify(r));
+    await p.close();
+  }
+
   // 12. Semantics and link hygiene.
   {
     const p = await openPage(H, { width: 390 });
@@ -1467,6 +1475,8 @@ try {
     const closed = await p.evaluate(`({ n: document.querySelectorAll('details.help-first').length, open: document.querySelector('details.help-first')?.open, sh: Math.round(document.querySelector('.help-first > summary')?.getBoundingClientRect().height || 0) })`);
     await p.evaluate(`document.querySelector('.help-first > summary').click()`);
     const r = await p.evaluate(`({ items: document.querySelectorAll('.help-list > li').length, crisis: !!document.querySelector('.help-crisis a[href="tel:988"]'), sw: document.documentElement.scrollWidth, small: [...document.querySelectorAll('.help-list > li > a, .help-first .res-facts a, .help-crisis a, .help-tip a')].map(a => Math.round(a.getBoundingClientRect().height)).filter(h => h < 44) })`);
+    const arrow = await p.evaluate(`(() => { const s = document.querySelector('.help-first > summary'); const c = s.querySelector('.chev'); const sb = s.getBoundingClientRect(); const cb = c.getBoundingClientRect(); return { right: sb.right - cb.right < 24, marker: getComputedStyle(s).display !== 'list-item', turned: getComputedStyle(c).transform !== 'none' }; })()`);
+    check('start/veteran: "help first" has the site\'s right-side arrow (no ▶), turned when open', arrow.right && arrow.marker && arrow.turned, JSON.stringify(arrow));
     check('start/veteran: "help first" starts closed, opens to the crisis line and local help, 44 px links, fits 320 px', closed.n === 1 && !closed.open && closed.sh >= 44 && r.items >= 3 && r.crisis && r.sw <= 320 && !r.small.length, JSON.stringify({ closed, r }));
     await p.close();
   }

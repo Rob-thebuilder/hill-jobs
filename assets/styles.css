@@ -1057,7 +1057,11 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .start-other a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 /* Veteran Start page: "Need help ... first?" is one quiet, closed line under the intro (native marker). */
 .help-first { margin: 1.25rem 0 .25rem; border: 1px solid var(--line); border-radius: 10px; }
-.help-first > summary { display: list-item; min-height: 44px; padding: .65rem .9rem; cursor: pointer; color: var(--muted); font-weight: 600; }
+.help-first > summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 44px; padding: .65rem .9rem; cursor: pointer; list-style: none; color: var(--muted); font-weight: 600; }
+/* Dec 29: the same arrow as every other drop-down on the site (right side, turns when open), not the browser's ▶. */
+.help-first > summary::-webkit-details-marker { display: none; }
+.help-first .chev { flex: none; transition: transform .15s ease; }
+.help-first[open] .chev { transform: rotate(180deg); }
 .help-first[open] > summary { color: var(--text); }
 /* A clearer "tap to open" cue: pointing at the line (or tabbing to it) turns it the link color. */
 .help-first { transition: border-color .15s; }
@@ -1068,7 +1072,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
 }
 .help-first:not([open]):has(> summary:focus-visible) { border-color: var(--link); }
 .help-first:not([open]) > summary:focus-visible { color: var(--link); }
-@media (prefers-reduced-motion: reduce) { .help-first, .help-first > summary { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .help-first, .help-first > summary, .help-first .chev { transition: none; } }
 .help-first-body { padding: 0 .9rem .5rem; }
 /* Links inside the crisis sentence get a taller tap area without moving the text. */
 .help-crisis a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
@@ -1127,6 +1131,8 @@ a.btn-signup:hover { filter: brightness(1.05); }
 .news-h1 { display: flex; align-items: center; gap: .5rem; }
 .news-h1 .megaphone { width: .85em; height: .85em; color: var(--amber); }
 .news-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; max-width: 760px; }
+/* Job Fairs cards are the same reading width as News (Dec 29), not stretched across a laptop screen. */
+.job-fairs .event-list, .job-fairs .annual-peek, .job-fairs .more-cal-peek { max-width: 760px; }
 .news-item {
   background: var(--surface); border: 1px solid var(--line);
   border-radius: 14px; box-shadow: var(--shadow); padding: 1rem 1.1rem .5rem; scroll-margin-top: 1rem;
