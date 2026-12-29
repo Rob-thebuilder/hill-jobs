@@ -538,6 +538,14 @@ try {
     await p.close();
   }
 
+  // 7f. Footer at 1280 px: signup and disclaimer on the left, link groups on the right, © line across the bottom.
+  {
+    const p = await openPage(H, { width: 1280, height: 900 });
+    const r = await p.evaluate(`(() => { const main = document.querySelector('.site-footer .foot-main').getBoundingClientRect(); const nav = document.querySelector('.site-footer .foot-nav').getBoundingClientRect(); const base = document.querySelector('.site-footer .foot-base'); const bb = base.getBoundingClientRect(); const fine = document.querySelector('.site-footer .signup-fine'); const lh = parseFloat(getComputedStyle(fine).lineHeight) || 20; return { side: nav.left > main.right, top: Math.abs(nav.top - main.top) < 40, base: base.textContent.trim(), under: bb.top >= Math.max(main.bottom, nav.bottom), fineLines: Math.round(fine.getBoundingClientRect().height / lh), sw: document.documentElement.scrollWidth }; })()`);
+    check('footer at 1280 px: links beside the signup, "© year Work At Hill" across the bottom, fine print not spread out', r.side && r.top && /^© 20\d\d Work At Hill$/.test(r.base) && r.under && r.fineLines <= 3 && r.sw <= 1280, JSON.stringify(r));
+    await p.close();
+  }
+
   // 8. Tap targets ≥ 44×44 and search input ≥ 16 px (no zoom on iOS focus).
   {
     const p = await openPage(H, { width: 390 });
