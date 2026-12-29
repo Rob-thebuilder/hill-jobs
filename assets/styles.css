@@ -663,7 +663,9 @@ a.btn-signup, .site-footer a.btn-signup { display: inline-flex; align-items: cen
 a.btn-signup:hover { filter: brightness(1.05); }
 .signup-fine { margin-top: .5rem; font-size: .8rem; color: var(--muted); }
 /* Small "Privacy" links still get a full 44px tap target. */
-.signup-fine a, .fine a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; vertical-align: middle; }
+.fine a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; vertical-align: middle; }
+/* The Privacy link in the signup fine print: a 44 px tap area from padding, so it doesn't push the lines apart. */
+.signup-fine a { display: inline-block; padding: 14px 4px; margin: -14px -4px; min-width: 44px; text-align: center; }
 .signup { margin-bottom: 1.75rem; max-width: 640px; }
 .signup-title { font-size: 1.3rem; font-weight: 700; color: #fff; }
 .signup-lead { margin-top: .25rem; }
@@ -841,6 +843,18 @@ a.btn-signup:hover { filter: brightness(1.05); }
   .foot-nav .foot-col:last-child { grid-column: 1 / -1; }
   .foot-nav .foot-col:last-child ul { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
   .foot-nav a { line-height: 1.25; }
+}
+/* Bottom line: © year (added by the build to every page). */
+.foot-base { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .14); font-size: .85rem; color: #b4c0d3; }
+/* Laptops: signup, contact and the disclaimer on the left, the three link groups on the right, so the footer uses the full width. */
+@media (min-width: 960px) {
+  .site-footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; align-items: start; }
+  .site-footer .foot-nav { margin-top: 0; }
+  .site-footer .foot-base { grid-column: 1 / -1; }
+}
+/* With a mouse, footer links sit closer together (44 px stays for touch screens, phones and tablets). */
+@media (min-width: 960px) and (pointer: fine) {
+  .foot-nav a { min-height: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

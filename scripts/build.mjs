@@ -1888,9 +1888,19 @@ export function cspPolicy(html) {
   ].join('; ');
 }
 
+/**
+ * The footer's bottom line on every page: "© <year> Work At Hill", the year taken from the build date in
+ * Mountain Time, so it rolls over on its own at the first build of January.
+ */
+export function withFooterBase(html, year = mountainDate(new Date()).slice(0, 4)) {
+  if (html.includes('class="foot-base"')) return html;
+  return html.replace(/(<footer class="site-footer">[\s\S]*?<\/nav>\n)(  <\/div>\n<\/footer>)/, `$1    <p class="foot-base">© ${esc(year)} Work At Hill</p>\n$2`);
+}
+
 /** Puts charset first, then the CSP and referrer tags, ahead of every script (including GA). */
 export function withSecurityMeta(html) {
   html = titleCaseHtml(html); // every finished page: Title Case for titles, menus and nav links
+  html = withFooterBase(html);
   const head = html.match(/<head>\n([\s\S]*?)<meta charset="utf-8">\n/);
   if (!head) throw new Error('page has no <head> followed by <meta charset="utf-8">');
   const meta = `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${esc(cspPolicy(html))}">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n`;
