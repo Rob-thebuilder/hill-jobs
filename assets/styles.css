@@ -123,6 +123,9 @@ button { font: inherit; }
   font-weight: 700;
   max-width: 34ch;
 }
+/* Even line breaks (Dec 29): page titles, subtitles and headings split into lines of similar length, so no
+   single word sits alone on the last line ("step by / step."). Browsers without text-wrap ignore it. */
+.hero h1, .tagline, h2, h3 { text-wrap: balance; }
 .stat { margin-top: .5rem; color: #d3dceb; max-width: 60ch; }
 /* Rob's signed line under the home tagline, and his photo on About (data/site.json "owner", hidden while empty). */
 .owner-note { margin-top: .6rem; max-width: 40rem; font-size: .95rem; color: #d3dceb; }

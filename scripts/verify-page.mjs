@@ -616,6 +616,26 @@ try {
     await p.close();
   }
 
+  // 7g. Page titles and subtitles: no single word alone on the last line (text-wrap: balance).
+  {
+    const LONE = `(() => [...document.querySelectorAll('.hero h1, .tagline')].map((el) => {
+      const words = []; const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n; (n = walk.nextNode());) { if (n.parentElement.closest('.sr-only')) continue; for (const m of n.data.matchAll(/\\S+/g)) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); const b = r.getClientRects()[0]; if (b) words.push({ w: m[0], top: Math.round(b.top) }); } }
+      const tops = [...new Set(words.map((x) => x.top))];
+      const last = words.filter((x) => x.top === tops[tops.length - 1]);
+      return { t: el.textContent.trim().slice(0, 40), lines: tops.length, lone: tops.length > 1 && last.length === 1 ? last[0].w : '' };
+    }).filter((x) => x.lone))()`;
+    const bad = [];
+    for (const path of ['how-hiring-works/', 'start/veteran/', 'job-fairs/', 'about/', 'building/', 'news/', 'jobs/', 'employers/']) {
+      for (const width of [390, 1280]) {
+        const p = await openPage(`${ORIGIN}/${path}`, { width });
+        for (const x of await p.evaluate(LONE)) bad.push(`${path} @${width}: "${x.t}" ends "${x.lone}"`);
+        await p.close();
+      }
+    }
+    check('page titles and subtitles never leave one word alone on the last line (8 pages, 390 and 1280 px)', bad.length === 0, bad.slice(0, 4).join('; '));
+  }
+
   // 10. Reduced motion: no animations.
   {
     const p = await openPage(H, { width: 390 });
