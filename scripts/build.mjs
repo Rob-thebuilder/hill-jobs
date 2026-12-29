@@ -3197,7 +3197,7 @@ export function renderHelpFirst(list) {
   if (!list?.length) return '';
   const checked = list.map((h) => h.verified).sort()[0];
   return `  <details class="help-first">
-    <summary>Need help with benefits, health care, counseling or housing first?</summary>
+    <summary><span class="help-first-text">Need help with benefits, health care, counseling or housing first?</span>${CHEVRON}</summary>
     <div class="help-first-body">
     <p class="help-crisis">${VETERAN_CRISIS}</p>
     <ul class="help-list">
