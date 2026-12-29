@@ -65,6 +65,28 @@ export function mountainDate(date) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
 }
 
+// A Hill search answers in well under 1 MB; anything far bigger is not a real answer.
+export const MAX_BYTES = 8 * 1024 * 1024;
+
+/** Reads a response body as text, stopping (name 'TooLarge') once it passes `max` bytes. */
+export async function readCapped(res, max) {
+  if (!res.body) return '';
+  const reader = res.body.getReader();
+  const chunks = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > max) {
+      await reader.cancel().catch(() => {});
+      throw Object.assign(new Error('response too large'), { name: 'TooLarge' });
+    }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 /**
  * Fetches open-job counts and titles for every employer whose jobsUrl maps to API params.
  * Returns null when there are no credentials, else
@@ -93,6 +115,8 @@ export async function fetchUsajobs(employers, { key, email, apiUrl = API_URL, fe
       res = await fetchImpl(url, {
         // Host is listed because the API docs require it; Node's fetch sets it from the URL anyway.
         headers: { Host: 'data.usajobs.gov', 'User-Agent': email, 'Authorization-Key': key },
+        // Never follow a redirect: Node's fetch would send the Authorization-Key header to the new host.
+        redirect: 'error',
         signal: AbortSignal.timeout(timeoutMs),
       });
     } catch (err) {
@@ -111,11 +135,11 @@ export async function fetchUsajobs(employers, { key, email, apiUrl = API_URL, fe
     }
     let n, items;
     try {
-      const body = await res.json();
+      const body = JSON.parse(await readCapped(res, MAX_BYTES));
       n = body?.SearchResult?.SearchResultCountAll;
       items = body?.SearchResult?.SearchResultItems;
-    } catch {
-      log.warn(`USAJOBS counts: ${id} failed (response was not JSON)`);
+    } catch (err) {
+      log.warn(`USAJOBS counts: ${id} failed (${err?.name === 'TooLarge' ? 'response too large' : 'response was not JSON'})`);
       continue;
     }
     // The API has returned counts as numbers; accept a digit string too, nothing else.

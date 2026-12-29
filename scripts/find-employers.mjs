@@ -421,13 +421,23 @@ const AMOUNT = [
 ];
 export const redactAmounts = (s) => AMOUNT.reduce((t, re) => t.replace(re, '[amount removed]'), String(s));
 
-const cell = (s) => redactAmounts(s).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+// Issue text is read by people and by Claude tasks, so outside text can't add markup, links, hidden
+// comments or @mentions: angle brackets are dropped, Markdown characters escaped, @ written as &#64;
+// (the same rule as find-news.mjs and warn-watch.mjs).
+export const cell = (s) =>
+  redactAmounts(s ?? '').replace(/[<>]/g, '').replace(/([|[\]\\`*_])/g, '\\$1').replace(/@/g, '&#64;').replace(/\s+/g, ' ').trim();
+
+// A source link only when it's https with nothing that could end the Markdown link early or open a comment.
+export const sourceLink = (url) => {
+  if (typeof url !== 'string' || !/^https:\/\/[^\s<>()\[\]`"']+$/.test(url) || redactAmounts(url) !== url) return '';
+  return ` ([source](${url}))`;
+};
 
 export function renderReport(c, { date, failed = {}, state = {}, sweep = false, notes = [] }) {
   const table = (rows, extra) =>
     rows.length
       ? '| Company | Seen in | Latest | Evidence |\n|---|---|---|---|\n' +
-        rows.map((r) => `| ${cell(r.name)}${extra ? extra(r) : ''} | ${cell(r.sources.join(', '))} | ${r.latest || '?'} | ${cell(r.evidence.join('; '))}${r.urls[0] ? ` ([source](${r.urls[0]}))` : ''} |`).join('\n')
+        rows.map((r) => `| ${cell(r.name)}${extra ? extra(r) : ''} | ${cell(r.sources.join(', '))} | ${r.latest || '?'} | ${cell(r.evidence.join('; '))}${sourceLink(r.urls[0])} |`).join('\n')
       : 'None.';
   const failures = Object.entries(failed);
   const pending = c.pending || [];
@@ -452,7 +462,7 @@ export function renderReport(c, { date, failed = {}, state = {}, sweep = false, 
     '',
     `On the site already: ${c.onSite.length} employers seen this week. Reviewed before with contract activity only: ${(c.reviewedQuiet || []).length}. Ignored (government offices): ${c.ignored.length}.`,
     ...notes.filter(Boolean).map((n) => cell(n)),
-    ...(failures.length ? ['', '## Sources that failed', ...failures.map(([k, v]) => `- ${k}: ${v}`)] : []),
+    ...(failures.length ? ['', '## Sources that failed', ...failures.map(([k, v]) => `- ${cell(k)}: ${cell(v)}`)] : []),
     '',
     `<!-- employer-leads-state ${JSON.stringify(state)} -->`,
   ].join('\n');
@@ -478,7 +488,7 @@ function renderSweep(c, { date, failures, table }) {
     table(quiet, (r) => (normalizeName(r.reviewedAs) !== normalizeName(r.name) ? ` (as "${cell(r.reviewedAs)}")` : '')),
     '',
     `On the site already: ${c.onSite.length} employers seen in the sweep. Ignored (government offices): ${c.ignored.length}.`,
-    ...(failures.length ? ['', '## Sources that failed', ...failures.map(([k, v]) => `- ${k}: ${v}`)] : []),
+    ...(failures.length ? ['', '## Sources that failed', ...failures.map(([k, v]) => `- ${cell(k)}: ${cell(v)}`)] : []),
   ].join('\n');
 }
 

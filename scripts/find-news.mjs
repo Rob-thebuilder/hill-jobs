@@ -20,7 +20,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { makeClient } from './lib/careers.mjs';
-import { parseFeed } from './find-construction.mjs';
+import { parseFeed, mdUrl } from './find-construction.mjs';
 import { checkUrl, classify } from './check-links.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -198,7 +198,7 @@ export function nextState(prev, keys, date) {
 
 // Feed text is someone else's: no markup, no links of its own, and no @mentions.
 const cell = (s) => String(s ?? '').replace(/[<>]/g, '').replace(/([|[\]\\`*_])/g, '\\$1').replace(/@/g, '&#64;').replace(/\s+/g, ' ').trim();
-const link = (url) => (/^https:\/\/\S+$/.test(url || '') ? `[open](${url})` : '(no https link)');
+const link = (url) => (/^https:\/\/\S+$/.test(url || '') ? `[open](${mdUrl(url)})` : '(no https link)');
 
 export function renderReport({ date, stories = [], unverified = [], droppedBroken = [], broken = [], stale = [], failed = {}, state = {} }) {
   const table = (rows, head, row) => (rows.length ? `${head}\n${rows.map(row).join('\n')}` : 'Nothing new.');

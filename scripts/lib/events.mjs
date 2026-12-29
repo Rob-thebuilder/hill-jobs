@@ -5,6 +5,20 @@ import { makeClient, isNearby, decode } from './careers.mjs';
 export const EVENTS_USER_AGENT = 'WorkAtHill-Events/1.0 (+https://workathill.com)';
 export const EVENT_TYPES = { 'job-fair': 'Job Fair', workshop: 'Workshop', 'meet-greet': 'Meet & Greet', other: 'Event' };
 const MAX_PAGES = 4;
+// Calendar titles longer than this are skipped: real event titles are short, and a long one is
+// more likely spam from an open "Submit an Event" form (veterans.utah.gov has one).
+export const MAX_TITLE = 200;
+
+/** True when `url` is https and on the calendar's own host (www. or not). Event links and the next page must stay there. */
+export function onCalendarHost(url, base) {
+  const host = (h) => h.toLowerCase().replace(/^www\./, '');
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && !u.username && !u.password && host(u.hostname) === host(new URL(base).hostname);
+  } catch {
+    return false;
+  }
+}
 
 /** Guesses the event type from its title. */
 export function classify(title) {
@@ -92,7 +106,8 @@ const adapters = {
           categories: (e.categories || []).map((c) => decode(c.name || '')),
         });
       }
-      url = data?.next_rest_url || null;
+      const next = data?.next_rest_url;
+      url = next && onCalendarHost(next, src.base) ? next : null;
     }
     return out;
   },
@@ -116,7 +131,7 @@ export async function fetchEvents(config, places, { fetchImpl = globalThis.fetch
     try {
       const raw = await adapter(src, get, { today });
       for (const e of raw) {
-        if (!e.title || !/^\d{4}-\d{2}-\d{2}/.test(e.start) || !/^https:\/\//.test(e.url || '')) continue;
+        if (!e.title || e.title.length > MAX_TITLE || !/^\d{4}-\d{2}-\d{2}/.test(e.start) || !onCalendarHost(e.url || '', src.base)) continue;
         if (!keywords.test(e.title) && !e.categories.some((c) => keywords.test(c))) continue;
         const near = isNearby(e.city, places) || isNearby(e.venue, places) || /\bhill (afb|air force base)\b/i.test(e.title);
         if (!near) continue;

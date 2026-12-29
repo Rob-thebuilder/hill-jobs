@@ -349,7 +349,10 @@ export function nextState(prev, fresh, date) {
 
 // Feed text is someone else's: no markup, no links of its own, and no @mentions that would ping a GitHub user.
 const cell = (s) => redactAmounts(s).replace(/[<>]/g, '').replace(/([|[\]\\`*_])/g, '\\$1').replace(/@/g, '&#64;').replace(/\s+/g, ' ').trim();
-const linkCell = (url) => (safeLink(url) ? `[open](${url})` : '(link left out: its address states an amount)');
+// Characters that could end a Markdown link early, start a hidden comment or break the table are
+// percent-encoded, so the link still opens the same page but can't add text to the issue.
+export const mdUrl = (url) => String(url).replace(/[()<>[\]|`"']/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0')}`);
+const linkCell = (url) => (safeLink(url) ? `[open](${mdUrl(url)})` : '(link left out: its address states an amount)');
 
 // Only links to Utah's Public Notice Website, and file names can't add markup.
 const pmnLink = (label, url) => {
