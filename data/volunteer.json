@@ -1,0 +1,106 @@
+{
+  "_note": "The /volunteer/ page (Dec 30, 2026). Local only: Hill AFB and the places in data/locations.json. Each item: id, group (red-cross | more), cost (free | paid), name, org, where, note (one or two plain sentences), url (https), optional links [{label, url}] in place of url, verified (YYYY-MM), sourceUrl. `program` copies name, url and note from data/programs.json instead. Evidence for every line is in data/VOLUNTEER-REVIEW.md. The build warns when an item is over three months old.",
+  "groups": [
+    {
+      "id": "red-cross",
+      "title": "American Red Cross",
+      "intro": "Volunteer for free, or apply for a paid job. The Red Cross has staff and volunteers at Hill and runs a blood donation center in Layton."
+    },
+    {
+      "id": "more",
+      "title": "More Places to Volunteer",
+      "intro": "On base at the museum, or with local groups in Weber and Davis counties."
+    }
+  ],
+  "items": [
+    {
+      "id": "red-cross-military",
+      "group": "red-cross",
+      "cost": "free",
+      "name": "Help Military Families at Hill",
+      "org": "Red Cross Service to the Armed Forces",
+      "where": "Hill AFB",
+      "note": "About 25 Red Cross volunteers serve at Hill, including a hospitality stop at the Pass and ID office. Roles also include program support, special events and helping at a military clinic. Apply online and pick Service to the Armed Forces.",
+      "url": "https://www.redcross.org/volunteer/become-a-volunteer.html",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.redcross.org/local/utah/about-us/news-and-events/news/bridging-the-gap--meet-natalie-weg--the-new-service-to-the-armed.html"
+    },
+    {
+      "id": "red-cross-northern-utah",
+      "group": "red-cross",
+      "cost": "free",
+      "name": "Volunteer in Northern Utah",
+      "org": "American Red Cross of Utah",
+      "where": "Layton donation center and drives across Northern Utah",
+      "note": "Welcome blood donors and check them in, deliver blood to hospitals, or train for the Disaster Action Team. Roles vary by location.",
+      "url": "https://www.redcross.org/local/utah/volunteer.html",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.redcross.org/local/utah/volunteer.html"
+    },
+    {
+      "id": "red-cross-jobs",
+      "group": "red-cross",
+      "cost": "paid",
+      "name": "Red Cross Jobs Near Hill",
+      "org": "American Red Cross",
+      "where": "Layton and Ogden",
+      "note": "The Layton blood donation center hires phlebotomists and pays for their training, with no medical experience needed. Openings change, so search the Red Cross job board.",
+      "links": [
+        {
+          "label": "Layton Jobs",
+          "url": "https://americanredcross.wd1.myworkdayjobs.com/American_Red_Cross_Careers?q=Layton"
+        },
+        {
+          "label": "Ogden Jobs",
+          "url": "https://americanredcross.wd1.myworkdayjobs.com/American_Red_Cross_Careers?q=Ogden"
+        }
+      ],
+      "verified": "2026-12",
+      "sourceUrl": "https://americanredcross.wd1.myworkdayjobs.com/American_Red_Cross_Careers/job/Layton-UT/Donor-Center-Phlebotomist_RC92708"
+    },
+    {
+      "id": "hill-museum",
+      "group": "more",
+      "cost": "free",
+      "program": "hill-museum-volunteer",
+      "org": "Hill Aerospace Museum",
+      "where": "Hill AFB"
+    },
+    {
+      "id": "united-way-northern-utah",
+      "group": "more",
+      "cost": "free",
+      "name": "United Way of Northern Utah",
+      "org": "United Way of Northern Utah",
+      "where": "Ogden",
+      "note": "Work with families and young children: home visits, playgroups, school support and AmeriCorps roles. Fill out the interest form and their volunteer coordinator gets in touch.",
+      "url": "https://uwnu.org/get-involved/volunteer-today/volunteer-today.html",
+      "verified": "2026-12",
+      "sourceUrl": "https://uwnu.org/get-involved/volunteer-today/volunteer-today.html"
+    },
+    {
+      "id": "weber-human-services",
+      "group": "more",
+      "cost": "free",
+      "name": "Weber Human Services Volunteer Services",
+      "org": "Weber Human Services",
+      "where": "Ogden",
+      "note": "Senior Companions, RSVP, Foster Grandparents and a Volunteer Center. Apply with their volunteer form.",
+      "url": "https://www.weberhs.net/volunteer-services",
+      "verified": "2026-12",
+      "sourceUrl": "https://www.weberhs.net/volunteer-services"
+    },
+    {
+      "id": "justserve",
+      "group": "more",
+      "cost": "free",
+      "name": "JustServe",
+      "org": "Free volunteer search",
+      "where": "Search by ZIP code",
+      "note": "Type in your ZIP code to see volunteer needs posted by local groups. It's a free service of The Church of Jesus Christ of Latter-day Saints, and Utah's state volunteer commission points people to it.",
+      "url": "https://www.justserve.org/",
+      "verified": "2026-12",
+      "sourceUrl": "https://userve.utah.gov/volunteer"
+    }
+  ]
+}

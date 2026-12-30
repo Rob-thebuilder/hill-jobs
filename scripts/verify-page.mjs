@@ -626,7 +626,7 @@ try {
       return { t: el.textContent.trim().slice(0, 40), lines: tops.length, lone: tops.length > 1 && last.length === 1 ? last[0].w : '' };
     }).filter((x) => x.lone))()`;
     const bad = [];
-    for (const path of ['how-hiring-works/', 'start/veteran/', 'job-fairs/', 'about/', 'building/', 'news/', 'jobs/', 'employers/']) {
+    for (const path of ['how-hiring-works/', 'start/veteran/', 'job-fairs/', 'volunteer/', 'about/', 'building/', 'news/', 'jobs/', 'employers/']) {
       for (const width of [390, 1280]) {
         const p = await openPage(`${ORIGIN}/${path}`, { width });
         for (const x of await p.evaluate(LONE)) bad.push(`${path} @${width}: "${x.t}" ends "${x.lone}"`);
@@ -634,6 +634,18 @@ try {
       }
     }
     check('page titles and subtitles never leave one word alone on the last line (8 pages, 390 and 1280 px)', bad.length === 0, bad.slice(0, 4).join('; '));
+  }
+
+  // 9b. Volunteer page: fits 320 px, Free and Paid labels, 44 px buttons, footer link from home.
+  {
+    const p = await openPage(`${ORIGIN}/volunteer/`, { width: 320, height: 640 });
+    const r = await p.evaluate(`({ cards: document.querySelectorAll('.vol-card').length, paid: document.querySelectorAll('.vol-card .badge-paid').length, free: document.querySelectorAll('.vol-card .badge-free').length, sw: document.documentElement.scrollWidth, small: [...document.querySelectorAll('.vol-card .card-actions a')].map((a) => a.getBoundingClientRect()).filter((b) => b.height < 44 || b.width < 44).length, out: [...document.querySelectorAll('.vol-card a')].filter((a) => !/^https:\\/\\//.test(a.href) || a.target !== '_blank').length })`);
+    check('volunteer page: cards with Free and Paid labels, https links in a new tab, 44 px buttons, fits 320 px', r.cards >= 5 && r.paid >= 1 && r.free >= 3 && r.sw <= 320 && !r.small && !r.out, JSON.stringify(r));
+    await p.close();
+    const h = await openPage(H, { width: 390 });
+    const link = await h.evaluate(`!!document.querySelector('.foot-nav a[href="./volunteer/"]')`);
+    check('home footer links to the volunteer page', link, String(link));
+    await h.close();
   }
 
   // 10. Reduced motion: no animations.
@@ -689,7 +701,7 @@ try {
   {
     const SEL = '.btn-jobs, .btn-signup, .btn-share, .btn-more, .btn-outline, .btn-clear, .btn-save-search, .btn-contact, .menu-btn, .fm-btn .fm-label, .peek-label, [role=tab], .rc-btn, button.reset, .card-more-btn, .chip, h1, h2, h3, h4, .crumbs a, .crumbs span, .menu-list a, .menu-head, .foot-nav a, .foot-h, .start-other a, .start-list > li > a, .nu-title, .empty-title, .path-title, .way-name, .emp-browse-label, .job-tags-label, .jt-label, .signup-card-head';
     const bad = [];
-    for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/admin-hr/', 'programs/f-35/', 'openings/', 'cleared/', 'job-fairs/', 'news/', 'building/', 'how-hiring-works/', 'career-moves/', 'start/veteran/', 'start/trades/', 'about/', 'privacy/', 'resume-check/', 'get-trained/', 'saved/']) {
+    for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/admin-hr/', 'programs/f-35/', 'openings/', 'cleared/', 'job-fairs/', 'volunteer/', 'news/', 'building/', 'how-hiring-works/', 'career-moves/', 'start/veteran/', 'start/trades/', 'about/', 'privacy/', 'resume-check/', 'get-trained/', 'saved/']) {
       const p = await openPage(`${ORIGIN}/${rel}`, { width: 1280 });
       const found = await p.evaluate(`(() => {
         const small = new Set(['a', 'an', 'and', 'but', 'or', 'nor', 'to', 'of', 'vs']); // Rob's rule: "Leaving The Military, or a Veteran"
