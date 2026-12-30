@@ -1,5 +1,5 @@
 {
-  "_note": "The /volunteer/ page (Dec 30, 2026). Local only: Hill AFB and the places in data/locations.json. Each item: id, group (red-cross | more), cost (free | paid), name, org, where, note (one or two plain sentences), url (https), optional links [{label, url}] in place of url, verified (YYYY-MM), sourceUrl. `program` copies name, url and note from data/programs.json instead. Evidence for every line is in data/VOLUNTEER-REVIEW.md. The build warns when an item is over three months old.",
+  "_note": "The /volunteer/ page (Dec 30, 2026). Local only: Hill AFB and the places in data/locations.json. Each item: id, group (red-cross | more), cost (free | paid), name, org, where, note (one or two plain sentences), url (https), optional links [{label, url}] in place of url, verified (YYYY-MM), sourceUrl. `program` copies name, url and note from data/programs.json instead. Evidence for every line is in data/VOLUNTEER-REVIEW.md. Rechecked monthly (with a scan for new local opportunities) by the scheduled \"WorkAtHill volunteer check (monthly)\"; the build also warns when an item is over three months old.",
   "groups": [
     {
       "id": "red-cross",

@@ -1,6 +1,6 @@
 # Volunteer page: evidence (`data/volunteer.json`)
 
-Every line on `/volunteer/` and the page each fact came from. Local only (Hill AFB and the places in `data/locations.json`; Salt Lake County and Logan are left out). The build warns when an item is over three months old; adding this page to the every-two-months veteran help check is waiting on Rob (Dec 30, 2026).
+Every line on `/volunteer/` and the page each fact came from. Local only (Hill AFB and the places in `data/locations.json`; Salt Lake County and Logan are left out). Rechecked every month by the scheduled "WorkAtHill volunteer check (monthly)" (Rob, Dec 30, 2026), which also looks for new local opportunities (at most 2 new cards a run, 10 in all) and adds a dated "Volunteer check" section below. The build warns when an item is over three months old.
 
 ## Added 2026-12-30 (Rob's request: a volunteer link, Red Cross paid and free, kept local)
 

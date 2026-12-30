@@ -423,7 +423,7 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 - **Local only:** Hill AFB and the places in `data/locations.json`. Left off on purpose: base programs that need base access, anything in Salt Lake County, staff names, and pay figures (this page lists no openings, so the money rule allows none).
 - **Layout:** the same cards as resume help (`res-card`), three across on laptops; a group of exactly four sits two by two. Every link opens the organization's own page in a new tab. The newsletter signup card ends the page.
 - **Linked from:** every page's footer (Get ready: "Volunteer"), the veteran Start page (`page:volunteer`, which replaced the museum item there), site search (`data/site-pages.json`) and the sitemap.
-- **Upkeep:** the build warns when an item's `verified` month is more than three months old (the same limit as the veteran help entries). Adding this page to the every-two-months veteran help check is waiting on Rob.
+- **Upkeep (Rob, Dec 30, 2026):** a monthly scheduled Claude task ("WorkAtHill volunteer check (monthly)", the 20th of each month) rechecks every card on each organization's own site, updates the `verified` months, looks for new local opportunities (at most 2 new cards a run, 10 cards in all), logs a dated "Volunteer check" section in `data/VOLUNTEER-REVIEW.md`, and opens one pull request for Rob. The build also warns when an item's `verified` month is more than three months old.
 
 ## 4e. About / For recruiters (`/about/`)
 - **What it is:** a short page, written in a casual first-person voice, with four sections:
