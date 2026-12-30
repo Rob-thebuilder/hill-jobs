@@ -6,182 +6,529 @@
       "title": "Latest job openings near Hill, new this week",
       "kind": "Openings",
       "path": "openings/",
-      "keywords": ["openings", "job openings", "jobs", "hiring now", "now hiring", "new jobs", "latest jobs", "job listings", "postings", "job postings", "apply"]
+      "keywords": [
+        "openings",
+        "job openings",
+        "jobs",
+        "hiring now",
+        "now hiring",
+        "new jobs",
+        "latest jobs",
+        "job listings",
+        "postings",
+        "job postings",
+        "apply"
+      ]
     },
     {
       "id": "get-trained",
       "title": "Get Trained: skilled trades schools and apprenticeships",
       "kind": "Training",
       "path": "get-trained/#trades",
-      "keywords": ["training", "trade school", "school", "college", "tech college", "certificate", "certification", "classes", "course", "trades", "skilled trades", "learn a trade", "career change"]
+      "keywords": [
+        "training",
+        "trade school",
+        "school",
+        "college",
+        "tech college",
+        "certificate",
+        "certification",
+        "classes",
+        "course",
+        "trades",
+        "skilled trades",
+        "learn a trade",
+        "career change"
+      ]
     },
     {
       "id": "get-trained-engineering-it",
       "title": "Get Trained: engineering, IT and cyber certifications and degrees",
       "kind": "Training",
       "path": "get-trained/#engineering-it",
-      "keywords": ["engineering", "engineer training", "stem", "tech career", "it training", "computer science", "software", "programming", "coding"]
+      "keywords": [
+        "engineering",
+        "engineer training",
+        "stem",
+        "tech career",
+        "it training",
+        "computer science",
+        "software",
+        "programming",
+        "coding"
+      ]
     },
     {
       "id": "get-trained-apprenticeships",
       "title": "Apprenticeships: get paid while you learn",
       "kind": "Training",
       "path": "get-trained/#apprenticeships",
-      "keywords": ["apprentice", "apprenticeship", "union", "earn while you learn", "on the job training", "journeyman"]
+      "keywords": [
+        "apprentice",
+        "apprenticeship",
+        "union",
+        "earn while you learn",
+        "on the job training",
+        "journeyman"
+      ]
     },
     {
       "id": "get-trained-aviation",
       "title": "Aircraft mechanic (A&P) schools",
       "kind": "Training",
       "path": "get-trained/#aviation",
-      "keywords": ["a&p school", "airframe and powerplant", "aircraft mechanic", "aviation maintenance", "faa", "mechanic school"]
+      "keywords": [
+        "a&p school",
+        "airframe and powerplant",
+        "aircraft mechanic",
+        "aviation maintenance",
+        "faa",
+        "mechanic school"
+      ]
     },
     {
       "id": "get-trained-it-cyber",
       "title": "IT and cybersecurity training, and DoD 8140 certifications",
       "kind": "Training",
       "path": "get-trained/#it-cyber",
-      "keywords": ["8140", "8570", "dod 8140", "security+", "security plus", "comptia", "a+", "network+", "cysa+", "it certification", "cyber certification", "cybersecurity training", "it training", "help desk training", "ccna", "iat"]
+      "keywords": [
+        "8140",
+        "8570",
+        "dod 8140",
+        "security+",
+        "security plus",
+        "comptia",
+        "a+",
+        "network+",
+        "cysa+",
+        "it certification",
+        "cyber certification",
+        "cybersecurity training",
+        "it training",
+        "help desk training",
+        "ccna",
+        "iat"
+      ]
     },
     {
       "id": "get-trained-degrees",
       "title": "Engineering and computer science degrees, and federal degree rules",
       "kind": "Training",
       "path": "get-trained/#degrees",
-      "keywords": ["engineering degree", "abet", "computer science degree", "software engineering", "mechanical engineering", "electrical engineering", "computer engineering", "aerospace engineering", "manufacturing engineering", "bachelor's degree", "university", "smart scholarship", "scholarship", "0800", "0801", "1550", "palace acquire", "copper cap"]
+      "keywords": [
+        "engineering degree",
+        "abet",
+        "computer science degree",
+        "software engineering",
+        "mechanical engineering",
+        "electrical engineering",
+        "computer engineering",
+        "aerospace engineering",
+        "manufacturing engineering",
+        "bachelor's degree",
+        "university",
+        "smart scholarship",
+        "scholarship",
+        "0800",
+        "0801",
+        "1550",
+        "palace acquire",
+        "copper cap"
+      ]
     },
     {
       "id": "get-trained-funding",
       "title": "Training costs and funding: grants and free tuition",
       "kind": "Training",
       "path": "get-trained/#funding",
-      "keywords": ["financial aid", "grant", "pell", "pell grant", "scholarship", "free tuition", "pay for school", "gi bill", "high school"]
+      "keywords": [
+        "financial aid",
+        "grant",
+        "pell",
+        "pell grant",
+        "scholarship",
+        "free tuition",
+        "pay for school",
+        "gi bill",
+        "high school"
+      ]
     },
     {
       "id": "building",
       "title": "Building at Hill: new construction and future jobs",
       "kind": "Construction",
       "path": "building/",
-      "keywords": ["construction", "new construction", "new building", "groundbreaking", "hangar", "east campus", "expansion", "future jobs", "t-7a", "military construction", "milcon"]
+      "keywords": [
+        "construction",
+        "new construction",
+        "new building",
+        "groundbreaking",
+        "hangar",
+        "east campus",
+        "expansion",
+        "future jobs",
+        "t-7a",
+        "military construction",
+        "milcon"
+      ]
     },
     {
       "id": "news",
       "title": "News: hiring and growth at Hill",
       "kind": "News",
       "path": "news/",
-      "keywords": ["news", "latest news", "announcements", "updates", "whats new", "what's new", "base news", "headlines"]
+      "keywords": [
+        "news",
+        "latest news",
+        "announcements",
+        "updates",
+        "whats new",
+        "what's new",
+        "base news",
+        "headlines"
+      ]
     },
     {
       "id": "resume-help",
       "title": "Resume Help Near Hill",
       "kind": "Resume Help",
       "path": "?tab=resume",
-      "keywords": ["resume", "cv", "federal resume", "resume help", "resume review", "resume writer", "cover letter", "interview", "interview practice", "linkedin", "career center", "job center", "career counseling"]
+      "keywords": [
+        "resume",
+        "cv",
+        "federal resume",
+        "resume help",
+        "resume review",
+        "resume writer",
+        "cover letter",
+        "interview",
+        "interview practice",
+        "linkedin",
+        "career center",
+        "job center",
+        "career counseling"
+      ]
     },
     {
       "id": "resume-builders",
       "title": "Build your resume online",
       "kind": "Resume Help",
       "path": "?tab=resume#resume-builders",
-      "keywords": ["resume builder", "build a resume", "resume template", "resume maker", "resume generator", "write a resume", "usajobs resume", "two page resume", "2 page resume", "federal resume"]
+      "keywords": [
+        "resume builder",
+        "build a resume",
+        "resume template",
+        "resume maker",
+        "resume generator",
+        "write a resume",
+        "usajobs resume",
+        "two page resume",
+        "2 page resume",
+        "federal resume"
+      ]
     },
     {
       "id": "events",
       "title": "Job Fairs, Workshops and Meet-and-Greets",
       "kind": "Events",
       "path": "?tab=events",
-      "keywords": ["job fair", "career fair", "hiring event", "hiring fair", "workshop", "meet and greet", "networking event", "events", "recruiting event"]
+      "keywords": [
+        "job fair",
+        "career fair",
+        "hiring event",
+        "hiring fair",
+        "workshop",
+        "meet and greet",
+        "networking event",
+        "events",
+        "recruiting event"
+      ]
     },
     {
       "id": "more-ways",
       "title": "More ways to find Hill jobs: programs and job boards",
       "kind": "Programs",
       "path": "#more-ways",
-      "keywords": ["skillbridge", "pathways", "intern", "student", "recent graduate", "new grad", "job board", "clearancejobs", "transition", "separating", "leaving the military", "usajobs"]
+      "keywords": [
+        "skillbridge",
+        "pathways",
+        "intern",
+        "student",
+        "recent graduate",
+        "new grad",
+        "job board",
+        "clearancejobs",
+        "transition",
+        "separating",
+        "leaving the military",
+        "usajobs"
+      ]
     },
     {
       "id": "guide-federal",
       "title": "Federal job or contractor job?",
       "kind": "How hiring works",
       "path": "how-hiring-works/#h-federal",
-      "keywords": ["federal", "contractor", "civilian", "government job", "civil service", "usajobs", "how to apply", "hiring process"]
+      "keywords": [
+        "federal",
+        "contractor",
+        "civilian",
+        "government job",
+        "civil service",
+        "usajobs",
+        "how to apply",
+        "hiring process"
+      ]
     },
     {
       "id": "guide-pay",
       "title": "How pay works: GS, WG and NH",
       "kind": "How hiring works",
       "path": "how-hiring-works/#h-pay",
-      "keywords": ["pay", "salary", "wage", "wages", "how much", "pay scale", "gs", "general schedule", "wg", "wage grade", "wl", "ws", "nh", "acqdemo", "locality", "service contract act", "sca"]
+      "keywords": [
+        "pay",
+        "salary",
+        "wage",
+        "wages",
+        "how much",
+        "pay scale",
+        "gs",
+        "general schedule",
+        "wg",
+        "wage grade",
+        "wl",
+        "ws",
+        "nh",
+        "acqdemo",
+        "locality",
+        "service contract act",
+        "sca"
+      ]
     },
     {
       "id": "guide-applying",
       "title": "How to apply to a federal job",
       "kind": "How hiring works",
       "path": "how-hiring-works/#h-applying",
-      "keywords": ["how to apply", "apply on usajobs", "usajobs application", "questionnaire", "application status", "referred", "not referred", "who may apply", "area of consideration", "two page resume", "required documents"]
+      "keywords": [
+        "how to apply",
+        "apply on usajobs",
+        "usajobs application",
+        "questionnaire",
+        "application status",
+        "referred",
+        "not referred",
+        "who may apply",
+        "area of consideration",
+        "two page resume",
+        "required documents"
+      ]
     },
     {
       "id": "career-moves",
       "title": "Career moves at Hill: promotions, switching sides, contract changes",
       "kind": "Career moves",
       "path": "career-moves/",
-      "keywords": ["promotion", "career move", "better job", "merit promotion", "status candidate", "time in grade", "reinstatement", "contractor to federal", "federal to contractor", "recompete", "contract change", "right of first refusal", "successor contractor", "post government employment", "ethics"]
+      "keywords": [
+        "promotion",
+        "career move",
+        "better job",
+        "merit promotion",
+        "status candidate",
+        "time in grade",
+        "reinstatement",
+        "contractor to federal",
+        "federal to contractor",
+        "recompete",
+        "contract change",
+        "right of first refusal",
+        "successor contractor",
+        "post government employment",
+        "ethics"
+      ]
     },
     {
       "id": "guide-clearances",
       "title": "Security clearances explained",
       "kind": "How hiring works",
       "path": "how-hiring-works/#h-clearances",
-      "keywords": ["clearance", "security clearance", "secret", "top secret", "ts", "sci", "ts sci", "background check", "background investigation", "able to obtain", "citizenship"]
+      "keywords": [
+        "clearance",
+        "security clearance",
+        "secret",
+        "top secret",
+        "ts",
+        "sci",
+        "ts sci",
+        "background check",
+        "background investigation",
+        "able to obtain",
+        "citizenship"
+      ]
     },
     {
       "id": "cleared",
       "title": "Have a clearance? Cleared jobs near Hill",
       "kind": "Openings",
       "path": "cleared/",
-      "keywords": ["cleared jobs", "cleared", "active clearance", "have a clearance", "secret clearance", "ts sci jobs", "polygraph"]
+      "keywords": [
+        "cleared jobs",
+        "cleared",
+        "active clearance",
+        "have a clearance",
+        "secret clearance",
+        "ts sci jobs",
+        "polygraph"
+      ]
     },
     {
       "id": "guide-base",
       "title": "Visiting Hill to interview",
       "kind": "How hiring works",
       "path": "how-hiring-works/#h-base",
-      "keywords": ["base access", "getting on base", "visitor", "visitor pass", "visitor center", "real id", "gate", "id card", "interview"]
+      "keywords": [
+        "base access",
+        "getting on base",
+        "visitor",
+        "visitor pass",
+        "visitor center",
+        "real id",
+        "gate",
+        "id card",
+        "interview"
+      ]
     },
     {
       "id": "guide-preferences",
       "title": "Veterans and military spouses: preferences and VA's VR&E",
       "kind": "How hiring works",
       "path": "how-hiring-works/#h-preferences",
-      "keywords": ["veteran", "veterans preference", "vets", "vra", "military spouse", "spouse", "disabled veteran", "direct hire", "dha", "vevraa", "vr&e", "vre", "voc rehab", "veteran readiness", "veteran readiness and employment", "chapter 31", "va disability"]
+      "keywords": [
+        "veteran",
+        "veterans preference",
+        "vets",
+        "vra",
+        "military spouse",
+        "spouse",
+        "disabled veteran",
+        "direct hire",
+        "dha",
+        "vevraa",
+        "vr&e",
+        "vre",
+        "voc rehab",
+        "veteran readiness",
+        "veteran readiness and employment",
+        "chapter 31",
+        "va disability"
+      ]
     },
     {
       "id": "guide-commute",
       "title": "Getting to work at Hill: FrontRunner, vanpools and the transit benefit",
       "kind": "How hiring works",
       "path": "how-hiring-works/#h-commute",
-      "keywords": ["commute", "commuting", "frontrunner", "vanpool", "van pool", "uta", "bus", "transit", "transit benefit", "transit subsidy", "mtbp", "mass transportation benefit", "tip", "transportation incentive", "trax", "carpool", "rideshare", "parking", "getting to work"]
+      "keywords": [
+        "commute",
+        "commuting",
+        "frontrunner",
+        "vanpool",
+        "van pool",
+        "uta",
+        "bus",
+        "transit",
+        "transit benefit",
+        "transit subsidy",
+        "mtbp",
+        "mass transportation benefit",
+        "tip",
+        "transportation incentive",
+        "trax",
+        "carpool",
+        "rideshare",
+        "parking",
+        "getting to work"
+      ]
     },
     {
       "id": "guide-interviews",
       "title": "Job interviews: federal panel interviews and how to prepare",
       "kind": "How hiring works",
       "path": "how-hiring-works/#h-interviews",
-      "keywords": ["interview", "interviews", "interviewing", "panel interview", "structured interview", "behavioral questions", "interview questions", "mock interview", "practice interview", "sar", "star method", "interview tips"]
+      "keywords": [
+        "interview",
+        "interviews",
+        "interviewing",
+        "panel interview",
+        "structured interview",
+        "behavioral questions",
+        "interview questions",
+        "mock interview",
+        "practice interview",
+        "sar",
+        "star method",
+        "interview tips"
+      ]
     },
     {
       "id": "guide-disability",
       "title": "Job seekers who have a disability: Schedule A and accommodations",
       "kind": "How hiring works",
       "path": "how-hiring-works/#disability",
-      "keywords": ["disability", "disabilities", "disabled", "schedule a", "schedule a letter", "proof of disability", "accommodation", "reasonable accommodation", "ada", "vocational rehabilitation", "voc rehab", "vr", "sppc", "selective placement", "self identify", "self-identification", "wrp", "workforce recruitment program"]
+      "keywords": [
+        "disability",
+        "disabilities",
+        "disabled",
+        "schedule a",
+        "schedule a letter",
+        "proof of disability",
+        "accommodation",
+        "reasonable accommodation",
+        "ada",
+        "vocational rehabilitation",
+        "voc rehab",
+        "vr",
+        "sppc",
+        "selective placement",
+        "self identify",
+        "self-identification",
+        "wrp",
+        "workforce recruitment program"
+      ]
     },
     {
       "id": "about-recruiters",
       "title": "For recruiters and employers: add or fix a listing",
       "kind": "About",
       "path": "about/#h-recruiters",
-      "keywords": ["recruiter", "employer", "add listing", "add my company", "list my company", "post a job", "update listing", "hiring manager"]
+      "keywords": [
+        "recruiter",
+        "employer",
+        "add listing",
+        "add my company",
+        "list my company",
+        "post a job",
+        "update listing",
+        "hiring manager"
+      ]
+    },
+    {
+      "id": "volunteer",
+      "title": "Volunteer near Hill: free roles and paid Red Cross jobs",
+      "kind": "Volunteer",
+      "path": "volunteer/",
+      "keywords": [
+        "volunteer",
+        "volunteering",
+        "red cross",
+        "american red cross",
+        "service to the armed forces",
+        "community service",
+        "phlebotomist",
+        "blood drive",
+        "united way",
+        "justserve"
+      ]
     }
   ]
 }

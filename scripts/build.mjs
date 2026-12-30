@@ -1319,7 +1319,7 @@ ${ranked.map(({ e, n: k }) => `      <li><a href="../openings/?employer=${encode
 
 // ---------- Start here (/start/<id>/) ----------
 
-const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained for a Job at Hill'], 'get-trained-trades': ['get-trained/#trades', 'Get Trained: skilled trades schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], news: ['news/', 'News: hiring and growth at Hill'], employers: ['employers/', 'Hill AFB Contractors and Employers'], jobs: ['jobs/', 'Job types'] };
+const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained for a Job at Hill'], 'get-trained-trades': ['get-trained/#trades', 'Get Trained: skilled trades schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], news: ['news/', 'News: hiring and growth at Hill'], employers: ['employers/', 'Hill AFB Contractors and Employers'], jobs: ['jobs/', 'Job types'], volunteer: ['volunteer/', 'Volunteer near Hill: free roles and paid Red Cross jobs'] };
 
 /** Section titles of the hiring guide, from its template: { id: title }. */
 export function guideSections(guideTemplate) {
@@ -2302,7 +2302,7 @@ export function renderGuide(site, template, employers = []) {
 export function sitemapPaths(bases, employers = [], jobTypes = null, startIds = [], missions = null, extra = []) {
   const jobs = jobTypes?.types?.length ? ['/jobs/', ...jobTypes.types.map(jobTypePath)] : [];
   const progs = missions?.missions?.length ? missions.missions.map(missionPath) : []; // /programs/ forwards to /jobs/#programs
-  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/news/', '/job-fairs/', '/how-hiring-works/', ...extra, '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
+  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/news/', '/job-fairs/', '/volunteer/', '/how-hiring-works/', ...extra, '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
 }
 
 /** sitemap.xml for the indexable pages; lastmod is the build date (YYYY-MM-DD). */
@@ -3125,6 +3125,110 @@ export function renderJobFairsPage(site, template, list, annual, checkedLabel, e
   });
 }
 
+// ---------- Volunteer (/volunteer/) ----------
+const VOL_GROUPS = ['red-cross', 'more'];
+const VOL_KEYS = ['id', 'group', 'cost', 'name', 'org', 'where', 'note', 'url', 'links', 'verified', 'sourceUrl', 'program'];
+
+/** Checks data/volunteer.json: free and paid volunteer roles near Hill (Dec 30, 2026). `programs` is data/programs.json's list. */
+export function validateVolunteer(file, programs = []) {
+  const errors = [];
+  const groups = file?.groups;
+  if (!Array.isArray(groups) || groups.map((g) => g?.id).join() !== VOL_GROUPS.join()) errors.push(`"groups" must be ${VOL_GROUPS.join(', ')}, in that order`);
+  for (const g of groups || []) if (!isText(g?.title, 40) || !isText(g?.intro, 200)) errors.push(`group "${g?.id}": title (≤40) and intro (≤200) are required`);
+  const list = file?.items;
+  if (!Array.isArray(list) || !list.length) return [...errors, '"items" must be a non-empty list'];
+  const seen = new Set();
+  for (const v of list) {
+    const at = `item "${v?.id}"`;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(v?.id || '') || seen.has(v.id)) errors.push(`${at}: missing, bad or duplicate id`);
+    seen.add(v?.id);
+    for (const k of Object.keys(v || {})) if (!VOL_KEYS.includes(k)) errors.push(`${at}: unknown field "${k}"`);
+    if (!VOL_GROUPS.includes(v?.group)) errors.push(`${at}: group must be one of ${VOL_GROUPS.join(', ')}`);
+    if (!['free', 'paid'].includes(v?.cost)) errors.push(`${at}: cost must be "free" or "paid"`);
+    if (!isText(v?.org, 60) || !isText(v?.where, 80)) errors.push(`${at}: org (≤60) and where (≤80) are required`);
+    if (v?.program !== undefined) {
+      if (!programs.some((p) => p.id === v.program)) errors.push(`${at}: program "${v.program}" isn't in data/programs.json`);
+      if (['name', 'note', 'url', 'links', 'verified', 'sourceUrl'].some((k) => v[k] !== undefined)) errors.push(`${at}: an item with "program" takes its name, note, link and checked month from data/programs.json`);
+      continue;
+    }
+    if (!isText(v?.name, 60) || !isText(v?.note, 260)) errors.push(`${at}: name (≤60) and note (≤260) are required`);
+    if ((v?.url === undefined) === (v?.links === undefined)) errors.push(`${at}: needs exactly one of url or links`);
+    if (v?.url !== undefined && !isHttps(v.url)) errors.push(`${at}: url must be https`);
+    if (v?.links !== undefined) {
+      const ok = Array.isArray(v.links) && v.links.length >= 1 && v.links.length <= 3 && v.links.every((l) => l && typeof l === 'object' && Object.keys(l).every((k) => ['label', 'url'].includes(k)) && isText(l.label, 30) && isHttps(l.url));
+      if (!ok) errors.push(`${at}: links must be 1 to 3 of { label (≤30), url (https) }`);
+    }
+    if (!isHttps(v?.sourceUrl)) errors.push(`${at}: sourceUrl must be https`);
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(v?.verified || '')) errors.push(`${at}: verified must be YYYY-MM`);
+  }
+  for (const g of VOL_GROUPS) if (!list.some((v) => v?.group === g)) errors.push(`group "${g}" has no items`);
+  return errors;
+}
+
+/** Items with a "program" filled in from data/programs.json (name, link, note, checked month). */
+export function volunteerItems(file, programs = []) {
+  return (file?.items || []).map((v) => {
+    if (!v.program) return v;
+    const p = programs.find((x) => x.id === v.program);
+    return p ? { ...v, name: p.name, url: p.url, note: `${p.who}.`, verified: p.verified, sourceUrl: p.sourceUrl } : null;
+  }).filter(Boolean);
+}
+
+/** One card: Free or Paid, who runs it, the name, where, a line or two, and its link buttons. */
+function volunteerCard(v) {
+  const cost = v.cost === 'paid' ? '<span class="badge badge-paid">Paid</span>' : '<span class="badge badge-free">Free</span>';
+  const links = v.links || [{ label: 'Visit Website', url: v.url }];
+  const buttons = links.map((l) => `<a class="btn-outline" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span class="sr-only"> for ${esc(v.name)}</span>${NEW_TAB}</a>`).join('');
+  return `<li><article class="res-card vol-card" id="v-${esc(v.id)}" aria-labelledby="vh-${esc(v.id)}">
+<div class="card-top">${cost}<span class="kind">${esc(v.org)}</span></div>
+<h3 id="vh-${esc(v.id)}">${esc(v.name)}</h3>
+<p class="desc">${esc(v.note)}</p>
+<dl class="res-facts"><div><dt>Where</dt><dd>${esc(v.where)}</dd></div></dl>
+<div class="card-actions">${buttons}</div>
+</article></li>`;
+}
+
+/** The page's groups, in data order: a heading, one line, then the cards. */
+export function renderVolunteerGroups(file, items) {
+  return (file?.groups || []).map((g) => {
+    const list = items.filter((v) => v.group === g.id);
+    if (!list.length) return '';
+    return `  <section class="vol-group" aria-labelledby="h-vol-${esc(g.id)}">
+    <h2 id="h-vol-${esc(g.id)}" class="group-title">${esc(g.title)}</h2>
+    <p class="note">${esc(g.intro)}</p>
+    <ul class="res-grid${list.length === 4 ? ' two-up' : ''}">
+${list.map(volunteerCard).join('\n')}
+    </ul>
+  </section>`;
+  }).filter(Boolean).join('\n');
+}
+
+/** /volunteer/: free volunteer work at and near Hill, plus paid Red Cross jobs nearby (Rob, Dec 30, 2026). */
+export function renderVolunteerPage(site, template, file, programs = [], employerCount = 0) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const canonical = `${root}/volunteer/`;
+  const items = volunteerItems(file, programs);
+  const breadcrumbs = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.siteName, item: `${root}/` },
+      { '@type': 'ListItem', position: 2, name: 'Volunteer', item: canonical },
+    ],
+  }).replace(/</g, '\\u003c');
+  const checked = items.map((v) => v.verified).filter(Boolean).sort()[0];
+  return fill(template, {
+    analytics: renderAnalytics(site),
+    siteName: esc(site.siteName),
+    canonical: esc(canonical),
+    ogImage: esc(`${root}/assets/og.png`),
+    breadcrumbs,
+    groups: renderVolunteerGroups(file, items),
+    checked: esc(checked ? verifiedLabel(checked) : ''),
+    signup: renderSignupCard(site, 'volunteer', '../', employerCount),
+  });
+}
+
 export const EVENTS_PEEK_MAX = 3;
 const CALENDAR = '<svg class="cal-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -3329,7 +3433,7 @@ export function validateEvents(file, sourcesFile) {
 
 // ---------- site-wide search (pages, training, resources, programs, events) ----------
 
-const PAGE_PATH = /^(?:(?:get-trained|building|news|how-hiring-works|about|employers|openings|cleared|career-moves)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
+const PAGE_PATH = /^(?:(?:get-trained|building|news|how-hiring-works|about|employers|openings|cleared|career-moves|volunteer)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
 const PAGE_KEYS = ['id', 'title', 'kind', 'path', 'keywords'];
 
 /** Checks data/site-pages.json: the hand-listed pages and sections the search box should find. */
@@ -3531,6 +3635,7 @@ async function main() {
   const noticesFile = await readJson('data/notices.json');
   const sponsorsFile = await readJson('data/sponsors.json');
   const veteranHelp = await readJson('data/veteran-help.json');
+  const volunteerFile = await readJson('data/volunteer.json');
   const startCtx = {
     programs: programsFile.programs, resources: resourcesFile.resources, training: trainingFile.training, jobTypes, employers: data.employers,
     guide: guideSections(await readFile(path.join(ROOT, 'templates/guide.html'), 'utf8')),
@@ -3571,6 +3676,7 @@ async function main() {
     ...validateNearby(nearbyFile, data.employers).map((e) => `nearby.json: ${e}`),
     ...validateNotices(noticesFile, data.employers).map((e) => `notices.json: ${e}`),
     ...validateVeteranHelp(veteranHelp).map((e) => `veteran-help.json: ${e}`),
+    ...validateVolunteer(volunteerFile, programsFile.programs).map((e) => `volunteer.json: ${e}`),
   ];
   if (errors.length) {
     console.error(`✗ ${errors.length} data error(s):\n  - ${errors.join('\n  - ')}`);
@@ -3583,6 +3689,8 @@ async function main() {
   // Veteran "help first" entries: rechecked every two months; warn if one slips past three.
   const staleHelp = staleVeteranHelp(veteranHelp, mountainDate(new Date()));
   if (staleHelp.length) console.warn(`WARN: veteran-help.json: not checked in over ${VETERAN_HELP_MAX_MONTHS} months: ${staleHelp.join(', ')} (recheck on each one's own site; see data/RESOURCES-REVIEW.md)`);
+  const staleVol = staleVeteranHelp({ help: volunteerItems(volunteerFile, programsFile.programs) }, mountainDate(new Date()));
+  if (staleVol.length) console.warn(`WARN: volunteer.json: not checked in over ${VETERAN_HELP_MAX_MONTHS} months: ${staleVol.join(', ')} (recheck on each one's own site; see data/VOLUNTEER-REVIEW.md)`);
   // Veteran-owned labels (SBA VetCert): one whose certificate has ended comes off until it's rechecked.
   for (const id of dropExpiredVetCerts(data.employers, mountainDate(new Date()))) console.warn(`WARN: ${id}: its SBA veteran certificate has ended; the Veteran-Owned label is off until it's rechecked (data/VETERAN-OWNED-REVIEW.md)`);
   if (notices.size) console.log(`  board notices: ${[...new Set(notices.values())].map((n) => `${n.id} (${n.employers.length} employers, until ${n.until})`).join(', ')}`);
@@ -3907,6 +4015,9 @@ async function main() {
   }
 
   // Job fairs: the Events tab as its own page (dated events carry schema.org Event data).
+  const volunteerTemplate = await readFile(path.join(ROOT, 'templates/volunteer.html'), 'utf8');
+  await mkdir(path.join(DIST, 'volunteer'), { recursive: true });
+  await writeFile(path.join(DIST, 'volunteer', 'index.html'), withSecurityMeta(renderVolunteerPage(site, volunteerTemplate, volunteerFile, programsFile.programs, data.employers.filter((e) => e.base === 'hill').length)));
   const jobFairsTemplate = await readFile(path.join(ROOT, 'templates/job-fairs.html'), 'utf8');
   await mkdir(path.join(DIST, 'job-fairs'), { recursive: true });
   await writeFile(path.join(DIST, 'job-fairs', 'index.html'), withSecurityMeta(renderJobFairsPage(site, jobFairsTemplate, extras.events || [], extras.annual || [], extras.eventsChecked || '', data.employers.filter((e) => e.base === 'hill').length)));

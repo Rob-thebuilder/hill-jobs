@@ -347,10 +347,18 @@ button { font: inherit; }
   font-size: .9rem; font-weight: 700; color: var(--muted);
 }
 /* Employer cards: a small dot tells federal (green) from contractor (blue) at a glance. */
-.badge-prime::before, .badge-federal::before, .badge-services::before, .badge-subcontractor::before, .badge-free::before {
+.badge-prime::before, .badge-federal::before, .badge-services::before, .badge-subcontractor::before, .badge-free::before, .badge-paid::before {
   content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--b-prime); flex: none;
 }
 .badge-federal::before, .badge-free::before { background: var(--b-federal); }
+/* Volunteer page (Dec 30): Paid (Red Cross jobs) gets the blue dot; Free keeps the green one. */
+.badge-paid::before { background: var(--b-prime); }
+.vol-why { max-width: 70ch; margin: 1.25rem 0 0; }
+.vol-group { margin-top: 1.75rem; }
+.vol-group .note { margin: .25rem 0 .75rem; }
+.vol-card .card-actions { flex-direction: row; flex-wrap: wrap; gap: .5rem; }
+/* Four cards sit two by two on laptops instead of three plus one alone. */
+@media (min-width: 1024px) { .res-grid.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* On the navy page header (employer pages) the badge uses light colors in both themes, so it stays readable. */
 .hero .badge { color: #d3dcea; }
 .hero .badge::before { background: #c4d7ff; }
