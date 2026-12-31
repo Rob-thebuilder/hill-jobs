@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import {
   renderBase, renderDirectory, renderOpenings, renderCleared, renderCareerMoves, renderTraining, renderGuide, renderAbout, renderEventsPanel, renderJobFairsPage, renderVolunteerPage, renderResourcesPanel,
-  pageEntries, validateSitePages, renderJobType, renderBuilding, renderNewsPage, searchPagesData,
+  pageEntries, volunteerItems, validateSitePages, renderJobType, renderBuilding, renderNewsPage, searchPagesData,
 } from '../scripts/build.mjs';
 
 const Search = createRequire(import.meta.url)('../assets/search.js');
@@ -20,7 +20,7 @@ const training = (await json('data/training.json')).training;
 const resources = (await json('data/resources.json')).resources;
 const programs = (await json('data/programs.json')).programs;
 const eventsFile = await json('data/events.json');
-const extras = { resources, programs, annual: eventsFile.annual, events: [], eventsChecked: '' };
+const extras = { resources, programs, annual: eventsFile.annual, events: [], eventsChecked: '', volunteer: volunteerItems(await json('data/volunteer.json'), programs) };
 const jobTypes = await json('data/job-types.json');
 const pages = pageEntries(sitePages.pages, { ...extras, jobTypes, employers: data.employers }, training);
 extras.pages = pages;
@@ -110,6 +110,25 @@ test('the best page ranks first', () => {
   assert.equal(top('resume')[0], 's-resume-help');
   assert.equal(Search.rank(index, 'apprentice', 5).ids.length, 5, 'limited to 5');
   assert.ok(Search.rank(index, 'apprentice', 5).total > 5, 'total counts the rest');
+});
+
+test('volunteer searches: the page first for general words, the right card first for specific ones', () => {
+  for (const q of ['volunteer', 'volunteering', 'volunteers', 'volunteer opportunities', 'volunteer near me', 'community service', 'give back', 'service hours', 'volunter']) assert.equal(top(q)[0], 's-volunteer', q);
+  assert.equal(top('red cross jobs')[0], 'v-red-cross-jobs');
+  assert.equal(top('phlebotomy')[0], 'v-red-cross-jobs');
+  assert.equal(top('blood drive')[0], 'v-red-cross-northern-utah');
+  assert.equal(top('military families')[0], 'v-red-cross-military');
+  assert.equal(top('americorps')[0], 'v-united-way-northern-utah');
+  assert.equal(top('justserve')[0], 'v-justserve');
+  assert.ok(top('red cross').slice(0, 4).every((id) => id === 's-volunteer' || id.startsWith('v-red-cross')), 'red cross: only Red Cross cards and the page');
+  assert.ok(top('museum volunteer').includes('p-hill-museum-volunteer'));
+  assert.ok(top('veteran volunteer').includes('s-volunteer'));
+  assert.equal(top('veteran')[0], 's-guide-preferences', 'veteran searches still lead with the guide');
+  // Each card opens its own spot on the page.
+  const card = pages.find((p) => p.id === 'v-red-cross-jobs');
+  assert.equal(card.path, 'volunteer/#v-red-cross-jobs');
+  assert.match(card.context, /^Paid · American Red Cross$/);
+  assert.ok(!pages.some((p) => p.id === 'v-hill-museum'), 'the museum is found through its program entry, not twice');
 });
 
 test('site pages load from search-pages.json: the page points to it, and links resolve from the site root', () => {

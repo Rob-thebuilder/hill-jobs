@@ -39,6 +39,9 @@ test('volunteer.json: bad files are caught', () => {
   const prog = structuredClone(file);
   prog.items.find((v) => v.program).program = 'nope';
   assert.match(validateVolunteer(prog, programs).join('\n'), /isn't in data\/programs.json/);
+  const kw = structuredClone(file);
+  kw.items[0].keywords = ['Red Cross'];
+  assert.match(validateVolunteer(kw, programs).join('\n'), /keywords must be up to 8 lowercase/);
 });
 
 test('volunteer page: Free and Paid badges, buttons per link, escaped text', () => {
