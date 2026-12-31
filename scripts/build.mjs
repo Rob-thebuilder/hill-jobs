@@ -3132,7 +3132,7 @@ export function renderJobFairsPage(site, template, list, annual, checkedLabel, e
 
 // ---------- Volunteer (/volunteer/) ----------
 const VOL_GROUPS = ['red-cross', 'more'];
-const VOL_KEYS = ['id', 'group', 'cost', 'name', 'org', 'where', 'note', 'url', 'links', 'verified', 'sourceUrl', 'program'];
+const VOL_KEYS = ['id', 'group', 'cost', 'name', 'org', 'where', 'note', 'url', 'links', 'verified', 'sourceUrl', 'program', 'keywords'];
 
 /** Checks data/volunteer.json: free and paid volunteer roles near Hill (Dec 30, 2026). `programs` is data/programs.json's list. */
 export function validateVolunteer(file, programs = []) {
@@ -3150,6 +3150,7 @@ export function validateVolunteer(file, programs = []) {
     for (const k of Object.keys(v || {})) if (!VOL_KEYS.includes(k)) errors.push(`${at}: unknown field "${k}"`);
     if (!VOL_GROUPS.includes(v?.group)) errors.push(`${at}: group must be one of ${VOL_GROUPS.join(', ')}`);
     if (!['free', 'paid'].includes(v?.cost)) errors.push(`${at}: cost must be "free" or "paid"`);
+    if (v?.keywords !== undefined && !(Array.isArray(v.keywords) && v.keywords.length <= 8 && v.keywords.every((k) => typeof k === 'string' && /^[a-z0-9][a-z0-9 '&-]{0,39}$/.test(k)))) errors.push(`${at}: keywords must be up to 8 lowercase words or phrases`);
     if (!isText(v?.org, 60) || !isText(v?.where, 80)) errors.push(`${at}: org (≤60) and where (≤80) are required`);
     if (v?.program !== undefined) {
       if (!programs.some((p) => p.id === v.program)) errors.push(`${at}: program "${v.program}" isn't in data/programs.json`);
@@ -3511,6 +3512,15 @@ export function pageEntries(sitePages, extras = {}, training = []) {
   for (const p of extras.programs || []) {
     out.push({ id: `p-${p.id}`, kind: 'Program', title: p.name, context: PROGRAM_KINDS[p.kind] || '', url: p.url, keywords: [PROGRAM_KINDS[p.kind]].filter(Boolean), text: p.who });
   }
+  // Volunteer cards (Dec 30, 2026): each one is found by its name, org, note and own keywords, and opens its card on
+  // /volunteer/. The plain word "volunteer" stays on the page's own entry, so a search for it shows the page first. The museum card is left out here because its program entry above already finds it.
+  for (const v of extras.volunteer || []) {
+    if (v.program) continue;
+    out.push({
+      id: `v-${v.id}`, kind: 'Volunteer', title: v.name, context: `${v.cost === 'paid' ? 'Paid' : 'Free'} · ${v.org}`, path: `volunteer/#v-${encodeURIComponent(v.id)}`,
+      keywords: [...(v.cost === 'paid' ? ['paid job'] : []), v.org.toLowerCase(), ...(v.keywords || [])], text: `${v.note} ${v.where}.`,
+    });
+  }
   for (const a of extras.annual || []) {
     out.push({ id: `an-${a.id}`, kind: 'Event', title: a.title, context: a.host, path: `job-fairs/#an-${encodeURIComponent(a.id)}`, keywords: [EVENT_TYPES[a.type]].filter(Boolean), text: a.timing });
   }
@@ -3847,7 +3857,7 @@ async function main() {
 
   const curated = eventsFile.events.map((e) => ({ ...e, start: e.start, end: e.end || null, allDay: !/T/.test(e.start), venue: e.venue || '' }));
   const eventList = upcoming([...curated, ...pulled], today);
-  const extras = { news: newsFile.items, resources: resourcesFile.resources, events: eventList, annual: eventsFile.annual, eventsChecked, programs: programsFile.programs, openingsCount, paths: pathsFile.paths };
+  const extras = { news: newsFile.items, resources: resourcesFile.resources, events: eventList, annual: eventsFile.annual, eventsChecked, programs: programsFile.programs, volunteer: volunteerItems(volunteerFile, programsFile.programs), openingsCount, paths: pathsFile.paths };
   extras.resumeCheckLive = resumeCheckStatus(site) === 'live';
   extras.hiringReportLive = hiringReportStatus(site) === 'live';
   // Today's site sponsor (approved, in its dates), or none. It never touches listings or their order.
