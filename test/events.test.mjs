@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { classify, dedupe, upcoming, fetchEvents, EVENTS_USER_AGENT } from '../scripts/lib/events.mjs';
 import {
-  renderBase, renderResourcesPanel, renderEventsPanel, renderNextUp, EVENTS_PEEK_MAX, eventWhen, validateResources, validateEvents,
+  renderBase, renderResourcesPanel, renderEventsPanel, renderNextUp, BILLBOARD_MAX, eventWhen, validateResources, validateEvents,
 } from '../scripts/build.mjs';
 
 const read = async (rel) => JSON.parse(await readFile(new URL(`../${rel}`, import.meta.url), 'utf8'));
@@ -200,19 +200,21 @@ test('events panel: upcoming events, yearly events and an honest empty state', (
   assert.match(strip(renderEventsPanel([], eventsFile.annual, '')), /No dated events are posted right now\. The Job Fairs page lists the yearly events/);
 });
 
-test('the "Upcoming events" bar: one closed line with the next event, the next 3 as cards, and "All N events" matching the tab', () => {
+test('the "Upcoming events" billboard shows up to 6 events, one at a time, and links to the Events tab', () => {
   const eight = [1, 2, 3, 4, 5, 6, 7, 8].map((d) => ev(`2026-12-0${d}T10:00`, `Job Fair ${d}`));
   const html = renderNextUp(eight);
-  assert.match(html, /^<details class="next-up ev-up peek wrap" id="events-peek">/);
-  assert.ok(!/<details[^>]*\bopen\b/.test(html), 'starts closed');
-  assert.match(html, /<summary class="peek-bar"><h2 class="peek-label" id="next-up-heading"><svg class="cal-ico"[^]*?<\/svg>Upcoming Events<\/h2><span class="peek-text"><span class="nu-date">Dec 1<\/span> <span class="nu-title">Job Fair 1<\/span><\/span>/);
-  assert.equal((html.match(/<li>/g) || []).length, EVENTS_PEEK_MAX);
-  assert.match(html, /<a class="next-up-all" href="#events" data-tab-link="events">All 8 events/);
+  assert.equal((html.match(/<li class="bb-slide/g) || []).length, BILLBOARD_MAX);
+  assert.equal((html.match(/bb-slide is-on/g) || []).length, 1, 'only the first event starts shown');
+  assert.match(html, /<li class="bb-slide is-on" aria-roledescription="slide" aria-label="1 of 6">/);
+  assert.match(html, /<span class="bb-count" hidden>1 of 6<\/span>/);
+  assert.match(html, /<div class="bb-ctrl" hidden>/, 'controls wait for JavaScript');
+  assert.match(html, /aria-label="Pause"/);
   assert.match(strip(html), /Tue, Dec 1 · 10:00 a\.m\./);
+  assert.match(html, /href="#events" data-tab-link="events"/);
   assert.match(html, /target="_blank" rel="noopener"/);
-  assert.ok(!/bb-|aria-roledescription|Pause/.test(html), 'no carousel left');
-  // One event: "All 1 event"; none: a plain line.
-  assert.match(renderNextUp(eight.slice(0, 1)), /All 1 event </);
+  // One event: no controls and no count; none: a plain line.
+  const one = renderNextUp(eight.slice(0, 1));
+  assert.ok(!one.includes('bb-ctrl') && !one.includes('bb-count'));
   assert.match(strip(renderNextUp([])), /No dated events right now/);
   // Outside text is escaped.
   assert.match(renderNextUp([{ ...eight[0], title: 'Fair <b>x</b>' }]), /Fair &lt;b&gt;x&lt;\/b&gt;/);
@@ -231,8 +233,8 @@ test('who an event is for: shown when the host states it, on that date only', as
   const list = upcoming(events, '2026-12-17');
   assert.match(renderEventsPanel(list, [], ''), /<p class="ev-audience"><strong>Veteran only<\/strong>, per Warrior Revival<\/p>/);
   const strip3 = renderNextUp(list);
-  assert.match(strip3, /Meet &amp; Greet<\/span><span class="nu-title">Veteran only: Military Networking/);
-  assert.match(strip3, /Ogden · Veteran only<\/span>/);
+  assert.match(strip3, /Ogden · Meet &amp; Greet · Veteran only/);
+  assert.match(strip3, /<span class="bb-title">Veteran only: Military Networking/);
   assert.ok(!renderEventsPanel(upcoming(events, '2026-12-28'), [], '').includes('Veteran only'), 'later dates are not labeled until the host says so');
 });
 
