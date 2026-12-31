@@ -1133,8 +1133,8 @@ try {
       const p = await openPage(H, { width: 390 });
       await p.evaluate(click('#browse-menu > summary'));
       const links = await p.evaluate(`[...document.querySelectorAll('#browse-menu .menu-list a')].map(a => ({ t: a.textContent.trim(), h: a.getAttribute('href'), px: Math.round(a.getBoundingClientRect().height) }))`);
-      const ok = links.some((l) => l.h === './news/' && l.t === 'News From Hill') && links.some((l) => l.h === './job-fairs/' && l.t === 'Job Fairs and Hiring Events') && links.every((l) => l.px >= 44);
-      check('Browse menu holds News and Job Fairs, every link 44px', ok, JSON.stringify(links));
+      const ok = links.some((l) => l.h === './news/' && l.t === 'News From Hill') && links.some((l) => l.h === './job-fairs/' && l.t === 'Job Fairs and Hiring Events') && links.some((l) => l.h === './volunteer/' && l.t.startsWith('Volunteer: Red Cross')) && links.every((l) => l.px >= 44);
+      check('Browse menu holds News, Job Fairs and Volunteer, every link 44px', ok, JSON.stringify(links));
       const loaded = p.nextLoad();
       await p.evaluate(`document.querySelector('#browse-menu a[href="./news/"]').click()`);
       await loaded;

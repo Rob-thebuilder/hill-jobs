@@ -49,6 +49,7 @@ test('volunteer page: Free and Paid badges, buttons per link, escaped text', () 
   assert.match(html, /<span class="badge badge-paid">Paid<\/span>/);
   assert.match(html, /<span class="badge badge-free">Free<\/span>/);
   assert.match(html, />Layton Jobs<span class="sr-only"> for Red Cross Jobs Near Hill<\/span>/);
+  assert.match(html, /href="https:\/\/www\.redcrossblood\.org\/local-homepage\/location\/layton-american-red-cross\.html"[^>]*>Layton Donation Center<span class="sr-only"> for Volunteer in Northern Utah<\/span>/);
   assert.match(html, /aria-labelledby="h-vol-red-cross"/);
   const evil = structuredClone(file);
   evil.items[0].note = '<script>x</script>';

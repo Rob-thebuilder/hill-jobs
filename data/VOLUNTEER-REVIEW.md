@@ -20,3 +20,6 @@ Every line on `/volunteer/` and the page each fact came from. Local only (Hill A
 - **VA Salt Lake City and Red Cross Salt Lake jobs:** Salt Lake County isn't local for the site.
 - **Pay figures** from the Red Cross phlebotomist posting: the money rule allows pay ranges only on that opening, and this page doesn't list openings.
 - **Staff names and personal phone numbers** (Red Cross recruiters): they change; each card links to the organization's own page instead.
+
+## Dec 30, 2026: Layton Donation Center link
+Opened https://www.redcrossblood.org/local-homepage/location/layton-american-red-cross.html on 2026-12-30 (Red Cross's own blood site): "Layton Red Cross Blood and Platelet Donation Center", 852 W Hill Field Rd, Suite F, Layton, UT 84041, Phone 1-800-RED CROSS, a Schedule an Appointment button, open every day (Sun, Mon, Fri, Sat 7 a.m.–3 p.m.; Tue, Wed 11 a.m.–7 p.m.; Thu 10 a.m.–6 p.m.). No temporary location notice on the page that day (search results still showed an old one). The card shows the street address only; hours stay on the Red Cross page because they change. Added as the second button on "Volunteer in Northern Utah" (Rob's request).
