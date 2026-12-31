@@ -93,7 +93,7 @@ test('home page: News, Job Fairs and Volunteer in the Browse menu (no separate N
   const browse = base.slice(base.indexOf('id="browse-menu"'), base.indexOf('</details>', base.indexOf('id="browse-menu"')));
   assert.match(browse, /<a class="guide-link" href="\.\/news\/">News from Hill<\/a>/);
   assert.match(browse, /<a class="guide-link" href="\.\/job-fairs\/">Job fairs and hiring events<\/a>/);
-  assert.match(browse, /<a class="guide-link" href="\.\/volunteer\/">Volunteer: Red Cross, museum and local groups<\/a>/);
+  assert.match(browse, /<a class="guide-link" href="\.\/volunteer\/">Volunteer and network: Red Cross, chambers and local groups<\/a>/);
   assert.equal((browse.match(/<li>/g) || []).length, 8);
   assert.ok(!base.includes('class="news-btn"'), 'the hero has no separate News button');
   const preview = base.slice(base.indexOf('<details class="next-up news-up peek wrap"'), base.indexOf('</details>', base.indexOf('news-up')));

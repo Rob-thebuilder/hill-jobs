@@ -1,5 +1,5 @@
 {
-  "_note": "The /volunteer/ page (Dec 30, 2026). Local only: Hill AFB and the places in data/locations.json. Each item: id, group (red-cross | more), cost (free | paid), name, org, where, note (one or two plain sentences), url (https), optional links [{label, url}] in place of url, verified (YYYY-MM), sourceUrl, optional keywords (up to 8 lowercase words the site search matches). `program` copies name, url and note from data/programs.json instead. Evidence for every line is in data/VOLUNTEER-REVIEW.md. Rechecked monthly (with a scan for new local opportunities) by the scheduled \"WorkAtHill volunteer check (monthly)\"; the build also warns when an item is over three months old.",
+  "_note": "The /volunteer/ page, Volunteer and Network (Dec 30, 2026). Local only: Hill AFB and the places in data/locations.json. Each item: id, group (red-cross | more | network), cost (free | paid | fee: dues or event fees, networking groups only), name, org, where, note (one or two plain sentences), url (https), optional links [{label, url}] in place of url, verified (YYYY-MM), sourceUrl, optional keywords (up to 8 lowercase words the site search matches). `program` copies name, url and note from data/programs.json instead. Evidence for every line is in data/VOLUNTEER-REVIEW.md. Rechecked monthly (with a scan for new local opportunities) by the scheduled \"WorkAtHill volunteer check (monthly)\"; the build also warns when an item is over three months old.",
   "groups": [
     {
       "id": "red-cross",
@@ -10,6 +10,11 @@
       "id": "more",
       "title": "More Places to Volunteer",
       "intro": "On base at the museum, or with local groups in Weber and Davis counties."
+    },
+    {
+      "id": "network",
+      "title": "Networking Groups",
+      "intro": "Meet people who already work at and around Hill. The volunteer roles above do this too."
     }
   ],
   "items": [
@@ -116,6 +121,76 @@
       "keywords": ["justserve", "zip code", "volunteer near me", "service projects", "lds", "church"],
       "verified": "2026-12",
       "sourceUrl": "https://userve.utah.gov/volunteer"
+    },
+    {
+      "id": "job-search-groups-layton",
+      "group": "network",
+      "cost": "free",
+      "name": "Layton Job Search Groups",
+      "org": "Latter-day Saint Employment Center",
+      "where": "Layton (930 W Hill Field Rd)",
+      "note": "Free groups where people looking for work meet, trade job leads and practice for interviews. Open to everyone; you don't need to be a church member.",
+      "url": "https://local.churchofjesuschrist.org/en/employment-services/us/ut/layton/930-w-hill-field-rd",
+      "keywords": ["job search group", "active job search", "job leads", "meet people", "job club", "job seeker support"],
+      "verified": "2026-12",
+      "sourceUrl": "https://local.churchofjesuschrist.org/en/employment-services/us/ut/layton/930-w-hill-field-rd"
+    },
+    {
+      "id": "toumac",
+      "group": "network",
+      "cost": "fee",
+      "name": "Top of Utah Military Affairs Committee",
+      "org": "Davis and Ogden-Weber Chambers",
+      "where": "Hill AFB and Davis and Weber counties",
+      "note": "Business and military members hear from Hill's senior commanders twice a year, tour the base and welcome new Airmen. You or your company must belong to the Davis or Ogden-Weber chamber, and there are yearly dues.",
+      "links": [
+        {
+          "label": "Davis Chamber",
+          "url": "https://davischamberofcommerce.com/military-affairs/"
+        },
+        {
+          "label": "Ogden-Weber Chamber",
+          "url": "https://www.ogdenweberchamber.com/committees/military-affairs/"
+        }
+      ],
+      "keywords": ["toumac", "military affairs", "chamber of commerce", "base tour", "business contacts"],
+      "verified": "2026-12",
+      "sourceUrl": "https://davischamberofcommerce.com/military-affairs/"
+    },
+    {
+      "id": "same-great-basin",
+      "group": "network",
+      "cost": "fee",
+      "name": "SAME Great Basin Post",
+      "org": "Society of American Military Engineers",
+      "where": "Hill AFB and Northern Utah",
+      "note": "Monthly lunch meetings for engineers and builders in government, the military and industry, plus students. Its March 2026 meeting toured an F-35 depot expansion job site at Hill.",
+      "url": "https://www.same.org/gb",
+      "keywords": ["military engineers", "society of american military engineers", "same great basin", "engineers group", "construction professionals"],
+      "verified": "2026-12",
+      "sourceUrl": "https://www.same.org/event/great-basin-post-march-2026-meeting-tour-of-hill-afb-hangar-b225-the-area-d-seismic-upgrade-and-the-f-35-depot-expansion-phase-ii/"
+    },
+    {
+      "id": "women-in-business",
+      "group": "network",
+      "cost": "fee",
+      "name": "Women's Business Luncheons",
+      "org": "Davis and Ogden-Weber Chambers",
+      "where": "Davis and Weber counties",
+      "note": "The chambers' Women in Business groups hold monthly lunches with a speaker and time to meet local business people. The Davis Chamber's are open to the public, and Ogden-Weber's welcome businesswomen and men.",
+      "links": [
+        {
+          "label": "Davis Chamber",
+          "url": "https://davischamberofcommerce.com/women-in-business/"
+        },
+        {
+          "label": "Ogden-Weber Chamber",
+          "url": "https://www.ogdenweberchamber.com/committees/wib/women-in-business-luncheons/"
+        }
+      ],
+      "keywords": ["women in business", "chamber of commerce", "luncheon", "business networking", "women"],
+      "verified": "2026-12",
+      "sourceUrl": "https://davischamberofcommerce.com/women-in-business/"
     }
   ]
 }

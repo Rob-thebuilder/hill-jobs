@@ -514,7 +514,7 @@
     },
     {
       "id": "volunteer",
-      "title": "Volunteer near Hill: free roles and paid Red Cross jobs",
+      "title": "Volunteer near Hill, Red Cross jobs, and groups to meet people who work there",
       "kind": "Volunteer",
       "path": "volunteer/",
       "keywords": [
@@ -538,7 +538,12 @@
         "united way",
         "justserve",
         "nonprofit",
-        "experience"
+        "experience",
+        "meet people",
+        "make connections",
+        "chamber of commerce",
+        "professional groups",
+        "job search group"
       ]
     }
   ]

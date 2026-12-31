@@ -3148,7 +3148,7 @@ export function renderJobFairsPage(site, template, list, annual, checkedLabel, e
 }
 
 // ---------- Volunteer (/volunteer/) ----------
-const VOL_GROUPS = ['red-cross', 'more'];
+const VOL_GROUPS = ['red-cross', 'more', 'network'];
 const VOL_KEYS = ['id', 'group', 'cost', 'name', 'org', 'where', 'note', 'url', 'links', 'verified', 'sourceUrl', 'program', 'keywords'];
 
 /** Checks data/volunteer.json: free and paid volunteer roles near Hill (Dec 30, 2026). `programs` is data/programs.json's list. */
@@ -3166,7 +3166,9 @@ export function validateVolunteer(file, programs = []) {
     seen.add(v?.id);
     for (const k of Object.keys(v || {})) if (!VOL_KEYS.includes(k)) errors.push(`${at}: unknown field "${k}"`);
     if (!VOL_GROUPS.includes(v?.group)) errors.push(`${at}: group must be one of ${VOL_GROUPS.join(', ')}`);
-    if (!['free', 'paid'].includes(v?.cost)) errors.push(`${at}: cost must be "free" or "paid"`);
+    if (!['free', 'paid', 'fee'].includes(v?.cost)) errors.push(`${at}: cost must be "free", "paid" or "fee"`);
+    if (v?.cost === 'fee' && v?.group !== 'network') errors.push(`${at}: "fee" (dues or event fees) is only for networking groups`);
+    if (v?.cost === 'paid' && v?.group === 'network') errors.push(`${at}: networking groups are "free" or "fee", not "paid"`);
     if (v?.keywords !== undefined && !(Array.isArray(v.keywords) && v.keywords.length <= 8 && v.keywords.every((k) => typeof k === 'string' && /^[a-z0-9][a-z0-9 '&-]{0,39}$/.test(k)))) errors.push(`${at}: keywords must be up to 8 lowercase words or phrases`);
     if (!isText(v?.org, 60) || !isText(v?.where, 80)) errors.push(`${at}: org (≤60) and where (≤80) are required`);
     if (v?.program !== undefined) {
@@ -3199,7 +3201,7 @@ export function volunteerItems(file, programs = []) {
 
 /** One card: Free or Paid, who runs it, the name, where, a line or two, and its link buttons. */
 function volunteerCard(v) {
-  const cost = v.cost === 'paid' ? '<span class="badge badge-paid">Paid</span>' : '<span class="badge badge-free">Free</span>';
+  const cost = v.cost === 'paid' ? '<span class="badge badge-paid">Paid</span>' : v.cost === 'fee' ? '<span class="badge badge-fee">Fee</span>' : '<span class="badge badge-free">Free</span>';
   const links = v.links || [{ label: 'Visit Website', url: v.url }];
   const buttons = links.map((l) => `<a class="btn-outline" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span class="sr-only"> for ${esc(v.name)}</span>${NEW_TAB}</a>`).join('');
   return `<li><article class="res-card vol-card" id="v-${esc(v.id)}" aria-labelledby="vh-${esc(v.id)}">
@@ -3226,7 +3228,8 @@ ${list.map(volunteerCard).join('\n')}
   }).filter(Boolean).join('\n');
 }
 
-/** /volunteer/: free volunteer work at and near Hill, plus paid Red Cross jobs nearby (Rob, Dec 30, 2026). */
+/** /volunteer/ ("Volunteer and Network"): free volunteer work at and near Hill, paid Red Cross jobs nearby, and local
+ * networking groups (Rob, Dec 30, 2026). */
 export function renderVolunteerPage(site, template, file, programs = [], employerCount = 0) {
   const root = site.siteUrl.replace(/\/$/, '');
   const canonical = `${root}/volunteer/`;
@@ -3236,7 +3239,7 @@ export function renderVolunteerPage(site, template, file, programs = [], employe
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: site.siteName, item: `${root}/` },
-      { '@type': 'ListItem', position: 2, name: 'Volunteer', item: canonical },
+      { '@type': 'ListItem', position: 2, name: 'Volunteer and Network', item: canonical },
     ],
   }).replace(/</g, '\\u003c');
   const checked = items.map((v) => v.verified).filter(Boolean).sort()[0];
@@ -3541,12 +3544,13 @@ export function pageEntries(sitePages, extras = {}, training = []) {
     out.push({ id: `p-${p.id}`, kind: 'Program', title: p.name, context: PROGRAM_KINDS[p.kind] || '', url: p.url, keywords: [PROGRAM_KINDS[p.kind]].filter(Boolean), text: p.who });
   }
   // Volunteer cards (Dec 30, 2026): each one is found by its name, org, note and own keywords, and opens its card on
-  // /volunteer/. The plain word "volunteer" stays on the page's own entry, so a search for it shows the page first. The museum card is left out here because its program entry above already finds it.
+  // /volunteer/. Networking-group cards add "meet people" and "professional groups", never a "network" word: those mean IT
+  // networking on this site (data/synonyms.json). The plain word "volunteer" stays on the page's own entry, so a search for it shows the page first. The museum card is left out here because its program entry above already finds it.
   for (const v of extras.volunteer || []) {
     if (v.program) continue;
     out.push({
-      id: `v-${v.id}`, kind: 'Volunteer', title: v.name, context: `${v.cost === 'paid' ? 'Paid' : 'Free'} · ${v.org}`, path: `volunteer/#v-${encodeURIComponent(v.id)}`,
-      keywords: [...(v.cost === 'paid' ? ['paid job'] : []), v.org.toLowerCase(), ...(v.keywords || [])], text: `${v.note} ${v.where}.`,
+      id: `v-${v.id}`, kind: v.group === 'network' ? 'Networking' : 'Volunteer', title: v.name, context: `${{ paid: 'Paid', fee: 'Fee' }[v.cost] || 'Free'} · ${v.org}`, path: `volunteer/#v-${encodeURIComponent(v.id)}`,
+      keywords: [...(v.cost === 'paid' ? ['paid job'] : []), ...(v.group === 'network' ? ['meet people', 'professional groups'] : []), v.org.toLowerCase(), ...(v.keywords || [])], text: `${v.note} ${v.where}.`,
     });
   }
   for (const a of extras.annual || []) {

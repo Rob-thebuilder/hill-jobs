@@ -33,7 +33,7 @@ test('volunteer.json: bad files are caught', () => {
   bad.items[1].url = 'http://example.com';
   bad.items.push({ ...bad.items[2], id: bad.items[2].id });
   const errs = validateVolunteer(bad, programs).join('\n');
-  assert.match(errs, /cost must be "free" or "paid"/);
+  assert.match(errs, /cost must be "free", "paid" or "fee"/);
   assert.match(errs, /url must be https/);
   assert.match(errs, /duplicate id/);
   const prog = structuredClone(file);
@@ -56,6 +56,23 @@ test('volunteer page: Free and Paid badges, buttons per link, escaped text', () 
   assert.doesNotMatch(renderVolunteerGroups(evil, volunteerItems(evil, programs)), /<script>/);
 });
 
+test('networking groups: their own section, Free or Fee badges (never Paid), and "fee" only there', () => {
+  const items = volunteerItems(file, programs);
+  const net = items.filter((v) => v.group === 'network');
+  assert.ok(net.length >= 3 && net.length <= 6, `3 to 6 networking groups (${net.length})`);
+  assert.ok(net.every((v) => ['free', 'fee'].includes(v.cost)));
+  const html = renderVolunteerGroups(file, items);
+  assert.match(html, /<h2 id="h-vol-network" class="group-title">Networking Groups<\/h2>/);
+  assert.match(html, /<span class="badge badge-fee">Fee<\/span>/);
+  assert.ok(html.indexOf('h-vol-more') < html.indexOf('h-vol-network'), 'networking comes after the volunteer groups');
+  const bad = structuredClone(file);
+  bad.items.find((v) => v.group === 'red-cross' && v.cost === 'free').cost = 'fee';
+  bad.items.find((v) => v.group === 'network').cost = 'paid';
+  const errs = validateVolunteer(bad, programs).join('\n');
+  assert.match(errs, /"fee" \(dues or event fees\) is only for networking groups/);
+  assert.match(errs, /networking groups are "free" or "fee"/);
+});
+
 test('volunteer page: museum card comes from programs.json, and the page fills every placeholder', async () => {
   const items = volunteerItems(file, programs);
   const museum = programs.find((p) => p.id === 'hill-museum-volunteer');
@@ -71,7 +88,7 @@ test('every footer links to the volunteer page, and the veteran Start page point
   for (const f of (await readdir(new URL('../templates/', import.meta.url))).filter((n) => n.endsWith('.html'))) {
     const t = await read(`templates/${f}`);
     if (!t.includes('<p class="foot-h">Get ready</p>')) continue;
-    assert.match(t, /<li><a href="[^"]*">Volunteer<\/a><\/li>/, f);
+    assert.match(t, /<li><a href="[^"]*">Volunteer and Network<\/a><\/li>/, f);
   }
   assert.match(await read('data/paths.json'), /"ref": "page:volunteer"/);
 });
