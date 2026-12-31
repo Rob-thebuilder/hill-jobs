@@ -280,7 +280,7 @@ function titleCaseInner(inner) {
 }
 
 // Title-like lines that aren't headings: signup and empty-state titles, menu heads, labels.
-const TITLE_CLASSES = ['nu-title', 'empty-title', 'menu-head', 'path-title', 'way-name', 'emp-browse-label', 'job-tags-label', 'jt-label', 'page-hits-title', 'signup-card-head', 'foot-h', 'group-title', 'peek-label', 'recruiter', 'contact-toggle-text'];
+const TITLE_CLASSES = ['nu-title', 'empty-title', 'menu-head', 'path-title', 'way-name', 'emp-browse-label', 'job-tags-label', 'jt-label', 'page-hits-title', 'signup-card-head', 'foot-h', 'group-title', 'peek-label', 'recruiter', 'contact-toggle-text', 'bb-title'];
 
 /**
  * Title Case for a finished page: headings (h1–h4), the Start Here and Browse menus, breadcrumbs,
@@ -3252,34 +3252,45 @@ export function renderVolunteerPage(site, template, file, programs = [], employe
   });
 }
 
-export const EVENTS_PEEK_MAX = 3;
-const CALENDAR = '<svg class="cal-ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// Up to 12 so it normally shows every upcoming event and its "1 of N" matches the Events tab (Rob, Dec 30, 2026).
+export const BILLBOARD_MAX = 12;
+const BB_ICONS = {
+  prev: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  next: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pause: '<svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',
+};
 
 /**
- * Home page "Upcoming Events" bar, the twin of the "Latest News" bar under it (Dec 27, 2026; it was a
- * rotating billboard). Closed, it's one line with the next event; open, the next 3 as cards and
- * "All N events" to the Events tab, where N matches the tab's count. Nothing moves, and it works without
- * JavaScript (a <details>).
+ * Home page "Upcoming Events" billboard: one event at a time, up to BILLBOARD_MAX. Its count always agrees with
+ * the Events tab: "1 of 7" when it shows them all, "1 of 12 · next 12 of 15" when there are more than it shows.
+ * Without JavaScript it shows the next event and "All events". app.js turns on the controls and
+ * moves to the next event every few seconds; it stops on hover, focus or Pause, and doesn't start
+ * on its own for people who ask for reduced motion.
  */
 export function renderNextUp(list) {
-  const n = list.length;
-  if (!n) {
-    return `<section class="next-up ev-up wrap" aria-labelledby="next-up-heading"><div class="peek-bar ev-none"><h2 class="peek-label" id="next-up-heading">${CALENDAR}Upcoming Events</h2><span class="peek-text">No dated events right now. Yearly job fairs are listed under Events.</span></div></section>`;
-  }
-  const md = (e) => e.start.slice(0, 10).split('-').map(Number);
-  const card = (e) => {
-    const [, m, d] = md(e);
+  const shown = list.slice(0, BILLBOARD_MAX);
+  const n = shown.length;
+  const total = list.length;
+  const more = total > n ? ` · next ${n} of ${total}` : '';
+  const slides = shown.map((e, k) => {
+    const [, m, d] = e.start.slice(0, 10).split('-').map(Number);
     const where = (e.city || '').replace(/,\s*(UT|Utah)$/i, '');
     const when = eventWhen(e).replace(/, \d{4}/, '');
-    const meta = [when, where, e.audience].filter(Boolean).join(' · ');
-    return `<li><a href="${esc(e.url)}" target="_blank" rel="noopener"><span class="nu-date">${MONTHS[m - 1]} ${d} · ${esc(EVENT_TYPES[e.type] || 'Event')}</span><span class="nu-title">${e.audience ? `${esc(e.audience)}: ` : ''}${esc(e.title)}</span><span class="nu-where">${esc(meta)}</span>${NEW_TAB}</a></li>`;
-  };
-  const first = list[0];
-  const [, fm, fd] = md(first);
-  return `<details class="next-up ev-up peek wrap" id="events-peek">
-<summary class="peek-bar"><h2 class="peek-label" id="next-up-heading">${CALENDAR}Upcoming Events</h2><span class="peek-text"><span class="nu-date">${MONTHS[fm - 1]} ${fd}</span> <span class="nu-title">${first.audience ? `${esc(first.audience)}: ` : ''}${esc(first.title)}</span></span>${CHEVRON}</summary>
-<div class="peek-body"><ul class="next-up-list">${list.slice(0, EVENTS_PEEK_MAX).map(card).join('')}</ul><a class="next-up-all" href="#events" data-tab-link="events">All ${n} event${n === 1 ? '' : 's'} <span aria-hidden="true">→</span></a></div>
-</details>`;
+    const meta = [when, where, EVENT_TYPES[e.type] || 'Event', e.audience].filter(Boolean).join(' · ');
+    return `<li class="bb-slide${k === 0 ? ' is-on' : ''}" aria-roledescription="slide" aria-label="${k + 1} of ${n}"><a class="bb-link" href="${esc(e.url)}" target="_blank" rel="noopener"><span class="ev-date bb-date" aria-hidden="true"><span class="ev-mon">${MONTHS[m - 1]}</span><span class="ev-day">${d}</span></span><span class="bb-text"><span class="bb-title">${e.audience ? `${esc(e.audience)}: ` : ''}${esc(e.title)}</span><span class="bb-meta">${esc(meta)}</span></span>${NEW_TAB}</a></li>`;
+  });
+  const track = n
+    ? `<ul class="bb-track" aria-live="off">${slides.join('')}</ul>`
+    : `<p class="bb-empty">No dated events right now. Yearly job fairs are listed under Events.</p>`;
+  const ctrl = n > 1
+    ? `<div class="bb-ctrl" hidden><button type="button" class="bb-btn bb-prev" aria-label="Previous event">${BB_ICONS.prev}</button><button type="button" class="bb-btn bb-pause" aria-label="Pause">${BB_ICONS.pause}</button><button type="button" class="bb-btn bb-next" aria-label="Next event">${BB_ICONS.next}</button></div>`
+    : '';
+  return `<section class="next-up billboard wrap" id="billboard" aria-labelledby="next-up-heading" aria-roledescription="carousel">
+<div class="bb">
+<div class="bb-head"><h2 class="bb-label" id="next-up-heading">Upcoming Events</h2>${n > 1 ? `<span class="bb-count" data-more="${esc(more)}" hidden>1 of ${n}${esc(more)}</span>` : ''}</div>
+${ctrl}${track}<a class="next-up-all" href="#events" data-tab-link="events">${total > 1 ? `All ${total} events` : 'All events'} <span aria-hidden="true">→</span></a>
+</div>
+</section>`;
 }
 
 const RESOURCE_KEYS = ['id', 'name', 'cost', 'kind', 'description', 'services', 'who', 'city', 'url', 'verified', 'sourceUrl'];
