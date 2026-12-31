@@ -3,12 +3,19 @@
   "notices": [
     {
       "id": "icims-outage-2026-12",
-      "text": "This job board may not load right now. iCIMS, the hiring system it runs on, has been offline since Dec 17 and expects to return no earlier than Tue, Dec 29.",
+      "text": "This job board may not load right now. iCIMS, the hiring system it runs on, has been offline since Dec 17 and expects to bring sites back in waves starting the week of Jan 4.",
       "linkText": "iCIMS status page",
-      "employers": ["american-systems", "axient", "i2x", "odyssey-systems", "peraton", "spa"],
+      "employers": [
+        "american-systems",
+        "axient",
+        "i2x",
+        "odyssey-systems",
+        "peraton",
+        "spa"
+      ],
       "sourceUrl": "https://statuspage.icims.com/",
-      "checked": "2026-12-24",
-      "until": "2027-01-05"
+      "checked": "2026-12-30",
+      "until": "2027-01-21"
     }
   ]
 }
