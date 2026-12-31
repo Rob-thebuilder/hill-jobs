@@ -244,3 +244,87 @@ test('live build: in the sitemap, and the home page Resume tab links to it', asy
     await rm(out, { recursive: true, force: true });
   }
 });
+
+// ---------- real-world pastes (Dec 30, 2026) ----------
+const fixture = (name) => read(`test/fixtures/resume-check/${name}`);
+const WG_POSTING = await fixture('usajobs-893069900.txt'); // a real Hill WG-10 announcement, pasted whole (public)
+const CREW_CHIEF = await fixture('resume-crew-chief.txt'); // invented resume of a strong fit
+const NOW30 = new Date('2026-12-30T12:00:00');
+
+test('a whole USAJOBS announcement: keywords come from Duties and Qualifications, not the paperwork', () => {
+  const r = RC.analyze(WG_POSTING, CREW_CHIEF, 'federal', NOW30);
+  const all = [...r.missing, ...r.near, ...r.found].map((k) => k.display);
+  for (const junk of ['PCS', 'TDY', 'CONUS', 'IAW', 'JTR', 'SF-50', 'SF-15', 'VEOA', 'VRA', 'VOW', 'PPP', 'MSP', 'ICTAP', 'NAF', 'ART', 'ARTs', 'X-118C', 'NOT', 'MUST', 'JOB', 'DUTIES']) {
+    assert.ok(!all.includes(junk), `${junk} is paperwork, not a keyword: ${all.join(', ')}`);
+  }
+  for (const junk of ['resume', 'application', 'submit', 'click', 'agency', 'rated', 'military spouses', 'standards handbook']) {
+    assert.ok(!all.includes(junk), `"${junk}" isn't a skill: ${all.join(', ')}`);
+  }
+  assert.ok(r.score >= 60, `a strong fit should not look filtered out: ${r.score}`);
+  for (const t of ['technical orders', 'hydraulic', 'landing gear', 'troubleshooting']) assert.ok(r.found.some((k) => k.display === t), `${t} found`);
+});
+
+test('a trade (WG) announcement: the job elements are checked when there is no specialized experience paragraph', () => {
+  const r = RC.analyze(WG_POSTING, CREW_CHIEF, 'federal', NOW30);
+  assert.equal(r.specialized.elements, true);
+  assert.ok(!r.specialized.missingParagraph);
+  assert.match(r.specialized.tokens.map((t) => t.t).join(''), /^Knowledge of the make-up/);
+  assert.ok(r.specialized.hits > 10, `${r.specialized.hits}/${r.specialized.total}`);
+  const html = RC.renderResults(r);
+  assert.match(html, /<h2>Job Elements: \d+% Covered<\/h2>/);
+  assert.match(html, /Trade \(WG\) jobs list job elements/);
+  assert.ok(titles(r.knockouts).includes('ok:Must be able to get a Secret clearance'));
+});
+
+const CONTRACTOR_STYLE = `Aircraft Structures Technician 2
+United States-Utah-Clearfield
+CLEARANCE TYPE: Secret
+RELOCATION ASSISTANCE: Relocation assistance may be available
+
+Description
+We build and modernize aircraft for the nation. Our people bring bold ideas, curiosity and courage to every program, every day.
+
+Essential Functions:
+Read and understand blueprints and work instructions
+Drill, countersink, rivet and fasten structural assemblies using calibrated tools
+Measure parts with micrometers and calipers to verify dimensions
+Use appropriate PPE on the shop floor
+
+Basic Qualifications:
+High School Diploma or GED and 2 years of structures experience in an aerospace, automotive, military, manufacturing and/or maintenance environment
+Must have the ability to obtain and maintain a U.S. Government Secret level clearance within a reasonable period. U.S. Citizenship required for clearance.
+
+Preferred Qualifications:
+Experience in aerospace manufacturing
+Ability to read schematics, assembly drawings and technical manuals
+
+#MPR
+#LI-Onsite
+
+Insights from previous hires
+Top skills
+Aircraft Maintenance
+Aircraft Systems
+Similar jobs
+Aircraft Structures Mechanic 1
+Aircraft Structures Mechanic 3`;
+
+test('a contractor page copied whole: no recruiter tags, no comma-glued phrases, no "similar jobs" clutter, U.S. clearance wording read right', () => {
+  const r = RC.analyze(CONTRACTOR_STYLE, CREW_CHIEF, 'contractor', NOW30);
+  const all = [...r.missing, ...r.near, ...r.found].map((k) => k.display);
+  for (const junk of ['MPR', 'LI-Onsite', 'aerospace automotive', 'automotive military', 'military manufacturing', 'high school', 'school diploma', 'government secret', 'relocation assistance']) {
+    assert.ok(!all.includes(junk), `${junk}: ${all.join(', ')}`);
+  }
+  assert.ok(!r.found.some((k) => k.display === 'Aircraft Maintenance'), '"Top skills" under the posting is not part of it');
+  assert.ok(titles(r.knockouts).includes('ok:Must be able to get a Secret clearance'), titles(r.knockouts).join(' | '));
+  for (const t of ['micrometers', 'PPE']) assert.ok(r.missing.some((k) => k.display === t), `${t} is a real gap`);
+});
+
+test('a resume pasted from a PDF: ligatures and bullet glyphs are flagged, and words still match', () => {
+  const pdf = CREW_CHIEF.replace(/fl/g, 'ﬂ').replace(/fi/g, 'ﬁ').replace(/^- /gm, '\uF0B7 ');
+  const r = RC.analyze(WG_POSTING, pdf, 'federal', NOW30);
+  assert.ok(titles(r.format).includes('warn:Some letters came through as special characters'));
+  assert.ok(r.found.some((k) => k.display === 'flight control'), 'ﬂight still matches flight');
+  const plain = RC.analyze(WG_POSTING, CREW_CHIEF, 'federal', NOW30);
+  assert.ok(!titles(plain.format).some((t) => /special characters/.test(t)), 'a clean paste is not flagged');
+});
