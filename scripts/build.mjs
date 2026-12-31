@@ -3252,7 +3252,8 @@ export function renderVolunteerPage(site, template, file, programs = [], employe
   });
 }
 
-export const BILLBOARD_MAX = 6;
+// Up to 12 so it normally shows every upcoming event and its "1 of N" matches the Events tab (Rob, Dec 30, 2026).
+export const BILLBOARD_MAX = 12;
 const BB_ICONS = {
   prev: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   next: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -3260,7 +3261,8 @@ const BB_ICONS = {
 };
 
 /**
- * Home page "Upcoming Events" billboard: one event at a time, up to BILLBOARD_MAX.
+ * Home page "Upcoming Events" billboard: one event at a time, up to BILLBOARD_MAX. Its count always agrees with
+ * the Events tab: "1 of 7" when it shows them all, "1 of 12 · next 12 of 15" when there are more than it shows.
  * Without JavaScript it shows the next event and "All events". app.js turns on the controls and
  * moves to the next event every few seconds; it stops on hover, focus or Pause, and doesn't start
  * on its own for people who ask for reduced motion.
@@ -3268,6 +3270,8 @@ const BB_ICONS = {
 export function renderNextUp(list) {
   const shown = list.slice(0, BILLBOARD_MAX);
   const n = shown.length;
+  const total = list.length;
+  const more = total > n ? ` · next ${n} of ${total}` : '';
   const slides = shown.map((e, k) => {
     const [, m, d] = e.start.slice(0, 10).split('-').map(Number);
     const where = (e.city || '').replace(/,\s*(UT|Utah)$/i, '');
@@ -3283,8 +3287,8 @@ export function renderNextUp(list) {
     : '';
   return `<section class="next-up billboard wrap" id="billboard" aria-labelledby="next-up-heading" aria-roledescription="carousel">
 <div class="bb">
-<div class="bb-head"><h2 class="bb-label" id="next-up-heading">Upcoming Events</h2>${n > 1 ? `<span class="bb-count" hidden>1 of ${n}</span>` : ''}</div>
-${ctrl}${track}<a class="next-up-all" href="#events" data-tab-link="events">All events <span aria-hidden="true">→</span></a>
+<div class="bb-head"><h2 class="bb-label" id="next-up-heading">Upcoming Events</h2>${n > 1 ? `<span class="bb-count" data-more="${esc(more)}" hidden>1 of ${n}${esc(more)}</span>` : ''}</div>
+${ctrl}${track}<a class="next-up-all" href="#events" data-tab-link="events">${total > 1 ? `All ${total} events` : 'All events'} <span aria-hidden="true">→</span></a>
 </div>
 </section>`;
 }

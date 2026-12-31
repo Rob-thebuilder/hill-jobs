@@ -200,24 +200,33 @@ test('events panel: upcoming events, yearly events and an honest empty state', (
   assert.match(strip(renderEventsPanel([], eventsFile.annual, '')), /No dated events are posted right now\. The Job Fairs page lists the yearly events/);
 });
 
-test('the "Upcoming events" billboard shows up to 6 events, one at a time, and links to the Events tab', () => {
-  const eight = [1, 2, 3, 4, 5, 6, 7, 8].map((d) => ev(`2026-12-0${d}T10:00`, `Job Fair ${d}`));
-  const html = renderNextUp(eight);
-  assert.equal((html.match(/<li class="bb-slide/g) || []).length, BILLBOARD_MAX);
+test('the "Upcoming events" billboard shows every upcoming event (up to 12), one at a time, and its count matches the Events tab', () => {
+  const day = (d) => `2026-12-${String(d).padStart(2, '0')}T10:00`;
+  const seven = [1, 2, 3, 4, 5, 6, 7].map((d) => ev(day(d), `Job Fair ${d}`));
+  const html = renderNextUp(seven);
+  assert.equal(BILLBOARD_MAX, 12);
+  assert.equal((html.match(/<li class="bb-slide/g) || []).length, 7, 'all 7 events, like the Events tab');
   assert.equal((html.match(/bb-slide is-on/g) || []).length, 1, 'only the first event starts shown');
-  assert.match(html, /<li class="bb-slide is-on" aria-roledescription="slide" aria-label="1 of 6">/);
-  assert.match(html, /<span class="bb-count" hidden>1 of 6<\/span>/);
+  assert.match(html, /<li class="bb-slide is-on" aria-roledescription="slide" aria-label="1 of 7">/);
+  assert.match(html, /<span class="bb-count" data-more="" hidden>1 of 7<\/span>/);
+  assert.match(html, />All 7 events <span aria-hidden="true">→<\/span><\/a>/);
   assert.match(html, /<div class="bb-ctrl" hidden>/, 'controls wait for JavaScript');
   assert.match(html, /aria-label="Pause"/);
   assert.match(strip(html), /Tue, Dec 1 · 10:00 a\.m\./);
   assert.match(html, /href="#events" data-tab-link="events"/);
   assert.match(html, /target="_blank" rel="noopener"/);
+  // More than it shows: it says so, with the same total as the tab.
+  const fifteen = Array.from({ length: 15 }, (_, k) => ev(day(k + 1), `Job Fair ${k + 1}`));
+  const many = renderNextUp(fifteen);
+  assert.equal((many.match(/<li class="bb-slide/g) || []).length, 12);
+  assert.match(many, /<span class="bb-count" data-more=" · next 12 of 15" hidden>1 of 12 · next 12 of 15<\/span>/);
+  assert.match(many, />All 15 events </);
   // One event: no controls and no count; none: a plain line.
-  const one = renderNextUp(eight.slice(0, 1));
+  const one = renderNextUp(seven.slice(0, 1));
   assert.ok(!one.includes('bb-ctrl') && !one.includes('bb-count'));
   assert.match(strip(renderNextUp([])), /No dated events right now/);
   // Outside text is escaped.
-  assert.match(renderNextUp([{ ...eight[0], title: 'Fair <b>x</b>' }]), /Fair &lt;b&gt;x&lt;\/b&gt;/);
+  assert.match(renderNextUp([{ ...seven[0], title: 'Fair <b>x</b>' }]), /Fair &lt;b&gt;x&lt;\/b&gt;/);
 });
 
 test('who an event is for: shown when the host states it, on that date only', async () => {

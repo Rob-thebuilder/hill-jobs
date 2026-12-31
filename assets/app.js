@@ -611,7 +611,7 @@ document.addEventListener('click', (e) => {
       s.inert = !on;
       if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
     });
-    count.textContent = `${i + 1} of ${slides.length}`;
+    count.textContent = `${i + 1} of ${slides.length}${count.dataset.more || ''}`; // same total as the Events tab
   };
   const sync = () => {
     clearInterval(timer);
