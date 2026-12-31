@@ -3,283 +3,50 @@
   "_categoriesNote": "\"categories\": plain words that find every employer in a job category, used after roles, titles, description and name. The card then says \"Matches: <category name>\".",
   "_typesNote": "\"types\": plain words that find every employer of a type, checked last like category words, so \"contractor\" finds every contractor and \"federal\" or \"civilian\" every federal employer. The card then says \"Matches: <type name>\". Phrases such as \"defense contractor\" are synonym groups below, so they count as one word.",
   "categories": {
-    "internships-entry": [
-      "entry level",
-      "entry-level",
-      "no experience",
-      "first job",
-      "trainee",
-      "apprentice",
-      "apprenticeship",
-      "intern",
-      "internship",
-      "student",
-      "recent graduate",
-      "new grad",
-      "junior"
-    ],
-    "trades-maintenance": [
-      "trades",
-      "skilled trades",
-      "blue collar"
-    ]
+    "internships-entry": ["entry level", "entry-level", "no experience", "first job", "trainee", "apprentice", "apprenticeship", "intern", "internship", "student", "recent graduate", "new grad", "junior"],
+    "trades-maintenance": ["trades", "skilled trades", "blue collar"]
   },
   "types": {
-    "prime": [
-      "contractor"
-    ],
-    "subcontractor": [
-      "contractor",
-      "subcontractor",
-      "supplier"
-    ],
-    "services": [
-      "contractor"
-    ],
-    "federal": [
-      "federal",
-      "civilian"
-    ]
+    "prime": ["contractor"],
+    "subcontractor": ["contractor", "subcontractor", "supplier"],
+    "services": ["contractor"],
+    "federal": ["federal", "civilian"]
   },
   "groups": [
-    [
-      "paint",
-      "painter",
-      "painting",
-      "coater",
-      "coating",
-      "coatings",
-      "lo",
-      "low observable",
-      "low observables",
-      "low-observable",
-      "stealth",
-      "stealth coatings",
-      "ram",
-      "rcs",
-      "primer",
-      "sanding",
-      "conductive"
-    ],
-    [
-      "networking",
-      "network",
-      "it",
-      "information technology",
-      "cyber",
-      "cybersecurity"
-    ],
-    [
-      "admin",
-      "administrative",
-      "clerk",
-      "office",
-      "secretary"
-    ],
-    [
-      "warehouse",
-      "forklift",
-      "forklift operator",
-      "material handler",
-      "materials handler"
-    ],
-    [
-      "ap",
-      "a&p",
-      "airframe and powerplant",
-      "aircraft mechanic"
-    ],
-    [
-      "sheet metal",
-      "sheetmetal"
-    ],
-    [
-      "developer",
-      "programmer",
-      "software developer",
-      "programming",
-      "software engineer",
-      "coder"
-    ],
-    [
-      "help desk",
-      "service desk",
-      "desktop support",
-      "it support",
-      "tech support",
-      "computer user support",
-      "helpdesk"
-    ],
-    [
-      "hr",
-      "human resources"
-    ],
-    [
-      "accounting",
-      "accountant",
-      "finance",
-      "financial",
-      "budget"
-    ],
-    [
-      "contracting",
-      "contracts",
-      "contract specialist",
-      "procurement",
-      "purchasing"
-    ],
-    [
-      "ndi",
-      "nde",
-      "ndt",
-      "nondestructive",
-      "non destructive",
-      "nondestructive inspection",
-      "nondestructive testing"
-    ],
-    [
-      "qa",
-      "qc",
-      "quality assurance",
-      "quality control"
-    ],
-    [
-      "intern",
-      "internship",
-      "student trainee"
-    ],
-    [
-      "driver",
-      "cdl",
-      "truck driver",
-      "motor vehicle operator"
-    ],
-    [
-      "electrician",
-      "electrical worker",
-      "lineman",
-      "lineworker"
-    ],
-    [
-      "welder",
-      "welding"
-    ],
-    [
-      "plumber",
-      "plumbing",
-      "pipefitter",
-      "pipefitting"
-    ],
-    [
-      "machinist",
-      "machining"
-    ],
-    [
-      "firefighter",
-      "fire fighter",
-      "firefighting",
-      "fire protection"
-    ],
-    [
-      "police",
-      "police officer",
-      "civilian police",
-      "law enforcement",
-      "security guard",
-      "guard",
-      "security police"
-    ],
-    [
-      "hvac",
-      "hvacr",
-      "heating",
-      "air conditioning",
-      "refrigeration"
-    ],
-    [
-      "teacher",
-      "child care",
-      "childcare",
-      "child and youth",
-      "daycare",
-      "day care",
-      "preschool"
-    ],
-    [
-      "sysadmin",
-      "sys admin",
-      "systems admin",
-      "systems administrator",
-      "system administrator"
-    ],
-    [
-      "dba",
-      "database administrator",
-      "database admin"
-    ],
-    [
-      "isso",
-      "information system security officer",
-      "information systems security officer"
-    ],
-    [
-      "issm",
-      "information system security manager",
-      "information systems security manager"
-    ],
-    [
-      "sr",
-      "senior"
-    ],
-    [
-      "jr",
-      "junior"
-    ],
-    [
-      "janitor",
-      "custodian",
-      "custodial",
-      "cleaner",
-      "housekeeping",
-      "housekeeper"
-    ],
-    [
-      "cook",
-      "chef",
-      "culinary",
-      "food service"
-    ],
-    [
-      "contractor",
-      "defense contractor",
-      "government contractor",
-      "private contractor",
-      "private company"
-    ],
-    [
-      "federal",
-      "civilian",
-      "federal civilian",
-      "federal government",
-      "civil service",
-      "gs"
-    ],
-    [
-      "volunteer",
-      "volunteers",
-      "volunteering",
-      "volunteer work",
-      "volunteer opportunities",
-      "community service",
-      "service hours",
-      "give back",
-      "giving back"
-    ],
-    [
-      "phlebotomist",
-      "phlebotomy",
-      "phlebotomists",
-      "blood draw"
-    ]
+    ["paint", "painter", "painting", "coater", "coating", "coatings", "lo", "low observable", "low observables", "low-observable", "stealth", "stealth coatings", "ram", "rcs", "primer", "sanding", "conductive"],
+    ["networking", "network", "it", "information technology", "cyber", "cybersecurity"],
+    ["admin", "administrative", "clerk", "office", "secretary"],
+    ["warehouse", "forklift", "forklift operator", "material handler", "materials handler"],
+    ["ap", "a&p", "airframe and powerplant", "aircraft mechanic"],
+    ["sheet metal", "sheetmetal"],
+    ["developer", "programmer", "software developer", "programming", "software engineer", "coder"],
+    ["help desk", "service desk", "desktop support", "it support", "tech support", "computer user support", "helpdesk"],
+    ["hr", "human resources"],
+    ["accounting", "accountant", "finance", "financial", "budget"],
+    ["contracting", "contracts", "contract specialist", "procurement", "purchasing"],
+    ["ndi", "nde", "ndt", "nondestructive", "non destructive", "nondestructive inspection", "nondestructive testing"],
+    ["qa", "qc", "quality assurance", "quality control"],
+    ["intern", "internship", "student trainee"],
+    ["driver", "cdl", "truck driver", "motor vehicle operator"],
+    ["electrician", "electrical worker", "lineman", "lineworker"],
+    ["welder", "welding"],
+    ["plumber", "plumbing", "pipefitter", "pipefitting"],
+    ["machinist", "machining"],
+    ["firefighter", "fire fighter", "firefighting", "fire protection"],
+    ["police", "police officer", "civilian police", "law enforcement", "security guard", "guard", "security police"],
+    ["hvac", "hvacr", "heating", "air conditioning", "refrigeration"],
+    ["teacher", "child care", "childcare", "child and youth", "daycare", "day care", "preschool"],
+    ["sysadmin", "sys admin", "systems admin", "systems administrator", "system administrator"],
+    ["dba", "database administrator", "database admin"],
+    ["isso", "information system security officer", "information systems security officer"],
+    ["issm", "information system security manager", "information systems security manager"],
+    ["sr", "senior"],
+    ["jr", "junior"],
+    ["janitor", "custodian", "custodial", "cleaner", "housekeeping", "housekeeper"],
+    ["cook", "chef", "culinary", "food service"],
+    ["contractor", "defense contractor", "government contractor", "private contractor", "private company"],
+    ["federal", "civilian", "federal civilian", "federal government", "civil service", "gs"],
+    ["volunteer", "volunteers", "volunteering", "volunteer work", "volunteer opportunities", "community service", "service hours", "give back", "giving back"],
+    ["phlebotomist", "phlebotomists", "phlebotomy", "blood draw"]
   ]
 }
