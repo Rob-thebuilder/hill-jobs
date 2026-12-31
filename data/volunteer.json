@@ -32,9 +32,18 @@
       "cost": "free",
       "name": "Volunteer in Northern Utah",
       "org": "American Red Cross of Utah",
-      "where": "Layton donation center and drives across Northern Utah",
+      "where": "Layton donation center (852 W Hill Field Rd) and drives across Northern Utah",
       "note": "Welcome blood donors and check them in, deliver blood to hospitals, or train for the Disaster Action Team. Roles vary by location.",
-      "url": "https://www.redcross.org/local/utah/volunteer.html",
+      "links": [
+        {
+          "label": "Volunteer Roles",
+          "url": "https://www.redcross.org/local/utah/volunteer.html"
+        },
+        {
+          "label": "Layton Donation Center",
+          "url": "https://www.redcrossblood.org/local-homepage/location/layton-american-red-cross.html"
+        }
+      ],
       "keywords": ["red cross", "blood drive", "blood donation", "disaster", "disaster action team", "layton"],
       "verified": "2026-12",
       "sourceUrl": "https://www.redcross.org/local/utah/volunteer.html"
