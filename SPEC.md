@@ -645,7 +645,7 @@ A short form at the bottom of the home page (name, email, message) for questions
   - Turn on "Enforce HTTPS" in the repo's Pages settings.
   - Verify the domain in the GitHub account settings so nobody else can claim it.
   - `www.workathill.com` redirects to the apex domain.
-- **Sitemap and robots.txt:** the build writes `sitemap.xml` (every base page, `/employers/`, each `/employers/<id>/`, `/jobs/`, each `/jobs/<id>/`, `/how-hiring-works/`, `/privacy/`; not the noindex `/thanks/`; `<lastmod>` = build date) and `robots.txt` (allow all, plus the sitemap URL), both from `siteUrl`.
+- **Sitemap and robots.txt:** the build writes `sitemap.xml` (every base page, `/employers/`, each `/employers/<id>/`, `/jobs/`, each `/jobs/<id>/`, `/how-hiring-works/`, `/privacy/`; not the noindex `/thanks/`; no `<lastmod>` since Dec 30, 2026, because a build date on every page three times a day is one Google learns to ignore) and `robots.txt` (allow all except `/search-pages.json`, the site search's data file, which Search Console listed as "crawled, not indexed"; plus the sitemap URL), both from `siteUrl`.
 - **Validation on every push and PR:** schema check, duplicate-id check, all URLs must be `https://`, `node --test`, and the automated phone checks. Any failure blocks the deploy.
 - **Before and after pictures on pull requests** (`pr-screenshots.yml`, `scripts/pr-screenshots.mjs`): when a pull request changes site files, it builds `main` and the change the same way (no live openings or calendars), pictures up to 10 changed pages at phone and desktop size, and keeps one comment on the pull request with a link to the result.
   - A change to a shared file (styles or scripts) also pictures the key pages. Other changed pages are listed by name.
