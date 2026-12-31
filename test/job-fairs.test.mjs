@@ -47,6 +47,24 @@ test('Event data: valid JSON, online events get a VirtualLocation, others a Utah
   assert.ok(!eventsJsonLd([{ ...upcoming[1], title: '</script><b>' }]).includes('</script>'), 'escaped');
 });
 
+test('Event data: every event has a description, and the image only when one is given', () => {
+  const ld = JSON.parse(eventsJsonLd(upcoming, 'https://workathill.com/assets/og.png'));
+  for (const e of ld) {
+    assert.ok(typeof e.description === 'string' && e.description.length > 10 && e.description.length <= 300, e.name);
+    assert.deepEqual(e.image, ['https://workathill.com/assets/og.png']);
+    assert.ok(!('offers' in e) && !('performer' in e), 'no price or performer is claimed');
+  }
+  assert.ok(!('image' in JSON.parse(eventsJsonLd(upcoming))[0]));
+  const [own, made, online] = JSON.parse(eventsJsonLd([
+    { ...upcoming[1], details: 'Bring a resume.' },
+    { ...upcoming[1], details: undefined, type: 'job-fair', venue: 'Davis Tech', city: 'Kaysville, UT', host: 'Davis Technical College', organizer: undefined },
+    { ...upcoming[1], details: undefined, type: 'workshop', venue: undefined, city: 'Online (statewide)', host: 'Utah Department of Workforce Services', organizer: undefined },
+  ]));
+  assert.equal(own.description, 'Bring a resume.');
+  assert.equal(made.description, 'Job fair hosted by Davis Technical College at Davis Tech, Kaysville, UT.');
+  assert.match(online.description, /hosted by Utah Department of Workforce Services, online\.$/);
+});
+
 test('Event data: organizer link, end time, and the real host when an event is on someone else\'s calendar', () => {
   const [, fair] = JSON.parse(eventsJsonLd(upcoming));
   assert.deepEqual(fair.organizer, { '@type': 'Organization', name: 'Davis Technical College', url: 'https://example.edu/' });

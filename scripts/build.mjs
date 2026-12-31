@@ -3081,7 +3081,12 @@ export function mountainOffset(isoDate) {
 const ldTime = (t, allDay) => (t.length === 16 && !allDay ? `${t}:00${mountainOffset(t)}` : t.slice(0, 10));
 
 /** schema.org Event data for the dated events, so search engines can read them as events. Online events get a VirtualLocation. */
-export function eventsJsonLd(list) {
+/**
+ * schema.org Event data for /job-fairs/. `image` is the site's share picture (absolute URL), since events carry none
+ * of their own. Dec 30, 2026: description and image added after Search Console's Events report asked for them. Price
+ * ("offers"), performer and end times the calendar doesn't give are left out on purpose: we never claim a fact we don't have.
+ */
+export function eventsJsonLd(list, image = '') {
   const items = list.map((e) => {
     const online = /online|virtual/i.test(`${e.city || ''} ${e.venue || ''}`);
     const place = online
@@ -3091,6 +3096,8 @@ export function eventsJsonLd(list) {
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: e.title,
+      description: eventDescription(e),
+      ...(image && { image: [image] }),
       startDate: ldTime(e.start, e.allDay),
       ...(e.end && e.end > e.start && { endDate: ldTime(e.end, e.allDay) }),
       eventAttendanceMode: `https://schema.org/${online ? 'Online' : 'Offline'}EventAttendanceMode`,
@@ -3101,6 +3108,16 @@ export function eventsJsonLd(list) {
     };
   });
   return JSON.stringify(items).replace(/</g, '\\u003c');
+}
+
+/** One plain line about an event: its own details if the host gave any, otherwise its type, host and place. */
+export function eventDescription(e) {
+  const details = String(e.details || '').replace(/\s+/g, ' ').trim();
+  if (details) return details.length > 300 ? `${details.slice(0, 297).replace(/\s+\S*$/, '')}…` : details;
+  const label = EVENT_TYPES[e.type] || 'Event';
+  const kind = label.charAt(0) + label.slice(1).toLowerCase(); // "Job Fair" reads as "Job fair" mid-sentence
+  const where = /online|virtual/i.test(`${e.city || ''} ${e.venue || ''}`) ? 'online' : [e.venue, e.city].filter(Boolean).join(', ');
+  return `${kind} hosted by ${e.organizer?.name || e.host}${where ? (where === 'online' ? ', online' : ` at ${where}`) : ''}.`;
 }
 
 /** /job-fairs/: the Events tab as its own page, so "Hill AFB job fair" searches have a page to land on. */
@@ -3122,7 +3139,7 @@ export function renderJobFairsPage(site, template, list, annual, checkedLabel, e
     canonical: esc(canonical),
     ogImage: esc(`${root}/assets/og.png`),
     breadcrumbs,
-    eventsLd: eventsJsonLd(list),
+    eventsLd: eventsJsonLd(list, `${root}/assets/og.png`),
     upcomingCount: String(list.length),
     fairCount: String(fairs),
     signup: renderSignupCard(site, 'job-fairs', '../', employerCount),
