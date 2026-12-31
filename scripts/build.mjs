@@ -334,7 +334,7 @@ ${boardNoticeLine(e)}${openJobsLine(e.id, jobCounts)}<a class="btn-jobs btn-quie
 <div class="card-more-panel"><ul class="card-more-list">
 <li><a href="${prefix}employers/${esc(e.id)}/">About this employer</a></li>
 ${e.secondaryUrl ? `<li><a class="link-secondary" href="${esc(e.secondaryUrl)}" target="_blank" rel="noopener" data-employer="${esc(e.id)}" data-link="secondary">${e.type === 'federal' ? 'Agency hiring page' : 'More openings'}<span class="sr-only"> for ${esc(e.name)}</span>${NEW_TAB}</a></li>\n` : ''}${suggest ? `<li><a href="${esc(suggest.href)}"${suggest.newTab ? ' target="_blank" rel="noopener"' : ''}>Suggest a change<span class="sr-only"> for ${esc(e.name)}</span>${suggest.newTab ? NEW_TAB : ''}</a></li>\n` : ''}</ul>
-<p class="meta">Link verified ${verifiedLabel(e.verified)}</p></div>
+<p class="meta">Jobs link checked ${verifiedLabel(e.verified)}</p></div>
 </details>
 </div>
 </article></li>`;
@@ -719,7 +719,8 @@ ${shown.map(titleItem).join('\n')}
     e.categories.includes('trades-maintenance') ? `<a href="${prefix}get-trained/#trades">trade schools</a>` : '',
     `<a href="${prefix}job-fairs/">job fairs</a>`,
   ].filter(Boolean);
-  const ready = `    <p class="emp-ready">${readyLinks.join(' · ')}</p>\n`;
+  // Each link sits in its own span and the dot is drawn before it (CSS), so a line never starts or ends on a lone dot.
+  const ready = `    <p class="emp-ready">${readyLinks.map((a) => `<span class="emp-ready-item">${a}</span>`).join('')}</p>\n`;
 
   const types = jobTypesFor(e, jobTypes);
   const progs = missionsFor(e, missions);
@@ -1319,7 +1320,7 @@ ${ranked.map(({ e, n: k }) => `      <li><a href="../openings/?employer=${encode
 
 // ---------- Start here (/start/<id>/) ----------
 
-const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained for a Job at Hill'], 'get-trained-trades': ['get-trained/#trades', 'Get Trained: skilled trades schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], news: ['news/', 'News: hiring and growth at Hill'], employers: ['employers/', 'Hill AFB Contractors and Employers'], jobs: ['jobs/', 'Job types'], volunteer: ['volunteer/', 'Volunteer near Hill: free roles and paid Red Cross jobs'] };
+const START_PAGES = { openings: ['openings/', 'Every current opening near Hill'], cleared: ['cleared/', 'Have a security clearance?'], 'career-moves': ['career-moves/', 'Career moves at Hill'], 'get-trained': ['get-trained/', 'Get Trained for a Job at Hill'], 'get-trained-trades': ['get-trained/#trades', 'Get Trained: skilled trades schools and apprenticeships'], building: ['building/', 'Building at Hill: new construction and future jobs'], news: ['news/', 'News: hiring and growth at Hill'], employers: ['employers/', 'Hill AFB Contractors and Employers'], jobs: ['jobs/', 'Job types'], volunteer: ['volunteer/', 'Volunteer and network near Hill: free roles, Red Cross jobs and local groups'] };
 
 /** Section titles of the hiring guide, from its template: { id: title }. */
 export function guideSections(guideTemplate) {
