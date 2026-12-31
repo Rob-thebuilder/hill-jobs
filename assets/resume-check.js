@@ -29,8 +29,13 @@ function clean(t) {
     .replace(/[‐-―−]/g, '-')
     .replace(/[‘’ʼ]/g, "'")
     .replace(/[“”]/g, '"')
-    .replace(/[   ]/g, ' ');
+    .replace(/[   ]/g, ' ')
+    // PDF copies: ligatures (ﬁ, ﬂ) become plain letters and private-use bullet glyphs become "•", so words still match.
+    .replace(/[\uFB00-\uFB06]/g, (c) => c.normalize('NFKC'))
+    .replace(/[\uE000-\uF8FF]/g, '•');
 }
+/** Characters a PDF copy leaves behind that screening software can misread: ligatures, private-use glyphs, "(cid:12)". */
+const PDF_ODD = /[\uFB00-\uFB06\uE000-\uF8FF]|\(cid:\d+\)/;
 function phraseRe(p) {
   const plural = /[a-z]$/i.test(p) ? "(?:s|es|'s)?" : '';
   return new RegExp('(?<![a-z0-9])' + reEsc(p).replace(/\s+/g, '\\s+') + plural + '(?![a-z0-9])', 'i');
@@ -54,6 +59,8 @@ const STOP = new Set((
   'a about above after again against all also am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers him his how i if in into is it its itself just me more most my no nor not now of off on once only or other our ours out over own same she should so some such than that the their theirs them then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours ' +
   'able ability abilities across additional applicant applicants apply applying approximately area areas around assigned assist assists based benefit benefits best candidate candidates career careers company competitive complete conditions consider considered current daily day days demonstrated description desire desired duties duty effectively employee employees employer employment ensure environment equivalent etc excellent existing experience experiences experienced field following full function functions good great help highly hire hiring including include includes individual job jobs join key knowledge level levels like location looking made make manner may meet meets minimum must need needed needs new one opportunity opportunities other others part perform performs performing person plus position positions preferred primary provide provides providing qualification qualifications qualified related relevant require required requirement requirements requires responsibilities responsibility responsible role salary skills skill strong success successful support supports team teams time tasks task three two four five type upon use used using various well within without work working works year years yrs per week weeks hour hours month months please shall least next lower specialized defined federal service example examples qualify qualifying grade grades degree degrees seeking ' +
   'equal race color religion sex sexual national origin disability disabilities veteran veterans status gender identity orientation age genetic pregnancy protected marital law laws regard accommodation accommodations applicable ' +
+  // How-to-apply words from job announcements (Dec 30, 2026): never a skill to add to a resume.
+  'resume resumes application applications submit submitted submitting receive received agency agencies rated rating ratings click questionnaire announcement announcements vacancy vacancies position positions consideration eligibility eligible qualified qualify documents document documentation provide provided spouse spouses military personnel incumbent register registered selective service probationary trial period incentive incentives authorized business citizenship change changes high completion defined needs obtain maintain approved course relocation assistance travel shift shifts weekend weekends night nights school diploma government special access reasonable variety accordance handbook family overhaul standards standard evaluated basis elements element competencies ' +
   'hill afb air force base utah ogden layton clearfield roy ut lockheed martin northrop grumman boeing raytheon leidos saic jacobs bae'
 ).split(/\s+/));
 
@@ -191,7 +198,9 @@ const TERMS = [
 const ALIAS_WORDS = new Set();
 TERMS.forEach((t) => t.aliases.forEach(({ a }) => { ALIAS_WORDS.add(a); a.split(/[\s/]+/).forEach((w) => ALIAS_WORDS.add(w)); }));
 
-const ACR_SKIP = new Set('US USA U.S. EEO EOE AA LLC INC HR ID II III IV AM PM MST MT ET PT N/A NA FAQ USAJOBS OPM DOD DOE TBD ASAP CEO FT PTO 401K OR AND THE FOR NOTE EST PST CST UT USD QR URL WWW COVID COVID-19 M/F LGBTQ LGBTQ+ DEI ADA SSN GED USAF AFB HAFB LM NG BAH SF GS WG OK TX CA CO AZ NM NV VA MD FL AL OH'.split(' '));
+const ACR_SKIP = new Set(('US USA U.S. EEO EOE AA LLC INC HR ID II III IV AM PM MST MT ET PT N/A NA FAQ USAJOBS OPM DOD DOE TBD ASAP CEO FT PTO 401K OR AND THE FOR NOTE EST PST CST UT USD QR URL WWW COVID COVID-19 M/F LGBTQ LGBTQ+ DEI ADA SSN GED USAF AFB HAFB LM NG BAH SF GS WG OK TX CA CO AZ NM NV VA MD FL AL OH ' +
+  // Federal hiring paperwork (Dec 30, 2026): codes from USAJOBS announcements that aren't skills or job keywords.
+  'PCS TDY CONUS OCONUS IAW JTR PPP MSP VEOA VRA VOW CTAP ICTAP RPL NAF TDP KSA KSAS ART ARTS AFPC AFPCART AFSC AFRC RIF LWOP FERS TSP FEHB FEGLI DHA MSPB NCS SES PP ADP PDF FAQS EOD JOA OPM CONT CONT\'D').split(' '));
 
 /* ---------- posting structure ---------- */
 /** Splits the posting into lines, each weighted: required 3, preferred 1.5, anything else 1. */
@@ -211,10 +220,42 @@ function postingLines(raw) {
     let w = mode === 'req' ? 3 : mode === 'pref' ? 1.5 : 1;
     if (/\b(required|must|mandatory)\b/i.test(t) && !heading) w = 3;
     else if (/\b(preferred|desired|a plus|nice to have)\b/i.test(t) && !heading) w = Math.min(w, 1.5);
-    return { text, w, req: w >= 3 };
+    return { text, w, req: w >= 3, mode };
   });
 }
+/** True when the text is a pasted USAJOBS announcement (it carries several of the page's own section names). */
+function isUsajobs(raw) {
+  return ['This job is open to', 'How you will be evaluated', 'Required Documents', 'How to Apply', 'Announcement number', 'Control number']
+    .filter((m) => raw.toLowerCase().includes(m.toLowerCase())).length >= 3;
+}
+/**
+ * The part of a USAJOBS announcement that describes the work: its Duties and Qualifications sections, without the
+ * paperwork around them (who can apply, required documents, how to apply, benefits) or the physical-demands and
+ * unpaid-experience notes inside Qualifications. Keywords come only from here; knockout checks still read everything.
+ */
+function usajobsWork(raw) {
+  const SECTION = /^(summary|this job is open to|duties|requirements|conditions of employment|qualifications|education|additional information|benefits|how you will be evaluated|required documents|how to apply|next steps|fair and transparent|overview|agency contact information)$/i;
+  const SKIP_PARA = /^(conditions of employment cont|functional requirements|environmental factors|part-time or unpaid experience|volunteer work experience)/i;
+  let keep = false, skipPara = false;
+  const out = [];
+  raw.split('\n').forEach((line) => {
+    const t = line.trim();
+    const sec = t.match(SECTION);
+    if (sec) { keep = /^(duties|qualifications)$/i.test(t); skipPara = false; out.push(keep ? line : ''); return; }
+    if (!keep) return;
+    if (SKIP_PARA.test(t)) skipPara = true;
+    else if (/^[A-Z][A-Z /&'-]{3,}:/.test(t) || !t) skipPara = skipPara && !!t;
+    if (!skipPara && !/^help$/i.test(t)) out.push(line);
+  });
+  const text = out.join('\n').trim();
+  return text.length >= 200 ? text : raw;
+}
 function stripBoilerplate(raw) {
+  // Job sites put other jobs and "insights" under the posting; a full-page copy brings them along. Cut there.
+  const cut = raw.search(/\n\s*(similar jobs|related jobs|recommended jobs|jobs you may (?:also )?like|insights from previous hires|people also viewed|share this job)\s*\n/i);
+  if (cut > 200) raw = raw.slice(0, cut);
+  // Recruiter tracking tags such as "#MPR" or "#LI-Onsite" aren't requirements.
+  raw = raw.replace(/(^|\s)#[A-Za-z][\w-]*/g, '$1');
   return raw.replace(/[^.\n]*(equal opportunity|without regard to|reasonable accommodation|affirmative action|e-verify|pay transparency|protected veteran|drug[- ]free workplace)[^.\n]*\.?/gi, ' ');
 }
 
@@ -254,7 +295,9 @@ function analyzeKeywords(lines, resume, resWords) {
     items.push({ ...f, status, resDisplay });
   });
 
-  // Acronyms and codes the dictionary doesn't know.
+  // Acronyms and codes the dictionary doesn't know. An all-caps word the posting also writes in lowercase ("MUST",
+  // "NOT", "DUTIES") is emphasis, not an acronym; form numbers (SF-50, DD-214, X-118C) aren't keywords either.
+  const lowerWords = new Set(lines.flatMap((L) => (L.text.match(/\b[a-z][a-z'-]+\b/g) || [])));
   const acr = new Map();
   lines.forEach((L) => {
     const raw = L.text;
@@ -268,6 +311,8 @@ function analyzeKeywords(lines, resume, resWords) {
       if (/^[A-Z]+$/.test(tok) && (tok.length >= 7 || tok.length <= 2)) return;
       if (/^\d/.test(tok)) return;
       if (/^(GS|WG|WL|WS|NH)-?\d/i.test(tok)) return;
+      if (/^(SF|DD|OF|AF|X)-?\d/i.test(tok)) return;
+      if (/^[A-Z]+$/.test(tok) && (lowerWords.has(tok.toLowerCase()) || STOP.has(tok.toLowerCase()))) return;
       const up = tok.toUpperCase(), low = tok.toLowerCase();
       if (ACR_SKIP.has(up) || ACR_SKIP.has(up.replace(/\./g, '')) || ALIAS_WORDS.has(low)) return;
       let a = acr.get(up);
@@ -297,15 +342,21 @@ function analyzeKeywords(lines, resume, resWords) {
     if (!e) { e = { key, surface, count: 0, weight: 0 }; map.set(key, e); }
     e.count++; e.weight = Math.max(e.weight, w);
   };
+  // Phrases come from the duties and qualifications, not the header or company blurb, when the posting has those sections.
+  const sectioned = lines.some((L) => L.mode !== 'other');
   lines.forEach((L) => {
-    const ws = words(L.text);
-    for (let i = 0; i < ws.length; i++) {
-      const a = ws[i];
-      const okA = !STOP.has(a) && a.length >= 3 && !/\d/.test(a);
-      if (okA && a.length >= 4) bump(uni, stem(a), a, L.w);
-      const b = ws[i + 1];
-      if (okA && b && !STOP.has(b) && b.length >= 3 && !/\d/.test(b)) bump(bi, stem(a) + ' ' + stem(b), a + ' ' + b, L.w);
-    }
+    if (sectioned && L.mode === 'other') return;
+    // Two-word phrases never span a comma, slash or bracket ("aerospace, automotive" isn't a phrase).
+    L.text.split(/[,;:()[\]/|]+|\s[-–]\s/).forEach((chunk) => {
+      const ws = words(chunk);
+      for (let i = 0; i < ws.length; i++) {
+        const a = ws[i];
+        const okA = !STOP.has(a) && a.length >= 3 && !/\d/.test(a);
+        if (okA && a.length >= 4) bump(uni, stem(a), a, L.w);
+        const b = ws[i + 1];
+        if (okA && b && !STOP.has(b) && b.length >= 3 && !/\d/.test(b)) bump(bi, stem(a) + ' ' + stem(b), a + ' ' + b, L.w);
+      }
+    });
   });
   const overlaps = (s) => covered.some((c) => c.includes(s) || s.includes(c)) || ALIAS_WORDS.has(s) || s.split(' ').some((w) => foundWords.has(w));
   const cands = [];
@@ -422,7 +473,8 @@ const mk = (status) => (title, detail) => ({ status, title, detail });
 const ok = mk('ok'), warn = mk('warn'), bad = mk('bad'), info = mk('info');
 
 function knockoutChecks(post, res, lines, mode, kw, exp) {
-  const P = post.toLowerCase(), R = res.toLowerCase(), out = [];
+  // "U.S." becomes "us" so its periods don't end a sentence for the patterns below.
+  const P = post.toLowerCase().replace(/\bu\.s\.(?=\s|$)/g, 'us'), R = res.toLowerCase().replace(/\bu\.s\.(?=\s|$)/g, 'us'), out = [];
 
   // clearance
   if (/\b(clearance|secret|ts\/sci|public trust)\b/.test(P)) {
@@ -488,7 +540,7 @@ function knockoutChecks(post, res, lines, mode, kw, exp) {
   return out;
 }
 
-function formatChecks(res, mode, exp) {
+function formatChecks(res, mode, exp, pdfOdd = false) {
   const R = res.toLowerCase(), out = [];
   const wc = words(res).length;
 
@@ -496,6 +548,7 @@ function formatChecks(res, mode, exp) {
   if (/(date of birth|\bdob\b|birth date)/.test(R)) out.push(bad('Remove your date of birth', 'Employers don\'t need it and it can invite age bias.'));
 
   if (/�|â€|Ã[\u0080-¿]/.test(res)) out.push(bad('Some characters came through garbled', 'Screening software may misread your resume the same way. Save it as a simple .docx or text-based PDF without special symbols.'));
+  else if (pdfOdd) out.push(warn('Some letters came through as special characters', 'Your paste has PDF leftovers, such as "ﬁ" or "ﬂ" joined into one character or bullet symbols the computer can\'t read. Screening software may misread those words. Save your resume as a .docx, or as a PDF from Word, and paste again to check.'));
   const tabs = (res.match(/\t/g) || []).length;
   const gaps = res.split('\n').filter((l) => /\S {4,}\S/.test(l)).length;
   if (tabs >= 5 || gaps >= 5) out.push(warn('Looks like columns or tables', 'Two-column layouts and tables are often read out of order. A single-column layout is safest.'));
@@ -543,7 +596,7 @@ function formatChecks(res, mode, exp) {
 /** The posting's "specialized experience" paragraph (federal announcements), or null. */
 function specializedExperience(post) {
   const i = post.search(/specialized experience/i);
-  if (i < 0) return null;
+  if (i < 0) return jobElements(post);
   let start = post.lastIndexOf('\n', i); start = start < 0 ? 0 : start + 1;
   const rest = post.slice(start);
   const end = rest.search(/\n\s*\n/);
@@ -555,6 +608,28 @@ function specializedExperience(post) {
   }
   return para.trim().slice(0, 1400);
 }
+/**
+ * Trade (WG) announcements have no "specialized experience" paragraph: they list "job elements" (and a "screen out"
+ * element) instead. Returns that list, marked so the page names it correctly, or null.
+ */
+function jobElements(post) {
+  const i = post.search(/job elements?\s*:/i);
+  if (i < 0) return null;
+  let start = post.lastIndexOf('\n', i); start = start < 0 ? 0 : start + 1;
+  const lines = post.slice(start).split('\n');
+  // Skip the list's own intro ("Your qualifications will be evaluated on the basis of…") so only the elements are scored.
+  const out = [];
+  for (const l of lines.slice(1)) {
+    const t = l.trim();
+    if (!t) { if (out.length) break; continue; }
+    if (/^[A-Z][A-Z /&'-]{3,}:/.test(t) && !/^job elements/i.test(t)) break;
+    out.push(l);
+  }
+  const para = out.join('\n').trim().slice(0, 1600);
+  return para.length > 80 ? Object.assign(new String(para), { elements: true }) : null;
+}
+// Everyday words in qualification prose that no one should add to a resume (Dec 30, 2026).
+const SPEC_SKIP = new Set('make-up limited wide similar determine determining whether properly portions portion extent reading understanding operating operation settings interrelated self-contained level levels quality type types relates related relating various variety knowledge skill skills ability abilities make makes used using perform performing performs well proper appropriate'.split(' '));
 /** Splits the paragraph into tokens; each content word is marked y (on the resume) or n (missing). */
 function specTokens(para, resWords) {
   const seen = new Map();
@@ -562,7 +637,7 @@ function specTokens(para, resWords) {
   const tokens = (para.match(/[A-Za-z][A-Za-z'-]*|[^A-Za-z]+/g) || []).map((tok) => {
     if (!/^[A-Za-z]/.test(tok)) return { t: tok };
     const low = tok.toLowerCase();
-    if (STOP.has(low) || low.length < 4) return { t: tok };
+    if (STOP.has(low) || SPEC_SKIP.has(low) || low.length < 4) return { t: tok };
     const s = stem(low), y = resWords.uni.has(s);
     if (!seen.has(s)) { seen.set(s, { w: low, y }); total++; if (y) hits++; }
     return { t: tok, y };
@@ -582,12 +657,12 @@ function analyze(postingText, resumeText, mode, now) {
   if (resRaw.trim().length < 80) return { error: 'Paste your resume text too.' };
 
   const post = stripBoilerplate(postRaw);
-  const lines = postingLines(post);
+  const lines = postingLines(isUsajobs(post) ? usajobsWork(post) : post);
   const resWords = resumeWordSets(resRaw);
   const kw = analyzeKeywords(lines, resRaw, resWords);
   const exp = resumeDates(resRaw, now);
   const knockouts = knockoutChecks(post, resRaw, lines, mode, kw, exp);
-  const format = formatChecks(resRaw, mode, exp);
+  const format = formatChecks(resRaw, mode, exp, PDF_ODD.test(resumeText || ''));
 
   const byPri = (a, b) => (b.weight - a.weight) || (b.count - a.count);
   const pick = (s) => kw.filter((k) => k.status === s).sort(byPri).map((k) => ({ display: k.display, required: k.weight >= 3, kind: k.kind, resDisplay: k.resDisplay }));
@@ -599,7 +674,7 @@ function analyze(postingText, resumeText, mode, now) {
   let specialized = null;
   if (mode === 'federal') {
     const para = specializedExperience(post);
-    specialized = para ? specTokens(para, resWords) : { missingParagraph: true };
+    specialized = para ? Object.assign(specTokens(String(para), resWords), { elements: !!para.elements }) : { missingParagraph: true };
   }
   return {
     mode, score, band, total: kw.length,
@@ -653,12 +728,12 @@ function renderResults(r) {
     if (sp && !sp.missingParagraph) {
       const pct = sp.total ? Math.round(sp.hits / sp.total * 100) : 0;
       const body = sp.tokens.map((x) => (x.y === undefined ? h(x.t) : `<mark class="rc-${x.y ? 'y' : 'n'}">${h(x.t)}</mark>`)).join('');
-      html += `<div class="rc-box"><h2>Specialized Experience: ${pct}% Covered</h2>
-<p class="rc-hint">Federal HR compares your resume to this paragraph. Words marked "missing" don't appear anywhere in your resume. Where it's true for you, describe that work using the same words.</p>
+      html += `<div class="rc-box"><h2>${sp.elements ? 'Job Elements' : 'Specialized Experience'}: ${pct}% Covered</h2>
+<p class="rc-hint">${sp.elements ? 'Trade (WG) jobs list job elements instead of a specialized experience paragraph. HR rates your resume against them.' : 'Federal HR compares your resume to this paragraph.'} Words marked "missing" don't appear anywhere in your resume. Where it's true for you, describe that work using the same words.</p>
 <div class="rc-spec">${body}</div>
 <p class="rc-legend"><mark class="rc-y">on your resume</mark> <mark class="rc-n">missing</mark></p></div>`;
     } else {
-      html += '<div class="rc-box"><h2>Specialized Experience</h2><p class="rc-hint">We couldn\'t find a "specialized experience" paragraph in this posting. On USAJOBS it\'s under "Qualifications." Paste the full announcement to check it.</p></div>';
+      html += '<div class="rc-box"><h2>Specialized Experience</h2><p class="rc-hint">We couldn\'t find a "specialized experience" paragraph or a list of job elements in this posting. On USAJOBS they\'re under "Qualifications." Paste the full announcement to check it.</p></div>';
     }
   }
 
