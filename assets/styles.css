@@ -1053,7 +1053,7 @@ a.btn-signup:hover { filter: brightness(1.05); }
 /* Where they work (cards and employer pages) */
 /* Board notice: a dated, sourced line above View Jobs while an employer's job board is down (data/notices.json). */
 .board-notice { margin: 0 0 .5rem; padding: .4rem .6rem; border-left: 3px solid var(--line); font-size: .9rem; line-height: 1.4; color: var(--text); }
-.board-notice a { display: inline-flex; align-items: center; min-height: 44px; }
+.board-notice a { display: flex; align-items: center; width: fit-content; min-height: 44px; }
 .card .card-actions:has(> .card-more) > .board-notice { flex-basis: 100%; }
 .where { margin-top: .35rem; font-size: .9rem; font-weight: 700; color: var(--text); }
 /* Numbered steps in the hiring guide */
@@ -1465,3 +1465,5 @@ mark.rc-n { background: var(--rc-bad-bg); color: var(--rc-bad); text-decoration:
 .emp-ready { display: flex; flex-wrap: wrap; align-items: center; column-gap: .4rem; margin-top: .75rem; }
 .emp-ready-nav { margin-top: 1.25rem; }
 .emp-ready a { display: inline-flex; align-items: center; min-height: 44px; }
+.emp-ready-item { display: inline-flex; align-items: center; }
+.emp-ready-item + .emp-ready-item::before { content: "·"; margin-right: .4rem; color: var(--muted); }

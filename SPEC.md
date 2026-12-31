@@ -67,7 +67,7 @@ All four groups are first-class users. Copy and categories should serve each of 
 | Primary link | "View jobs →" pointing to the careers page. If possible, the link is pre-filtered to Utah/Hill. |
 | Secondary link (optional) | "Agency hiring page" (federal) or "More openings", in the card's **More** menu |
 | Open jobs (USAJOBS entries only) | "23 open jobs · checked Nov 6, 2026" ("1 open job", or "No open jobs right now" at 0), shown above "View jobs". It's fetched at build time and refreshed daily (see §4 *Open-job counts*). |
-| More menu | A small "More ▾" beside View Jobs, on the same row so cards stay short (a `<details>` inside `.card-actions`), opening upward over the card: "About this employer" (the employer page), the secondary link if any, "Suggest a change" (the recruiter feedback form, prefilled with the employer name, see §7), and the verified date ("Link verified Nov 2026"). One card menu open at a time; Escape or a click outside closes it. |
+| More menu | A small "More ▾" beside View Jobs, on the same row so cards stay short (a `<details>` inside `.card-actions`), opening upward over the card: "About this employer" (the employer page), the secondary link if any, "Suggest a change" (the recruiter feedback form, prefilled with the employer name, see §7), and the verified date ("Jobs link checked Nov 2026"). One card menu open at a time; Escape or a click outside closes it. |
 
 **Not shown in v1:** logos, clearance requirements, SkillBridge flags, and headcount (see §10). Since Dec 25, 2026, a small "Veteran-Owned" label follows the type for SBA-certified employers (§4b-7a).
 
@@ -360,7 +360,7 @@ One page per aircraft or mission ("F-35 jobs at Hill AFB", "Sentinel & Minuteman
 - **Home search links to openings:** while searching, a second link under the search box says "N openings match “welder” →" and opens the Openings page with that search. The count comes from `openings/openings.json` (loaded on the first search) with the Openings page's rules, so both pages agree. It hides when no opening matches.
 - **Openings page:** with JavaScript it shows the first 25 matching openings and "Show 25 more (N left)"; changing the search or any filter starts over at 25, and the count above the list always gives the full number of matches. A link to one opening opens the list down to it. Without JavaScript every opening shows. Each posting shows once: when one USAJOBS announcement is read for two employers, its row goes under the more specific one (the employer with fewer openings), so every row has its own Save id.
 - **Jobs by type / Jobs by program:** one row per item, name left and employer count right, the whole row a link (at least 44 px tall).
-- **Employer pages:** the "View open jobs" box says only "Link verified …", plus the Hiring record line where there is one (§4b-3); the apply-on-their-site policy lives on About and in the footer.
+- **Employer pages:** the "View open jobs" box says only "Jobs link checked …" (was "Link verified …" until Dec 31, 2026), plus the Hiring record line where there is one (§4b-3); the apply-on-their-site policy lives on About and in the footer.
 - **Official sources only:**
   - Every fact links to a .gov or .mil page, and a test fails if any source link is on another domain.
   - `data/GUIDE-SOURCES.md` records each claim with its source URL and a short quote.

@@ -97,7 +97,7 @@ test('"Before you apply" only holds what is true of that employer; the general l
   const plain = hill.find((e) => !e.page?.tips?.length && e.type !== 'federal');
   const html = page(plain);
   assert.ok(!html.includes('id="h-next"'), plain.id);
-  assert.match(html, /<nav class="emp-ready-nav" aria-label="Getting ready">\s*<p class="emp-ready"><a href="\.\.\/\.\.\/how-hiring-works\/">How hiring works<\/a> · <a href="\.\.\/\.\.\/\?tab=resume#resume-help">free resume help<\/a>/);
+  assert.match(html, /<nav class="emp-ready-nav" aria-label="Getting ready">\s*<p class="emp-ready"><span class="emp-ready-item"><a href="\.\.\/\.\.\/how-hiring-works\/">How hiring works<\/a><\/span><span class="emp-ready-item"><a href="\.\.\/\.\.\/\?tab=resume#resume-help">free resume help<\/a><\/span>/);
   // The old boilerplate bullets are gone everywhere.
   for (const e of hill) {
     const h = page(e);
