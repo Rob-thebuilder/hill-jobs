@@ -28,6 +28,20 @@ test('every Hill employer gets a page with one h1, its name, a canonical URL and
   }
 });
 
+test('At a Glance: apply box and key facts in one aside; Where always, up to 3 job types one per line, no employer type', () => {
+  for (const e of hill) {
+    const html = page(e);
+    const side = html.slice(html.indexOf('<aside class="emp-side"'), html.indexOf('</aside>'));
+    assert.ok(side.includes('class="emp-apply"') && side.includes('class="btn-jobs"'), `${e.id}: apply box inside the aside`);
+    assert.match(side, /<p class="emp-glance-h">At a Glance<\/p>/, e.id);
+    assert.match(side, /<dt>Where<\/dt><dd>[^<]+<\/dd>/, e.id);
+    assert.ok(!side.includes('Employer type'), e.id);
+    const n = (side.match(/<ul class="emp-glance-list">(.*?)<\/ul>/)?.[1].match(/<li>/g) || []).length;
+    assert.ok(n <= 3, `${e.id}: ${n} job types`);
+    assert.ok(html.indexOf('<aside class="emp-side"') < html.indexOf('id="h-what"'), `${e.id}: the aside comes first, so phones see the button first`);
+  }
+});
+
 test('page shows roles, links each category to the filtered home page, and has valid breadcrumbs', () => {
   const e = hill.find((x) => x.roles.length >= 2);
   const html = page(e);

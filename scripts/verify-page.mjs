@@ -1350,12 +1350,26 @@ try {
     for (const rel of [`employers/${hill[0].id}/`, 'about/', 'how-hiring-works/', 'jobs/', 'start/veteran/', 'career-moves/', 'privacy/']) {
       for (const w of [1280, 1600]) {
         const p = await openPage(`${ORIGIN}/${rel}`, { width: w });
-        const r = await p.evaluate(`({ h: Math.round(document.querySelector('h1').getBoundingClientRect().left), m: Math.round(document.querySelector('main > *').getBoundingClientRect().left) })`);
+        const r = await p.evaluate(`({ h: Math.round(document.querySelector('h1').getBoundingClientRect().left), m: Math.round(document.querySelector('main > :not(.emp-side)').getBoundingClientRect().left) })`);
         if (Math.abs(r.h - r.m) > 2) off.push(`${rel}@${w}: h1 ${r.h}, text ${r.m}`);
         await p.close();
       }
     }
     check('reading pages: the text lines up with the page heading on desktop', off.length === 0, off.join('; '));
+  }
+
+  // 11e-1c. Employer pages, At a Glance (Dec 31, 2026): on laptops the apply box and facts sit right of the
+  // 760px text column without overlapping it and stay in view while scrolling; on phones the facts are hidden
+  // and the button still comes right under the heading.
+  {
+    const rel = `employers/${hill[0].id}/`;
+    const d = await openPage(`${ORIGIN}/${rel}`, { width: 1280 });
+    const r = await d.evaluate(`(() => { const s = document.querySelector('.emp-side').getBoundingClientRect(); const t = document.querySelector('#h-what').getBoundingClientRect(); const g = getComputedStyle(document.querySelector('.emp-glance')).display; scrollTo(0, 1500); const top = Math.round(document.querySelector('.emp-side').getBoundingClientRect().top); return { right: s.left >= t.right, textW: Math.round(document.querySelector('main > section:not(.emp-apply)').getBoundingClientRect().width), g, top }; })()`);
+    await d.close();
+    const m = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
+    const q = await m.evaluate(`({ g: getComputedStyle(document.querySelector('.emp-glance')).display, btnAbove: document.querySelector('.btn-jobs').getBoundingClientRect().top < document.querySelector('#h-what').getBoundingClientRect().top })`);
+    await m.close();
+    check('employer page: At a Glance box beside the text on laptops, sticky; hidden facts on phones', r.right && r.textW <= 762 && r.g === 'block' && r.top >= 0 && r.top < 60 && q.g === 'none' && q.btnAbove, JSON.stringify({ r, q }));
   }
 
   // 11e-2. Jobs by program: the index and every program page fit a small phone, with 44 px links.

@@ -33,10 +33,12 @@
 </header>
 
 <main id="main" class="wrap prose employer">
+  <aside class="emp-side" aria-label="Apply and key facts">
   <section class="emp-apply" aria-label="Apply">
 {{boardNotice}}{{openJobs}}{{record}}    <a class="btn-jobs" href="{{jobsUrl}}" target="_blank" rel="noopener" data-employer="{{id}}">View Open Jobs<span class="sr-only"> at {{name}} (opens in new tab)</span></a>
 {{secondary}}    <p class="emp-fine">Jobs link checked {{verified}}.</p>
   </section>
+{{glance}}  </aside>
 
   <section aria-labelledby="h-what">
     <h2 id="h-what">What they do at Hill</h2>
