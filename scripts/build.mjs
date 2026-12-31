@@ -280,7 +280,7 @@ function titleCaseInner(inner) {
 }
 
 // Title-like lines that aren't headings: signup and empty-state titles, menu heads, labels.
-const TITLE_CLASSES = ['nu-title', 'empty-title', 'menu-head', 'path-title', 'way-name', 'emp-browse-label', 'job-tags-label', 'jt-label', 'page-hits-title', 'signup-card-head', 'foot-h', 'group-title', 'peek-label', 'recruiter', 'contact-toggle-text', 'bb-title'];
+const TITLE_CLASSES = ['emp-glance-h', 'nu-title', 'empty-title', 'menu-head', 'path-title', 'way-name', 'emp-browse-label', 'job-tags-label', 'jt-label', 'page-hits-title', 'signup-card-head', 'foot-h', 'group-title', 'peek-label', 'recruiter', 'contact-toggle-text', 'bb-title'];
 
 /**
  * Title Case for a finished page: headings (h1–h4), the Start Here and Browse menus, breadcrumbs,
@@ -739,6 +739,26 @@ ${shown.map(titleItem).join('\n')}
     ? `    <div class="emp-browse emp-related"><p class="emp-browse-label" id="h-related">Related jobs</p><ul class="tags emp-cats" aria-labelledby="h-related">${related.join('')}</ul></div>\n`
     : '';
 
+  // "At a Glance" (Dec 31, 2026, Rob's yes): on laptops the apply box and these few facts sit in a
+  // column on the right, which used to be empty. On phones the facts stay hidden (CSS), because the
+  // page body says the same things right below the button.
+  const glanceTypes = [...types.map((t) => ({ href: `${prefix}jobs/${t.id}/`, label: titleCase(t.name) })),
+    ...progs.map((m) => ({ href: `${prefix}programs/${m.id}/`, label: titleCase(m.short) }))]
+    .filter((x, i, a) => a.findIndex((y) => y.label.toLowerCase() === x.label.toLowerCase()) === i).slice(0, 3);
+  const glanceRows = [
+    ['Where', esc(e.worksite ? worksiteText(e.worksite) : 'Hill AFB')],
+    // One job type per line: names like "Sheet Metal, Composites, Machining & Manufacturing" hold commas.
+    glanceTypes.length ? ['Hires for', `<ul class="emp-glance-list">${glanceTypes.map((x) => `<li><a href="${esc(x.href)}">${esc(x.label)}<span class="sr-only"> jobs</span></a></li>`).join('')}</ul>`] : null,
+    e.vetOwned ? ['Veteran-owned', `${esc(VET_CERTS[e.vetOwned.cert])}, SBA-certified`] : null,
+  ].filter(Boolean);
+  const glance = `  <div class="emp-glance">
+    <p class="emp-glance-h">At a Glance</p>
+    <dl>
+${glanceRows.map(([k, v]) => `      <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')}
+    </dl>
+  </div>
+`;
+
   const sim = similarEmployers(e, allEmployers);
   const similar = sim.length
     ? `
@@ -802,6 +822,7 @@ ${moreChecked}${ready}  </nav>
     heading: esc(employerHeading(e, base)),
     openJobs: openJobsLine(e.id, jobCounts) ? `    ${openJobsLine(e.id, jobCounts)}` : '',
     record: recordLine(e, record),
+    glance,
     boardNotice: boardNoticeLine(e) ? `    ${boardNoticeLine(e)}` : '',
     jobsUrl: esc(e.jobsUrl),
     id: esc(e.id),
