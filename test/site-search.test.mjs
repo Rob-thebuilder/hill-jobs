@@ -123,6 +123,14 @@ test('volunteer searches: the page first for general words, the right card first
   assert.ok(top('red cross').slice(0, 4).every((id) => id === 's-volunteer' || id.startsWith('v-red-cross')), 'red cross: only Red Cross cards and the page');
   assert.ok(top('museum volunteer').includes('p-hill-museum-volunteer'));
   assert.ok(top('veteran volunteer').includes('s-volunteer'));
+  // Networking groups (Dec 30, 2026): found by names and plain words ("meet people", "chamber of commerce"), while any "network" word still means IT jobs.
+  assert.ok(top('meet people').slice(0, 3).includes('s-volunteer') || top('meet people').some((id) => id.startsWith('v-')), 'meet people → the page or a group');
+  assert.ok(top('chamber of commerce').slice(0, 3).some((id) => ['v-toumac', 'v-women-in-business', 's-volunteer'].includes(id)), 'chamber of commerce → a chamber group');
+  assert.equal(top('toumac')[0], 'v-toumac');
+  assert.equal(top('women in business')[0], 'v-women-in-business');
+  assert.ok(top('job search group').slice(0, 3).includes('v-job-search-groups-layton'));
+  assert.ok(!top('networking').slice(0, 3).some((id) => id === 's-volunteer' || ['v-toumac', 'v-same-great-basin', 'v-women-in-business', 'v-job-search-groups-layton'].includes(id)), 'networking alone stays IT');
+  assert.ok(!top('network engineer').some((id) => id === 's-volunteer' || id === 'v-same-great-basin'), 'network engineer stays IT');
   assert.equal(top('veteran')[0], 's-guide-preferences', 'veteran searches still lead with the guide');
   // Each card opens its own spot on the page.
   const card = pages.find((p) => p.id === 'v-red-cross-jobs');
