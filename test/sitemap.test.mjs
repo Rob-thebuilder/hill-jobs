@@ -90,14 +90,11 @@ test('the build writes a valid sitemap of indexable https://workathill.com pages
     // /thanks/ is still built, just not listed.
     assert.match(await readFile(path.join(out, 'thanks', 'index.html'), 'utf8'), /noindex/);
 
-    // lastmod is the build date (Mountain time, like the rest of the build), one per URL.
-    const lastmods = [...xml.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1]);
-    assert.equal(lastmods.length, urls.length);
-    for (const d of lastmods) assert.match(d, /^\d{4}-\d{2}-\d{2}$/);
-    assert.equal(new Set(lastmods).size, 1);
+    // No lastmod (Dec 30, 2026): a build date on every page, three times a day, is a date Google ignores.
+    assert.doesNotMatch(xml, /<lastmod>/);
 
     const robots = await readFile(path.join(out, 'robots.txt'), 'utf8');
-    assert.equal(robots, 'User-agent: *\nAllow: /\n\nSitemap: https://workathill.com/sitemap.xml\n');
+    assert.equal(robots, 'User-agent: *\nAllow: /\nDisallow: /search-pages.json\n\nSitemap: https://workathill.com/sitemap.xml\n');
   } finally {
     await rm(out, { recursive: true, force: true });
   }
@@ -108,6 +105,13 @@ test('sitemap and robots follow site.siteUrl and escape it', () => {
   const xml = renderSitemap(other, data.bases, '2026-11-23');
   assertWellFormedXml(xml);
   assert.ok(locs(xml).every((u) => u.startsWith('https://example.com/a&amp;b/')));
-  assert.match(xml, /<lastmod>2026-11-23<\/lastmod>/);
+  assert.doesNotMatch(xml, /<lastmod>/);
   assert.match(renderRobots(site), /^Sitemap: https:\/\/workathill\.com\/sitemap\.xml$/m);
+});
+
+test('robots.txt keeps crawlers off the search data file and nowhere else', async () => {
+  const { parseRobots, robotsAllows } = await import('../scripts/lib/careers.mjs');
+  const rules = parseRobots(renderRobots(site));
+  assert.equal(robotsAllows(rules, '/search-pages.json?v=2aec03f965'), false);
+  for (const p of ['/', '/employers/', '/employers/boeing/', '/assets/search.js', '/sitemap.xml', '/news/feed.xml']) assert.equal(robotsAllows(rules, p), true, p);
 });

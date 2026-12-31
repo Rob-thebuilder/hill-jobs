@@ -2305,18 +2305,23 @@ export function sitemapPaths(bases, employers = [], jobTypes = null, startIds = 
   return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/news/', '/job-fairs/', '/volunteer/', '/how-hiring-works/', ...extra, '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
 }
 
-/** sitemap.xml for the indexable pages; lastmod is the build date (YYYY-MM-DD). */
+/**
+ * sitemap.xml for the indexable pages. No <lastmod> (Dec 30, 2026): the site rebuilds three times a day, so a
+ * build date on every page told Google each page changed each time, and Google ignores lastmod it can't trust.
+ * `date` is kept in the signature so callers don't change.
+ */
 export function renderSitemap(site, bases, date, employers = [], jobTypes = null, startIds = [], missions = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const urls = sitemapPaths(bases, employers, jobTypes, startIds, missions, optionalPaths(site))
-    .map((p) => `  <url>\n    <loc>${esc(root + p)}</loc>\n    <lastmod>${esc(date)}</lastmod>\n  </url>`)
+    .map((p) => `  <url>\n    <loc>${esc(root + p)}</loc>\n  </url>`)
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
 export function renderRobots(site) {
   const root = site.siteUrl.replace(/\/$/, '');
-  return `User-agent: *\nAllow: /\n\nSitemap: ${root}/sitemap.xml\n`;
+  // The site search's data file isn't a page: Search Console listed copies of it as "crawled, not indexed" (Dec 2026).
+  return `User-agent: *\nAllow: /\nDisallow: /search-pages.json\n\nSitemap: ${root}/sitemap.xml\n`;
 }
 
 /** Official source links on the guide page (links marked class="src"). */
