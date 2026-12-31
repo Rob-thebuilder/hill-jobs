@@ -45,6 +45,8 @@
     ["janitor", "custodian", "custodial", "cleaner", "housekeeping", "housekeeper"],
     ["cook", "chef", "culinary", "food service"],
     ["contractor", "defense contractor", "government contractor", "private contractor", "private company"],
-    ["federal", "civilian", "federal civilian", "federal government", "civil service", "gs"]
+    ["federal", "civilian", "federal civilian", "federal government", "civil service", "gs"],
+    ["volunteer", "volunteers", "volunteering", "volunteer work", "volunteer opportunities", "community service", "service hours", "give back", "giving back"],
+    ["phlebotomist", "phlebotomists", "phlebotomy", "blood draw"]
   ]
 }

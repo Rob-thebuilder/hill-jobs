@@ -1,5 +1,5 @@
 {
-  "_note": "The /volunteer/ page (Dec 30, 2026). Local only: Hill AFB and the places in data/locations.json. Each item: id, group (red-cross | more), cost (free | paid), name, org, where, note (one or two plain sentences), url (https), optional links [{label, url}] in place of url, verified (YYYY-MM), sourceUrl. `program` copies name, url and note from data/programs.json instead. Evidence for every line is in data/VOLUNTEER-REVIEW.md. The build warns when an item is over three months old.",
+  "_note": "The /volunteer/ page (Dec 30, 2026). Local only: Hill AFB and the places in data/locations.json. Each item: id, group (red-cross | more), cost (free | paid), name, org, where, note (one or two plain sentences), url (https), optional links [{label, url}] in place of url, verified (YYYY-MM), sourceUrl, optional keywords (up to 8 lowercase words the site search matches). `program` copies name, url and note from data/programs.json instead. Evidence for every line is in data/VOLUNTEER-REVIEW.md. Rechecked monthly (with a scan for new local opportunities) by the scheduled \"WorkAtHill volunteer check (monthly)\"; the build also warns when an item is over three months old.",
   "groups": [
     {
       "id": "red-cross",
@@ -22,6 +22,7 @@
       "where": "Hill AFB",
       "note": "About 25 Red Cross volunteers serve at Hill, including a hospitality stop at the Pass and ID office. Roles also include program support, special events and helping at a military clinic. Apply online and pick Service to the Armed Forces.",
       "url": "https://www.redcross.org/volunteer/become-a-volunteer.html",
+      "keywords": ["red cross", "service to the armed forces", "military families", "military spouse", "veteran", "hospitality"],
       "verified": "2026-12",
       "sourceUrl": "https://www.redcross.org/local/utah/about-us/news-and-events/news/bridging-the-gap--meet-natalie-weg--the-new-service-to-the-armed.html"
     },
@@ -34,6 +35,7 @@
       "where": "Layton donation center and drives across Northern Utah",
       "note": "Welcome blood donors and check them in, deliver blood to hospitals, or train for the Disaster Action Team. Roles vary by location.",
       "url": "https://www.redcross.org/local/utah/volunteer.html",
+      "keywords": ["red cross", "blood drive", "blood donation", "disaster", "disaster action team", "layton"],
       "verified": "2026-12",
       "sourceUrl": "https://www.redcross.org/local/utah/volunteer.html"
     },
@@ -55,6 +57,7 @@
           "url": "https://americanredcross.wd1.myworkdayjobs.com/American_Red_Cross_Careers?q=Ogden"
         }
       ],
+      "keywords": ["red cross jobs", "phlebotomist", "phlebotomy", "paid training", "blood donation center", "layton", "ogden", "healthcare"],
       "verified": "2026-12",
       "sourceUrl": "https://americanredcross.wd1.myworkdayjobs.com/American_Red_Cross_Careers/job/Layton-UT/Donor-Center-Phlebotomist_RC92708"
     },
@@ -75,6 +78,7 @@
       "where": "Ogden",
       "note": "Work with families and young children: home visits, playgroups, school support and AmeriCorps roles. Fill out the interest form and their volunteer coordinator gets in touch.",
       "url": "https://uwnu.org/get-involved/volunteer-today/volunteer-today.html",
+      "keywords": ["united way", "americorps", "children", "families", "home visitor", "ogden"],
       "verified": "2026-12",
       "sourceUrl": "https://uwnu.org/get-involved/volunteer-today/volunteer-today.html"
     },
@@ -87,6 +91,7 @@
       "where": "Ogden",
       "note": "Senior Companions, RSVP, Foster Grandparents and a Volunteer Center. Apply with their volunteer form.",
       "url": "https://www.weberhs.net/volunteer-services",
+      "keywords": ["rsvp", "foster grandparents", "senior companions", "seniors", "volunteer center", "ogden"],
       "verified": "2026-12",
       "sourceUrl": "https://www.weberhs.net/volunteer-services"
     },
@@ -99,6 +104,7 @@
       "where": "Search by ZIP code",
       "note": "Type in your ZIP code to see volunteer needs posted by local groups. It's a free service of The Church of Jesus Christ of Latter-day Saints, and Utah's state volunteer commission points people to it.",
       "url": "https://www.justserve.org/",
+      "keywords": ["justserve", "zip code", "volunteer near me", "service projects", "lds", "church"],
       "verified": "2026-12",
       "sourceUrl": "https://userve.utah.gov/volunteer"
     }
