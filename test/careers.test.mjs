@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { isNearby, parseRobots, robotsAllows, extractJsonAfter, fetchCareers, USER_AGENT, retryAfterMs, hostGroup } from '../scripts/lib/careers.mjs';
+import { isNearby, parseRobots, robotsAllows, extractJsonAfter, fetchCareers, USER_AGENT, retryAfterMs, hostGroup, awaitsAward } from '../scripts/lib/careers.mjs';
 
 const places = JSON.parse(await readFile(new URL('../data/locations.json', import.meta.url), 'utf8'));
 const sources = JSON.parse(await readFile(new URL('../data/job-sources.json', import.meta.url), 'utf8'));
@@ -394,4 +394,110 @@ test('Greenhouse: reads the public board API, keeps Hill-area jobs, links the bo
   assert.ok(noc.pay, 'pay read from the escaped description');
   assert.equal(bad.url ?? null, null, 'a link off the board is dropped');
   assert.ok(fetchImpl.calls.some((c) => c.url.includes('content=true')));
+});
+
+// ---------- RMC, Textron Systems, GMRE and STi (fields as seen on each live board, Dec 31, 2026) ----------
+
+test('jobs that depend on a contract award are spotted; other conditions are not', () => {
+  for (const t of [
+    '<p><strong>**This position is contingent on contract award.**</strong></p>',
+    'This full-time, on-site position at Hill AFB, UT, is contingent upon contract award or position availability.',
+    'This position is contingent based on contract award.',
+    'Fallon, NV · Full-time · Pending award',
+    'Status: pending contract award',
+  ]) assert.equal(awaitsAward(t), true, t);
+  for (const t of [
+    'Offer is contingent upon a background check.',
+    'Employment is contingent on an active Secret clearance.\nOur team won an award for safety.',
+    'Hill AFB area, UT · Full-time · Active contract',
+    'STi is a 2026 Military Friendly Companies awardee.',
+    '', null,
+  ]) assert.equal(awaitsAward(t), false, String(t));
+});
+
+test('RMC (Workable company page): pages by token, drops contingent jobs, reads pay', async () => {
+  const job = (title, city, subregion, description, extra = {}) => ({ title, description, location: { city, subregion }, locations: [`${city}, ${subregion}, United States`], url: `https://jobs.workable.com/view/x/${title.toLowerCase().replace(/ /g, '-')}`, created: '2026-11-05T19:57:05.719Z', ...extra });
+  const fetchImpl = fakeFetch([
+    [/companies\/chjfRDfAfQJs9EQSR11s4h$/, () => json({ nextPageToken: 'a+b=', jobs: [
+      job('DevOps Engineer', 'Hill Air Force Base', 'Utah', '<p>This position is contingent on contract award.</p>'),
+      job('Senior Network Engineer', 'Crane', 'Indiana', '<p>On site.</p>'),
+    ] })],
+    [/companies\/chjfRDfAfQJs9EQSR11s4h\?pageToken=a%2Bb%3D$/, () => json({ jobs: [
+      job('Radar Technical Advisor', 'Hill Air Force Base', 'Utah', '<p>The salary range for this position is $110,000 - $130,000 annually.</p>'),
+      job('Bad Link', 'Ogden', 'Utah', '', { url: 'https://evil.example/view/1' }),
+    ] })],
+  ]);
+  const r = await fetchCareers(only('rmc'), places, { fetchImpl, log: quiet, polite: fast });
+  assert.deepEqual(r.jobs.rmc, [
+    { title: 'Radar Technical Advisor', url: 'https://jobs.workable.com/view/x/radar-technical-advisor', posted: '2026-11-05', pay: { min: 110000, max: 130000, per: 'year' } },
+    { title: 'Bad Link', posted: '2026-11-05' },
+  ]);
+});
+
+test('Textron Systems (DirectEmployers): every page, this company only, links the posting', async () => {
+  const job = (title_exact, title_slug, guid, company, extra = {}) => ({ title_exact, title_slug, guid, location_exact: 'Hill Afb, UT', date_new: '2026-10-13T14:55:25Z', description: 'Textron is a $14 billion company.', other: JSON.stringify({ recruiting_company: company }), ...extra });
+  const fetchImpl = fakeFetch([
+    [/solr\/search\?location=Utah&page=1&/, () => json({ pagination: { has_more_pages: true }, jobs: [
+      job('Systems Engineer II/III', 'systems-engineer-iiiii', 'CAC9231606804F56951C20CCCAE01385', 'Textron Systems '),
+      job('Aircraft Sales Manager', 'aircraft-sales-manager', 'A'.repeat(32), 'Textron Aviation'),
+      job('No Company', 'no-company', 'B'.repeat(32), '', { other: 'not json' }),
+    ] })],
+    [/solr\/search\?location=Utah&page=2&/, () => json({ pagination: { has_more_pages: false }, jobs: [
+      job('Program Manager', 'program-manager', '../../evil', 'Textron Systems'),
+      job('Pending Role', 'pending-role', 'C'.repeat(32), 'Textron Systems', { description: 'Contingent upon contract award.' }),
+    ] })],
+  ]);
+  const r = await fetchCareers(only('textron-systems'), places, { fetchImpl, log: quiet, polite: fast });
+  assert.deepEqual(r.jobs['textron-systems'], [
+    { title: 'Systems Engineer II/III', url: 'https://careers.textron.com/hill-afb-ut/systems-engineer-iiiii/CAC9231606804F56951C20CCCAE01385/job/', posted: '2026-10-13' },
+    { title: 'Program Manager', posted: '2026-10-13' },
+  ]);
+});
+
+const paylocityPage = (jobs) => `<html><script>\n window.pageData = ${JSON.stringify({ Jobs: jobs })};\n</script></html>`;
+const gmreJob = (JobId, JobTitle, LocationName, City, State, extra = {}) => ({ JobId, JobTitle, LocationName, PublishedDate: '2026-12-14T13:54:50-06:00', IsInternal: false, IsRemote: false, JobLocation: { City, State }, ...extra });
+const posting = (description) => `<html><script type="application/ld+json">${JSON.stringify({ '@type': 'JobPosting', description })}</script></html>`;
+
+test('GMRE (Paylocity): reads the list in the page, opens nearby postings, drops off-site and contingent jobs', async () => {
+  const fetchImpl = fakeFetch([
+    [/jobs\/All\//, () => text(paylocityPage([
+      gmreJob(1, 'Project Management Support Specialist', 'Hill AFB', 'Hill AFB', 'UT'),
+      gmreJob(2, 'KC-130H/T Loadmaster', 'Remote Worker - N/A', 'Ogden', 'UT'),
+      gmreJob(3, 'F-35 Fleet Manager', 'Eglin AFB', 'Eglin AFB', 'FL'),
+      gmreJob(4, 'Flight Engineer', 'Corporate HQ', 'South Ogden', 'UT'),
+      gmreJob(5, 'Work Card Planner', 'GMRE BDO Facility', 'Ogden', 'UT'),
+      gmreJob(6, 'Internal Move', 'Corporate HQ', 'South Ogden', 'UT', { IsInternal: true }),
+    ]))],
+    [/Details\/1$/, () => text(posting('<p>Support the customer at Hill. Salary range: $70,000 - $90,000 per year.</p>'))],
+    [/Details\/4$/, () => text(posting('<p>This position is contingent based on contract award.</p>'))],
+    [/Details\/5$/, () => text('oops', 500)],
+    [/Details\/[236]$/, () => { throw new Error('should not open this one'); }],
+  ]);
+  const r = await fetchCareers(only('gmre'), places, { fetchImpl, log: quiet, polite: fast });
+  assert.deepEqual(r.jobs.gmre, [{ title: 'Project Management Support Specialist', url: 'https://recruiting.paylocity.com/Recruiting/Jobs/Details/1', posted: '2026-12-14', pay: { min: 70000, max: 90000, per: 'year' } }]);
+  assert.equal(r.counts.gmre.partial, true, 'a posting that could not be opened is left out and logged');
+});
+
+test('GMRE: a page without its list, or with no posting that opens, counts as a failed read', async () => {
+  for (const routes of [
+    [[/jobs\/All\//, () => text('<html>maintenance</html>')]],
+    [[/jobs\/All\//, () => text(paylocityPage([gmreJob(1, 'Planner', 'Hill AFB', 'Hill AFB', 'UT')]))], [/Details/, () => text('', 500)]],
+  ]) {
+    const r = await fetchCareers(only('gmre'), places, { fetchImpl: fakeFetch(routes), log: quiet, polite: fast });
+    assert.ok(r.failed.gmre && !r.titles.gmre, 'so the last good read is shown instead of an empty list');
+  }
+});
+
+test('STi: reads the jobs page, drops pending-award jobs, links to the job on the page', async () => {
+  const id = 'sti-strategic-technology-institute';
+  const block = (n, title, loc, status) => `<details class="sti-job" name="p" id="sti-jobs-1-${n}" data-job-id="${n}" data-job-title="${title}" data-job-location="${loc}">\r\n<summary><span class="sti-job-title">${title}</span><span class="sti-job-meta">${loc}<span aria-hidden="true"> · </span>Full-time · ${status}</span></summary><div><p>About the job.</p></div></details>`;
+  const page = [
+    block(8617, 'Aircraft Mechanic II – Landing Gear &amp; Components', 'Hill AFB area, UT', 'Active contract'),
+    block(8700, 'Supply Technician', 'Hill AFB area, UT', 'Pending award'),
+    block(8113, 'Site Supervisor', 'Fallon, NV', 'Active contract'),
+  ].join('\n');
+  const r = await fetchCareers(only(id), places, { fetchImpl: fakeFetch([[/sti-inc\.com\/jobs/, () => text(page)]]), log: quiet, polite: fast });
+  assert.deepEqual(r.jobs[id], [{ title: 'Aircraft Mechanic II – Landing Gear & Components', url: 'https://www.sti-inc.com/jobs/#sti-jobs-1-8617' }]);
+  const empty = await fetchCareers(only(id), places, { fetchImpl: fakeFetch([[/sti-inc/, () => text('<html></html>')]]), log: quiet, polite: fast });
+  assert.ok(empty.failed[id], 'a redesigned page is a failed read, not zero jobs');
 });

@@ -4,7 +4,7 @@
 // employer's titles; it never throws.
 import { cleanTitle, mountainDate } from './usajobs.mjs';
 import { safeUrl, parseDate, workdayPosted, makePay, tidy, uniqueByTitle } from './jobs.mjs';
-import { payFromText, payFromPage } from './pay.mjs';
+import { payFromText, payFromPage, postingText, toText } from './pay.mjs';
 
 export const USER_AGENT = 'WorkAtHill-JobTitles/1.0 (+https://workathill.com)';
 const MAX_PAGES = 60; // safety cap per source (Northrop Grumman alone has 300+ jobs in Clearfield)
@@ -218,6 +218,14 @@ async function pageOrStop(page, out, fetchPage) {
   }
 }
 
+/**
+ * True when a posting says the job depends on a contract the company hasn't won ("This position is
+ * contingent on contract award", "Pending award"). Site rule: those jobs aren't listed. An offer that's
+ * contingent on a background check or clearance doesn't count.
+ */
+export const awaitsAward = (html) =>
+  /\bcontingent\b[^.\n]{0,60}\baward(s|ed)?\b|\bpending\s+(?:[\w-]+\s+){0,3}award\b/i.test(toText(html));
+
 const adapters = {
   // Air Force Civilian Service's job map (afciviliancareers.com/find-a-job/): its public list of
   // Direct Hire ("Hot") jobs, the same file the page itself loads. Many Hill Direct Hire jobs are
@@ -376,6 +384,108 @@ const adapters = {
       posted: parseDate(j.first_published || j.updated_at),
       pay: payFromText(j.content, places),
     }));
+  },
+
+  // Workable's own job board (RMC): a company page there, for companies whose apply.workable.com
+  // account name isn't public. 20 jobs a page, descriptions included.
+  async 'workable-company'(src, get, places) {
+    const home = 'https://jobs.workable.com/';
+    const out = [];
+    let token = '';
+    for (let page = 0; page < MAX_PAGES; page++) {
+      const url = `${home}api/v1/companies/${encodeURIComponent(src.company)}${token ? `?pageToken=${encodeURIComponent(token)}` : ''}`;
+      const data = await pageOrStop(page, out, () => get(url, { json: true }));
+      if (!data) break;
+      for (const j of data.jobs || []) {
+        if (awaitsAward([j.description, j.requirementsSection].join('\n'))) continue;
+        out.push({
+          title: j.title,
+          locations: [...(j.locations || []), [j.location?.city, j.location?.subregion].filter(Boolean).join(', ')].filter((l) => typeof l === 'string'),
+          url: safeUrl(j.url, home, home),
+          posted: parseDate(j.created),
+          pay: payFromText(j.description, places),
+        });
+      }
+      if (!data.nextPageToken || data.nextPageToken === token) break;
+      token = data.nextPageToken;
+    }
+    return out;
+  },
+
+  // DirectEmployers career sites (Textron): the JSON search behind the site's own job list, 10 a page.
+  // One site covers every Textron company, so only the recruiting company named in the source is kept.
+  async directemployers(src, get, places) {
+    const home = `https://${src.host}/`;
+    const slug = (v) => words(v).join('-');
+    const out = [];
+    for (let page = 1; page <= MAX_PAGES; page++) {
+      const data = await pageOrStop(page - 1, out, () => get(`${home}api/v1/solr/search?location=${encodeURIComponent(src.location)}&page=${page}&num_items=10`, { json: true }));
+      if (!data) break;
+      for (const j of data.jobs || []) {
+        let recruiter = '';
+        try {
+          recruiter = String(JSON.parse(j.other || '{}')?.recruiting_company ?? '').trim();
+        } catch {
+          // no readable company: not kept
+        }
+        if (recruiter !== src.company || awaitsAward(j.description)) continue;
+        const id = /^[A-F0-9]{32}$/i.test(j.guid || '') ? j.guid : null;
+        out.push({
+          title: j.title_exact,
+          locations: [j.location_exact].filter(Boolean),
+          url: id && slug(j.location_exact) && /^[a-z0-9-]+$/.test(j.title_slug || '') ? safeUrl(`${slug(j.location_exact)}/${j.title_slug}/${id}/job/`, home, home) : null,
+          posted: parseDate(j.date_new),
+          pay: payFromText(j.description, places),
+        });
+      }
+      if (!data.pagination?.has_more_pages) break;
+    }
+    return out;
+  },
+
+  // Paylocity (GMRE): the board page carries its whole list as JSON, without descriptions, so each
+  // nearby posting is opened for its pay and to leave out jobs that depend on a contract award.
+  // "Remote Worker" entries carry the head office's town, not where the work is, so they're left out.
+  async paylocity(src, get, places) {
+    const home = 'https://recruiting.paylocity.com/';
+    const data = extractJsonAfter(await get(src.url), 'window.pageData = ');
+    if (!Array.isArray(data?.Jobs)) throw new Error('job list not found on the page');
+    const nearby = data.Jobs.filter((j) => !j.IsInternal && !j.IsRemote && !/^remote\b/i.test(j.LocationName || '') && Number.isInteger(j.JobId))
+      .map((j) => ({ j, loc: [j.JobLocation?.City, j.JobLocation?.State].filter(Boolean).join(', ') }))
+      .filter(({ loc }) => isNearby(loc, places))
+      .slice(0, 40);
+    const out = [];
+    let lastError = null;
+    for (const { j, loc } of nearby) {
+      const url = `${home}Recruiting/Jobs/Details/${j.JobId}`;
+      try {
+        const page = await get(url);
+        if (awaitsAward(postingText(page))) continue;
+        out.push({ title: j.JobTitle, locations: [loc], url: safeUrl(url, home, home), posted: parseDate(j.PublishedDate), pay: payFromPage(page, places) });
+      } catch (err) {
+        lastError = err; // can't tell whether it depends on an award: leave this one out today
+        out.partial = true;
+      }
+    }
+    if (lastError && !out.length) throw lastError;
+    return out;
+  },
+
+  // STi: every job on one page, in <details> blocks. Each block's line says "Active contract" or
+  // "Pending award". No posting dates or pay. The link opens the page at that job.
+  async sti(src, get) {
+    const html = await get(src.url);
+    const blocks = [...html.matchAll(/<details class="sti-job"([^>]*)>([\s\S]*?)<\/details>/g)];
+    if (!blocks.length) throw new Error('job list not found on the page');
+    const attr = (tag, name) => decode((tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1] || '');
+    return blocks.filter((m) => !awaitsAward(m[2])).map((m) => {
+      const id = attr(m[1], 'id');
+      return {
+        title: attr(m[1], 'data-job-title'),
+        locations: [attr(m[1], 'data-job-location')],
+        url: safeUrl(/^[a-z0-9-]+$/.test(id) ? `#${id}` : src.url, src.url, src.url),
+      };
+    });
   },
 
   // Radancy sitemaps (Boeing, L3Harris): job URLs carry a city slug; open only the nearby ones.

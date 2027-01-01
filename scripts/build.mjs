@@ -3641,7 +3641,7 @@ export function renderBase(baseId, base, allEmployers, site, template, jobCounts
   });
 }
 
-const SOURCE_TYPES = ['eightfold', 'workday', 'phenom', 'workable', 'applicantpro', 'es3', 'radancy-sitemap', 'greenhouse', 'afcs'];
+const SOURCE_TYPES = ['eightfold', 'workday', 'phenom', 'workable', 'applicantpro', 'es3', 'radancy-sitemap', 'greenhouse', 'afcs', 'workable-company', 'directemployers', 'paylocity', 'sti'];
 // Federal employers get their titles from USAJOBS. The one extra source a federal card may have is
 // Air Force Civilian Service's Direct Hire list, which is added to its USAJOBS openings (jobsByEmployer).
 const FEDERAL_SOURCE_TYPES = ['afcs'];
