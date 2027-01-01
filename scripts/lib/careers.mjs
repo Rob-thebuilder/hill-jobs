@@ -4,7 +4,7 @@
 // employer's titles; it never throws.
 import { cleanTitle, mountainDate } from './usajobs.mjs';
 import { safeUrl, parseDate, workdayPosted, makePay, tidy, uniqueByTitle } from './jobs.mjs';
-import { payFromText, payFromPage } from './pay.mjs';
+import { payFromText, payFromPage, postingText, toText } from './pay.mjs';
 
 export const USER_AGENT = 'WorkAtHill-JobTitles/1.0 (+https://workathill.com)';
 const MAX_PAGES = 60; // safety cap per source (Northrop Grumman alone has 300+ jobs in Clearfield)
@@ -91,6 +91,9 @@ const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Requests to *.myworkdayjobs.com share one rate limit (Workday throttles by caller across tenants). */
 export const hostGroup = (host) => (/(^|\.)myworkdayjobs\.com$/i.test(host) ? 'myworkdayjobs.com' : host.toLowerCase());
 
+// Hosts that answer 429 to quick callers: requests go 2.5 s apart (Paylocity seen in PR #309's live build).
+const SLOW_HOSTS = new Set(['myworkdayjobs.com', 'recruiting.paylocity.com']);
+
 /** Seconds or an HTTP date from a Retry-After header, as milliseconds; null if missing or unreadable. */
 export function retryAfterMs(value, nowMs) {
   if (value == null || value === '') return null;
@@ -104,14 +107,14 @@ export function retryAfterMs(value, nowMs) {
  * A fetch that checks robots.txt first, identifies itself and times out. Shared with events.mjs.
  * Politeness (options):
  *  - minGapMs: least time between two requests to the same host group (Workday hosts are one group,
- *    2.5 s apart: Cloudflare in front of Workday answers 429 to faster callers).
+ *    2.5 s apart: Cloudflare in front of Workday answers 429 to faster callers; Paylocity does too).
  *  - retries: extra tries after a 429 or 503 ("slow down"). The wait is the server's Retry-After
  *    (capped at maxWaitMs), else 2 s, 4 s, 8 s… plus up to 1 s of jitter.
  *  - budgetMs: total time (10 min by default) for every request made through this client. Past it, requests fail fast
  *    (and no retry waits past it), so a slow day can't hang the build.
  */
 export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
-  minGapMs = (group) => (group === 'myworkdayjobs.com' ? 2500 : 0),
+  minGapMs = (group) => (SLOW_HOSTS.has(group) ? 2500 : 0),
   retries = 2,
   maxWaitMs = 30_000,
   budgetMs = 10 * 60_000,
@@ -217,6 +220,22 @@ async function pageOrStop(page, out, fetchPage) {
     return null;
   }
 }
+
+/**
+ * True when a posting says the job depends on a contract the company hasn't won ("This position is
+ * contingent on contract award", "Pending award"). Site rule: those jobs go on Future Jobs, never with
+ * the open ones. An offer that's contingent on a background check or clearance doesn't count.
+ */
+export const awaitsAward = (html) =>
+  /\bcontingent\b[^.\n]{0,60}\baward(s|ed)?\b|\bpending\s+(?:[\w-]+\s+){0,3}award\b/i.test(toText(html));
+
+/**
+ * Why a posting isn't an open job yet, or null when it is one:
+ *   'award'  it depends on a contract award
+ *   'ahead'  the company has the contract but says the posting covers "current and future opportunities"
+ */
+export const futureKind = (html) =>
+  awaitsAward(html) ? 'award' : /\bcurrent and future (opportunities|openings|positions)\b/i.test(toText(html)) ? 'ahead' : null;
 
 const adapters = {
   // Air Force Civilian Service's job map (afciviliancareers.com/find-a-job/): its public list of
@@ -340,6 +359,7 @@ const adapters = {
       url: safeUrl(j.url || j.shortlink, 'https://apply.workable.com/', 'https://apply.workable.com/'),
       posted: parseDate(j.published_on),
       pay: payFromText(j.description, places),
+      future: futureKind(j.description),
     }));
   },
 
@@ -375,7 +395,112 @@ const adapters = {
       url: safeUrl(j.absolute_url, home, home),
       posted: parseDate(j.first_published || j.updated_at),
       pay: payFromText(j.content, places),
+      future: futureKind(j.content),
     }));
+  },
+
+  // Workable's own job board (RMC): a company page there, for companies whose apply.workable.com
+  // account name isn't public. 20 jobs a page, descriptions included.
+  async 'workable-company'(src, get, places) {
+    const home = 'https://jobs.workable.com/';
+    const out = [];
+    let token = '';
+    for (let page = 0; page < MAX_PAGES; page++) {
+      const url = `${home}api/v1/companies/${encodeURIComponent(src.company)}${token ? `?pageToken=${encodeURIComponent(token)}` : ''}`;
+      const data = await pageOrStop(page, out, () => get(url, { json: true }));
+      if (!data) break;
+      for (const j of data.jobs || []) {
+        const body = [j.description, j.requirementsSection, j.benefitsSection].filter(Boolean).join('\n'); // RMC states pay under benefits
+        out.push({
+          title: j.title,
+          locations: [...(j.locations || []), [j.location?.city, j.location?.subregion].filter(Boolean).join(', ')].filter((l) => typeof l === 'string'),
+          url: safeUrl(j.url, home, home),
+          posted: parseDate(j.created),
+          pay: payFromText(body, places),
+          future: futureKind(body),
+        });
+      }
+      if (!data.nextPageToken || data.nextPageToken === token) break;
+      token = data.nextPageToken;
+    }
+    return out;
+  },
+
+  // DirectEmployers career sites (Textron): the JSON search behind the site's own job list, 10 a page.
+  // One site covers every Textron company, so only the recruiting company named in the source is kept.
+  async directemployers(src, get, places) {
+    const home = `https://${src.host}/`;
+    const slug = (v) => words(v).join('-');
+    const out = [];
+    for (let page = 1; page <= MAX_PAGES; page++) {
+      const data = await pageOrStop(page - 1, out, () => get(`${home}api/v1/solr/search?location=${encodeURIComponent(src.location)}&page=${page}&num_items=10`, { json: true }));
+      if (!data) break;
+      for (const j of data.jobs || []) {
+        let recruiter = '';
+        try {
+          recruiter = String(JSON.parse(j.other || '{}')?.recruiting_company ?? '').trim();
+        } catch {
+          // no readable company: not kept
+        }
+        if (recruiter !== src.company) continue;
+        const id = /^[A-F0-9]{32}$/i.test(j.guid || '') ? j.guid : null;
+        out.push({
+          title: j.title_exact,
+          locations: [j.location_exact].filter(Boolean),
+          url: id && slug(j.location_exact) && /^[a-z0-9-]+$/.test(j.title_slug || '') ? safeUrl(`${slug(j.location_exact)}/${j.title_slug}/${id}/job/`, home, home) : null,
+          posted: parseDate(j.date_new),
+          pay: payFromText(j.description, places),
+          future: futureKind(j.description),
+        });
+      }
+      if (!data.pagination?.has_more_pages) break;
+    }
+    return out;
+  },
+
+  // Paylocity (GMRE): the board page carries its whole list as JSON, without descriptions, so each
+  // nearby posting is opened for its pay and to tell open jobs from future ones.
+  // "Remote Worker" entries carry the head office's town, not where the work is, so they're left out.
+  async paylocity(src, get, places) {
+    const home = 'https://recruiting.paylocity.com/';
+    const data = extractJsonAfter(await get(src.url), 'window.pageData = ');
+    if (!Array.isArray(data?.Jobs)) throw new Error('job list not found on the page');
+    const nearby = data.Jobs.filter((j) => !j.IsInternal && !j.IsRemote && !/^remote\b/i.test(j.LocationName || '') && Number.isInteger(j.JobId))
+      .map((j) => ({ j, loc: [j.JobLocation?.City, j.JobLocation?.State].filter(Boolean).join(', ') }))
+      .filter(({ loc }) => isNearby(loc, places))
+      .slice(0, 40);
+    const out = [];
+    let lastError = null;
+    for (const { j, loc } of nearby) {
+      const url = `${home}Recruiting/Jobs/Details/${j.JobId}`;
+      try {
+        const page = await get(url);
+        out.push({ title: j.JobTitle, locations: [loc], url: safeUrl(url, home, home), posted: parseDate(j.PublishedDate), pay: payFromPage(page, places), future: futureKind(postingText(page)) });
+      } catch (err) {
+        lastError = err; // can't tell an open job from a future one: leave it out today
+        out.partial = true;
+      }
+    }
+    if (lastError && !out.length) throw lastError;
+    return out;
+  },
+
+  // STi: every job on one page, in <details> blocks. Each block's line says "Active contract" or
+  // "Pending award". No posting dates or pay. The link opens the page at that job.
+  async sti(src, get) {
+    const html = await get(src.url);
+    const blocks = [...html.matchAll(/<details class="sti-job"([^>]*)>([\s\S]*?)<\/details>/g)];
+    if (!blocks.length) throw new Error('job list not found on the page');
+    const attr = (tag, name) => decode((tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1] || '');
+    return blocks.map((m) => {
+      const id = attr(m[1], 'id');
+      return {
+        title: attr(m[1], 'data-job-title'),
+        locations: [attr(m[1], 'data-job-location')],
+        url: safeUrl(/^[a-z0-9-]+$/.test(id) ? `#${id}` : src.url, src.url, src.url),
+        future: futureKind(m[2]),
+      };
+    });
   },
 
   // Radancy sitemaps (Boeing, L3Harris): job URLs carry a city slug; open only the nearby ones.
@@ -426,12 +551,14 @@ export function extractJsonAfter(text, marker) {
 
 /**
  * Reads nearby job titles for every configured source.
- * Returns { titles: { id: [title, ...] }, jobs: { id: [job, ...] }, counts: { id: { seen, nearby } }, failed: { id: reason } }.
+ * Jobs that aren't open yet (futureKind) are kept apart in `future`, so they never count as openings.
+ * Returns { titles: { id: [title, ...] }, jobs: { id: [job, ...] }, future: { id: [job + { future }, ...] }, counts: { id: { seen, nearby } }, failed: { id: reason } }.
  */
 export async function fetchCareers(config, places, { fetchImpl = globalThis.fetch, timeoutMs = 15_000, log = console, today = mountainDate(new Date()), polite = {}, secondPassWaitMs = 20_000 } = {}) {
   const get = makeClient(fetchImpl, timeoutMs, USER_AGENT, { log: (m) => log.warn(`Careers titles: ${m}`), ...polite });
   const titles = {};
   const jobsOut = {};
+  const futureOut = {};
   const counts = {};
   const failed = {};
   const readSource = async (id, src) => {
@@ -444,7 +571,11 @@ export async function fetchCareers(config, places, { fetchImpl = globalThis.fetc
       const jobs = await adapter(src, get, places, today);
       delete failed[id];
       const nearby = jobs.filter((j) => j.title && (j.locations || []).some((l) => isNearby(l, places)));
-      jobsOut[id] = uniqueByTitle(nearby.map((j) => tidy({ ...j, title: cleanTitle(j.title) })).filter((j) => j.title));
+      const clean = (list) => list.map((j) => ({ ...tidy({ ...j, title: cleanTitle(j.title) }), ...(j.future ? { future: j.future } : {}) })).filter((j) => j.title);
+      jobsOut[id] = uniqueByTitle(clean(nearby.filter((j) => !j.future)));
+      delete futureOut[id];
+      const later = uniqueByTitle(clean(nearby.filter((j) => j.future)));
+      if (later.length) futureOut[id] = later;
       titles[id] = jobsOut[id].map((j) => j.title);
       counts[id] = { seen: jobs.length, nearby: nearby.length, partial: !!jobs.partial };
       if (jobs.partial) log.warn(`Careers titles: ${id} partly read (a later page failed; kept ${titles[id].length} titles)`);
@@ -469,7 +600,7 @@ export async function fetchCareers(config, places, { fetchImpl = globalThis.fetc
       if (!failed[id]) log.warn(`Careers titles: ${id} read on the second try`);
     }
   }
-  return { titles, jobs: jobsOut, counts, failed };
+  return { titles, jobs: jobsOut, future: futureOut, counts, failed };
 }
 
 /**
@@ -484,9 +615,9 @@ export function useLastGood(careers, lastGood, today, maxAgeDays = 3) {
   const next = {};
   const checked = {};
   const reused = [];
-  const out = { ...careers, titles: { ...(careers?.titles || {}) }, jobs: { ...(careers?.jobs || {}) } };
+  const out = { ...careers, titles: { ...(careers?.titles || {}) }, jobs: { ...(careers?.jobs || {}) }, future: { ...(careers?.future || {}) } };
   for (const id of Object.keys(out.titles)) {
-    next[id] = { date: today, titles: out.titles[id], jobs: out.jobs[id] || out.titles[id].map((title) => ({ title })) };
+    next[id] = { date: today, titles: out.titles[id], jobs: out.jobs[id] || out.titles[id].map((title) => ({ title })), ...(out.future[id]?.length ? { future: out.future[id] } : {}) };
     checked[id] = today;
   }
   for (const id of Object.keys(careers?.failed || {})) {
@@ -496,6 +627,7 @@ export function useLastGood(careers, lastGood, today, maxAgeDays = 3) {
     if (age < 0 || age > maxAgeDays) continue;
     out.titles[id] = p.titles;
     out.jobs[id] = Array.isArray(p.jobs) ? p.jobs : p.titles.map((title) => ({ title }));
+    if (Array.isArray(p.future) && p.future.length) out.future[id] = p.future;
     next[id] = p;
     checked[id] = p.date;
     reused.push(id);

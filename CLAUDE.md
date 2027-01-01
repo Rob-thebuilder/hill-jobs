@@ -7,7 +7,8 @@ A static site that helps people get a job at Hill Air Force Base, Utah: contract
 ## What belongs on the site
 - **Getting hired at Hill.** Leave out anything that matters only after someone is hired (benefits, onboarding) and national programs with nothing specific to Hill.
 - **Local only:** Hill AFB and the area defined in `data/locations.json`. No nationwide jobs or fairs. Logan doesn't count as local; the only exceptions are USU's A&P program and the USU Spring STEM Career Fair.
-- **Employers:** a real Hill workforce, plus at least one Hill-area job open today on the company's own careers board. No staffing agencies, construction crews or supply-only firms, and no jobs that depend on a contract the company hasn't won.
+- **Employers:** a real Hill workforce, plus at least one Hill-area job open today on the company's own careers board. No staffing agencies, construction crews or supply-only firms. Jobs that depend on a contract the company hasn't won don't count toward this rule.
+- **Future jobs stay apart from open jobs (Rob, Dec 31, 2026).** Postings that depend on a contract award, or cover openings still to come, go on `/future-jobs/`, never in Openings, job counts or the Tuesday email's new jobs. Don't name the contract, its value or who's bidding.
 - **Job requirements stay off employer pages.** They vary by position, so send people to the posting.
 - **Money:** no contract values and no pay tables. The only dollar figures allowed are pay ranges from an employer's own posting, on that opening. Contract numbers and construction contract winners stay off the site. They're fine in the weekly Construction watch and Employer leads issues, which list public federal records for review, but dollar figures stay out of those too.
 - **Free for job seekers, always.** Every employer is listed free, A–Z. No pay-to-rank. Any sponsor is labeled and kept apart from listings.

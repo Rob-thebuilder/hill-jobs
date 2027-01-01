@@ -27,7 +27,11 @@
     "guidehouse": { "type": "workday", "host": "guidehouse.wd1.myworkdayjobs.com", "tenant": "guidehouse", "site": "External", "searchText": "Hill AFB" },
     "c3el": { "type": "greenhouse", "board": "c3el" },
     "dark-wolf-solutions": { "type": "greenhouse", "board": "darkwolfsolutions" },
-    "gdit": { "type": "workday", "host": "gdit.wd5.myworkdayjobs.com", "tenant": "gdit", "site": "External_Career_Site", "searchText": "Utah" }
+    "gdit": { "type": "workday", "host": "gdit.wd5.myworkdayjobs.com", "tenant": "gdit", "site": "External_Career_Site", "searchText": "Utah" },
+    "rmc": { "type": "workable-company", "company": "chjfRDfAfQJs9EQSR11s4h" },
+    "textron-systems": { "type": "directemployers", "host": "careers.textron.com", "location": "Utah", "company": "Textron Systems" },
+    "gmre": { "type": "paylocity", "url": "https://recruiting.paylocity.com/recruiting/jobs/All/3299dce3-0cdc-4039-97b3-5ce421734fe9/Gauss-Management-Research-Engineering" },
+    "sti-strategic-technology-institute": { "type": "sti", "url": "https://www.sti-inc.com/jobs/" }
   },
   "skipped": {
     "saic": "jobs.saic.com refuses automated requests (HTTP 403, even for robots.txt).",
@@ -39,7 +43,6 @@
     "jhu-apl": "iCIMS Jibe careers site; not a supported platform yet.",
     "hx5": "Careers site is a Taleo board (no adapter for it); its ClearanceJobs Utah page is the card's second link.",
     "dcs-corp": "Careers site is a Taleo board (no adapter for it); its ClearanceJobs Utah page is the card's second link.",
-    "rmc": "Its Workable account slug couldn't be found; the card links the jobs.workable.com company page.",
     "city-light-power": "JobScore board; not a supported platform yet.",
     "american-water-hill": "SAP SuccessFactors site that only renders in a browser.",
     "command-cyber-solutions": "Taleo Business Edition; its location filter needs a form POST.",
@@ -65,7 +68,6 @@
     "hgl": "ADP Workforce Now board; no adapter.",
     "illumination-works": "ADP Workforce Now board; no adapter.",
     "system-high": "Paycom job board; no adapter.",
-    "gmre": "Paylocity job board; no adapter.",
     "spa": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
     "odyssey-systems": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
     "i2x": "iCIMS board. Its robots.txt answers automated requests with an error, which counts as a refusal (first live read in PR #155's build, Dec 20, 2026), so it isn't read.",
@@ -76,9 +78,7 @@
     "redtrace-technologies": "JazzHR (applytojob.com) board; no adapter.",
     "ladgov": "JazzHR (applytojob.com) board; no adapter.",
     "solidus-technical-solutions": "SmartSearch (smartsearch.jobs) board; no adapter.",
-    "sti-strategic-technology-institute": "Job list on its own WordPress page (sti-inc.com/jobs), mirrored to JSfirm; no adapter.",
     "mantech": "Its own careers site (careers.mantech.com) builds the job list in the browser; no adapter yet.",
-    "textron-systems": "careers.textron.com (a DirectEmployers-style site); no adapter yet.",
     "hurricane-consulting": "ADP Workforce Now recruitment board (builds its list in the browser); no adapter.",
     "sentar": "ClearCompany board (apply.clearcompany.com/sentar); no adapter."
   }

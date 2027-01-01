@@ -21,6 +21,23 @@
       ]
     },
     {
+      "id": "future-jobs",
+      "title": "Future jobs at Hill, waiting on a contract",
+      "kind": "Openings",
+      "path": "future-jobs/",
+      "keywords": [
+        "future jobs",
+        "upcoming jobs",
+        "upcoming contracts",
+        "new contracts",
+        "contingent",
+        "contract award",
+        "pending award",
+        "coming soon",
+        "hiring soon"
+      ]
+    },
+    {
       "id": "get-trained",
       "title": "Get Trained: skilled trades schools and apprenticeships",
       "kind": "Training",

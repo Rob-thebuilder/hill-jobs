@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import {
-  renderBase, renderDirectory, renderOpenings, renderCleared, renderCareerMoves, renderTraining, renderGuide, renderAbout, renderEventsPanel, renderJobFairsPage, renderVolunteerPage, renderResourcesPanel,
+  renderBase, renderDirectory, renderOpenings, renderFutureJobs, renderCleared, renderCareerMoves, renderTraining, renderGuide, renderAbout, renderEventsPanel, renderJobFairsPage, renderVolunteerPage, renderResourcesPanel,
   pageEntries, volunteerItems, validateSitePages, renderJobType, renderBuilding, renderNewsPage, searchPagesData,
 } from '../scripts/build.mjs';
 
@@ -60,6 +60,7 @@ test('every on-site link points at an anchor that exists on that page', async ()
     'about/': renderAbout(site, await read('templates/about.html'), data.employers.length),
     'employers/': renderDirectory('hill', data.bases.hill, data.employers, site, await read('templates/employers.html')),
     'openings/': renderOpenings({}, data.employers, jobTypes, data.bases.hill, site, await read('templates/openings.html'), '2026-11-30'),
+    'future-jobs/': renderFutureJobs({}, data.employers, data.bases.hill, site, await read('templates/future-jobs.html'), '2026-11-30'),
     'cleared/': renderCleared({}, data.employers, jobTypes, data.bases.hill, site, await read('templates/cleared.html'), '2026-11-30'),
     'career-moves/': renderCareerMoves(site, await read('templates/career-moves.html')),
     'news/': renderNewsPage(site, await read('templates/news.html'), JSON.parse(await read('data/news.json'))),

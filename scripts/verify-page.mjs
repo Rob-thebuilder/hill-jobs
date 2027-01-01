@@ -701,7 +701,7 @@ try {
   {
     const SEL = '.btn-jobs, .btn-signup, .btn-share, .btn-more, .btn-outline, .btn-clear, .btn-save-search, .btn-contact, .menu-btn, .fm-btn .fm-label, .peek-label, [role=tab], .rc-btn, button.reset, .card-more-btn, .chip, h1, h2, h3, h4, .crumbs a, .crumbs span, .menu-list a, .menu-head, .foot-nav a, .foot-h, .start-other a, .start-list > li > a, .nu-title, .empty-title, .path-title, .way-name, .emp-browse-label, .job-tags-label, .jt-label, .signup-card-head';
     const bad = [];
-    for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/admin-hr/', 'programs/f-35/', 'openings/', 'cleared/', 'job-fairs/', 'volunteer/', 'news/', 'building/', 'how-hiring-works/', 'career-moves/', 'start/veteran/', 'start/trades/', 'about/', 'privacy/', 'resume-check/', 'get-trained/', 'saved/']) {
+    for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/admin-hr/', 'programs/f-35/', 'openings/', 'future-jobs/', 'cleared/', 'job-fairs/', 'volunteer/', 'news/', 'building/', 'how-hiring-works/', 'career-moves/', 'start/veteran/', 'start/trades/', 'about/', 'privacy/', 'resume-check/', 'get-trained/', 'saved/']) {
       const p = await openPage(`${ORIGIN}/${rel}`, { width: 1280 });
       const found = await p.evaluate(`(() => {
         const small = new Set(['a', 'an', 'and', 'but', 'or', 'nor', 'to', 'of', 'vs']); // Rob's rule: "Leaving The Military, or a Veteran"
@@ -1744,7 +1744,7 @@ try {
   }
 
   // Every page, once more, then: nothing on the site may trip the Content-Security-Policy.
-  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'cleared/', 'saved/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'news/', ...(existsSync(path.join(DIST, 'hiring-report', 'index.html')) ? ['hiring-report/'] : []), 'job-fairs/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/', ...(hasChecker ? ['resume-check/'] : [])]) {
+  for (const rel of ['', 'employers/', `employers/${hill[0].id}/`, 'jobs/', 'jobs/aircraft-mechanic/', 'programs/f-35/', 'openings/', 'openings/?type=engineering&new=1&clearance=1', 'future-jobs/', 'cleared/', 'saved/', 'start/veteran/', 'start/trades/', 'career-moves/', 'how-hiring-works/', 'get-trained/', 'building/', 'news/', ...(existsSync(path.join(DIST, 'hiring-report', 'index.html')) ? ['hiring-report/'] : []), 'job-fairs/', 'about/?topic=fix&company=Boeing', 'privacy/', 'thanks/', ...(hasChecker ? ['resume-check/'] : [])]) {
     const p = await openPage(`${ORIGIN}/${rel}`, { width: 390 });
     await sleep(300);
     await p.close();
