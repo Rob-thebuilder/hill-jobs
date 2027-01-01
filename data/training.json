@@ -1,6 +1,6 @@
 {
   "_note": "Get Trained page (/get-trained/): schools, apprenticeships, IT and cyber training, and funding that lead to jobs at Hill. sourceUrl is internal (never shown). 'first': true (optional) pins a card above the A–Z list in its section. 'search' (optional) links to the homepage search and must find at least one employer by its researched roles. Evidence for every figure is in data/TRAINING-REVIEW.md. Costs and lengths change: re-check them each July, when tech colleges publish new-year tuition.",
-  "checked": "2026-11",
+  "checked": "2027-01",
   "training": [
     {
       "id": "davis-composites",
@@ -159,12 +159,12 @@
       "provider": "Ogden-Weber Technical College",
       "city": "Ogden",
       "length": "6 credits",
-      "cost": "$600 tuition",
+      "cost": "$600 tuition, plus about $790 in materials",
       "credential": "Certificate",
       "note": "A short start, and the first step before OTECH's Machining Technology program.",
       "search": "machinist",
       "url": "https://www.otech.edu/program/cnc-machine-operator/",
-      "verified": "2026-11",
+      "verified": "2027-01",
       "sourceUrl": "https://www.otech.edu/high-school-students/program-guidelines-for-high-school/"
     },
     {
@@ -174,12 +174,12 @@
       "provider": "Ogden-Weber Technical College",
       "city": "Ogden",
       "length": "30 credits",
-      "cost": "$3,000 tuition",
+      "cost": "$3,000 tuition, plus about $200 in materials",
       "credential": "Certificate",
       "note": null,
       "search": "electronics technician",
       "url": "https://www.otech.edu/program/automation-technology/",
-      "verified": "2026-11",
+      "verified": "2027-01",
       "sourceUrl": "https://www.otech.edu/program/automation-technology/"
     },
     {
@@ -249,12 +249,12 @@
       "provider": "Ogden-Weber Technical College",
       "city": "Ogden",
       "length": "8 credits",
-      "cost": "$800 tuition, plus about $430 in materials",
+      "cost": "$800 tuition, plus about $470 in materials",
       "credential": "Certificate",
       "note": "For people not yet working as an apprentice. The credits count toward the classroom hours an electrical apprenticeship requires.",
       "search": null,
       "url": "https://www.otech.edu/program/electrical-trades-preparation/",
-      "verified": "2026-11",
+      "verified": "2027-01",
       "sourceUrl": "https://www.otech.edu/program/electrical-trades-preparation/"
     },
     {
@@ -296,11 +296,11 @@
       "length": "24 credits",
       "cost": "$2,400 tuition, plus about $1,340 in materials",
       "credential": "Certificate",
-      "note": "For working apprentice electricians with (or applying for) a Utah apprentice license.",
+      "note": "The first year is open to anyone. Years 2 to 4 need the year before and a current Utah apprentice license.",
       "search": null,
       "url": "https://www.otech.edu/program/electrical-apprenticeship/",
-      "verified": "2026-11",
-      "sourceUrl": "https://www.otech.edu/program/electrical-apprenticeship/"
+      "verified": "2027-01",
+      "sourceUrl": "https://www.otech.edu/electrician-apprentice/"
     },
     {
       "id": "otech-plumbing-apprenticeship",
@@ -309,12 +309,12 @@
       "provider": "Ogden-Weber Technical College",
       "city": "Ogden",
       "length": "24 credits",
-      "cost": "$2,400 tuition, plus about $900 in materials",
+      "cost": "$2,400 tuition, plus about $910 in materials",
       "credential": "Prepares you for the state journey-level plumbing exam",
       "note": null,
       "search": null,
       "url": "https://www.otech.edu/program/plumbing-apprenticeship/",
-      "verified": "2026-11",
+      "verified": "2027-01",
       "sourceUrl": "https://www.otech.edu/program/plumbing-apprenticeship/"
     },
     {
@@ -348,18 +348,33 @@
       "sourceUrl": "https://apply.workable.com/isuzu-veterans-apprenticeship-program/j/18E6A0E71D/"
     },
     {
+      "id": "weca-electrical-apprenticeship",
+      "section": "apprenticeships",
+      "name": "Commercial electrician (Inside Wireman) apprenticeship",
+      "provider": "Western Electrical Contractors Association (WECA)",
+      "city": "Woods Cross",
+      "length": "4 years; two-week class sessions about every 5 to 7 months",
+      "cost": "Tuition paid by the WECA member contractor who employs you",
+      "credential": "Registered apprenticeship recognized by Utah DOPL",
+      "note": "Run by merit-shop electrical contractors. You must be 18 with a high school diploma or GED and pass the aptitude tests. Apply online.",
+      "search": null,
+      "url": "https://www.goweca.com/Apprenticeship/WECAUtahApprenticeship.aspx",
+      "verified": "2027-01",
+      "sourceUrl": "https://www.goweca.com/Apprenticeship/WECAUtahApprenticeship.aspx"
+    },
+    {
       "id": "slcc-aviation-maintenance",
       "section": "aviation",
-      "name": "Aviation Maintenance Technician",
+      "name": "Aviation Maintenance",
       "provider": "Salt Lake Community College",
-      "city": "Salt Lake City (airport campus)",
+      "city": "Salt Lake City (Westpointe Campus)",
       "length": null,
       "cost": null,
-      "credential": "Associate of Applied Science; FAA-approved, prepares you for the A&P exams",
+      "credential": "Prepares you for the FAA airframe and powerplant (A&P) mechanic exams",
       "note": null,
       "search": "aircraft mechanic",
       "url": "https://www.slcc.edu/satts/programs/aviation-maintenance.aspx",
-      "verified": "2026-11",
+      "verified": "2027-01",
       "sourceUrl": "https://www.slcc.edu/satts/programs/aviation-maintenance.aspx"
     },
     {
@@ -371,10 +386,10 @@
       "length": null,
       "cost": null,
       "credential": "Bachelor's degree with every course the FAA requires to test for the A&P licenses",
-      "note": "In Logan, but listed: one of Utah's only two A&P schools (SLCC is the other).",
+      "note": "In Logan, outside the Hill area, but listed for its A&P training.",
       "search": "aircraft mechanic",
       "url": "https://www.usu.edu/degrees-majors/aviation-technology-maintenance-management_bs",
-      "verified": "2026-12",
+      "verified": "2027-01",
       "sourceUrl": "https://www.usu.edu/degrees-majors/aviation-technology-maintenance-management_bs"
     },
     {
@@ -397,15 +412,15 @@
       "section": "aviation",
       "name": "Aviation Maintenance Technology",
       "provider": "Universal Technical Institute",
-      "city": "Salt Lake City",
-      "length": null,
+      "city": "West Jordan (UTI Salt Lake City campus)",
+      "length": "18 months",
       "cost": null,
-      "credential": "Associate degree; prepares you to test for FAA certification",
-      "note": "Coming to the Salt Lake City campus pending FAA approval. Check its status before you enroll.",
+      "credential": "Associate degree; prepares you to test for FAA A&P certification",
+      "note": "Pending FAA approval, and VA benefits aren't available for it yet. Check its status before you enroll.",
       "search": "aircraft mechanic",
-      "url": "https://www.uti.edu/aviation",
-      "verified": "2026-11",
-      "sourceUrl": "https://www.uti.edu/programs/aviation/airframe-powerplant/career-outlook"
+      "url": "https://www.uti.edu/locations/utah/salt-lake-city/aviation",
+      "verified": "2027-01",
+      "sourceUrl": "https://www.uti.edu/locations/utah/salt-lake-city/aviation"
     },
     {
       "id": "dod-8140-matrix",
@@ -584,10 +599,10 @@
       "length": null,
       "cost": null,
       "credential": null,
-      "note": "Automation, Composites, Control Systems, Machining, Welding and HVACR are Pell-eligible, so federal grants can help with the cost.",
+      "note": "Automation, Composites, Control Systems, HVACR, IT, Machining, Networking and Cybersecurity, and Welding are Pell-eligible, so federal grants can help pay.",
       "search": null,
       "url": "https://www.davistech.edu/pell-eligible/",
-      "verified": "2026-11",
+      "verified": "2027-01",
       "sourceUrl": "https://www.davistech.edu/pell-eligible/"
     },
     {
