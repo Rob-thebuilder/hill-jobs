@@ -2386,6 +2386,83 @@
       "secondaryUrl": null,
       "verified": "2026-12",
       "sourceUrl": "https://apply.clearcompany.com/sentar?noheader=False&jobId=ba7cfefe-3f05-bf18-45c5-ad0de0369728"
+    },
+    {
+      "id": "auria",
+      "base": "hill",
+      "name": "Auria",
+      "type": "services",
+      "description": "Software and systems engineers for the Air Force's Sentinel ICBM program, on site at a contractor facility near Ogden",
+      "categories": [
+        "software-it",
+        "engineering"
+      ],
+      "roles": [
+        "Software engineer",
+        "Systems engineer"
+      ],
+      "aliases": ["Auria Space"],
+      "jobsUrl": "https://www.auria.space/careers/",
+      "secondaryUrl": null,
+      "verified": "2027-01",
+      "sourceUrl": "https://www.clearancejobs.com/jobs/9373482/jr-mid-software-engineer-sentinel"
+    },
+    {
+      "id": "blue-rose-consulting",
+      "base": "hill",
+      "name": "Blue Rose Consulting Group",
+      "type": "services",
+      "description": "Oracle business systems architects on site in Ogden for a Defense Department depot maintenance and finance program",
+      "categories": [
+        "software-it",
+        "admin-business"
+      ],
+      "roles": [
+        "Maintenance business architect (Oracle EBS)",
+        "Depot financial management business architect"
+      ],
+      "aliases": ["Blue Rose"],
+      "jobsUrl": "https://bluerose-consulting.com/careers/",
+      "secondaryUrl": null,
+      "verified": "2027-01",
+      "sourceUrl": "https://ats.rippling.com/blue-rose/jobs/a2c2970c-ca6b-4fdc-b07f-ff964ae454e1"
+    },
+    {
+      "id": "lightgrid",
+      "base": "hill",
+      "name": "LightGrid",
+      "type": "services",
+      "description": "Network operations center technicians in Ogden for Missile Defense Agency networks, on rotating shifts",
+      "categories": [
+        "software-it"
+      ],
+      "roles": [
+        "Network operations center (NOC) technician",
+        "SATCOM IP network specialist"
+      ],
+      "jobsUrl": "https://lightgrid.com/careers/",
+      "secondaryUrl": null,
+      "verified": "2027-01",
+      "sourceUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4704157"
+    },
+    {
+      "id": "pgtek",
+      "base": "hill",
+      "name": "PGTEK",
+      "type": "services",
+      "description": "Cloud, data center and ServiceNow engineers for Defense Department IT sites, with jobs based in Ogden",
+      "categories": [
+        "software-it"
+      ],
+      "roles": [
+        "ServiceNow administrator",
+        "Private cloud automation engineer",
+        "Cloud services engineer"
+      ],
+      "jobsUrl": "https://apply.workable.com/pgtek/",
+      "secondaryUrl": null,
+      "verified": "2027-01",
+      "sourceUrl": "https://apply.workable.com/pgtek/j/7D21F2CCEA/"
     }
   ]
 }

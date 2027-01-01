@@ -93,6 +93,10 @@ Rob decided Dec 19 that a worksite with no public source stays blank. These were
 | Hurricane Consulting (HCI) | own ADP board says only "Hill AFB, UT, US" (desktop list, Dec 25, 2026) |
 | ASRC Federal (NetCentric Technologies) | "Ogden, UT (On-Site/Office)" is ClearanceJobs' generic tag |
 | Astrion | "Hill AFB, UT Or Remote" |
+| Auria | ClearanceJobs copy of its posting: "100% on-site at a contractor facility in the Ogden, UT area"; own board says "Ogden, UT" (ClearanceJobs lead, Jan 1, 2027) |
+| Blue Rose Consulting Group | own Rippling board: "Location: Ogden, UT", "On-site – Client Site"; the client site isn't named (Jan 1, 2027) |
+| LightGrid | own Paylocity board: "to work at Ogen ,Utah" [sic], no site named (Jan 1, 2027) |
+| PGTEK | own Workable board: Ogden is one of several locations (Fort Meade, Oklahoma City, Montgomery, Mechanicsburg); no site named (Jan 1, 2027) |
 | Axient | "located at Hill Air Force Base (HAFB), as part of the ICBM Lead Developmental Test & Evaluation Organization", with no on-site wording; close call |
 | Canvas | its own board is disabled; copies tag Clearfield with no address |
 | Torch Technologies | "Work Location: Hill AFB, UT" only |

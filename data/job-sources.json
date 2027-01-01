@@ -31,7 +31,9 @@
     "rmc": { "type": "workable-company", "company": "chjfRDfAfQJs9EQSR11s4h" },
     "textron-systems": { "type": "directemployers", "host": "careers.textron.com", "location": "Utah", "company": "Textron Systems" },
     "gmre": { "type": "paylocity", "url": "https://recruiting.paylocity.com/recruiting/jobs/All/3299dce3-0cdc-4039-97b3-5ce421734fe9/Gauss-Management-Research-Engineering" },
-    "sti-strategic-technology-institute": { "type": "sti", "url": "https://www.sti-inc.com/jobs/" }
+    "sti-strategic-technology-institute": { "type": "sti", "url": "https://www.sti-inc.com/jobs/" },
+    "lightgrid": { "type": "paylocity", "url": "https://recruiting.paylocity.com/recruiting/jobs/All/ed79d73a-b76e-4c3e-90e7-a70ef20b0274/LightGrid-LLC" },
+    "pgtek": { "type": "workable", "account": "pgtek" }
   },
   "skipped": {
     "saic": "jobs.saic.com refuses automated requests (HTTP 403, even for robots.txt).",
@@ -80,6 +82,8 @@
     "solidus-technical-solutions": "SmartSearch (smartsearch.jobs) board; no adapter.",
     "mantech": "Its own careers site (careers.mantech.com) builds the job list in the browser; no adapter yet.",
     "hurricane-consulting": "ADP Workforce Now recruitment board (builds its list in the browser); no adapter.",
-    "sentar": "ClearCompany board (apply.clearcompany.com/sentar); no adapter."
+    "sentar": "ClearCompany board (apply.clearcompany.com/sentar); no adapter.",
+    "auria": "Paycor Recruiting board that loads only inside a frame on auria.space; no adapter.",
+    "blue-rose-consulting": "Rippling ATS board (ats.rippling.com/blue-rose); no adapter."
   }
 }
