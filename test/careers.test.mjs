@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { isNearby, parseRobots, robotsAllows, extractJsonAfter, fetchCareers, USER_AGENT, retryAfterMs, hostGroup, awaitsAward } from '../scripts/lib/careers.mjs';
+import { isNearby, parseRobots, robotsAllows, extractJsonAfter, fetchCareers, USER_AGENT, retryAfterMs, hostGroup, awaitsAward, futureKind } from '../scripts/lib/careers.mjs';
 
 const places = JSON.parse(await readFile(new URL('../data/locations.json', import.meta.url), 'utf8'));
 const sources = JSON.parse(await readFile(new URL('../data/job-sources.json', import.meta.url), 'utf8'));
@@ -415,7 +415,7 @@ test('jobs that depend on a contract award are spotted; other conditions are not
   ]) assert.equal(awaitsAward(t), false, String(t));
 });
 
-test('RMC (Workable company page): pages by token, drops contingent jobs, reads pay', async () => {
+test('RMC (Workable company page): pages by token, keeps contingent jobs apart, reads pay', async () => {
   const job = (title, city, subregion, description, extra = {}) => ({ title, description, location: { city, subregion }, locations: [`${city}, ${subregion}, United States`], url: `https://jobs.workable.com/view/x/${title.toLowerCase().replace(/ /g, '-')}`, created: '2026-11-05T19:57:05.719Z', ...extra });
   const fetchImpl = fakeFetch([
     [/companies\/chjfRDfAfQJs9EQSR11s4h$/, () => json({ nextPageToken: 'a+b=', jobs: [
@@ -432,6 +432,8 @@ test('RMC (Workable company page): pages by token, drops contingent jobs, reads 
     { title: 'Radar Technical Advisor', url: 'https://jobs.workable.com/view/x/radar-technical-advisor', posted: '2026-11-05', pay: { min: 110000, max: 130000, per: 'year' } },
     { title: 'Bad Link', posted: '2026-11-05' },
   ]);
+  assert.deepEqual(r.titles.rmc, ['Radar Technical Advisor', 'Bad Link'], 'a job waiting on an award is never an opening');
+  assert.deepEqual(r.future.rmc, [{ title: 'DevOps Engineer', url: 'https://jobs.workable.com/view/x/devops-engineer', posted: '2026-11-05', future: 'award' }]);
 });
 
 test('Textron Systems (DirectEmployers): every page, this company only, links the posting', async () => {
@@ -458,7 +460,7 @@ const paylocityPage = (jobs) => `<html><script>\n window.pageData = ${JSON.strin
 const gmreJob = (JobId, JobTitle, LocationName, City, State, extra = {}) => ({ JobId, JobTitle, LocationName, PublishedDate: '2026-12-14T13:54:50-06:00', IsInternal: false, IsRemote: false, JobLocation: { City, State }, ...extra });
 const posting = (description) => `<html><script type="application/ld+json">${JSON.stringify({ '@type': 'JobPosting', description })}</script></html>`;
 
-test('GMRE (Paylocity): reads the list in the page, opens nearby postings, drops off-site and contingent jobs', async () => {
+test('GMRE (Paylocity): reads the list in the page, opens nearby postings, drops off-site jobs, keeps contingent ones apart', async () => {
   const fetchImpl = fakeFetch([
     [/jobs\/All\//, () => text(paylocityPage([
       gmreJob(1, 'Project Management Support Specialist', 'Hill AFB', 'Hill AFB', 'UT'),
@@ -475,6 +477,7 @@ test('GMRE (Paylocity): reads the list in the page, opens nearby postings, drops
   ]);
   const r = await fetchCareers(only('gmre'), places, { fetchImpl, log: quiet, polite: fast });
   assert.deepEqual(r.jobs.gmre, [{ title: 'Project Management Support Specialist', url: 'https://recruiting.paylocity.com/Recruiting/Jobs/Details/1', posted: '2026-12-14', pay: { min: 70000, max: 90000, per: 'year' } }]);
+  assert.deepEqual(r.future.gmre.map((j) => [j.title, j.future]), [['Flight Engineer', 'award']]);
   assert.equal(r.counts.gmre.partial, true, 'a posting that could not be opened is left out and logged');
 });
 
@@ -488,16 +491,18 @@ test('GMRE: a page without its list, or with no posting that opens, counts as a 
   }
 });
 
-test('STi: reads the jobs page, drops pending-award jobs, links to the job on the page', async () => {
+test('STi: reads the jobs page, keeps future jobs apart, links to the job on the page', async () => {
   const id = 'sti-strategic-technology-institute';
   const block = (n, title, loc, status) => `<details class="sti-job" name="p" id="sti-jobs-1-${n}" data-job-id="${n}" data-job-title="${title}" data-job-location="${loc}">\r\n<summary><span class="sti-job-title">${title}</span><span class="sti-job-meta">${loc}<span aria-hidden="true"> · </span>Full-time · ${status}</span></summary><div><p>About the job.</p></div></details>`;
   const page = [
     block(8617, 'Aircraft Mechanic II – Landing Gear &amp; Components', 'Hill AFB area, UT', 'Active contract'),
     block(8700, 'Supply Technician', 'Hill AFB area, UT', 'Pending award'),
     block(8113, 'Site Supervisor', 'Fallon, NV', 'Active contract'),
+    block(8618, 'Maintenance Machinist', 'Hill AFB area, UT', 'Active contract').replace('About the job.', 'Current and future opportunities on an active STi contract.'),
   ].join('\n');
   const r = await fetchCareers(only(id), places, { fetchImpl: fakeFetch([[/sti-inc\.com\/jobs/, () => text(page)]]), log: quiet, polite: fast });
   assert.deepEqual(r.jobs[id], [{ title: 'Aircraft Mechanic II – Landing Gear & Components', url: 'https://www.sti-inc.com/jobs/#sti-jobs-1-8617' }]);
+  assert.deepEqual(r.future[id].map((j) => [j.title, j.future]), [['Supply Technician', 'award'], ['Maintenance Machinist', 'ahead']]);
   const empty = await fetchCareers(only(id), places, { fetchImpl: fakeFetch([[/sti-inc/, () => text('<html></html>')]]), log: quiet, polite: fast });
   assert.ok(empty.failed[id], 'a redesigned page is a failed read, not zero jobs');
 });
@@ -513,4 +518,20 @@ test('Paylocity postings are opened 2.5 s apart', async () => {
   const r = await fetchCareers(only('gmre'), places, { fetchImpl, log: quiet, polite });
   assert.equal(r.titles.gmre.length, 2);
   assert.deepEqual(waits, [2500, 2500, 2500], 'robots.txt, the board, then each posting');
+});
+
+test('the same check runs on Workable and Greenhouse boards, and a failed read keeps the last future jobs', async () => {
+  assert.equal(futureKind('<p>We post current and future opportunities here.</p>'), 'ahead');
+  assert.equal(futureKind('<p>Work on future aircraft at Hill.</p>'), null);
+  const fetchImpl = fakeFetch([
+    [/workable\.com\/api/, () => json({ jobs: [{ title: 'Painter', city: 'Layton', state: 'Utah', description: 'Contingent upon contract award.' }, { title: 'Coater', city: 'Layton', state: 'Utah', description: 'Paint aircraft.' }] })],
+    [/greenhouse/, () => json({ jobs: [{ title: 'NOC Technician', location: { name: 'Hill AFB, UT' }, content: '&lt;p&gt;This role is contingent on contract award.&lt;/p&gt;' }] })],
+  ]);
+  const r = await fetchCareers(only('kihomac', 'c3el'), places, { fetchImpl, log: quiet, polite: fast });
+  assert.deepEqual([r.titles.kihomac, r.future.kihomac[0].title], [['Coater'], 'Painter']);
+  assert.deepEqual([r.titles.c3el, r.future.c3el[0].title], [[], 'NOC Technician']);
+  const { useLastGood } = await import('../scripts/lib/careers.mjs');
+  const good = useLastGood(r, null, '2026-12-30').lastGood;
+  const next = useLastGood({ titles: {}, jobs: {}, future: {}, failed: { kihomac: 'HTTP 500' } }, good, '2026-12-31');
+  assert.equal(next.careers.future.kihomac[0].title, 'Painter');
 });

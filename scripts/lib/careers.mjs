@@ -223,11 +223,19 @@ async function pageOrStop(page, out, fetchPage) {
 
 /**
  * True when a posting says the job depends on a contract the company hasn't won ("This position is
- * contingent on contract award", "Pending award"). Site rule: those jobs aren't listed. An offer that's
- * contingent on a background check or clearance doesn't count.
+ * contingent on contract award", "Pending award"). Site rule: those jobs go on Future Jobs, never with
+ * the open ones. An offer that's contingent on a background check or clearance doesn't count.
  */
 export const awaitsAward = (html) =>
   /\bcontingent\b[^.\n]{0,60}\baward(s|ed)?\b|\bpending\s+(?:[\w-]+\s+){0,3}award\b/i.test(toText(html));
+
+/**
+ * Why a posting isn't an open job yet, or null when it is one:
+ *   'award'  it depends on a contract award
+ *   'ahead'  the company has the contract but says the posting covers "current and future opportunities"
+ */
+export const futureKind = (html) =>
+  awaitsAward(html) ? 'award' : /\bcurrent and future (opportunities|openings|positions)\b/i.test(toText(html)) ? 'ahead' : null;
 
 const adapters = {
   // Air Force Civilian Service's job map (afciviliancareers.com/find-a-job/): its public list of
@@ -351,6 +359,7 @@ const adapters = {
       url: safeUrl(j.url || j.shortlink, 'https://apply.workable.com/', 'https://apply.workable.com/'),
       posted: parseDate(j.published_on),
       pay: payFromText(j.description, places),
+      future: futureKind(j.description),
     }));
   },
 
@@ -386,6 +395,7 @@ const adapters = {
       url: safeUrl(j.absolute_url, home, home),
       posted: parseDate(j.first_published || j.updated_at),
       pay: payFromText(j.content, places),
+      future: futureKind(j.content),
     }));
   },
 
@@ -401,13 +411,13 @@ const adapters = {
       if (!data) break;
       for (const j of data.jobs || []) {
         const body = [j.description, j.requirementsSection, j.benefitsSection].filter(Boolean).join('\n'); // RMC states pay under benefits
-        if (awaitsAward(body)) continue;
         out.push({
           title: j.title,
           locations: [...(j.locations || []), [j.location?.city, j.location?.subregion].filter(Boolean).join(', ')].filter((l) => typeof l === 'string'),
           url: safeUrl(j.url, home, home),
           posted: parseDate(j.created),
           pay: payFromText(body, places),
+          future: futureKind(body),
         });
       }
       if (!data.nextPageToken || data.nextPageToken === token) break;
@@ -432,7 +442,7 @@ const adapters = {
         } catch {
           // no readable company: not kept
         }
-        if (recruiter !== src.company || awaitsAward(j.description)) continue;
+        if (recruiter !== src.company) continue;
         const id = /^[A-F0-9]{32}$/i.test(j.guid || '') ? j.guid : null;
         out.push({
           title: j.title_exact,
@@ -440,6 +450,7 @@ const adapters = {
           url: id && slug(j.location_exact) && /^[a-z0-9-]+$/.test(j.title_slug || '') ? safeUrl(`${slug(j.location_exact)}/${j.title_slug}/${id}/job/`, home, home) : null,
           posted: parseDate(j.date_new),
           pay: payFromText(j.description, places),
+          future: futureKind(j.description),
         });
       }
       if (!data.pagination?.has_more_pages) break;
@@ -448,7 +459,7 @@ const adapters = {
   },
 
   // Paylocity (GMRE): the board page carries its whole list as JSON, without descriptions, so each
-  // nearby posting is opened for its pay and to leave out jobs that depend on a contract award.
+  // nearby posting is opened for its pay and to tell open jobs from future ones.
   // "Remote Worker" entries carry the head office's town, not where the work is, so they're left out.
   async paylocity(src, get, places) {
     const home = 'https://recruiting.paylocity.com/';
@@ -464,10 +475,9 @@ const adapters = {
       const url = `${home}Recruiting/Jobs/Details/${j.JobId}`;
       try {
         const page = await get(url);
-        if (awaitsAward(postingText(page))) continue;
-        out.push({ title: j.JobTitle, locations: [loc], url: safeUrl(url, home, home), posted: parseDate(j.PublishedDate), pay: payFromPage(page, places) });
+        out.push({ title: j.JobTitle, locations: [loc], url: safeUrl(url, home, home), posted: parseDate(j.PublishedDate), pay: payFromPage(page, places), future: futureKind(postingText(page)) });
       } catch (err) {
-        lastError = err; // can't tell whether it depends on an award: leave this one out today
+        lastError = err; // can't tell an open job from a future one: leave it out today
         out.partial = true;
       }
     }
@@ -482,12 +492,13 @@ const adapters = {
     const blocks = [...html.matchAll(/<details class="sti-job"([^>]*)>([\s\S]*?)<\/details>/g)];
     if (!blocks.length) throw new Error('job list not found on the page');
     const attr = (tag, name) => decode((tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1] || '');
-    return blocks.filter((m) => !awaitsAward(m[2])).map((m) => {
+    return blocks.map((m) => {
       const id = attr(m[1], 'id');
       return {
         title: attr(m[1], 'data-job-title'),
         locations: [attr(m[1], 'data-job-location')],
         url: safeUrl(/^[a-z0-9-]+$/.test(id) ? `#${id}` : src.url, src.url, src.url),
+        future: futureKind(m[2]),
       };
     });
   },
@@ -540,12 +551,14 @@ export function extractJsonAfter(text, marker) {
 
 /**
  * Reads nearby job titles for every configured source.
- * Returns { titles: { id: [title, ...] }, jobs: { id: [job, ...] }, counts: { id: { seen, nearby } }, failed: { id: reason } }.
+ * Jobs that aren't open yet (futureKind) are kept apart in `future`, so they never count as openings.
+ * Returns { titles: { id: [title, ...] }, jobs: { id: [job, ...] }, future: { id: [job + { future }, ...] }, counts: { id: { seen, nearby } }, failed: { id: reason } }.
  */
 export async function fetchCareers(config, places, { fetchImpl = globalThis.fetch, timeoutMs = 15_000, log = console, today = mountainDate(new Date()), polite = {}, secondPassWaitMs = 20_000 } = {}) {
   const get = makeClient(fetchImpl, timeoutMs, USER_AGENT, { log: (m) => log.warn(`Careers titles: ${m}`), ...polite });
   const titles = {};
   const jobsOut = {};
+  const futureOut = {};
   const counts = {};
   const failed = {};
   const readSource = async (id, src) => {
@@ -558,7 +571,11 @@ export async function fetchCareers(config, places, { fetchImpl = globalThis.fetc
       const jobs = await adapter(src, get, places, today);
       delete failed[id];
       const nearby = jobs.filter((j) => j.title && (j.locations || []).some((l) => isNearby(l, places)));
-      jobsOut[id] = uniqueByTitle(nearby.map((j) => tidy({ ...j, title: cleanTitle(j.title) })).filter((j) => j.title));
+      const clean = (list) => list.map((j) => ({ ...tidy({ ...j, title: cleanTitle(j.title) }), ...(j.future ? { future: j.future } : {}) })).filter((j) => j.title);
+      jobsOut[id] = uniqueByTitle(clean(nearby.filter((j) => !j.future)));
+      delete futureOut[id];
+      const later = uniqueByTitle(clean(nearby.filter((j) => j.future)));
+      if (later.length) futureOut[id] = later;
       titles[id] = jobsOut[id].map((j) => j.title);
       counts[id] = { seen: jobs.length, nearby: nearby.length, partial: !!jobs.partial };
       if (jobs.partial) log.warn(`Careers titles: ${id} partly read (a later page failed; kept ${titles[id].length} titles)`);
@@ -583,7 +600,7 @@ export async function fetchCareers(config, places, { fetchImpl = globalThis.fetc
       if (!failed[id]) log.warn(`Careers titles: ${id} read on the second try`);
     }
   }
-  return { titles, jobs: jobsOut, counts, failed };
+  return { titles, jobs: jobsOut, future: futureOut, counts, failed };
 }
 
 /**
@@ -598,9 +615,9 @@ export function useLastGood(careers, lastGood, today, maxAgeDays = 3) {
   const next = {};
   const checked = {};
   const reused = [];
-  const out = { ...careers, titles: { ...(careers?.titles || {}) }, jobs: { ...(careers?.jobs || {}) } };
+  const out = { ...careers, titles: { ...(careers?.titles || {}) }, jobs: { ...(careers?.jobs || {}) }, future: { ...(careers?.future || {}) } };
   for (const id of Object.keys(out.titles)) {
-    next[id] = { date: today, titles: out.titles[id], jobs: out.jobs[id] || out.titles[id].map((title) => ({ title })) };
+    next[id] = { date: today, titles: out.titles[id], jobs: out.jobs[id] || out.titles[id].map((title) => ({ title })), ...(out.future[id]?.length ? { future: out.future[id] } : {}) };
     checked[id] = today;
   }
   for (const id of Object.keys(careers?.failed || {})) {
@@ -610,6 +627,7 @@ export function useLastGood(careers, lastGood, today, maxAgeDays = 3) {
     if (age < 0 || age > maxAgeDays) continue;
     out.titles[id] = p.titles;
     out.jobs[id] = Array.isArray(p.jobs) ? p.jobs : p.titles.map((title) => ({ title }));
+    if (Array.isArray(p.future) && p.future.length) out.future[id] = p.future;
     next[id] = p;
     checked[id] = p.date;
     reused.push(id);

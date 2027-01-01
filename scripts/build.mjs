@@ -655,7 +655,7 @@ function vetLine(e) {
   return `    <p class="where-page"><strong>Veteran-owned:</strong> ${esc(VET_CERTS[e.vetOwned.cert])} small business, certified by the SBA (checked ${verifiedLabel(e.vetOwned.checked)}). Anyone can apply.</p>\n`;
 }
 
-export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null, careerChecked = null, missions = null, record = null) {
+export function renderEmployerPage(e, base, allEmployers, site, template, jobCounts = null, careerTitles = null, today = null, jobTypes = null, jobs = null, historyStarted = null, careerChecked = null, missions = null, record = null, futureById = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
   const canonical = `${root}${employerPath(e)}`;
@@ -833,7 +833,7 @@ ${moreChecked}${ready}  </nav>
     roles,
     categories,
     jobTypeLinks,
-    titles,
+    titles: titles + futureLine(e, futureById, allEmployers),
     next,
     similar,
     suggest,
@@ -1189,7 +1189,7 @@ export function reusedNote(rows, checked, today) {
   return ` Openings from ${esc(names)} are from ${list.every((x) => x.on === earliest) ? '' : 'as early as '}<time datetime="${esc(earliest)}">${dateLabel(earliest)}</time>, the last time ${one ? 'its site' : 'their sites'} could be read.`;
 }
 
-export function renderOpenings(jobsById, employers, jobTypes, base, site, template, today, historyStarted = null, checked = null, synonyms = null) {
+export function renderOpenings(jobsById, employers, jobTypes, base, site, template, today, historyStarted = null, checked = null, synonyms = null, futureById = null) {
   const root = site.siteUrl.replace(/\/$/, '');
   const label = `${base.name}, ${STATE_NAMES[base.state] || base.state}`;
   const rows = openingRows(jobsById, employers, jobTypes, today, historyStarted);
@@ -1260,7 +1260,106 @@ ${payOptions}
     count: `${n} opening${n === 1 ? '' : 's'}`,
     note: hiringReportStatus(site) === 'live' ? `${note} <a href="../hiring-report/">See who's posting the most this month</a>.` : note,
     list,
+    tabs: renderOpeningTabs('open', n, futureCards(futureById, employers).reduce((k, c) => k + c.jobs.length, 0)),
     signup: n ? renderTypeSignup(site, 'openings', '../', null, { newCount }) : '',
+  });
+}
+
+// ---------- Future jobs (/future-jobs/) ----------
+
+/** The two tabs on Openings and Future Jobs: plain links, so they work without JavaScript. */
+export function renderOpeningTabs(current, openCount, futureCount) {
+  const tab = (id, href, label, n) => `<a class="tab" href="${href}"${id === current ? ' aria-current="page"' : ''}>${label}${n ? ` <span class="tab-n">${n}</span>` : ''}</a>`;
+  return `  <nav class="page-tabs" aria-label="Open and future jobs"><div class="wrap tabs-row">${tab('open', current === 'open' ? './' : '../openings/', 'Open Now', openCount)}${tab('future', current === 'future' ? './' : '../future-jobs/', 'Future Jobs', futureCount)}</div></nav>`;
+}
+
+// Why a job isn't open yet, as the posting says it. Contracts, their values and who's bidding
+// are never named here: that's contract watch, which stays off the site.
+const FUTURE_KINDS = {
+  award: { badge: 'Waiting on a contract award', short: 'waiting on a contract award', text: 'Each posting says the job depends on a contract award. If the contract comes through, these are jobs it would bring to Hill.' },
+  ahead: { badge: 'Hiring ahead', short: 'hiring ahead', text: 'The company already has this contract, and its postings cover current and future openings. Its recruiters tell you whether there’s an opening now.' },
+};
+
+/**
+ * One card per employer and reason: { e, kind, id, jobs, date }. Newest posting first, undated last,
+ * then A–Z, so nobody can rank by paying. futureById comes from fetchCareers().future.
+ */
+export function futureCards(futureById, employers) {
+  const cards = [];
+  for (const [eid, list] of Object.entries(futureById || {})) {
+    const e = employers.find((x) => x.id === eid);
+    if (!e || e.base !== 'hill') continue;
+    for (const kind of Object.keys(FUTURE_KINDS)) {
+      const jobs = list.filter((j) => j.future === kind).sort((a, b) => (b.posted || '').localeCompare(a.posted || '') || a.title.localeCompare(b.title));
+      if (jobs.length) cards.push({ e, kind, id: `f-${e.id}${kind === 'award' ? '' : `-${kind}`}`, jobs, date: jobs[0].posted || null });
+    }
+  }
+  return cards.sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.e.name.localeCompare(b.e.name));
+}
+
+const futureJobs = (n) => `${n} future job${n === 1 ? '' : 's'}`;
+
+/** The News page's short list of future jobs, one line per card, or '' when there are none. */
+export function renderFutureNews(futureById, employers, prefix = '../') {
+  const cards = futureCards(futureById, employers);
+  if (!cards.length) return '';
+  return `  <section class="future-news" id="future" aria-labelledby="h-future">
+    <h2 id="h-future" class="group-title">Future jobs at Hill</h2>
+    <p class="note">Jobs employers have posted ahead of time. They aren’t open yet.</p>
+    <ul class="future-lines">
+${cards.map((c) => `      <li><a href="${prefix}future-jobs/#${esc(c.id)}">${esc(c.e.name)}: ${c.jobs.length} job${c.jobs.length === 1 ? '' : 's'}</a><span class="future-why">${esc(FUTURE_KINDS[c.kind].short)}</span></li>`).join('\n')}
+    </ul>
+  </section>
+`;
+}
+
+/** An employer page's line about its future jobs, or ''. */
+function futureLine(e, futureById, employers) {
+  const cards = futureCards({ [e.id]: futureById?.[e.id] || [] }, employers);
+  if (!cards.length) return '';
+  const n = cards.reduce((k, c) => k + c.jobs.length, 0);
+  return `
+  <p class="note emp-future"><strong>${futureJobs(n)}:</strong> posted ahead of time, so not counted as open. <a href="../../future-jobs/#${esc(cards[0].id)}">See ${n === 1 ? 'it' : 'them'} on Future Jobs →</a></p>
+`;
+}
+
+export function renderFutureJobs(futureById, employers, base, site, template, today, openCount = 0, checked = null) {
+  const root = site.siteUrl.replace(/\/$/, '');
+  const canonical = `${root}/future-jobs/`;
+  const cards = futureCards(futureById, employers);
+  const n = cards.reduce((k, c) => k + c.jobs.length, 0);
+  const row = (c, j) => `        <li class="op"><a class="op-title" href="${esc(j.url || c.e.jobsUrl)}" target="_blank" rel="noopener" data-employer="${esc(c.e.id)}" data-link="${j.url ? 'posting' : 'jobs'}">${esc(j.title)}<span class="sr-only"> at ${esc(c.e.name)}</span>${NEW_TAB}</a>${j.posted || j.pay ? `<p class="op-meta">${[j.posted ? `Posted <time datetime="${esc(j.posted)}">${shortDate(j.posted)}</time>` : '', j.pay ? `<span class="op-pay">${esc(payLabel(j.pay))}</span>` : ''].filter(Boolean).join(' · ')}</p>` : ''}</li>`;
+  const card = (c) => {
+    const on = checked?.[c.e.id] || today;
+    return `    <li><article class="news-item future-item" id="${esc(c.id)}" aria-labelledby="h-${esc(c.id)}">
+      <div class="card-top"><span class="badge badge-future">${esc(titleCase(FUTURE_KINDS[c.kind].badge))}</span><span class="news-date">Checked <time datetime="${esc(on)}">${dateLabel(on)}</time></span></div>
+      <h2 id="h-${esc(c.id)}">${esc(c.e.name)}: ${futureJobs(c.jobs.length)}</h2>
+      <p class="news-summary">${esc(FUTURE_KINDS[c.kind].text)}</p>
+      <ul class="op-list" data-more="5" data-more-all>
+${c.jobs.map((j) => row(c, j)).join('\n')}
+      </ul>
+      <p class="future-about"><a class="train-jobs" href="../employers/${esc(c.e.id)}/">About ${esc(c.e.name)}</a></p>
+    </article></li>`;
+  };
+  const employerCount = new Set(cards.map((c) => c.e.id)).size;
+  const breadcrumbs = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.siteName, item: `${root}/` },
+      { '@type': 'ListItem', position: 2, name: 'Openings', item: `${root}/openings/` },
+      { '@type': 'ListItem', position: 3, name: 'Future Jobs', item: canonical },
+    ],
+  }).replace(/</g, '\\u003c');
+  return fill(template, {
+    analytics: renderAnalytics(site),
+    siteName: esc(site.siteName),
+    canonical: esc(canonical),
+    ogImage: esc(`${root}/assets/og.png`),
+    breadcrumbs,
+    tagline: n ? `${n} job${n === 1 ? '' : 's'} posted ahead of time by ${countText(employerCount)}.` : 'Jobs that Hill employers post ahead of time.',
+    tabs: renderOpeningTabs('future', openCount, n),
+    list: n ? `  <ul class="news-list">\n${cards.map(card).join('\n')}\n  </ul>` : '  <p>No future jobs are listed today. <a href="../openings/">See what’s open now</a>.</p>',
   });
 }
 
@@ -1910,7 +2009,7 @@ export function renderAnalytics(site) {
       gtag('event', 'view_jobs', {
         employer_id: a.getAttribute('data-employer'),
         link_type: a.getAttribute('data-link') || 'jobs',
-        page_type: !parts.length ? 'home' : parts[0] === 'employers' ? (parts.length === 1 ? 'directory' : 'employer') : jobType ? 'job_type' : parts[0] === 'programs' ? 'program' : parts[0] === 'openings' || parts[0] === 'cleared' ? parts[0] : 'other',
+        page_type: !parts.length ? 'home' : parts[0] === 'employers' ? (parts.length === 1 ? 'directory' : 'employer') : jobType ? 'job_type' : parts[0] === 'programs' ? 'program' : parts[0] === 'openings' || parts[0] === 'cleared' || parts[0] === 'future-jobs' ? parts[0] : 'other',
         job_type: jobType,
         search_term: q ? q.slice(0, 100) : undefined,
         transport_type: 'beacon'
@@ -2324,7 +2423,7 @@ export function renderGuide(site, template, employers = []) {
 export function sitemapPaths(bases, employers = [], jobTypes = null, startIds = [], missions = null, extra = []) {
   const jobs = jobTypes?.types?.length ? ['/jobs/', ...jobTypes.types.map(jobTypePath)] : [];
   const progs = missions?.missions?.length ? missions.missions.map(missionPath) : []; // /programs/ forwards to /jobs/#programs
-  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/news/', '/job-fairs/', '/volunteer/', '/how-hiring-works/', ...extra, '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
+  return [...new Set([...Object.values(bases).map((b) => b.path), '/employers/', '/openings/', '/future-jobs/', '/cleared/', '/career-moves/', ...startIds.map((id) => `/start/${id}/`), ...jobs, ...progs, '/get-trained/', '/building/', '/news/', '/job-fairs/', '/volunteer/', '/how-hiring-works/', ...extra, '/about/', '/privacy/', ...employers.filter((e) => e.base === 'hill').map(employerPath)])];
 }
 
 /**
@@ -2770,7 +2869,7 @@ ${older.map((o) => `      <tr><th scope="row">${monthName(o.month)}</th><td>${nu
 
 export const NEWS_CATEGORIES = { construction: 'Construction', base: 'Base News', hiring: 'Hiring', site: 'Site News' };
 const NEWS_KEYS = ['id', 'date', 'category', 'headline', 'summary', 'jobs', 'related', 'url', 'sourceLabel', 'sourceUrl'];
-const NEWS_PAGES = new Set(['building/', 'get-trained/', 'openings/', 'cleared/', 'how-hiring-works/', 'career-moves/', 'employers/', 'programs/', 'jobs/', 'hiring-report/']);
+const NEWS_PAGES = new Set(['building/', 'get-trained/', 'openings/', 'future-jobs/', 'cleared/', 'how-hiring-works/', 'career-moves/', 'employers/', 'programs/', 'jobs/', 'hiring-report/']);
 
 /** A megaphone: the News button and the preview heading. Decorative (the text says "News"). */
 export const MEGAPHONE = '<svg class="megaphone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 10v4a1 1 0 0 0 1 1h2l1.2 4.2a1 1 0 0 0 1 .8h1.3a1 1 0 0 0 1-1.2L10.6 15H11l7.4 3.7A1 1 0 0 0 20 17.8V6.2a1 1 0 0 0-1.6-.9L11 9H4a1 1 0 0 0-1 1Zm19 2a3 3 0 0 0-1-2.2v4.4A3 3 0 0 0 22 12Z"/></svg>';
@@ -2863,7 +2962,7 @@ ${n.jobs ? `<p class="build-jobs"><strong>What it means for jobs:</strong> ${esc
 }
 
 /** The News page: every item, newest first, with a feed link and (when set up) the email signup. */
-export function renderNewsPage(site, template, file, employerCount = 0) {
+export function renderNewsPage(site, template, file, employerCount = 0, future = '') {
   const root = site.siteUrl.replace(/\/$/, '');
   const items = newsOrder(file.items);
   const canonical = `${root}/news/`;
@@ -2884,6 +2983,7 @@ export function renderNewsPage(site, template, file, employerCount = 0) {
     ogImage: esc(`${root}/assets/og.png`),
     breadcrumbs,
     megaphone: MEGAPHONE,
+    future,
     count: String(items.length),
     signup,
     items: items.map((n) => renderNewsItem(n, '../')).join('\n'),
@@ -3492,7 +3592,7 @@ export function validateEvents(file, sourcesFile) {
 
 // ---------- site-wide search (pages, training, resources, programs, events) ----------
 
-const PAGE_PATH = /^(?:(?:get-trained|building|news|how-hiring-works|about|employers|openings|cleared|career-moves|volunteer)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
+const PAGE_PATH = /^(?:(?:get-trained|building|news|how-hiring-works|about|employers|openings|future-jobs|cleared|career-moves|volunteer)\/(?:#[a-z0-9-]+)?|\?tab=(?:resume|events)(?:#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
 const PAGE_KEYS = ['id', 'title', 'kind', 'path', 'keywords'];
 
 /** Checks data/site-pages.json: the hand-listed pages and sections the search box should find. */
@@ -3976,7 +4076,7 @@ async function main() {
   for (const e of hillEmployers) {
     const dir = path.join(DIST, 'employers', e.id);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderEmployerPage(e, data.bases.hill, data.employers, site, empTemplate, jobCounts, careerTitles, today, jobTypes, jobsById, historyStarted, careers?.checked?.[e.id], missions, employerRecord(employerRecords, e.id))));
+    await writeFile(path.join(dir, 'index.html'), withSecurityMeta(renderEmployerPage(e, data.bases.hill, data.employers, site, empTemplate, jobCounts, careerTitles, today, jobTypes, jobsById, historyStarted, careers?.checked?.[e.id], missions, employerRecord(employerRecords, e.id), careers?.future)));
   }
   console.log(`✓ wrote ${hillEmployers.length} employer pages`);
 
@@ -4005,7 +4105,12 @@ async function main() {
   // Openings: every current posting, newest first, with links straight to each posting.
   const openingsTemplate = await readFile(path.join(ROOT, 'templates/openings.html'), 'utf8');
   await mkdir(path.join(DIST, 'openings'), { recursive: true });
-  await writeFile(path.join(DIST, 'openings', 'index.html'), withSecurityMeta(renderOpenings(jobsById, data.employers, jobTypes, data.bases.hill, site, openingsTemplate, today, historyStarted, careers?.checked, synonyms)));
+  await writeFile(path.join(DIST, 'openings', 'index.html'), withSecurityMeta(renderOpenings(jobsById, data.employers, jobTypes, data.bases.hill, site, openingsTemplate, today, historyStarted, careers?.checked, synonyms, careers?.future)));
+  // Future Jobs: postings that depend on a contract award, or cover openings still to come (SPEC §4b-5b).
+  const futureTemplate = await readFile(path.join(ROOT, 'templates/future-jobs.html'), 'utf8');
+  await mkdir(path.join(DIST, 'future-jobs'), { recursive: true });
+  await writeFile(path.join(DIST, 'future-jobs', 'index.html'), withSecurityMeta(renderFutureJobs(careers?.future, data.employers, data.bases.hill, site, futureTemplate, today, openingRows(jobsById, data.employers, jobTypes, today, historyStarted).length, careers?.checked)));
+  console.log(`✓ wrote /future-jobs/ (${futureCards(careers?.future, data.employers).map((c) => `${c.e.id} ${c.jobs.length} ${c.kind}`).join(', ') || 'none today'})`);
   await writeFile(path.join(DIST, 'openings', 'openings.json'), JSON.stringify(openingsData(openingRows(jobsById, data.employers, jobTypes, today, historyStarted), today, synonyms)));
   // Saved jobs and searches: one page, filled in by assets/saved.js from this browser's own storage.
   await mkdir(path.join(DIST, 'saved'), { recursive: true });
@@ -4073,7 +4178,7 @@ async function main() {
   // News: short items about hiring and growth at Hill, plus an RSS feed (data/news.json).
   const newsTemplate = await readFile(path.join(ROOT, 'templates/news.html'), 'utf8');
   await mkdir(path.join(DIST, 'news'), { recursive: true });
-  await writeFile(path.join(DIST, 'news', 'index.html'), withSecurityMeta(renderNewsPage(site, newsTemplate, newsFile, data.employers.filter((e) => e.base === 'hill').length)));
+  await writeFile(path.join(DIST, 'news', 'index.html'), withSecurityMeta(renderNewsPage(site, newsTemplate, newsFile, data.employers.filter((e) => e.base === 'hill').length, renderFutureNews(careers?.future, data.employers))));
   await writeFile(path.join(DIST, 'news', 'feed.xml'), renderNewsFeed(site, newsFile));
 
   // Hill hiring report: monthly counts from the daily hiring record (scripts/hiring-report.mjs writes the data).

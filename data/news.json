@@ -2,6 +2,18 @@
   "_note": "News page (/news/), the 'Latest news' preview on the home page and the RSS feed (/news/feed.xml). Short news items about hiring and growth at and around Hill AFB, written in our own words (never copied from the source). Newest first by 'date'. 'category' is construction, base, hiring or site. 'jobs' (optional) says what the news means for job seekers. 'related' (optional) is a page on this site: building/#b-<construction id>, employers/<id>/, programs/<id>/, jobs/<id>/ or a main page like get-trained/. 'url' and 'sourceLabel' are the public source shown; both may be null only for 'site' news. 'sourceUrl' is internal evidence. Same rule as the rest of the site: no dollar figures, contract numbers or contract winners (the build rejects $, million and billion). Candidate stories come in the weekly Construction watch issue.",
   "items": [
     {
+      "id": "future-jobs-page",
+      "date": "2026-12-31",
+      "category": "site",
+      "headline": "New on Work At Hill: Future Jobs",
+      "summary": "Some Hill employers post jobs ahead of time, often while they wait on a contract award. Those jobs now have their own tab next to Openings, so they don't get mixed in with jobs that are open today.",
+      "jobs": "You can apply early, but keep your current job until you have a written offer and a start date.",
+      "related": "future-jobs/",
+      "url": null,
+      "sourceLabel": null,
+      "sourceUrl": "https://workathill.com/future-jobs/"
+    },
+    {
       "id": "sentinel-cleared-next-phase",
       "date": "2026-12-16",
       "category": "base",
