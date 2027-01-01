@@ -423,7 +423,7 @@ test('RMC (Workable company page): pages by token, drops contingent jobs, reads 
       job('Senior Network Engineer', 'Crane', 'Indiana', '<p>On site.</p>'),
     ] })],
     [/companies\/chjfRDfAfQJs9EQSR11s4h\?pageToken=a%2Bb%3D$/, () => json({ jobs: [
-      job('Radar Technical Advisor', 'Hill Air Force Base', 'Utah', '<p>The salary range for this position is $110,000 - $130,000 annually.</p>'),
+      job('Radar Technical Advisor', 'Hill Air Force Base', 'Utah', '<p>Radar work.</p>', { benefitsSection: '<p><em>as well as contract-specific requirements. The salary range for this position is $110,000 - $130,000 annually.</em></p><p></p>' }),
       job('Bad Link', 'Ogden', 'Utah', '', { url: 'https://evil.example/view/1' }),
     ] })],
   ]);
@@ -500,4 +500,17 @@ test('STi: reads the jobs page, drops pending-award jobs, links to the job on th
   assert.deepEqual(r.jobs[id], [{ title: 'Aircraft Mechanic II – Landing Gear & Components', url: 'https://www.sti-inc.com/jobs/#sti-jobs-1-8617' }]);
   const empty = await fetchCareers(only(id), places, { fetchImpl: fakeFetch([[/sti-inc/, () => text('<html></html>')]]), log: quiet, polite: fast });
   assert.ok(empty.failed[id], 'a redesigned page is a failed read, not zero jobs');
+});
+
+test('Paylocity postings are opened 2.5 s apart', async () => {
+  let clock = 0;
+  const waits = [];
+  const polite = { now: () => clock, sleep: async (ms) => { waits.push(ms); clock += ms; } };
+  const fetchImpl = fakeFetch([
+    [/jobs\/All\//, () => text(paylocityPage([1, 2].map((n) => gmreJob(n, `Planner ${n}`, 'Hill AFB', 'Hill AFB', 'UT'))))],
+    [/Details/, () => text(posting('<p>Plan work.</p>'))],
+  ]);
+  const r = await fetchCareers(only('gmre'), places, { fetchImpl, log: quiet, polite });
+  assert.equal(r.titles.gmre.length, 2);
+  assert.deepEqual(waits, [2500, 2500, 2500], 'robots.txt, the board, then each posting');
 });

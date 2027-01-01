@@ -91,6 +91,9 @@ const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Requests to *.myworkdayjobs.com share one rate limit (Workday throttles by caller across tenants). */
 export const hostGroup = (host) => (/(^|\.)myworkdayjobs\.com$/i.test(host) ? 'myworkdayjobs.com' : host.toLowerCase());
 
+// Hosts that answer 429 to quick callers: requests go 2.5 s apart (Paylocity seen in PR #309's live build).
+const SLOW_HOSTS = new Set(['myworkdayjobs.com', 'recruiting.paylocity.com']);
+
 /** Seconds or an HTTP date from a Retry-After header, as milliseconds; null if missing or unreadable. */
 export function retryAfterMs(value, nowMs) {
   if (value == null || value === '') return null;
@@ -104,14 +107,14 @@ export function retryAfterMs(value, nowMs) {
  * A fetch that checks robots.txt first, identifies itself and times out. Shared with events.mjs.
  * Politeness (options):
  *  - minGapMs: least time between two requests to the same host group (Workday hosts are one group,
- *    2.5 s apart: Cloudflare in front of Workday answers 429 to faster callers).
+ *    2.5 s apart: Cloudflare in front of Workday answers 429 to faster callers; Paylocity does too).
  *  - retries: extra tries after a 429 or 503 ("slow down"). The wait is the server's Retry-After
  *    (capped at maxWaitMs), else 2 s, 4 s, 8 s… plus up to 1 s of jitter.
  *  - budgetMs: total time (10 min by default) for every request made through this client. Past it, requests fail fast
  *    (and no retry waits past it), so a slow day can't hang the build.
  */
 export function makeClient(fetchImpl, timeoutMs, userAgent = USER_AGENT, {
-  minGapMs = (group) => (group === 'myworkdayjobs.com' ? 2500 : 0),
+  minGapMs = (group) => (SLOW_HOSTS.has(group) ? 2500 : 0),
   retries = 2,
   maxWaitMs = 30_000,
   budgetMs = 10 * 60_000,
@@ -397,13 +400,14 @@ const adapters = {
       const data = await pageOrStop(page, out, () => get(url, { json: true }));
       if (!data) break;
       for (const j of data.jobs || []) {
-        if (awaitsAward([j.description, j.requirementsSection].join('\n'))) continue;
+        const body = [j.description, j.requirementsSection, j.benefitsSection].filter(Boolean).join('\n'); // RMC states pay under benefits
+        if (awaitsAward(body)) continue;
         out.push({
           title: j.title,
           locations: [...(j.locations || []), [j.location?.city, j.location?.subregion].filter(Boolean).join(', ')].filter((l) => typeof l === 'string'),
           url: safeUrl(j.url, home, home),
           posted: parseDate(j.created),
-          pay: payFromText(j.description, places),
+          pay: payFromText(body, places),
         });
       }
       if (!data.nextPageToken || data.nextPageToken === token) break;

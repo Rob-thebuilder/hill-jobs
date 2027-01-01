@@ -3801,6 +3801,7 @@ async function main() {
       const total = Object.values(r.titles).reduce((n, t) => n + t.length, 0);
       const all = Object.keys(jobSources.sources).length;
       console.log(`${ok === all ? '✓' : 'WARN:'} Contractor job titles: ${ok}/${all} sources, ${total} titles near Hill`);
+      console.log(`  near Hill, by employer: ${Object.entries(r.titles).map(([id, t]) => `${id} ${t.length}`).join(', ')}`);
     } catch (err) {
       console.warn(`WARN: contractor job titles failed (${err?.name || 'error'}), building without them`);
     }
