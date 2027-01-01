@@ -61,7 +61,9 @@ test('the page has one h1, every section in order, each training section a bar t
     if (id !== 'more-paths') assert.match(html, new RegExp(`<section id="${id}" aria-labelledby="h-${id}">\\s*<details class="guide-sec train-sec">`), `bar for ${id}`);
   }
   assert.match(html, /<link rel="canonical" href="https:\/\/workathill\.com\/get-trained\/">/);
-  assert.match(strip(html), /last checked Nov 2026/);
+  const [y, m] = file.checked.split('-').map(Number);
+  const month = new Date(Date.UTC(y, m - 1, 1)).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+  assert.match(strip(html), new RegExp(`last checked ${month} ${y}`), 'shows the top-level checked month');
 });
 
 test('every entry is shown once, with a safe new-tab link and no internal source link', () => {
