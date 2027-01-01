@@ -333,6 +333,21 @@
       "sourceUrl": "https://apprenticeship.utah.gov/future-apprentices/find-opportunities"
     },
     {
+      "id": "isuzu-veterans-apprenticeship",
+      "section": "apprenticeships",
+      "name": "Diesel technician apprenticeship for veterans",
+      "provider": "Isuzu Veterans Apprenticeship Program",
+      "city": "Kaysville (Young Isuzu Trucks)",
+      "length": null,
+      "cost": "Full-time dealership job; GI Bill benefits if eligible",
+      "credential": "Certified Isuzu Service Technician (Registered Apprenticeship)",
+      "note": "For service members getting out and veterans with mechanical experience. Aircraft and generator maintenance count. A truck dealer job near Hill, not on base.",
+      "search": null,
+      "url": "https://www.isuzuvets.com/",
+      "verified": "2027-01",
+      "sourceUrl": "https://apply.workable.com/isuzu-veterans-apprenticeship-program/j/18E6A0E71D/"
+    },
+    {
       "id": "slcc-aviation-maintenance",
       "section": "aviation",
       "name": "Aviation Maintenance Technician",
