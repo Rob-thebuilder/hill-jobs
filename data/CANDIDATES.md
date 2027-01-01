@@ -48,8 +48,14 @@ Rob asked for a look at [this ClearanceJobs search](https://www.clearancejobs.co
 | Smart Synergies | Reads as an engineering design firm for construction projects. |
 | General Atomics | One Kaysville engineer job; fits the off-base aerospace list if it posts more. |
 
-### Next to check
-Army Sentinel Joint Task Force Castle (Clearfield contracting jobs on USAJOBS; is it under the listed Army Corps of Engineers card?), By Light (cyber countermeasures engineer at Hill AFB), CSEngineering (system administrator, on-site at Hill AFB), UICGS/Bowhead (waiting on the iCIMS outage).
+### Follow-up (same day, built-in browser)
+| Lead | Result |
+|---|---|
+| Army Sentinel Joint Task Force Castle | Already covered. USAJOBS lists its jobs under "U.S. Army Corps of Engineers, Joint Task Force Castle" in Clearfield (e.g. Supervisory Contract Specialist, [898174400](https://www.usajobs.gov/job/898174400), open Dec 29–Jan 8; Logistics Management Specialist, open Dec 16–Jan 6), and the USACE card already shows them (checked live Jan 1). The card's description still says only "Utah Resident Office … military construction on base"; the task force was activated at Hill AFB on July 16, 2026 to manage the Sentinel buildout ([army.mil](https://www.army.mil/article/294877/army_general_leads_new_joint_task_force_in_support_of_next_gen_icbm_program)). A description update is Rob's call. |
+| By Light (now Vincir) | bylight.com/careers now redirects to vincir.com/careers, whose job search link points to a "temporary outage" notice (the iCIMS outage). Recheck after the outage. |
+| CSEngineering | Its ApplicantPro board (csengineering.applicantpro.com) returned 503 "Unexpected Downtime"; so did NexOne's, so ApplicantPro itself was down Jan 1. A copy of its System Administrator posting says "Location: Hill AFB, UT" and "Onsite". Recheck when ApplicantPro is back. |
+| Accora Federal / Intelligent Waves | careers.intelligentwaves.com still didn't load (fourth try). |
+| UICGS (Bowhead) | Still waiting on the iCIMS outage. |
 
 ## Round 19 (2026-12-28): weekly scan
 
