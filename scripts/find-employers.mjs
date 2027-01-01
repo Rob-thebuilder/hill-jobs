@@ -1,6 +1,8 @@
 // Weekly employer-leads check: lists companies with Hill-area activity that aren't on the site yet.
 // Sources (both allow automated reading; every request checks robots.txt first):
 //   - Hiring Our Heroes job board: Hill AFB and nearby-town pages, jobs that mention Hill AFB / OO-ALC.
+//   - Jobs by Workable (jobs.workable.com, the public search across every company on Workable): Utah jobs
+//     near Hill that mention Hill AFB / OO-ALC.
 //   - USAspending.gov public API: service contracts performed at Hill (ZIP 84056, construction skipped)
 //     and subcontracts won by companies based in Hill-area ZIPs.
 //   - SAM.gov Entity API (weekly run only, and only when SAM_API_KEY is set): companies that newly registered
@@ -160,6 +162,50 @@ export async function fromHiringOurHeroes(cfg, hill, get, { delayMs = cfg.delayM
           url: `${cfg.origin}/jobs/in-${place}-utah-united-states`,
         });
       }
+      if (delayMs) await sleep(delayMs);
+    }
+  }
+  return leads;
+}
+
+// ---------- Jobs by Workable ----------
+
+/**
+ * Jobs by Workable's public search (the JSON behind jobs.workable.com/search). Each place is read page by page
+ * through `nextPageToken`; only Utah jobs that mention Hill AFB, HAFB or OO-ALC become leads. Posting text is
+ * untrusted: it's only tested against the Hill pattern and the title goes through cell() in the report.
+ */
+export async function fromWorkable(cfg, hill, get, { delayMs = cfg.delayMs ?? 1000 } = {}) {
+  const leads = [];
+  const seen = new Set();
+  for (const place of cfg.places) {
+    let token = '';
+    for (let page = 1; page <= (cfg.maxPages ?? 10); page++) {
+      const q = new URLSearchParams({ location: place });
+      if (token) q.set('pageToken', token);
+      const data = await get(`${cfg.origin}/api/v1/jobs?${q}`);
+      const jobs = Array.isArray(data?.jobs) ? data.jobs : [];
+      for (const j of jobs) {
+        const id = j?.id || j?.url;
+        if (!id || seen.has(id)) continue;
+        seen.add(id);
+        const name = typeof j.company?.title === 'string' ? j.company.title : '';
+        const loc = j.location || {};
+        const utah = loc.subregion === 'Utah' || (Array.isArray(j.locations) && j.locations.some((l) => /\bUtah\b/.test(String(l))));
+        if (!name || !utah) continue;
+        const text = `${loc.city || ''} ${Array.isArray(j.locations) ? j.locations.join(' ') : ''} ${j.title || ''} ${stripTags(j.description)}`;
+        if (!hill.test(text)) continue;
+        const url = typeof j.url === 'string' && j.url.startsWith(`${cfg.origin}/view/`) ? j.url : `${cfg.origin}/search?${new URLSearchParams({ location: place })}`;
+        leads.push({
+          name,
+          source: 'Jobs by Workable',
+          date: String(j.created || '').slice(0, 10),
+          evidence: `${j.title || 'Job'} (${loc.city || 'Utah'})`,
+          url,
+        });
+      }
+      token = typeof data?.nextPageToken === 'string' ? data.nextPageToken : '';
+      if (!jobs.length || !token) break;
       if (delayMs) await sleep(delayMs);
     }
   }
@@ -529,6 +575,13 @@ async function main() {
   } catch (err) {
     failed['Hiring Our Heroes'] = err.message;
   }
+  if (cfg.workable) {
+    try {
+      leads.push(...(await fromWorkable(cfg.workable, hill, (url) => client(url, { json: true }))));
+    } catch (err) {
+      failed['Jobs by Workable'] = err.message;
+    }
+  }
   try {
     const post = (url, body) => client(url, { method: 'POST', json: true, body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
     leads.push(...(await fromUsaspending(cfg.usaspending, post)));
@@ -551,7 +604,7 @@ async function main() {
       failed['SAM.gov'] = String(err.message).replaceAll(key, '[key]');
     }
   }
-  const tried = 2 + (key && !sweep && cfg.sam ? 1 : 0);
+  const tried = 2 + (cfg.workable ? 1 : 0) + (key && !sweep && cfg.sam ? 1 : 0);
 
   const prevPath = arg('--prev');
   const prev = prevPath && !sweep ? readState(await readFile(prevPath, 'utf8').catch(() => '')) : {};

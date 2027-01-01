@@ -7,6 +7,7 @@ import {
   reviewedNames,
   parseJobsList,
   fromHiringOurHeroes,
+  fromWorkable,
   usaspendingBodies,
   fromUsaspending,
   classifyLeads,
@@ -35,6 +36,9 @@ const job = (id, employer, location, title, description = '') => ({ id, title, l
 test('discovery settings are valid', () => {
   assert.ok(cfg.hiringOurHeroes.origin.startsWith('https://'));
   assert.ok(cfg.hiringOurHeroes.places.includes('hill-afb'));
+  assert.equal(cfg.workable.origin, 'https://jobs.workable.com');
+  assert.ok(cfg.workable.places.length && cfg.workable.places.every((p) => /, UT, United States$/.test(p)), 'Workable places are Utah towns');
+  assert.ok(cfg.workable.maxPages > 0 && cfg.workable.maxPages <= 20);
   assert.ok(cfg.usaspending.primeZips.includes('84056'));
   assert.ok(cfg.usaspending.subRecipientZips.every((z) => /^\d{5}$/.test(z)));
   assert.ok(cfg.usaspending.days > 0 && cfg.usaspending.days <= 365);
@@ -121,6 +125,41 @@ test('Hiring Our Heroes: keeps only Hill-related jobs, dedupes across towns and 
   assert.deepEqual(leads.map((l) => l.name), ['Acme Aero', 'Beta Corp']);
   assert.ok(fetched.some((u) => u.endsWith('?page=2')), 'reads past page 1');
   assert.ok(!fetched.some((u) => u.endsWith('?page=3')) || fetched.length <= 6);
+});
+
+const wjob = (id, company, city, title, description = '', extra = {}) => ({
+  id, title, description, created: '2026-12-24T16:55:29.831Z',
+  location: { city, subregion: 'Utah', countryName: 'United States' }, locations: [`${city}, Utah, United States`],
+  url: `https://jobs.workable.com/view/${id}/job`, company: { title: company }, ...extra,
+});
+
+test('Jobs by Workable: follows page tokens, keeps only Utah jobs that mention Hill, and dedupes across towns', async () => {
+  const pages = {
+    'Ogden, UT, United States|': { jobs: [wjob('a1', 'Acme Aero', 'Ogden', 'Avionics Tech', '<p>On-site at Hill AFB</p>'), wjob('a2', 'Moss', 'Kaysville', 'Press Operator')], nextPageToken: 't2' },
+    'Ogden, UT, United States|t2': { jobs: [wjob('a3', 'Beta Corp', 'Clearfield', 'Analyst', 'Supports the OO-ALC')] },
+    'Layton, UT, United States|': {
+      jobs: [
+        wjob('a1', 'Acme Aero', 'Ogden', 'Avionics Tech', '<p>On-site at Hill AFB</p>'),
+        wjob('a4', 'Far Away Inc', 'Denver', 'Engineer', 'Hill AFB experience a plus', { location: { city: 'Denver', subregion: 'Colorado' }, locations: ['Denver, Colorado, United States'] }),
+        wjob('a5', 'Sneaky', 'Hill Air Force Base', 'Mechanic', '', { url: 'javascript:alert(1)' }),
+      ],
+      nextPageToken: '',
+    },
+  };
+  const fetched = [];
+  const get = async (url) => {
+    fetched.push(url);
+    const u = new URL(url);
+    assert.equal(u.origin + u.pathname, 'https://jobs.workable.com/api/v1/jobs');
+    return pages[`${u.searchParams.get('location')}|${u.searchParams.get('pageToken') || ''}`] || { jobs: [] };
+  };
+  const leads = await fromWorkable({ ...cfg.workable, places: ['Ogden, UT, United States', 'Layton, UT, United States'] }, hill, get, { delayMs: 0 });
+  assert.deepEqual(leads.map((l) => l.name), ['Acme Aero', 'Beta Corp', 'Sneaky']);
+  assert.equal(fetched.length, 3, 'two Ogden pages, then one Layton page with no next token');
+  assert.ok(leads.every((l) => l.source === 'Jobs by Workable' && l.date === '2026-12-24'));
+  assert.equal(leads[0].url, 'https://jobs.workable.com/view/a1/job');
+  assert.ok(leads[2].url.startsWith('https://jobs.workable.com/search?'), 'a link that is not a Workable job page is replaced by the search page');
+  assert.deepEqual(await fromWorkable(cfg.workable, hill, async () => ({ oops: true }), { delayMs: 0 }), [], 'an odd reply gives no leads');
 });
 
 test('USAspending: request bodies ask for Hill service contracts (no construction) and Hill-area subcontractors', () => {
