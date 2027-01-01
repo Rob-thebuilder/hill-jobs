@@ -19,6 +19,38 @@ Both broke the add rule's second part: no Hill-area job open today on the compan
 | Tyonek | tyonekjobs.applicantpro.com/jobs/: 82 openings, none in Utah (CA, NC, Japan and others; no Hill, DOCAT or egress jobs) | Listed in Round 5 for DOCAT 5 depot maintenance; some of those postings said "contingent upon contract award". A contact-form note went to Tyonek Dec 25 asking whether its Hill team is still hiring: if it answers yes and posts a Hill job, re-add. |
 | Systems Implementers | systemsimplementers.isolvedhire.com/jobs/: "Sorry, we have no current job openings" (0 jobs) | The hiring record saw one Hill-area title Dec 4–25. Its main Hill contract ran to Jul 9, 2026, with no follow-on confirmed (REVIEW.md). Its site systemsimplementers.com is still up (careers page lists consulting@sinet.org). |
 
+## Round 20 (2027-01-01): ClearanceJobs search for Clearfield, Kaysville, Layton and Ogden
+
+Rob asked for a look at [this ClearanceJobs search](https://www.clearancejobs.com/jobs?city=Clearfield,+UT;Kaysville,+UT;Layton,+UT;Ogden,+UT&loc=45) (326 jobs, read page by page in the built-in browser). 21 companies were already listed. Leads were checked on each company's own board in the built-in browser. Rob's call Jan 1: add the ones with Ogden jobs on their own board, even where the posting doesn't name Hill.
+
+### Added (4)
+| Employer | Opening today on its own board | Evidence |
+|---|---|---|
+| Auria | Jr-Mid Software Engineer – Sentinel; Mid-Senior Systems Engineer – Sentinel (Ogden, UT) | Paycor board framed on [auria.space/careers](https://www.auria.space/careers/). The ClearanceJobs copy says "100% on-site at a contractor facility in the Ogden, UT area" for the Sentinel program. |
+| Blue Rose Consulting Group | MX Business Architect; Depot FM Business Architect SME (Ogden, UT, on-site) | [Rippling board](https://ats.rippling.com/blue-rose/jobs): Oracle E-Business Suite work for "a Department of Defense (DoD) client". Hill isn't named; JTEC posts the same kind of job for "Robins, Tinker or Hill". Rob approved. |
+| LightGrid | MDA NOC Technician (Ogden, Utah, published Dec 2, 2026) | [Paylocity board](https://recruiting.paylocity.com/recruiting/jobs/All/ed79d73a-b76e-4c3e-90e7-a70ef20b0274/LightGrid-LLC), linked from lightgrid.com/careers. Hill isn't named on it; older copies of its Ogden postings said "Hill AFB/Ogden Utah". Rob approved. |
+| PGTEK | Senior ServiceNow Administrator; Private Cloud Automation Engineer (Ogden, among other sites) | [Workable board](https://apply.workable.com/pgtek/). Both jobs list Ogden with Fort Meade, Oklahoma City, Montgomery and Mechanicsburg. Rob approved. |
+
+### Couldn't confirm (1)
+| Employer | Why |
+|---|---|
+| Accora Federal / Intelligent Waves | The Accora, Celestar and Intelligent Waves listings on ClearanceJobs carry the same Accora Federal "Systems Administrator II" posting ("Workplace: Hill AFB, Utah (Ogden Area)"), and its apply link is careers.intelligentwaves.com. That site didn't finish loading in the built-in browser (three tries, Jan 1). Add once its own board shows the job. |
+
+### Not added
+| Employer | Why |
+|---|---|
+| Celestar | Its listing is a copy of Accora Federal's job. |
+| Goldbelt | Both Ogden cyber jobs say "contingent upon the successful award of a contract currently under bid". Doesn't count (future job only). |
+| TEKsystems, Dunhill, Zachary Piper, Catapult Staffing, 22nd Century | Staffing agencies. |
+| Everforth, Blue Sky, Optimal Solutions | Jobs outside Utah (Fort Meade, Montgomery). |
+| JTEC Consulting | Postings say Robins, Tinker or Hill; not Hill-specific (as in Round 12). |
+| Allied Universal | Security officers in Clearfield and Ogden; not shown to be Hill work. |
+| Smart Synergies | Reads as an engineering design firm for construction projects. |
+| General Atomics | One Kaysville engineer job; fits the off-base aerospace list if it posts more. |
+
+### Next to check
+Army Sentinel Joint Task Force Castle (Clearfield contracting jobs on USAJOBS; is it under the listed Army Corps of Engineers card?), By Light (cyber countermeasures engineer at Hill AFB), CSEngineering (system administrator, on-site at Hill AFB), UICGS/Bowhead (waiting on the iCIMS outage).
+
 ## Round 19 (2026-12-28): weekly scan
 
 Sources: the `employer-leads` issue from Dec 21 (#177; this Monday's refresh hadn't run yet when the scan started, so its 7 new names are worked here), 12 rechecks from Rounds 14–18, the [ClearanceJobs Hill AFB list](https://api.clearancejobs.com/jobs/hill-afb-ut) (read live Dec 28), DoD contract announcements, Hill news, and the big-job-board and off-base searches (search results only, as leads). No open "New Lead" issues from Rob. Same add rule: a real Hill-area workforce and at least one Hill-area job open today on the company's own board.
