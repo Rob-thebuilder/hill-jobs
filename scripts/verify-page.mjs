@@ -1683,6 +1683,24 @@ try {
     }
   }
 
+  // 11i-2. Openings rows (Jan 1, 2027): from 768px Share and Save sit top right of each row, beside the
+  // title, and the three filter menus share one row; on phones the buttons stay under the job.
+  {
+    const O = `${ORIGIN}/openings/`;
+    const d = await openPage(O, { width: 1280 });
+    const rows = await d.evaluate(`document.querySelectorAll('#olist > li .btn-save').length`);
+    if (rows) {
+      const r = await d.evaluate(`(() => { const li = document.querySelector('#olist > li'); const t = li.querySelector('.op-title').getBoundingClientRect(), s = li.querySelector('.btn-share-sm').getBoundingClientRect(), v = li.querySelector('.btn-save').getBoundingClientRect();
+        const sel = ['#otype', '#okind', '#opay'].map((id) => document.querySelector(id)).filter(Boolean).map((e) => Math.round(e.getBoundingClientRect().top));
+        return { beside: s.top < t.bottom && s.left >= t.right - 1 && v.left > s.left, oneRow: sel.length < 2 || sel.every((y) => Math.abs(y - sel[0]) < 4), sel }; })()`);
+      const m = await openPage(O, { width: 390 });
+      const q = await m.evaluate(`(() => { const li = document.querySelector('#olist > li'); return li.querySelector('.btn-save').getBoundingClientRect().top >= li.querySelector('.op-title').getBoundingClientRect().bottom - 1; })()`);
+      await m.close();
+      check('Openings: Share and Save beside the title on laptops, under it on phones; the filter menus share one row', r.beside && r.oneRow && q, JSON.stringify({ r, q }));
+    }
+    await d.close();
+  }
+
   // 11j. Saved jobs and searches: kept in this browser only, and the Saved page reads them back.
   {
     const O = `${ORIGIN}/openings/`;

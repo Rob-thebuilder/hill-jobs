@@ -1044,6 +1044,8 @@ a.btn-signup:hover { filter: brightness(1.05); }
   .op-filters .op-select { width: 100%; }
 }
 .op-filter-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+/* One width for the three menus (Jan 1, 2027): Job Type used to stretch to its longest option and push Pay onto a second line. */
+@media (min-width: 640px) { .op-filters .op-select { width: 14rem; } }
 .op-select-label { font-size: .9rem; font-weight: 700; color: var(--muted); }
 .op-select {
   min-height: 44px; max-width: 100%; padding: .4rem 2rem .4rem .75rem; border-radius: 10px;
@@ -1470,6 +1472,14 @@ mark.rc-n { background: var(--rc-bad-bg); color: var(--rc-bad); text-decoration:
 }
 .op > .btn-share-sm:hover, .op > .btn-save:hover { border-color: var(--chip-border); color: var(--text); }
 .op > .btn-save[aria-pressed="true"] { border-color: transparent; color: var(--text); }
+/* From 768px, Share and Save sit at the top right of each opening instead of on a line of their own,
+   so each row is about a quarter shorter (830 rows on Jan 1, 2027). Phones keep them under the job. */
+@media (min-width: 768px) {
+  .op:has(> .btn-save, > .btn-share-sm) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: .25rem; align-items: start; }
+  .op > :not(.btn-save):not(.btn-share-sm) { grid-column: 1; }
+  .op > .btn-share-sm { grid-column: 2; grid-row: 1; margin: 0; }
+  .op > .btn-save { grid-column: 3; grid-row: 1; margin: 0; }
+}
 .btn-save::before, .btn-save-search::before { content: "☆ " / ""; }
 .btn-save[aria-pressed="true"]::before, .btn-save-search[aria-pressed="true"]::before { content: "★ " / ""; color: var(--amber); }
 .btn-save[aria-pressed="true"], .btn-save-search[aria-pressed="true"] { border-color: var(--amber); }
