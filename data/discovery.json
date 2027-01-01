@@ -6,6 +6,13 @@
     "maxPages": 5,
     "delayMs": 1000
   },
+  "workable": {
+    "_note": "Jobs by Workable (jobs.workable.com), the public job search across every company that uses Workable. Its JSON search is read for each place; only Utah jobs that mention Hill AFB, HAFB or OO-ALC become leads. Added Jan 1, 2027.",
+    "origin": "https://jobs.workable.com",
+    "places": ["Hill Air Force Base, UT, United States", "Clearfield, UT, United States", "Layton, UT, United States", "Ogden, UT, United States", "Roy, UT, United States"],
+    "maxPages": 10,
+    "delayMs": 1000
+  },
   "hillPattern": "\\bHill (AFB|Air Force Base)\\b|\\bHAFB\\b|\\bOO-ALC\\b|Ogden Air Logistics",
   "usaspending": {
     "endpoint": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
